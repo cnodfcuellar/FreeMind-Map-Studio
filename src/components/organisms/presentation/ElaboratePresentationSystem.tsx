@@ -21,7 +21,9 @@ import {
   Sparkles,
   Palette,
   FileText,
+  FileDown,
 } from 'lucide-react';
+import { PresentationExportModal } from '../../Modals/PresentationExportModal';
 
 interface ElaboratePresentationSystemProps {
   mindMap: MindMap;
@@ -52,6 +54,7 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
   const [isOverviewActive, setIsOverviewActive] = useState<boolean>(false);
   const [editingCardId, setEditingCardId] = useState<string | null>(null);
   const [isFilmstripOpen, setIsFilmstripOpen] = useState<boolean>(true);
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   // Camera Spatial Coordinates
   const [camPan, setCamPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -518,6 +521,15 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
           )}
 
           <button
+            onClick={() => setIsExportModalOpen(true)}
+            title="Exportar presentación en ODF (.odp), PowerPoint (.pptx) o Video"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-300 font-bold text-xs rounded-xl shadow cursor-pointer transition-all active:scale-95"
+          >
+            <FileDown className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Exportar</span>
+          </button>
+
+          <button
             onClick={onClose}
             title="Salir al Mapa Mental (ESC)"
             className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
@@ -813,6 +825,13 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
           }}
         />
       )}
+
+      {/* Presentation Export Modal */}
+      <PresentationExportModal
+        mindMap={mindMap}
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+      />
     </div>
   );
 };

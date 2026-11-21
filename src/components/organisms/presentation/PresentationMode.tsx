@@ -25,10 +25,12 @@ import {
   MapPin,
   Eye,
   EyeOff,
+  FileDown,
 } from 'lucide-react';
 import { THEMES } from '../../../utils/themes';
 import { computeMindMapLayout } from '../../../utils/layoutEngine';
 import { CalculatedNodeLayout } from '../../../types/mindmap';
+import { PresentationExportModal } from '../../Modals/PresentationExportModal';
 
 interface PresentationThemeConfig {
   id: string;
@@ -313,6 +315,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
   const [showMiniMap, setShowMiniMap] = useState<boolean>(true);
   const [contentAlign, setContentAlign] = useState<'center' | 'left'>('center');
   const [fontSizeScale, setFontSizeScale] = useState<'normal' | 'large' | 'compact'>('normal');
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   // Compute full layout for radar mini-map in presentation
   const layoutMap = useMemo(() => {
@@ -684,6 +687,20 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-blue-400" />
             <span>Editar</span>
+          </button>
+
+          {/* Export Presentation Button */}
+          <button
+            onClick={() => setIsExportModalOpen(true)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              isLight
+                ? 'bg-white border border-slate-300 text-slate-800 hover:bg-slate-200'
+                : 'bg-slate-900 border border-slate-700/80 text-slate-200 hover:text-white hover:bg-slate-800'
+            }`}
+            title="Exportar presentación en ODF (.odp), PowerPoint (.pptx) o Video"
+          >
+            <FileDown className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Exportar</span>
           </button>
 
           {/* Slide Indicator */}
@@ -1602,6 +1619,13 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
           </div>
         </div>
       )}
+
+      {/* Presentation Export Modal */}
+      <PresentationExportModal
+        mindMap={mindMap}
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+      />
     </div>
   );
 };

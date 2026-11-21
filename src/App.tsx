@@ -47,6 +47,7 @@ import { CommandPaletteModal } from './components/Modals/CommandPaletteModal';
 import { PdfExportModal } from './components/Modals/PdfExportModal';
 import { HistoryTimelineModal } from './components/Modals/HistoryTimelineModal';
 import { ImageExportModal } from './components/Modals/ImageExportModal';
+import { PresentationExportModal } from './components/Modals/PresentationExportModal';
 import { ElaboratePresentationSystem } from './components/organisms/presentation/ElaboratePresentationSystem';
 
 export default function App() {
@@ -106,6 +107,7 @@ export default function App() {
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [isImageExportModalOpen, setIsImageExportModalOpen] = useState(false);
   const [imageExportInitialTab, setImageExportInitialTab] = useState<'image' | 'outline'>('image');
+  const [isPresentationExportOpen, setIsPresentationExportOpen] = useState(false);
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false);
   const [connectorSourceId, setConnectorSourceId] = useState<string | null>(null);
   const [editingConnector, setEditingConnector] = useState<Connector | null>(null);
@@ -122,6 +124,7 @@ export default function App() {
     isExportModalOpen ||
       isPdfModalOpen ||
       isImageExportModalOpen ||
+      isPresentationExportOpen ||
       isHistoryModalOpen ||
       isShortcutsModalOpen ||
       isTemplatesModalOpen ||
@@ -136,6 +139,7 @@ export default function App() {
     setIsExportModalOpen(false);
     setIsPdfModalOpen(false);
     setIsImageExportModalOpen(false);
+    setIsPresentationExportOpen(false);
     setIsHistoryModalOpen(false);
     setIsShortcutsModalOpen(false);
     setIsTemplatesModalOpen(false);
@@ -693,6 +697,7 @@ export default function App() {
               setImageExportInitialTab(tab || 'image');
               setIsImageExportModalOpen(true);
             }}
+            onOpenPresentationExportModal={() => setIsPresentationExportOpen(true)}
             onOpenImportModal={() => setIsExportModalOpen(true)}
             onOpenShortcuts={() => setIsShortcutsModalOpen(true)}
             onOpenConnectorModal={() => setConnectorSourceId(selectedNodeId || mindMap.rootId)}
@@ -791,6 +796,12 @@ export default function App() {
             isOpen={isImageExportModalOpen}
             onClose={() => setIsImageExportModalOpen(false)}
             initialTab={imageExportInitialTab}
+          />
+
+          <PresentationExportModal
+            mindMap={mindMap}
+            isOpen={isPresentationExportOpen}
+            onClose={() => setIsPresentationExportOpen(false)}
           />
 
           <HistoryTimelineModal

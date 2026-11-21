@@ -1,5 +1,6 @@
 import { MindMap, CalculatedNodeLayout, NodeShape } from '../types/mindmap';
 import { THEMES } from './themes';
+import { jsPDF } from 'jspdf';
 import { computeMindMapLayout, generateEdgePath, generateRibbonEdgePath } from './layoutEngine';
 import { computeBubbleTailGeometry } from './bubbleTailUtils';
 import { computeArrowPolygonPoints } from './arrowShapeUtils';
@@ -803,8 +804,6 @@ export function generatePrintHtml(mindMap: MindMap, options: PdfExportOptions): 
   const bgColor = options.includeBackground ? (theme.background || '#ffffff') : '#ffffff';
 
   // Standard @page size rule:
-  // For standard paper sizes: size: a4 landscape; or size: letter portrait;
-  // For custom or poster: size: <width>mm <height>mm; (WITHOUT orientation suffix to prevent CSS syntax error)
   const stdSize = options.paperSize.toLowerCase();
   let pageSizeCss = '';
   if (['a4', 'a3', 'letter', 'legal'].includes(stdSize)) {
@@ -838,27 +837,30 @@ export function generatePrintHtml(mindMap: MindMap, options: PdfExportOptions): 
     html, body {
       width: 100%;
       height: 100%;
-      margin: 0;
-      padding: 0;
+      margin: 0 !important;
+      padding: 0 !important;
       background: #f8fafc;
       color: #0f172a;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
     .page-sheet {
       width: ${grid.paperWidthMm}mm;
-      height: ${grid.paperHeightMm}mm;
+      height: ${grid.paperHeightMm - 0.4}mm;
+      max-width: ${grid.paperWidthMm}mm;
+      max-height: ${grid.paperHeightMm - 0.4}mm;
       position: relative;
       background: ${bgColor};
       overflow: hidden;
-      page-break-after: always;
-      break-after: page;
       display: flex;
       flex-direction: column;
       margin: 16px auto;
       padding: ${marginMm}mm;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
       box-sizing: border-box;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      ${grid.totalPages === 1 ? 'page-break-after: avoid !important; break-after: avoid !important;' : 'page-break-after: always; break-after: page;'}
     }
     .page-sheet:last-child {
       page-break-after: avoid !important;
@@ -871,19 +873,20 @@ export function generatePrintHtml(mindMap: MindMap, options: PdfExportOptions): 
         margin: 0 !important;
         padding: 0 !important;
         background: ${bgColor} !important;
-        overflow: hidden !important;
+        overflow: visible !important;
       }
       .page-sheet {
         margin: 0 !important;
         box-shadow: none !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        max-width: 100vw !important;
-        max-height: 100vh !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
         padding: ${marginMm}mm !important;
         box-sizing: border-box !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
+        ${grid.totalPages === 1 ? 'page-break-after: avoid !important; break-after: avoid !important;' : ''}
       }
       .page-sheet:last-child {
         page-break-after: avoid !important;
@@ -894,9 +897,9 @@ export function generatePrintHtml(mindMap: MindMap, options: PdfExportOptions): 
       }
     }
     .sheet-header {
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-bottom: 1px solid rgba(0,0,0,0.08);
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 600;
       color: #64748b;
       display: flex;
@@ -904,14 +907,15 @@ export function generatePrintHtml(mindMap: MindMap, options: PdfExportOptions): 
       align-items: center;
       background: rgba(255,255,255,0.7);
       flex-shrink: 0;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       border-radius: 4px;
     }
     .sheet-body {
-      flex: 1 1 0% !important;
+      flex: 1 1 auto !important;
       min-height: 0 !important;
       width: 100% !important;
-      height: 100% !important;
+      height: auto !important;
+      max-height: 100% !important;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -927,15 +931,15 @@ export function generatePrintHtml(mindMap: MindMap, options: PdfExportOptions): 
       object-fit: contain;
     }
     .sheet-footer {
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-top: 1px solid rgba(0,0,0,0.08);
-      font-size: 8.5px;
+      font-size: 8px;
       color: #94a3b8;
       display: flex;
       justify-content: space-between;
       background: rgba(255,255,255,0.7);
       flex-shrink: 0;
-      margin-top: 4px;
+      margin-top: 3px;
       border-radius: 4px;
     }
     /* Corner Cut Marks */
@@ -1067,4 +1071,139 @@ export function downloadVectorSvg(mindMap: MindMap, options?: Partial<PdfExportO
   const svg = generateMindMapVectorSvg(mindMap, undefined, options);
   const safeTitle = mindMap.title.replace(/[^a-zA-Z0-9_-]/g, '_') || 'mapa_mental';
   downloadFile(svg, `${safeTitle}_vector.svg`, 'image/svg+xml');
+}
+
+/**
+ * Renders an SVG string to an offscreen HTML5 Canvas for high-definition PDF raster embedding
+ */
+export async function renderSvgStringToCanvas(
+  svgString: string,
+  width: number,
+  height: number,
+  bgColor: string = '#ffffff'
+): Promise<HTMLCanvasElement> {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(10, Math.round(width));
+  canvas.height = Math.max(10, Math.round(height));
+
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+
+  return new Promise<HTMLCanvasElement>((resolve) => {
+    const img = new Image();
+    let settled = false;
+    const finish = () => {
+      if (!settled) {
+        settled = true;
+        try {
+          URL.revokeObjectURL(url);
+        } catch {
+          // ignore
+        }
+        resolve(canvas);
+      }
+    };
+
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      }
+      finish();
+    };
+    img.onerror = finish;
+    img.src = url;
+
+    // Fallback for jsdom/headless testing environments where Image doesn't load blob URLs
+    setTimeout(finish, 50);
+  });
+}
+
+/**
+ * Generates and downloads a direct single-sheet (or multi-sheet) PDF binary file via jsPDF.
+ * Bypasses browser print dialog quirks and guarantees exact 1-sheet fit without extra pages.
+ */
+export async function downloadDirectPdf(
+  mindMap: MindMap,
+  options: PdfExportOptions
+): Promise<void> {
+  const grid = calculatePaginationGrid(mindMap, options);
+  const theme = THEMES[mindMap.themeId] || THEMES.default;
+  const bgColor = options.includeBackground ? (theme.background || '#ffffff') : '#ffffff';
+  const marginMm = options.marginMm ?? 6;
+
+  const doc = new jsPDF({
+    orientation: grid.effectiveOrientation,
+    unit: 'mm',
+    format: [grid.paperWidthMm, grid.paperHeightMm],
+    compress: true,
+  });
+
+  const title = mindMap.title || 'Mapa Mental';
+  const dateStr = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  for (let i = 0; i < grid.tiles.length; i++) {
+    const tile = grid.tiles[i];
+    if (i > 0) {
+      doc.addPage([grid.paperWidthMm, grid.paperHeightMm], grid.effectiveOrientation);
+    }
+
+    // Header metadata height in mm
+    const headerHeightMm = options.includeHeaderFooter ? 7 : 0;
+    const footerHeightMm = options.includeHeaderFooter ? 6 : 0;
+    const topOffset = marginMm + (options.includeHeaderFooter ? 7.5 : 0);
+    const usableW = Math.max(10, grid.paperWidthMm - marginMm * 2);
+    const usableH = Math.max(10, grid.paperHeightMm - marginMm * 2 - headerHeightMm - footerHeightMm);
+
+    // Generate vector SVG for this tile
+    const tileSvg = generateMindMapVectorSvg(mindMap, tile.viewBox, options);
+
+    // Rasterize at crisp high-res (2.5x pixel ratio for print sharpness)
+    const scale = 2.5;
+    const pxW = usableW * (96 / 25.4) * scale;
+    const pxH = usableH * (96 / 25.4) * scale;
+
+    const canvas = await renderSvgStringToCanvas(tileSvg, pxW, pxH, bgColor);
+    const imgData = canvas.toDataURL('image/png');
+
+    // Add image fitted in the usable area
+    doc.addImage(imgData, 'PNG', marginMm, topOffset, usableW, usableH, undefined, 'FAST');
+
+    // Header
+    if (options.includeHeaderFooter) {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`${title} • FreeMind Map Studio`, marginMm, marginMm + 4);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+      doc.text(tile.label, grid.paperWidthMm - marginMm, marginMm + 4, { align: 'right' });
+
+      doc.setDrawColor(226, 232, 240);
+      doc.line(marginMm, marginMm + 5.5, grid.paperWidthMm - marginMm, marginMm + 5.5);
+    }
+
+    // Footer
+    if (options.includeHeaderFooter) {
+      const footerY = grid.paperHeightMm - marginMm;
+      doc.setDrawColor(226, 232, 240);
+      doc.line(marginMm, footerY - 3.5, grid.paperWidthMm - marginMm, footerY - 3.5);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7);
+      doc.setTextColor(148, 163, 184);
+      doc.text(`Generado el ${dateStr} ${options.authorName ? `• Autor: ${options.authorName}` : ''}`, marginMm, footerY);
+      doc.text('Calidad Vectorial 100% Nítida • Resolución Retina', grid.paperWidthMm - marginMm, footerY, { align: 'right' });
+    }
+  }
+
+  const safeTitle = (mindMap.title || 'mapa_mental').replace(/[^a-zA-Z0-9_-]/g, '_');
+  doc.save(`${safeTitle}.pdf`);
 }

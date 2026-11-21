@@ -51,6 +51,7 @@ interface MenuBarProps {
   onOpenExportModal: () => void;
   onOpenPdfModal?: () => void;
   onOpenImageModal?: (initialTab?: 'image' | 'outline') => void;
+  onOpenPresentationExportModal?: () => void;
   onOpenImportModal: () => void;
   onUndo: () => void;
   onRedo: () => void;
@@ -87,6 +88,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
   onOpenExportModal,
   onOpenPdfModal,
   onOpenImageModal,
+  onOpenPresentationExportModal,
   onOpenImportModal,
   onUndo,
   onRedo,
@@ -220,6 +222,15 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                     <span className="flex items-center gap-2"><FileText className="w-3.5 h-3.5 text-slate-600" /> Exportar Esquema (Markdown / OPML)...</span>
                   </button>
                 </>
+              )}
+              {onOpenPresentationExportModal && (
+                <button
+                  onClick={() => { onOpenPresentationExportModal(); setOpenMenu(null); }}
+                  className="w-full px-3 py-1.5 text-left flex items-center justify-between font-semibold text-indigo-600 hover:bg-indigo-50 cursor-pointer"
+                >
+                  <span className="flex items-center gap-2"><Presentation className="w-3.5 h-3.5 text-indigo-600" /> Exportar Diapositivas (ODF / PPTX / Video)...</span>
+                  <span className="text-[9px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.2 rounded-full">ODF</span>
+                </button>
               )}
               <button
                 onClick={() => { onOpenExportModal(); setOpenMenu(null); }}
@@ -513,6 +524,15 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                 <span className="flex items-center gap-2"><Map className="w-3.5 h-3.5 text-indigo-600" /> Presentación Elaborada (Espacial)</span>
                 <span className="text-[9px] font-bold text-green-700 bg-green-100 px-1.5 py-0.5 rounded-full">Activo</span>
               </button>
+              {onOpenPresentationExportModal && (
+                <button
+                  onClick={() => { onOpenPresentationExportModal(); setOpenMenu(null); }}
+                  className="w-full px-3 py-1.5 text-left flex items-center justify-between font-semibold text-indigo-600 hover:bg-indigo-50 cursor-pointer"
+                >
+                  <span className="flex items-center gap-2"><Presentation className="w-3.5 h-3.5 text-indigo-600" /> Exportar Diapositivas (ODF / PPTX)...</span>
+                  <span className="text-[9px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.2 rounded-full">ODF</span>
+                </button>
+              )}
               <div className="my-1 border-t border-slate-100" />
               <button
                 onClick={() => { onUnfoldAll(); setOpenMenu(null); }}

@@ -18,6 +18,7 @@ import {
   Sparkles,
   Printer,
   Image as ImageIcon,
+  Presentation,
 } from 'lucide-react';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
@@ -29,6 +30,7 @@ interface ExportImportModalProps {
   onImportMap: (importedMap: MindMap) => void;
   onOpenPdfModal?: () => void;
   onOpenImageModal?: (initialTab?: 'image' | 'outline') => void;
+  onOpenPresentationExportModal?: () => void;
 }
 
 export const ExportImportModal: React.FC<ExportImportModalProps> = ({
@@ -38,6 +40,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
   onImportMap,
   onOpenPdfModal,
   onOpenImageModal,
+  onOpenPresentationExportModal,
 }) => {
   const [activeTab, setActiveTab] = useState<'export' | 'import'>('export');
   const [importError, setImportError] = useState<string | null>(null);
@@ -196,7 +199,42 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
               </div>
             )}
 
-            {/* 0.5. Imagen HD (PNG / JPEG / SVG) */}
+            {/* 0.5. Diapositivas & Presentación (ODF / PPTX / Video) */}
+            {onOpenPresentationExportModal && (
+              <div className="p-4 rounded-xl border border-indigo-200/90 bg-indigo-50/50 dark:bg-indigo-950/20 dark:border-indigo-800/60 hover:bg-indigo-50/80 transition-colors flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <Presentation className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-200">
+                        Diapositivas y Video (ODF / PPTX / Video)
+                      </h3>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-400 dark:border-indigo-800">
+                        ODF .odp Preferido
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Exporta a LibreOffice Impress (.odp), PowerPoint (.pptx) o graba video de diapositivas sin audio.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenPresentationExportModal();
+                  }}
+                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-xs shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all shrink-0"
+                >
+                  <Presentation className="w-3.5 h-3.5" />
+                  <span>Configurar Diapositivas...</span>
+                </button>
+              </div>
+            )}
+
+            {/* 0.6. Imagen HD (PNG / JPEG / SVG) */}
             {onOpenImageModal && (
               <div className="p-4 rounded-xl border border-emerald-200/90 bg-emerald-50/50 dark:bg-emerald-950/20 dark:border-emerald-800/60 hover:bg-emerald-50/80 transition-colors flex items-center justify-between">
                 <div className="flex items-center gap-3">

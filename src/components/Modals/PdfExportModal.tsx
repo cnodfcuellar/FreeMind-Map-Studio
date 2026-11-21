@@ -10,6 +10,7 @@ import {
   generateMindMapVectorSvg,
   triggerBrowserPdfPrint,
   downloadVectorSvg,
+  downloadDirectPdf,
 } from '../../utils/pdfExporter';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
@@ -36,11 +37,11 @@ export interface PdfExportModalProps {
 const PAPER_OPTIONS: { id: PdfPaperSize; name: string; desc: string }[] = [
   { id: 'A4', name: 'A4 Estándar', desc: '210 × 297 mm (impresora común)' },
   { id: 'A3', name: 'A3 Mediano', desc: '297 × 420 mm (doble carta)' },
-  { id: 'A2', name: 'A2 Grande', desc: '420 × 594 mm (planos y póster)' },
+  { id: 'A2', name: 'A2 Grande', desc: '420 × 594 mm (planos y mural)' },
   { id: 'Letter', name: 'Carta (Letter)', desc: '8.5 × 11 pulgadas' },
   { id: 'Legal', name: 'Oficio (Legal)', desc: '8.5 × 14 pulgadas' },
   { id: 'Tabloid', name: 'Tabloide', desc: '11 × 17 pulgadas' },
-  { id: 'Poster', name: 'Póster Continuo', desc: 'Ajuste exacto al tamaño del mapa' },
+  { id: 'Poster', name: 'Ajuste al Mapa (Sin Desperdicio)', desc: 'Proporcional al mapa, sin bordes vacíos' },
 ];
 
 const PAGINATION_OPTIONS: { id: PdfPaginationMode; name: string; pages: string; icon: string; desc: string }[] = [
@@ -121,12 +122,25 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
   // Aspect ratio calculation for virtual sheet preview
   const sheetAspectRatio = gridInfo.paperWidthMm / gridInfo.paperHeightMm;
 
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
+
   const handlePrint = () => {
     triggerBrowserPdfPrint(mindMap, currentOptions);
   };
 
   const handleDownloadSvg = () => {
     downloadVectorSvg(mindMap, currentOptions);
+  };
+
+  const handleDownloadDirectPdf = async () => {
+    setIsExportingPdf(true);
+    try {
+      await downloadDirectPdf(mindMap, currentOptions);
+    } catch (err) {
+      console.error('Error generating direct PDF:', err);
+    } finally {
+      setIsExportingPdf(false);
+    }
   };
 
   return (
@@ -402,7 +416,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
       </div>
 
       {/* Footer Actions */}
-      <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between">
+      <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
         <Button variant="secondary" size="sm" onClick={handleDownloadSvg}>
           <FileDown className="w-3.5 h-3.5 mr-1 text-purple-600" />
           <span>Descargar SVG Vectorial (.svg)</span>
@@ -412,9 +426,33 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
           <Button variant="secondary" size="sm" onClick={onClose}>
             Cancelar
           </Button>
-          <Button variant="primary" size="sm" onClick={handlePrint}>
-            <Printer className="w-3.5 h-3.5 mr-1" />
+
+          <Button variant="secondary" size="sm" onClick={handlePrint}>
+            <Printer className="w-3.5 h-3.5 mr-1 text-slate-600 dark:text-slate-300" />
             <span>Imprimir / Guardar como PDF Vectorial</span>
+          </Button>
+
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={handleDownloadDirectPdf}
+            disabled={isExportingPdf}
+            className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-sm"
+          >
+            {isExportingPdf ? (
+              <span className="flex items-center gap-1.5">
+                <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                <span>Generando PDF...</span>
+              </span>
+            ) : (
+              <span className="flex items-center gap-1.5">
+                <FileDown className="w-3.5 h-3.5 text-white" />
+                <span>Descargar PDF Directo (.pdf)</span>
+                <span className="ml-1 text-[9px] bg-white/20 text-white px-1.5 py-0.2 rounded-full font-bold">
+                  {gridInfo.totalPages === 1 ? '1 Hoja' : `${gridInfo.totalPages} Págs`}
+                </span>
+              </span>
+            )}
           </Button>
         </div>
       </div>

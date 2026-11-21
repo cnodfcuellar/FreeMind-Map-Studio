@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Layers,
   Sliders,
@@ -17,10 +17,12 @@ import {
   ChevronRight,
   Compass,
   Sparkles,
+  FileDown,
 } from 'lucide-react';
 
 import { MindMap, MindNode, SlideFrame, CalculatedNodeLayout } from '../../../types/mindmap';
 import { MarkdownView } from '../../../utils/markdownRenderer';
+import { PresentationExportModal } from '../../Modals/PresentationExportModal';
 
 export interface CanvasPresentationHUDProps {
   mindMap: MindMap;
@@ -87,6 +89,8 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
   overviewBounds,
   generateDefaultPresentationSlides,
 }) => {
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+
   return (
     <div className="absolute inset-0 pointer-events-none flex flex-col justify-between z-50">
       {/* Top Presentation Bar */}
@@ -180,6 +184,16 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
               </button>
             </>
           )}
+
+          <button
+            type="button"
+            onClick={() => setIsExportModalOpen(true)}
+            title="Exportar presentación en ODF (.odp), PowerPoint (.pptx) o Video"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-950/50 hover:bg-emerald-900/70 text-emerald-300 text-xs font-semibold transition-colors cursor-pointer border border-emerald-800/60"
+          >
+            <FileDown className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="hidden sm:inline">Exportar</span>
+          </button>
 
           {onClosePresentation && (
             <button
@@ -484,6 +498,13 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Presentation Export Modal */}
+      <PresentationExportModal
+        mindMap={mindMap}
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+      />
     </div>
   );
 };

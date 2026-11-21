@@ -108,6 +108,7 @@ export interface CommandPaletteModalProps {
   onOpenExportModal: () => void;
   onOpenPdfModal?: () => void;
   onOpenImageModal?: (initialTab?: 'image' | 'outline') => void;
+  onOpenPresentationExportModal?: () => void;
   onOpenImportModal: () => void;
   onOpenShortcuts: () => void;
   onOpenConnectorModal: () => void;
@@ -173,6 +174,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   onOpenExportModal,
   onOpenPdfModal,
   onOpenImageModal,
+  onOpenPresentationExportModal,
   onOpenImportModal,
   onOpenShortcuts,
   onOpenConnectorModal,
@@ -854,6 +856,17 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         icon: <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
         keywords: ['markdown', 'opml', 'esquema', 'outline', 'notion', 'obsidian', 'logseq', 'texto', 'checklist', 'tareas'],
         action: () => onOpenImageModal?.('outline'),
+      },
+      {
+        id: 'file-presentation-export',
+        title: 'Exportar Presentación (ODF / PPTX / Video)',
+        description: 'Exporta diapositivas para LibreOffice (.odp), PowerPoint (.pptx) o video cinemático (.mp4)',
+        category: 'archivo',
+        categoryLabel: 'Archivo',
+        badge: 'ODF / PPTX / Video',
+        icon: <Presentation className="w-4 h-4 text-purple-600 dark:text-purple-400" />,
+        keywords: ['presentacion', 'diapositivas', 'odp', 'odf', 'pptx', 'powerpoint', 'libreoffice', 'impress', 'video', 'slides'],
+        action: () => onOpenPresentationExportModal?.(),
       },
       {
         id: 'file-export',

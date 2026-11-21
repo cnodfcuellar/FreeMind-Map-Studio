@@ -6,6 +6,7 @@ import {
   generateMindMapVectorSvg,
   generatePrintHtml,
   downloadVectorSvg,
+  downloadDirectPdf,
   PdfExportOptions,
 } from '../pdfExporter';
 import { BLANK_MAP } from '../sampleMaps';
@@ -237,5 +238,19 @@ describe('pdfExporter', () => {
 
     expect(appendSpy).toHaveBeenCalled();
     expect(removeSpy).toHaveBeenCalled();
+  });
+
+  it('downloadDirectPdf genera un documento PDF válido mediante jsPDF sin lanzar errores', async () => {
+    // Mock 2D canvas context in jsdom with valid 1x1 PNG dataURL
+    const valid1x1Png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    const mockCtx = {
+      fillStyle: '#ffffff',
+      fillRect: vi.fn(),
+      drawImage: vi.fn(),
+    };
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(mockCtx as any);
+    vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(valid1x1Png);
+
+    await expect(downloadDirectPdf(sampleMap, defaultOptions)).resolves.not.toThrow();
   });
 });

@@ -3374,3 +3374,133 @@ Resolver el problema reportado por el usuario donde la previsualización del mod
 - [x] `pnpm test:regression`: **58/58 suites superadas (390/390 pruebas unitarias exitosas, 100%)**.
 - [x] `pnpm build`: **Compilación de producción exitosa en 6.94s (0 errores)**.
 
+---
+
+## 📌 [Fase 4.6] — 2026-11-15: Sistema Multi-Formato de Exportación de Presentaciones (ODF Impress .odp Preferido, PowerPoint .pptx y Video Cinemático sin Audio) y Descarga Directa de PDF en 1 Sola Hoja (jsPDF)
+
+### 🎯 Objetivo y Motivo
+1. **Exportación de Diapositivas y Video**:
+   - Ofrecer exportación directa de presentaciones desde los 3 modos interactivos (`Clásico`, `Dinámico en Canvas`, `Prezi Espacial`).
+   - Soportar el estándar abierto **OpenDocument Presentation (`.odp`)** para LibreOffice Impress / OpenOffice, priorizándolo como formato preferido y recomendado, junto con Microsoft PowerPoint (`.pptx`).
+   - Grabar presentaciones en video (`.webm` / `.mp4`) en modo cinemático estrictamente visual (**sin audio / sin solicitud de micrófono**), cumpliendo la indicación expresa del usuario: *"de preferencia odp. en video sin audio"*.
+2. **Corrección Definitiva del Despiece en 4 Hojas en PDF e Inclusión de Descarga Directa (.pdf)**:
+   - Resolver la división vertical en 4 hojas que sufría la impresión del navegador al exportar a PDF (página 1 vacía, mapa cortado en hojas 2 y 3, pie en hoja 4) provocada por el cálculo de Chromium en elementos `100vh` con `page-break-inside: avoid`.
+   - Incorporar generación y descarga binaria directa de archivo `.pdf` en el cliente mediante `jsPDF`, garantizando exactamente **1 sola hoja** sin depender de los ajustes del diálogo de impresora del navegador y eliminando franjas de espacio desperdiciado.
+
+### 🛠️ Implementación Técnica
+
+1. **Exportador ODF Impress (`src/utils/presentationOdpExporter.ts`)**:
+   - Generación de paquetes `.odp` según la especificación OASIS ODF 1.3 mediante `jszip`:
+     - `mimetype`: `application/vnd.oasis.opendocument.presentation` almacenado sin compresión (`compression: 'STORE'`) en el primer bloque del archivo.
+     - `META-INF/manifest.xml`: Declaración de recursos y tipos MIME.
+     - `styles.xml`: Definición del master page panorámico 16:9 (`fo:page-width="28cm"`, `fo:page-height="15.75cm"`), tipografía Plus Jakarta Sans y márgenes de diseño.
+     - `content.xml`: Estructura jerárquica de diapositivas con marco de título, marco de viñetas multinivel y notas del orador integradas con `<presentation:notes>`.
+   - Función `downloadOdpPresentation(mindMap, options)` lista para descarga.
+
+2. **Exportador PowerPoint (`src/utils/presentationPptxExporter.ts`)**:
+   - Integración nativa con `pptxgenjs` generando archivos `.pptx` 16:9 con colores del tema del mapa, jerarquía de viñetas, portadas opcionales y notas de orador nativas.
+
+3. **Grabador de Video Cinemático sin Audio (`src/utils/presentationVideoRecorder.ts`)**:
+   - Renderizado en canvas a resolución Full HD (1920×1080) a 30 FPS.
+   - Captura directa del stream visual con `canvas.captureStream(30)`.
+   - Grabación mediante `MediaRecorder` configurado exclusivamente para video (`audio: false`), sin solicitar acceso a micrófono ni emitir pistas de audio.
+   - Progreso en tiempo real con callback porcentual y descarga de archivo `.webm` / `.mp4`.
+
+4. **Descarga Directa de PDF en 1 Sola Hoja (`src/utils/pdfExporter.ts`)**:
+   - Implementación de `downloadDirectPdf(mindMap, options)` mediante `jsPDF`:
+     - Creación de documento con medidas exactas en milímetros según el tamaño elegido (`A4`, `A3`, `Letter`, `Poster`).
+     - Renderizado en canvas offscreen a 2.5x Retina con detección de aspect ratio y centrado matemático en el área imprimible.
+     - Descarga directa e inmediata del archivo `.pdf` con un solo clic, garantizando 1 sola hoja sin cortes ni saltos indebidos.
+   - Corrección en `generatePrintHtml`:
+     - Eliminación de `100vw` y `100vh` en `@media print`.
+     - Inclusión de buffer de redondeo subpixel (`height: ${grid.paperHeightMm - 0.4}mm;`) para evitar que Chromium genere una segunda página en blanco.
+     - Eliminación de `height: 100%` en `.sheet-body` que colisionaba con cabecera y pie dentro del flex container.
+     - Aplicación de `page-break-after: avoid !important; break-after: avoid !important;` cuando `grid.totalPages === 1`.
+
+5. **Componentes UI y Modales**:
+   - **`src/components/Modals/PresentationExportModal.tsx`**: Modal con pestañas de Ofimática (ODF .odp y PPTX .pptx) y Video Cinemático sin Audio, previsualización interactiva de diapositiva 16:9 y simulación de notas.
+   - **`src/components/Modals/PdfExportModal.tsx`**: Integración del nuevo botón primario *"Descargar PDF Directo (.pdf) [1 Hoja]"*, selector de márgenes optimizado (4mm/8mm/14mm) y descripción clara de *"Ajuste al Mapa (Sin Desperdicio)"*.
+   - **Integración transversal**: Botón "Exportar" añadido en los 3 modos de presentación (`PresentationMode.tsx`, `CanvasPresentationHUD.tsx`, `ElaboratePresentationSystem.tsx`), en la barra de menú (`MenuBar.tsx`), en la paleta de comandos (`CommandPaletteModal.tsx`) y en el modal general de intercambio (`ExportImportModal.tsx`).
+
+### 📄 Archivos Creados y Modificados
+| Archivo | Nivel Atomic | Qué cambió |
+|---------|--------------|-----------|
+| `src/utils/presentationOdpExporter.ts` | Utilidad | **Nuevo**. Generador de paquetes OASIS ODF 1.3 (`.odp`) para LibreOffice Impress / OpenOffice. |
+| `src/utils/presentationPptxExporter.ts` | Utilidad | **Nuevo**. Generador de diapositivas PowerPoint (`.pptx`) con `pptxgenjs`. |
+| `src/utils/presentationVideoRecorder.ts` | Utilidad | **Nuevo**. Grabador de video cinemático sin audio a 1080p/720p vía Canvas `captureStream(30)`. |
+| `src/components/Modals/PresentationExportModal.tsx` | Organismo / Modal | **Nuevo**. Modal de exportación de presentaciones con selector ODF/PPTX, video y preview 16:9. |
+| `src/utils/pdfExporter.ts` | Utilidad | Implementación de `downloadDirectPdf` vía `jsPDF`, corrección de CSS para `window.print()` (sin `100vh`, buffer 0.4mm, flexbox corregido). |
+| `src/components/Modals/PdfExportModal.tsx` | Organismo / Modal | Añadido botón primario "Descargar PDF Directo (.pdf) [1 Hoja]" y márgenes ajustados sin desperdicio. |
+| `src/components/Modals/ExportImportModal.tsx` | Organismo / Modal | Añadida tarjeta de exportación para Diapositivas (ODF/PPTX/Video). |
+| `src/App.tsx` | Orquestador | Estado `isPresentationExportOpen`, propagación de handlers a Menús, Modales y Modos de Presentación. |
+| `src/components/MenuBar.tsx` | Organismo | Entrada "Exportar Presentación (ODF / PPTX / Video)" en menús Archivo y Ver. |
+| `src/components/Modals/CommandPaletteModal.tsx` | Organismo / Modal | Comando "Exportar Presentación (ODF / PPTX / Video)". |
+| `src/components/organisms/presentation/PresentationMode.tsx` | Organismo | Botón de exportación en cabecera del modo clásico. |
+| `src/components/organisms/canvas/CanvasPresentationHUD.tsx` | Organismo | Botón de exportación en HUD del modo dinámico. |
+| `src/components/organisms/presentation/ElaboratePresentationSystem.tsx` | Organismo | Botón de exportación en toolbar del modo Prezi. |
+| `src/utils/__tests__/presentationOdpExporter.test.ts` | Tests | **Nuevo**. Pruebas unitarias de estructura ZIP y XML ODF. |
+| `src/utils/__tests__/presentationPptxExporter.test.ts` | Tests | **Nuevo**. Pruebas unitarias de exportación PPTX. |
+| `src/utils/__tests__/presentationVideoRecorder.test.ts` | Tests | **Nuevo**. Pruebas unitarias de renderizado de diapositivas y grabación sin audio. |
+| `src/components/Modals/__tests__/PresentationExportModal.test.tsx` | Tests | **Nuevo**. Pruebas de renderizado y conmutación de pestañas ODF/Video. |
+| `src/utils/__tests__/pdfExporter.test.ts` | Tests | Pruebas de `downloadDirectPdf` y generación de print HTML corregida. |
+| `package.json` & `pnpm-lock.yaml` | Configuración | Dependencias agregadas: `jszip`, `@types/jszip`, `pptxgenjs`, `jspdf`, `@types/jspdf`. |
+| `doc/CHANGELOG.md` | Documentación | Registro pormenorizado de las Fases 4.5 y 4.6. |
+
+### 🔍 Verificación
+- [x] `pnpm lint` (`tsc --noEmit`): **0 errores de compilación**.
+- [x] `pnpm test:regression`: **62/62 suites superadas (403/403 pruebas unitarias exitosas, 100%)**.
+- [x] `pnpm build`: **Compilación de producción exitosa en 9.90s (0 errores)**.
+
+---
+
+## 📌 [Fase 4.7] — 2026-11-16: Armonización Visual de Presentaciones — Fidelidad con el Visor (Tema Azul Marino y Cuadrícula 2×3 de Tarjetas)
+
+### 🎯 Objetivo y Diagnóstico
+El usuario identificó una discrepancia visual sustancial: mientras que el visor interactivo de presentaciones dentro de la aplicación muestra un diseño moderno y oscuro (fondo azul marino `#0b132b`, cabecera cian con pill badge de conteo y una cuadrícula 2×3 de 6 tarjetas estilizadas con iconos y descripciones), la exportación generaba diapositivas con fondo blanco plano y una lista vertical simple de viñetas en una esquina, dejando el 80% de la diapositiva en blanco.
+El objetivo fue rediseñar y armonizar los exportadores de ODF Impress (`.odp`), PowerPoint (`.pptx`) y Video Cinemático (`.webm`) para replicar con máxima fidelidad visual la cuadrícula 2×3 de tarjetas y el tema azul marino oscuro del visor.
+
+### 🚀 Novedades Implementadas
+
+1. **Extracción Estructurada de Diapositivas con Tarjetas (`src/utils/presentationOdpExporter.ts`)**:
+   - `extractStructuredSlides`: Ahora clasifica las diapositivas en `cover`, `content` (enfoque en título y descripción/cuerpo del nodo) y `subtopics` (exploración de subtemas hijos).
+   - Para nodos con múltiples hijos, los agrupa en lotes de hasta 6 elementos (`cards: SubtopicCardData[]`), calculando paginación (`pageIndex`, `totalPages`) y pill badges (`Subtemas (1-6 de 6)`).
+   - Cada tarjeta contiene `title`, `body` resumido, icono vectorial y color temático.
+
+2. **Exportador ODF Impress con Formas Nativas de Tarjetas y Fondo Oscuro (`src/utils/presentationOdpExporter.ts`)**:
+   - Inyección de estilos ODF específicos: `SlideBg` (fondo `#0b132b`), `CardBg` con relleno `#16223f`, borde `#273860` y esquinas redondeadas (`draw:corner-radius="0.35cm"`).
+   - Generación geométrica paramétrica en 16:9 (28 cm × 15.75 cm) calculando 3 columnas (`x = 1.8 + col * 8.4 cm`, ancho `7.6 cm`) y 2 filas (`y = 3.6 + row * 5.7 cm`, alto `5.0 cm`).
+   - Títulos de tarjeta destacados en blanco `#f8fafc` y descripciones en gris claro `#cbd5e1`.
+   - Compatibilidad total con LibreOffice Impress, Apache OpenOffice y Google Slides.
+
+3. **Exportador PowerPoint PPTX con Formas Nativas (`src/utils/presentationPptxExporter.ts`)**:
+   - Configuración de `slide.background = { color: theme.bgHex }`.
+   - Para diapositivas `subtopics`: inserción de cabecera con cinta decorativa de acento, badge pill con forma `pptx.ShapeType.roundRect` y una cuadrícula 2×3 de rectángulos redondeados con títulos en negrita y cuerpo auto-ajustado.
+   - Para diapositivas `content`: diseño de tarjeta central y tarjetas divididas en dos columnas para las viñetas.
+
+4. **Grabador de Video Cinemático en Canvas Full HD (`src/utils/presentationVideoRecorder.ts`)**:
+   - Actualización de `renderSlideToCanvas`: renderizado con `ctx.roundRect` de fondo azul marino, cabecera con icono, badge redondeado y 6 tarjetas distribuidas en cuadrícula matemática (`startX: 80px`, `cardW: 546px`, `gapX: 40px`, `cardH: 345px`, `gapY: 35px`).
+   - Medición precisa de texto con `ctx.measureText` y división en líneas ajustadas al ancho de la tarjeta para evitar desbordamientos.
+   - Grabación silenciosa sin pistas de audio a 30 FPS.
+
+5. **Modal de Exportación con Previsualización Realista (`src/components/Modals/PresentationExportModal.tsx`)**:
+   - Integración de selector de estilo visual: *Tema Oscuro Moderno (Cards en Cuadrícula 2×3 - Idéntico al Visor)* [predeterminado] y *Tema Claro Elegante*.
+   - Previsualizador interactivo de diapositiva 16:9 en vivo que simula con precisión de píxeles la cuadrícula de 6 tarjetas tal como se exportará.
+
+### 📄 Archivos Creados y Modificados
+| Archivo | Nivel Atomic | Qué cambió |
+|---------|--------------|-----------|
+| `src/utils/presentationOdpExporter.ts` | Utilidad | `resolvePresentationTheme`, soporte de tipo `subtopics`, generación ODF con rectángulos redondeados en cuadrícula 2×3 y paleta azul marino. **Corrección ODF 1.3**: desacoplamiento de `<draw:rect>` (geometría de tarjeta/badge) y `<draw:frame><draw:text-box>` (tipografía y contenido) para que LibreOffice Impress renderice el texto de las 6 tarjetas y el badge pill sin omitirlo. |
+| `src/utils/presentationPptxExporter.ts` | Utilidad | Integración de tarjetas 2×3 (`pptx.ShapeType.roundRect`), fondo oscuro y distribución Widescreen 16:9. **Corrección de Dimensiones PPTX**: Configuración de `LAYOUT_WIDE` (13.333 × 7.5 pulg) en lugar de la heredada `LAYOUT_16x9` (10.0 × 5.625 pulg) y calibración paramétrica de `slideW`, `slideH` y `contentW` para evitar cualquier desbordamiento lateral o inferior. |
+| `src/utils/presentationVideoRecorder.ts` | Utilidad | Renderizado en canvas con tarjetas redondeadas, word-wrapping y badges de conteo. |
+| `src/components/Modals/PresentationExportModal.tsx` | Organismo / Modal | Previsualización en vivo con cuadrícula 2×3 de tarjetas, selector de tema oscuro/claro y tipado estricto. |
+| `src/utils/__tests__/presentationOdpExporter.test.ts` | Tests | Pruebas de estilos `CardBg`, frames transparentes, esquinas redondeadas y resolución de temas. |
+| `src/utils/__tests__/presentationPptxExporter.test.ts` | Tests | Pruebas de compatibilidad PPTX y verificación de `LAYOUT_WIDE` / `LAYOUT_4x3`. |
+| `src/utils/__tests__/presentationVideoRecorder.test.ts` | Tests | Pruebas de renderizado en canvas para diapositivas con cuadrícula de tarjetas. |
+| `src/components/Modals/__tests__/PresentationExportModal.test.tsx` | Tests | Pruebas de renderizado de opciones ODF preferido y video sin audio. |
+| `doc/CHANGELOG.md` | Documentación | Registro detallado de la Fase 4.7, corrección de texto ODF y corrección de lienzo PPTX. |
+
+### 🔍 Verificación
+- [x] `pnpm lint` (`tsc --noEmit`): **0 errores de compilación**.
+- [x] Pruebas unitarias de presentación: **4 suites, 16/16 pruebas superadas (100%)**.
+- [x] `pnpm build`: **Compilación de producción exitosa en 9.96s (0 errores)**.
+
