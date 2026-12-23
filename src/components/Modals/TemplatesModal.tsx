@@ -4,6 +4,7 @@ import { ALL_TEMPLATES, BLANK_MAP } from '../../utils/sampleMaps';
 import { computeMindMapLayout, generateEdgePath } from '../../utils/layoutEngine';
 import { THEMES } from '../../utils/themes';
 import { TEMPLATE_SVGS } from '../../utils/templateIllustrations';
+import { computeArrowPolygonPoints } from '../../utils/arrowShapeUtils';
 import {
   X,
   Sparkles,
@@ -260,6 +261,21 @@ const TemplateMapPreview: React.FC<{ map: MindMap; height?: number }> = ({ map, 
                     stroke={strokeColor}
                     strokeWidth={strokeW * 2}
                     strokeLinecap="round"
+                    strokeDasharray={strokeDash}
+                  />
+                </g>
+              );
+            }
+
+            if (shape === 'arrow') {
+              const points = computeArrowPolygonPoints(l.width, l.height, node || ({} as any), strokeW);
+              return (
+                <g key={`preview-node-${l.id}`} transform={`translate(${l.x}, ${l.y})`} filter={filterAttr}>
+                  <polygon
+                    points={points}
+                    fill={nodeFill}
+                    stroke={strokeColor}
+                    strokeWidth={strokeW}
                     strokeDasharray={strokeDash}
                   />
                 </g>

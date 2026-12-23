@@ -62,7 +62,14 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 ├── 💾 Persistencia y archivos
 │   ├── Mapa actual + índice de mapas guardados (localStorage automático)
 │   ├── ~20 plantillas + mapa en blanco (galería con preview en vivo)
-│   ├── Exportar: Freeplane .mm, HTML portable autocontenido, Markdown, JSON
+│   ├── Suite de exportación integral:
+│   │   ├── PDF Vectorial (Póster de 1 hoja, descarga directa jsPDF y mosaico 2×1..3×3 con marcas de corte de 15 mm)
+│   │   ├── Imágenes HD (PNG con transparencia, JPG con calidad regulable, SVG vectorial y copia directa al portapapeles)
+│   │   ├── Diapositivas (ODF .odp para LibreOffice, PowerPoint .pptx 16:9 widescreen y video cinemático WebM a 30 FPS)
+│   │   ├── Esquemas jerárquicos (Markdown con títulos/viñetas y OPML 2.0 para outliners)
+│   │   ├── Freeplane XML (.mm bidireccional)
+│   │   ├── HTML autónomo portable single-file (visor offline completo)
+│   │   └── Respaldo de estado JSON completo
 │   └── Importar: .mm (Freeplane) y .json
 │
 └── 🖥 Interfaz
@@ -87,9 +94,13 @@ Interfaz de FreeMind Map Studio
 │   │   ├── Nuevo Mapa → reemplaza por mapa en blanco (id/fechas nuevas, selecciona raíz; sin confirmación)
 │   │   ├── Plantillas de Ejemplo → abre el modal Plantillas
 │   │   ├── Mis Mapas Guardados → abre el modal Mapas Guardados
-│   │   ├── ── Guardar Ahora [Ctrl+S hint] → guarda el mapa en localStorage (el atajo Ctrl+S NO está implementado; solo el clic)
-│   │   ├── ── Exportar (.mm / HTML) → abre el modal Exportar/Importar
-│   │   └── Importar Freeplane (.mm) → abre el MISMO modal (ninguna pestaña preseleccionada)
+│   │   ├── ── Guardar Ahora [Ctrl+S hint] → guarda el mapa en localStorage
+│   │   ├── ── Exportar PDF Vectorial... [badge Póster] → abre el modal PdfExportModal (mosaico mural, póster y descarga directa 1 hoja con jsPDF)
+│   │   ├── Exportar Imagen HD (PNG / JPG)... [badge 2x / 4x] → abre el modal ImageExportModal en pestaña Imagen (escalas 1x/2x/4x, transparencia y portapapeles)
+│   │   ├── Exportar Esquema (Markdown / OPML)... → abre el modal ImageExportModal en pestaña Esquema (Markdown por viñetas/títulos y OPML 2.0)
+│   │   ├── Exportar Diapositivas (ODF / PPTX / Video)... [badge ODF] → abre el modal PresentationExportModal (ODF 1.3 con tarjetas 2×3, PowerPoint 16:9 widescreen y Video WebM a 30 FPS)
+│   │   ├── Exportar (.mm / HTML) → abre el modal ExportImportModal en pestaña Exportar
+│   │   └── Importar Freeplane (.mm) → abre el modal ExportImportModal en pestaña Importar
 │   │
 │   ├── ✏️ Editar
 │   │   ├── Deshacer [Ctrl+Z] → retrocede 1 paso (deshabilitado sin historial)

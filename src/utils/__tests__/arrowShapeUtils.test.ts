@@ -146,4 +146,35 @@ describe('arrowShapeUtils', () => {
       expect(padBidi.paddingRight).toBe('36px');
     });
   });
+
+  describe('PRODUCT_RELEASE_TIMELINE_MAP', () => {
+    it('utiliza intensiva e ingeniosamente la forma arrow en fases y entregables', async () => {
+      const { PRODUCT_RELEASE_TIMELINE_MAP } = await import('../additionalTemplates');
+      const { computeMindMapLayout } = await import('../layoutEngine');
+
+      expect(PRODUCT_RELEASE_TIMELINE_MAP.id).toBe('map-release-timeline');
+      expect(PRODUCT_RELEASE_TIMELINE_MAP.layout).toBe('right');
+      
+      const root = PRODUCT_RELEASE_TIMELINE_MAP.nodes[PRODUCT_RELEASE_TIMELINE_MAP.rootId];
+      expect(root.children).toHaveLength(4);
+
+      // Todas las fases usan shape: 'arrow' con notch
+      root.children.forEach((phaseId) => {
+        const phaseNode = PRODUCT_RELEASE_TIMELINE_MAP.nodes[phaseId];
+        expect(phaseNode.shape).toBe('arrow');
+        expect(phaseNode.arrowDirection).toBe('right');
+        expect(phaseNode.arrowTailStyle).toBe('notch');
+      });
+
+      // Hay nodos bidireccionales de feedback/sync
+      const bidiNodes = Object.values(PRODUCT_RELEASE_TIMELINE_MAP.nodes).filter(
+        (n) => n.shape === 'arrow' && n.arrowBidirectional
+      );
+      expect(bidiNodes.length).toBeGreaterThanOrEqual(2);
+
+      // El layout matemático se calcula limpiamente
+      const layoutMap = computeMindMapLayout(PRODUCT_RELEASE_TIMELINE_MAP, { x: 0, y: 0 });
+      expect(layoutMap.size).toBe(Object.keys(PRODUCT_RELEASE_TIMELINE_MAP.nodes).length);
+    });
+  });
 });

@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="shadow-card" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo General -->
+  <rect width="1200" height="680" fill="#090d16"/>
+
+  <!-- Encabezado -->
+  <g transform="translate(40, 24)">
+    <text x="0" y="24" fill="#38bdf8" font-size="20" font-weight="800">📂 Galería de Plantillas Profesionales (+20 Estructuras Listas para Usar)</text>
+    <text x="0" y="44" fill="#94a3b8" font-size="12">Inicia proyectos estratégicos al instante con diagramas prediseñados, paletas temáticas y layouts optimizados</text>
+  </g>
+
+  <!-- GRID DE 6 PLANTILLAS DESTACADAS EN TARJETAS VISUALES -->
+
+  <!-- TARJETA 1: PIPELINE CRONOGRAMA 2026 (NUEVA CON FLECHAS) -->
+  <g transform="translate(40, 90)" filter="url(#shadow-card)">
+    <rect width="350" height="260" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="1.8"/>
+    <!-- Previsualizador mini SVG -->
+    <rect x="12" y="12" width="326" height="115" rx="8" fill="#0b1120"/>
+    <g transform="translate(24, 25)">
+      <rect x="0" y="30" width="60" height="30" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+      <text x="30" y="48" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle">v3.0</text>
+      <!-- Chevrons -->
+      <polygon points="75,22 170,22 190,40 170,58 75,58 88,40" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+      <text x="125" y="43" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle">📅 Q1 Ene-Mar</text>
+      <polygon points="75,65 170,65 190,83 170,101 75,101 88,83" fill="#7c3aed" stroke="#c084fc" stroke-width="1"/>
+      <text x="125" y="86" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle">📅 Q2 Abr-Jun</text>
+      <path d="M 195 40 L 230 40" stroke="#38bdf8" stroke-width="1.5"/>
+      <rect x="230" y="28" width="60" height="24" rx="4" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+      <text x="260" y="44" fill="#38bdf8" font-size="7" text-anchor="middle">Specs Core</text>
+    </g>
+    <!-- Metadata -->
+    <g transform="translate(16, 145)">
+      <rect x="0" y="0" width="68" height="18" rx="9" fill="#0c4a6e"/>
+      <text x="34" y="12" fill="#38bdf8" font-size="9" font-weight="bold" text-anchor="middle">GESTIÓN</text>
+      <text x="80" y="13" fill="#94a3b8" font-size="9.5">Flujo Derecha · Modo Oscuro</text>
+      <text x="0" y="38" fill="#ffffff" font-size="13" font-weight="bold">Pipeline &amp; Cronograma por Fechas</text>
+      <text x="0" y="55" fill="#94a3b8" font-size="10.5">Hitos por trimestres con forma flecha (chevrons),</text>
+      <text x="0" y="70" fill="#94a3b8" font-size="10.5">nodos de sincronización y bucle de feedback ágil.</text>
+      <g transform="translate(0, 84)" font-size="9" fill="#38bdf8">
+        <text x="0" y="12">#Cronograma · #Roadmap · #Hitos · #Flechas</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- TARJETA 2: ROADMAP IA & AGENTES -->
+  <g transform="translate(425, 90)" filter="url(#shadow-card)">
+    <rect width="350" height="260" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="12" y="12" width="326" height="115" rx="8" fill="#090d16"/>
+    <!-- Esquema radial mini -->
+    <g transform="translate(175, 70)">
+      <circle cx="0" cy="0" r="18" fill="#3b82f6"/>
+      <text x="0" y="4" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">IA 2026</text>
+      <circle cx="-70" cy="-25" r="10" fill="#8b5cf6"/>
+      <circle cx="70" cy="-25" r="10" fill="#06b6d4"/>
+      <circle cx="-60" cy="30" r="10" fill="#ec4899"/>
+      <circle cx="60" cy="30" r="10" fill="#10b981"/>
+      <line x1="0" y1="0" x2="-70" y2="-25" stroke="#8b5cf6" stroke-width="1.5"/>
+      <line x1="0" y1="0" x2="70" y2="-25" stroke="#06b6d4" stroke-width="1.5"/>
+      <line x1="0" y1="0" x2="-60" y2="30" stroke="#ec4899" stroke-width="1.5"/>
+      <line x1="0" y1="0" x2="60" y2="30" stroke="#10b981" stroke-width="1.5"/>
+    </g>
+    <!-- Metadata -->
+    <g transform="translate(16, 145)">
+      <rect x="0" y="0" width="85" height="18" rx="9" fill="#1e1b4b"/>
+      <text x="42" y="12" fill="#c084fc" font-size="9" font-weight="bold" text-anchor="middle">TECNOLOGÍA</text>
+      <text x="95" y="13" fill="#94a3b8" font-size="9.5">Radial 360° · Modo Oscuro</text>
+      <text x="0" y="38" fill="#ffffff" font-size="13" font-weight="bold">Roadmap IA Generativa &amp; Agentes</text>
+      <text x="0" y="55" fill="#94a3b8" font-size="10.5">Modelos LLM/SLM, agentes autónomos, RAG</text>
+      <text x="0" y="70" fill="#94a3b8" font-size="10.5">híbrido y alineación de seguridad RLHF.</text>
+      <g transform="translate(0, 84)" font-size="9" fill="#c084fc">
+        <text x="0" y="12">#GenAI · #Agentes · #RAG · #MCP</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- TARJETA 3: MATRIZ FODA / DAFO -->
+  <g transform="translate(810, 90)" filter="url(#shadow-card)">
+    <rect width="350" height="260" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="12" y="12" width="326" height="115" rx="8" fill="#f8fafc"/>
+    <!-- 4 cuadrantes FODA -->
+    <g transform="translate(60, 24)">
+      <rect x="0" y="0" width="105" height="42" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+      <text x="52" y="25" fill="#1d4ed8" font-size="9" font-weight="bold" text-anchor="middle">💪 Fortalezas</text>
+      <rect x="115" y="0" width="105" height="42" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2"/>
+      <text x="167" y="25" fill="#b91c1c" font-size="9" font-weight="bold" text-anchor="middle">⚠️ Debilidades</text>
+      <rect x="0" y="48" width="105" height="42" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2"/>
+      <text x="52" y="73" fill="#15803d" font-size="9" font-weight="bold" text-anchor="middle">🌱 Oportunidades</text>
+      <rect x="115" y="48" width="105" height="42" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="167" y="73" fill="#b45309" font-size="9" font-weight="bold" text-anchor="middle">🛡️ Amenazas</text>
+    </g>
+    <!-- Metadata -->
+    <g transform="translate(16, 145)">
+      <rect x="0" y="0" width="85" height="18" rx="9" fill="#1e3a8a"/>
+      <text x="42" y="12" fill="#93c5fd" font-size="9" font-weight="bold" text-anchor="middle">ESTRATEGIA</text>
+      <text x="95" y="13" fill="#94a3b8" font-size="9.5">Bilateral 4 Cuadrantes · Claro</text>
+      <text x="0" y="38" fill="#ffffff" font-size="13" font-weight="bold">Matriz FODA / DAFO Corporativa</text>
+      <text x="0" y="55" fill="#94a3b8" font-size="10.5">Diagnóstico 360° para toma de decisiones,</text>
+      <text x="0" y="70" fill="#94a3b8" font-size="10.5">conectores de acción FO y mitigación DA.</text>
+      <g transform="translate(0, 84)" font-size="9" fill="#60a5fa">
+        <text x="0" y="12">#FODA · #Estrategia · #Negocio · #Diagnóstico</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- TARJETA 4: OKRs Y PLANIFICACIÓN ESTRATÉGICA -->
+  <g transform="translate(40, 380)" filter="url(#shadow-card)">
+    <rect width="350" height="260" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="12" y="12" width="326" height="115" rx="8" fill="#fffbeb"/>
+    <!-- Miniatura OKRs con barras de progreso -->
+    <g transform="translate(25, 25)">
+      <rect x="0" y="10" width="80" height="35" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+      <text x="40" y="32" fill="#92400e" font-size="9" font-weight="bold" text-anchor="middle">🎯 Objetivo 1</text>
+      <g transform="translate(95, 0)">
+        <rect width="180" height="26" rx="4" fill="#ffffff" stroke="#f59e0b" stroke-width="1"/>
+        <text x="10" y="16" fill="#78350f" font-size="8">KR 1: Retención +35%</text>
+        <rect x="115" y="8" width="55" height="10" rx="2" fill="#fbbf24"/>
+      </g>
+      <g transform="translate(95, 32)">
+        <rect width="180" height="26" rx="4" fill="#ffffff" stroke="#f59e0b" stroke-width="1"/>
+        <text x="10" y="16" fill="#78350f" font-size="8">KR 2: NPS &gt; 65 puntos</text>
+        <rect x="115" y="8" width="40" height="10" rx="2" fill="#10b981"/>
+      </g>
+    </g>
+    <!-- Metadata -->
+    <g transform="translate(16, 145)">
+      <rect x="0" y="0" width="85" height="18" rx="9" fill="#78350f"/>
+      <text x="42" y="12" fill="#fde68a" font-size="9" font-weight="bold" text-anchor="middle">ESTRATEGIA</text>
+      <text x="95" y="13" fill="#94a3b8" font-size="9.5">Árbol Derecha · Atardecer Cálido</text>
+      <text x="0" y="38" fill="#ffffff" font-size="13" font-weight="bold">Planificación Estratégica &amp; OKRs</text>
+      <text x="0" y="55" fill="#94a3b8" font-size="10.5">Objetivos y Resultados Clave con perfiles de</text>
+      <text x="0" y="70" fill="#94a3b8" font-size="10.5">huso, barras de progreso y métricas exactas.</text>
+      <g transform="translate(0, 84)" font-size="9" fill="#f59e0b">
+        <text x="0" y="12">#OKRs · #Métricas · #Progreso · #Estrategia</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- TARJETA 5: CUSTOMER JOURNEY (EXPERIENCIA DE CLIENTE) -->
+  <g transform="translate(425, 380)" filter="url(#shadow-card)">
+    <rect width="350" height="260" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="12" y="12" width="326" height="115" rx="8" fill="#fff7ed"/>
+    <g transform="translate(20, 45)">
+      <!-- Fases lineales horizontales -->
+      <circle cx="30" cy="20" r="15" fill="#ea580c"/>
+      <text x="30" y="24" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle">1. Desc.</text>
+      <line x1="45" y1="20" x2="90" y2="20" stroke="#f97316" stroke-width="2"/>
+      <circle cx="105" cy="20" r="15" fill="#ea580c"/>
+      <text x="105" y="24" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle">2. Eval.</text>
+      <line x1="120" y1="20" x2="165" y2="20" stroke="#f97316" stroke-width="2"/>
+      <circle cx="180" cy="20" r="15" fill="#ea580c"/>
+      <text x="180" y="24" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle">3. Comp.</text>
+      <line x1="195" y1="20" x2="240" y2="20" stroke="#f97316" stroke-width="2"/>
+      <circle cx="255" cy="20" r="15" fill="#16a34a"/>
+      <text x="255" y="24" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle">4. Fidel.</text>
+    </g>
+    <!-- Metadata -->
+    <g transform="translate(16, 145)">
+      <rect x="0" y="0" width="68" height="18" rx="9" fill="#7c2d12"/>
+      <text x="34" y="12" fill="#fdba74" font-size="9" font-weight="bold" text-anchor="middle">GESTIÓN</text>
+      <text x="80" y="13" fill="#94a3b8" font-size="9.5">Flujo Lineal Derecha · Cálido</text>
+      <text x="0" y="38" fill="#ffffff" font-size="13" font-weight="bold">Customer Journey &amp; UX Map</text>
+      <text x="0" y="55" fill="#94a3b8" font-size="10.5">Mapeo del ciclo de vida del usuario con puntos</text>
+      <text x="0" y="70" fill="#94a3b8" font-size="10.5">de dolor, emociones y canales de interacción.</text>
+      <g transform="translate(0, 84)" font-size="9" fill="#fb923c">
+        <text x="0" y="12">#CustomerJourney · #UX · #Fidelización · #NPS</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- TARJETA 6: SISTEMA DE DISEÑO UI/UX & TOKENS -->
+  <g transform="translate(810, 380)" filter="url(#shadow-card)">
+    <rect width="350" height="260" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="12" y="12" width="326" height="115" rx="8" fill="#fdf4ff"/>
+    <!-- Muestra tokens de diseño -->
+    <g transform="translate(45, 20)">
+      <rect x="0" y="10" width="40" height="30" rx="4" fill="#c026d3"/>
+      <rect x="50" y="10" width="40" height="30" rx="8" fill="#9333ea"/>
+      <rect x="100" y="10" width="40" height="30" rx="15" fill="#db2777"/>
+      <circle cx="165" cy="25" r="15" fill="#7c3aed"/>
+      <text x="110" y="65" fill="#701a75" font-size="9" font-weight="bold" text-anchor="middle">Tokens · Átomos · Componentes</text>
+    </g>
+    <!-- Metadata -->
+    <g transform="translate(16, 145)">
+      <rect x="0" y="0" width="90" height="18" rx="9" fill="#701a75"/>
+      <text x="45" y="12" fill="#f5d0fe" font-size="9" font-weight="bold" text-anchor="middle">CREATIVIDAD</text>
+      <text x="100" y="13" fill="#94a3b8" font-size="9.5">Radial Núcleo · Arcoíris</text>
+      <text x="0" y="38" fill="#ffffff" font-size="13" font-weight="bold">Sistema de Diseño UI/UX &amp; Tokens</text>
+      <text x="0" y="55" fill="#94a3b8" font-size="10.5">Componentes, tipografía, escalas de espaciado</text>
+      <text x="0" y="70" fill="#94a3b8" font-size="10.5">y guía de estilos organizada radialmente.</text>
+      <g transform="translate(0, 84)" font-size="9" fill="#e879f9">
+        <text x="0" y="12">#DesignSystem · #UI/UX · #Tokens · #Figma</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,8 +1,11 @@
-# 📖 Manual de Usuario y Guía de Referencia Definitiva — FreeMind Map Studio
+# 📖 Manual de Usuario y Guía Visual Definitiva — FreeMind Map Studio
 
-Bienvenido a la **Guía de Usuario y Manual Técnico Integral de FreeMind Map Studio**, la plataforma web avanzada de mapas conceptuales y diagramas mentales de nivel editorial diseñada para profesionales, investigadores, estudiantes, gerentes de producto y equipos ágiles.
+Bienvenido al **Manual de Usuario y Guía Visual Definitiva de FreeMind Map Studio**, la plataforma web avanzada de mapas conceptuales y diagramas mentales de nivel editorial diseñada para profesionales, investigadores, estudiantes, gerentes de producto y equipos ágiles.
 
-Este manual ofrece una descripción enciclopédica de cada funcionalidad, menú, atajo, algoritmo matemático de layout, sistema de iluminación, motor de exportación e interacción en el lienzo, complementada con **ilustraciones vectoriales SVG** y **casos prácticos reales paso a paso**.
+Este manual ofrece una descripción didáctica, visual y completa de cada funcionalidad, menú, atajo, algoritmo matemático de layout, sistema de iluminación, motor de exportación e interacción en el lienzo, enriquecida con **capturas de pantalla reales de la aplicación**, **infografías vectoriales SVG** y **casos prácticos paso a paso**.
+
+> [!NOTE]
+> **Filosofía 100% Offline (Zero-Cloud):** FreeMind Map Studio opera con total soberanía de datos. No utiliza servidores remotos, bases de datos externas ni telemetría. Tu información reside exclusivamente en tu navegador bajo almacenamiento local seguro (`localStorage`).
 
 ---
 
@@ -14,7 +17,7 @@ Este manual ofrece una descripción enciclopédica de cada funcionalidad, menú,
    * [2.2 Barra de Acceso Rápido (ToolBar)](#22-barra-de-acceso-rápido-toolbar)
    * [2.3 Barra de Búsqueda y Filtros (FilterBar)](#23-barra-de-búsqueda-y-filtros-filterbar)
    * [2.4 Lienzo Infinito Vectorial (MindMapCanvas)](#24-lienzo-infinito-vectorial-mindmapcanvas)
-   * [2.5 Inspector Lateral de Propiedades (ToolPanel)](#25-inspector-lateral-de-propiedades-toolpanel)
+   * [2.5 Inspector Lateral de Propiedades (ToolPanel: 6 Pestañas Reales)](#25-inspector-lateral-de-propiedades-toolpanel-6-pestañas-reales)
    * [2.6 Vista de Esquema Jerárquico (OutlineView)](#26-vista-de-esquema-jerárquico-outlineview)
    * [2.7 Radar Minimapa y Controles Ópticos (MiniMap)](#27-radar-minimapa-y-controles-ópticos-minimap)
    * [2.8 Barra de Estado del Sistema (StatusBar)](#28-barra-de-estado-del-sistema-statusbar)
@@ -55,29 +58,34 @@ Este manual ofrece una descripción enciclopédica de cada funcionalidad, menú,
   * `freemind_map_{id}`: Almacena los volcados de mapas guardados individualmente para su restauración rápida.
   * `freemind_ui_theme_v1`: Registra el tema de interfaz del usuario (`light`, `dark`, `sepia`).
 * **Renderizado Vectorial SVG Nativo:** Cada nodo, curva Bézier, nube y sombra se calcula matemáticamente en tiempo de ejecución. Al aplicar zoom hasta el 400%, los textos permanecen 100% nítidos sin pixelación.
-* **Compatibilidad Estándar:** Importación y exportación de archivos nativos `.mm` compatibles con **Freeplane** y **FreeMind**, además de documentos autónomos en formato `.html`, `.md`, `.json` y `.pdf`.
+* **Compatibilidad Estándar:** Importación y exportación de archivos nativos `.mm` compatibles con **Freeplane** y **FreeMind**, además de documentos autónomos en formato `.html`, `.md`, `.json`, `.odp`, `.pptx` y `.pdf`.
+
+> [!TIP]
+> **Respaldo con un Clic:** Puedes descargar una copia de seguridad en JSON de toda tu biblioteca en cualquier momento desde **Archivo > Respaldar Mapas**. También puedes arrastrar archivos `.mm` directamente sobre la ventana para abrirlos al instante.
 
 ---
 
 ## 2. Estructura Ergonómica de la Interfaz y Áreas de Trabajo
 
-La interfaz de usuario ha sido concebida siguiendo una arquitectura modular estricta de 6 superficies de interacción:
+La interfaz de usuario ha sido concebida siguiendo una arquitectura modular de **6 superficies de interacción principales**:
 
-![Wireframe General de la Interfaz](img/wireframe-interfaz.svg)
+### Vista Real del Editor en Funcionamiento
+![Pantalla Principal Real del Editor](img/screenshot-01-editor-principal.png)
 
-![Medidas Detalladas de Áreas](img/medidas-areas.svg)
+### Mapa de Zonas e Identificación
+![Tour Visual de la Interfaz con Áreas Numeradas](img/manual-tour-interfaz.svg)
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│ 1. MENUBAR   [Archivo] [Editar] [Insertar] [Formato] [Ver] [Ayuda]     │
+│ ① MENUBAR   [Archivo] [Editar] [Insertar] [Formato] [Ver] [Ayuda]     │
 ├────────────────────────────────────────────────────────────────────────┤
-│ 2. TOOLBAR   [+Hijo] [+Herm] [Supr] | [Forma] [Nube] [🔗] | [↺ ↻ ⏳] │
+│ ② TOOLBAR   [+Hijo] [+Herm] [Supr] | [Forma] [Nube] [🔗] | [↺ ↻ ⏳] │
 ├────────────────────────────────────────────────────────────────────────┤
-│ 3. FILTERBAR (Ctrl+F) [🔍 Buscar...] [#Tags] [Progreso] [+Metadatos]  │
+│ ③ FILTERBAR (Ctrl+F) [🔍 Buscar...] [#Tags] [Progreso] [+Metadatos]  │
 ├────────────────────────────────────────┬───────────────────────────────┤
-│                                        │ 5. TOOLPANEL (Inspector)      │
+│                                        │ ⑤ TOOLPANEL (Inspector)      │
 │                                        │ ┌───────────────────────────┐ │
-│         4. LIENZO INFINITO             │ │ 📝 Contenido              │ │
+│         ④ LIENZO INFINITO              │ │ 📝 Contenido              │ │
 │         (MindMapCanvas)                │ │ 🎨 Estilos & Sombras      │ │
 │                                        │ │ 📋 Notas Markdown         │ │
 │           [NODO CENTRAL]               │ │ 😀 Iconoteca (520+)       │ │
@@ -87,57 +95,58 @@ La interfaz de usuario ha sido concebida siguiendo una arquitectura modular estr
 │                                        │                               │
 │ [MINIMAPA RADAR ▢]   [Zoom +/- 100%]   │ [Propagar a Hijos/Hermanos]   │
 ├────────────────────────────────────────┴───────────────────────────────┤
-│ 6. STATUSBAR  Nodos: 24 | Selec: "Estrategia" | Zoom: 100% | Listo     │
+│ ⑥ STATUSBAR  Nodos: 53 | Selec: "FreeMind" | Zoom: 100% | Listo        │
 └────────────────────────────────────────────────────────────────────────┘
 ```
+
+> [!NOTE]
+> Las especificaciones técnicas de píxeles, cotas exactas y clases Tailwind de cada superficie se encuentran consolidadas en el documento de ingeniería [MEASURES.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/MEASURES.md).
 
 ---
 
 ### 2.1 Menú Superior (MenuBar)
 
-El componente [MenuBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/MenuBar.tsx) proporciona acceso exhaustivo a todas las capacidades de la aplicación mediante 6 menús desplegables:
-
-![Medidas Detalladas del MenuBar](img/medidas-menubar.svg)
+El componente [MenuBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/MenuBar.tsx) proporciona acceso estructurado a todas las capacidades de la plataforma:
 
 1. **Menú Archivo:**
-   * **Nuevo Mapa (`Ctrl + N`):** Inicializa un mapa limpio con un nodo raíz predeterminado.
-   * **Abrir Mapa Guardado... (`Ctrl + O`):** Despliega el gestor `SavedMapsModal` con la biblioteca local.
-   * **Guardar Mapa (`Ctrl + S`):** Consolida el mapa activo en el índice de almacenamiento local.
-   * **Galería de Plantillas...:** Abre el catálogo interactivo con más de 20 estructuras preconfiguradas.
+   * **Nuevo Mapa (<kbd>Ctrl</kbd> + <kbd>N</kbd>):** Inicializa un mapa limpio con un nodo raíz predeterminado.
+   * **Abrir Mapa Guardado... (<kbd>Ctrl</kbd> + <kbd>O</kbd>):** Despliega el gestor `SavedMapsModal` con la biblioteca local.
+   * **Guardar Mapa (<kbd>Ctrl</kbd> + <kbd>S</kbd>):** Consolida el mapa activo en el almacenamiento local persistente.
+   * **Galería de Plantillas...:** Abre el catálogo interactivo con más de 20 estructuras prediseñadas.
    * **Importar (.mm, .json):** Carga archivos generados en Freeplane clásico o copias de seguridad JSON.
    * **Exportar a PDF...:** Abre el motor de impresión vectorial con soporte póster y mosaico.
-   * **Exportar como HTML Autónomo (.html):** Genera un archivo web single-file autocontenido con visor interactivo integrado.
+   * **Exportar como HTML Autónomo (.html):** Genera un archivo web single-file autocontenido con visor interactivo.
+   * **Exportar Diapositivas (.odp / .pptx):** Genera presentaciones en formato LibreOffice u Office PowerPoint.
    * **Exportar como Freeplane (.mm):** Exporta el árbol en sintaxis XML estándar de Freeplane.
-   * **Exportar como Markdown (.md):** Exporta la jerarquía en texto estructurado con encabezados y viñetas.
+   * **Exportar como Markdown (.md):** Exporta la jerarquía en texto estructurado con encabezados o viñetas.
 2. **Menú Editar:**
-   * **Deshacer (`Ctrl + Z`):** Retrocede un paso en la historia de cambios.
-   * **Rehacer (`Ctrl + Y` / `Ctrl + Shift + Z`):** Avanza un paso en la historia de rehacer.
-   * **Línea de Tiempo del Historial (`Ctrl + Shift + H`):** Abre el modal cronológico de snapshots.
-   * **Cortar (`Ctrl + X`), Copiar (`Ctrl + C`), Pegar (`Ctrl + V`):** Gestión profunda de subárboles con reasignación de IDs.
-   * **Eliminar Nodo (`Supr` / `Delete`):** Remueve el nodo activo y todos sus descendientes.
-   * **Seleccionar Todo (`Ctrl + A`):** Selecciona el nodo central para operaciones de enfoque.
+   * **Deshacer (<kbd>Ctrl</kbd> + <kbd>Z</kbd>):** Retrocede un paso en la historia de cambios.
+   * **Rehacer (<kbd>Ctrl</kbd> + <kbd>Y</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>):** Avanza un paso en la historia de rehacer.
+   * **Línea de Tiempo del Historial (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd>):** Abre el modal cronológico de snapshots.
+   * **Cortar (<kbd>Ctrl</kbd> + <kbd>X</kbd>), Copiar (<kbd>Ctrl</kbd> + <kbd>C</kbd>), Pegar (<kbd>Ctrl</kbd> + <kbd>V</kbd>):** Gestión profunda de subárboles con reasignación de IDs.
+   * **Eliminar Nodo (<kbd>Supr</kbd> / <kbd>Delete</kbd>):** Remueve el nodo activo y todos sus descendientes.
 3. **Menú Insertar:**
-   * **Añadir Nodo Hijo (`Tab` / `Insert`):** Añade un descendiente balanceado.
-   * **Añadir Nodo Hermano (`Enter`):** Inserta un nodo colateral en el mismo nivel.
-   * **Insertar Enlace Web... (`Ctrl + K` en modo link):** Abre el cuadro de asignación de URL.
-   * **Añadir Imagen...:** Incorpora una ilustración con tamaño y posición ajustable.
+   * **Añadir Nodo Hijo (<kbd>Tab</kbd> / <kbd>Insert</kbd>):** Añade un descendiente balanceado.
+   * **Añadir Nodo Hermano (<kbd>Enter</kbd>):** Inserta un nodo colateral en el mismo nivel.
+   * **Insertar Enlace Web... (<kbd>Ctrl</kbd> + <kbd>K</kbd> en modo link):** Abre el cuadro de asignación de URL.
+   * **Añadir Imagen...:** Incorpora una ilustración con tamaño y posición configurable.
    * **Crear Conector Libre:** Inicia el modo de enlace transversal entre dos nodos distantes.
    * **Añadir Nube de Agrupación:** Envuelve el subárbol en una nube conceptual.
 4. **Menú Formato:**
-   * **Texto en Negrita (`Ctrl + B`), Cursiva (`Ctrl + I`):** Formato rápido tipográfico.
-   * **Formas Geométricas:** Acceso directo a las 10 formas de nodo.
-   * **Colitas de Bocadillo:** Configuración rápida del estilo de bocadillo cómic.
+   * **Texto en Negrita (<kbd>Ctrl</kbd> + <kbd>B</kbd>), Cursiva (<kbd>Ctrl</kbd> + <kbd>I</kbd>):** Formato tipográfico rápido.
+   * **Formas Geométricas:** Acceso directo a las 10 formas de nodo (incluyendo flechas y chevrons).
+   * **Colitas de Bocadillo:** Configuración rápida del estilo de diálogo.
    * **Propagar Estilos:** Clonar estética a descendientes o nodos hermanos.
 5. **Menú Ver:**
-   * **Acercar Zoom (`Ctrl + +`), Alejar Zoom (`Ctrl + -`), Zoom 100% (`Ctrl + 0`):** Ajustes de escala óptica.
-   * **Ajustar al Lienzo (Fit View):** Reubica y escala el mapa completo en el centro de la pantalla.
-   * **Modo Presentación (`F5`):** Despliega el selector de presentaciones cinemáticas.
-   * **Alternar Inspector Lateral (`Alt + P`):** Abre o cierra el ToolPanel.
-   * **Alternar Vista de Esquema (`Alt + O`):** Abre o cierra el árbol jerárquico textual.
-   * **Alternar Filtros (`Ctrl + F`):** Despliega la barra de búsqueda y Spotlight.
-   * **Tema de Interfaz (Claro / Oscuro / Sepia):** Conmuta la paleta visual de la aplicación.
+   * **Acercar Zoom (<kbd>Ctrl</kbd> + <kbd>+</kbd>), Alejar Zoom (<kbd>Ctrl</kbd> + <kbd>-</kbd>), Zoom 100% (<kbd>Ctrl</kbd> + <kbd>0</kbd>):** Ajustes ópticos.
+   * **Ajustar al Lienzo (Fit View):** Reubica y centra el mapa completo en la pantalla.
+   * **Modo Presentación (<kbd>F5</kbd>):** Despliega el selector de presentaciones cinemáticas.
+   * **Alternar Inspector Lateral (<kbd>Alt</kbd> + <kbd>P</kbd>):** Abre o cierra el ToolPanel.
+   * **Alternar Vista de Esquema (<kbd>Alt</kbd> + <kbd>O</kbd>):** Abre o cierra el árbol jerárquico textual.
+   * **Alternar Filtros (<kbd>Ctrl</kbd> + <kbd>F</kbd>):** Despliega la barra de búsqueda y Spotlight.
+   * **Tema de Interfaz (Claro / Oscuro / Sepia):** Conmuta la paleta global de la aplicación.
 6. **Menú Ayuda:**
-   * **Manual de Usuario:** Abre este documento de referencia interactivo.
+   * **Manual de Usuario:** Abre este documento interactivo.
    * **Tabla de Atajos de Teclado:** Modal sintético con los comandos de uso frecuente.
    * **Acerca de FreeMind Map Studio:** Versión del motor, licencias y créditos técnicos.
 
@@ -146,8 +155,6 @@ El componente [MenuBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/Freeplan
 ### 2.2 Barra de Acceso Rápido (ToolBar)
 
 Ubicada en la franja superior debajo del menú, la [ToolBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/ToolBar.tsx) reúne los controles de más alta frecuencia:
-
-![Medidas Detalladas de la ToolBar](img/medidas-toolbar.svg)
 
 * **Grupo Estructural:** Botones directos para crear nodo hijo (`+Hijo`), hermano (`+Hermano`) y eliminar (`Eliminar`).
 * **Grupo de Modificación Rápida:** Selector visual de forma geométrica desplegable, conmutador de nube envolvente y herramienta de trazado de conectores transversales (`🔗 Conector`).
@@ -158,9 +165,9 @@ Ubicada en la franja superior debajo del menú, la [ToolBar.tsx](file:///d:/admi
 
 ### 2.3 Barra de Búsqueda y Filtros (FilterBar)
 
-Invocada con `Ctrl + F`, la [FilterBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/FilterBar.tsx) incorpora un sistema de filtrado multicampo en vivo con atenuación Spotlight:
+Invocada con <kbd>Ctrl</kbd> + <kbd>F</kbd>, la [FilterBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/FilterBar.tsx) incorpora un sistema de filtrado multicampo en vivo con atenuación Spotlight:
 
-![Medidas Detalladas de la FilterBar](img/medidas-filterbar.svg)
+![Barra de Filtros y Búsqueda en la Interfaz Real](img/screenshot-08-buscador-spotlight.png)
 
 * **Buscador de Texto:** Indexa en tiempo real títulos, subtítulos (`body`), notas Markdown y etiquetas.
 * **Filtro de Etiquetas (`#tags`):** Desplegable multi-selección con modos lógicos `AND` y `OR`.
@@ -175,37 +182,52 @@ El componente orquestador visual [MindMapCanvas.tsx](file:///d:/admin/OneDrive/D
 
 * **Paneo Libre (Arrastre):**
   * Arrastra con el botón principal del ratón sobre cualquier área vacía del fondo.
-  * También puedes usar el botón central del ratón (rueda) o mantener presionada la barra espaciadora (`Espacio + Arrastre`).
+  * También puedes usar el botón central del ratón (rueda) o mantener presionada la barra espaciadora (<kbd>Espacio</kbd> + Arrastre).
 * **Zoom Óptico Infinito:**
-  * Usa la rueda del ratón (`Ctrl + Rueda` o rueda directa según configuración) para escalar suavemente de 10% a 400%.
+  * Usa la rueda del ratón (<kbd>Ctrl</kbd> + Rueda o rueda directa según configuración) para escalar suavemente de 10% a 400%.
   * El zoom se calcula tomando como pivote la coordenada exacta del puntero del ratón, evitando desplazamientos involuntarios.
-* **Selección Interaccional:**
+* **Selección Interactiva:**
   * Clic simple sobre un nodo: lo selecciona y sincroniza automáticamente las propiedades en el ToolPanel.
   * Clic sobre el lienzo vacío: deselecciona y transfiere el ToolPanel al modo "Tema del Mapa y Lienzo".
   * Clic sobre una curva de conector: selecciona la relación y muestra sus puntos de control Bézier.
 
 ---
 
-### 2.5 Inspector Lateral de Propiedades (ToolPanel)
+### 2.5 Inspector Lateral de Propiedades (ToolPanel: 6 Pestañas Reales)
 
-Deslizable desde el costado derecho con `Alt + P`, el [ToolPanel.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/ToolPanel.tsx) se organiza en 6 pestañas especializadas:
+Deslizable desde el costado derecho con <kbd>Alt</kbd> + <kbd>P</kbd>, el [ToolPanel.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/ToolPanel.tsx) se organiza en 6 pestañas especializadas con interfaces diseñadas al detalle:
 
-![Medidas Detalladas del ToolPanel](img/medidas-toolpanel.svg)
+#### 1. 📝 Pestaña Contenido
+Configura el texto del nodo, tamaño de fuente, alineación, color, cuerpo/subtexto, fotos y metadatos:
+![Pestaña de Contenido](img/screenshot-02-panel-contenido.png)
 
-1. **📝 Pestaña Contenido ([ContentTab.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/ContentTab.tsx)):** Título, subtexto descriptivo, imágenes adjuntas (posición y escala), barra de progreso (0% a 100%), enlaces externos e hipervínculos, y etiquetas semánticas `#tags`.
-2. **🎨 Pestaña Estilos ([FormatTab.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/FormatTab.tsx)):** Selector de las 10 formas geométricas, anatomía de bocadillos cómic (`NodeBubbleTail`), paleta de colores, degradados lineales y radiales, tramas geométricas, grosor y patrón de bordes, sombras 3D y botones de propagación en cascada.
-3. **📋 Pestaña Notas ([NotesTab.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/NotesTab.tsx)):** Editor de texto enriquecido con soporte de sintaxis Markdown completa, vista previa en tiempo real y selector de modo de despliegue (Inline en tarjeta vs Tooltip flotante).
-4. **😀 Pestaña Iconoteca ([IconsTab.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/IconsTab.tsx)):** Asignación de iconos vectoriales clasificados en 12 categorías, tintado personalizado de color y gestión de múltiples emblemas por nodo.
-5. **☁️ Pestaña Nube ([CloudsTab.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/CloudsTab.tsx)):** Activación de nube envolvente para el subárbol, selección de 8 formas perimetrales, opacidad translúcida, color de trazo, patrón de guiones y sombra perimetral Isla 3D.
-6. **🎭 Pestaña Tema y Lienzo ([ThemeTab.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/ThemeTab.tsx)):** Selección de los 9 algoritmos de layout, 8 temas cromáticos del mapa, 12 texturas de fondo del lienzo, sliders de separación horizontal/vertical (`hGap`, `vGap`) y sombra global neón para aristas.
+#### 2. 🎨 Pestaña Estilos y Formas
+Elige entre las 10 geometrías poligonales, modela la colita del bocadillo cómic, bordes, degradados y sombras:
+![Pestaña de Estilos](img/screenshot-01-editor-principal.png)
+
+#### 3. 📋 Pestaña Notas Markdown
+Editor de texto enriquecido con soporte de sintaxis Markdown completa, listas de tareas y visualización en tarjeta o tooltip:
+![Pestaña de Notas Markdown](img/screenshot-03-panel-notas-markdown.png)
+
+#### 4. 😀 Pestaña Iconoteca Vectorial
+Catálogo de más de 520 glifos vectoriales clasificados en 12 categorías con selector de tinte individual:
+![Pestaña de Iconoteca](img/screenshot-04-panel-iconoteca.png)
+
+#### 5. ☁️ Pestaña Nubes de Territorio
+Envolventes para agrupar visualmente subárboles con 8 geometrías (incluyendo la festoneada tradicional de Freeplane), opacidad y sombras 3D:
+![Pestaña de Nubes](img/screenshot-05-panel-nubes.png)
+
+#### 6. 🎭 Pestaña Tema y Distribución Espacial
+Conmuta entre los 9 algoritmos de distribución espacial (layouts), 8 temas cromáticos y 12 tramas matemáticas de fondo:
+![Pestaña de Tema y Lienzo](img/screenshot-06-panel-tema-lienzo.png)
 
 ---
 
 ### 2.6 Vista de Esquema Jerárquico (OutlineView)
 
-Invocada con `Alt + O`, la [OutlineView.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/OutlineView.tsx) ofrece una representación textual estructurada del mapa mental:
+Invocada con <kbd>Alt</kbd> + <kbd>O</kbd>, la [OutlineView.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/OutlineView.tsx) ofrece una representación textual estructurada del mapa mental junto al lienzo:
 
-![Medidas Detalladas del OutlineView](img/medidas-outline.svg)
+![Panel de Esquema Jerárquico](img/screenshot-07-outline-arbol.png)
 
 * Permite revisar la jerarquía completa del árbol como una lista anidada sangrada.
 * Haz clic sobre cualquier ítem del esquema para que la cámara del lienzo vuele de inmediato hacia ese nodo y lo seleccione.
@@ -215,12 +237,10 @@ Invocada con `Alt + O`, la [OutlineView.tsx](file:///d:/admin/OneDrive/Documents
 
 ### 2.7 Radar Minimapa y Controles Ópticos (MiniMap)
 
-Ubicado en la esquina inferior izquierda, el componente [MiniMap.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/MiniMap.tsx) mantiene la orientación espacial en mapas gigantes:
+Ubicado en la esquina inferior derecha, el componente [MiniMap.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/MiniMap.tsx) mantiene la orientación espacial en mapas extensos:
 
-![Medidas Detalladas del MiniMap](img/medidas-minimap.svg)
-
-* **Ventana de Radar 180×120px:** Dibuja una miniatura en tiempo real de todos los nodos y ramas del mapa mental.
-* **Marco de Visor Arrastrable:** El rectángulo azul translúcido representa la porción de lienzo actualmente visible en tu pantalla. Puedes hacer clic y arrastrar este rectángulo dentro del minimapa para navegar velozmente por mapas con cientos de ramas sin tener que hacer scroll.
+* **Ventana de Radar 180×120px:** Dibuja una miniatura en tiempo real de todos los nodos y ramas del mapa mental con tres tamaños seleccionables (`S`, `M`, `L`).
+* **Marco de Visor Arrastrable:** El rectángulo translúcido representa la porción de lienzo actualmente visible en tu pantalla. Puedes hacer clic y arrastrar este rectángulo dentro del minimapa para navegar velozmente sin tener que hacer scroll.
 * **Botones de Control Óptico:** Accesos directos para zoom in (`+`), zoom out (`-`), reinicio al 100% y centrado total (*Fit to View*).
 
 ---
@@ -229,35 +249,42 @@ Ubicado en la esquina inferior izquierda, el componente [MiniMap.tsx](file:///d:
 
 En la base de la pantalla, la [StatusBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/StatusBar.tsx) expone telemetría en tiempo real:
 
-![Medidas Detalladas de la StatusBar](img/medidas-statusbar.svg)
-
 * Conteo total de nodos activos en el árbol mental.
-* Título del nodo seleccionado actualmente y nivel jerárquico.
-* Porcentaje exacto de escala óptica del zoom.
-* Indicador de guardado local persistente (`Listo / Guardado`).
+* Título del nodo seleccionado actualmente y su identificador interno.
+* Porcentaje exacto de escala óptica del zoom y coordenadas cartesianas $(X, Y)$.
+* Indicador de guardado local persistente (`Modo: Listo`).
 
 ---
 
 ## 3. Creación y Gestión Avanzada de Nodos (El Árbol Mental)
 
-El árbol mental de FreeMind Map Studio se rige por un motor estructural de grafo acíclico dirigido optimizado para máxima agilidad por teclado:
+El árbol mental de FreeMind Map Studio se rige por un motor estructural de grafo acíclico dirigido optimizado para máxima agilidad por teclado. Puedes construir mapas completos a la velocidad del pensamiento sin levantar las manos del teclado:
+
+![Flujo Rápido de Creación de Nodos con Teclado](img/manual-flujo-teclado-nodos.svg)
 
 ![Ejemplo Práctico Real de Mapa Mental](img/manual-arbol-ejemplo-real.svg)
 
 ### Inserción Rápida por Teclado
-* **Crear Nodo Hijo (`Tab` o `Insert`):** Añade un nodo subordinado. Si estás situado sobre el nodo raíz, el sistema ejecuta un balanceo inteligente distribuyendo la nueva rama entre el hemisferio derecho o izquierdo de forma simétrica.
-* **Crear Nodo Hermano (`Enter`):** Inserta un nodo al mismo nivel jerárquico inmediatamente debajo del seleccionado.
-* **Edición Rápida en Línea (`F2` o Doble Clic):** Abre el editor contextual directo sobre la tarjeta del nodo. Pulsa `Enter` o haz clic fuera para confirmar; pulsa `Escape` para descartar los cambios.
-* **Plegado / Desplegado Dinámico (`Espacio`):** Pulsa la barra espaciadora para ocultar o revelar la descendencia de una rama. Los nodos plegados exhiben un badge numérico circular (`+3`) indicando el número de tareas contenidas.
+
+* **Crear Nodo Hijo (<kbd>Tab</kbd> o <kbd>Insert</kbd>):** Añade un nodo subordinado. Si estás situado sobre el nodo raíz, el sistema ejecuta un balanceo inteligente distribuyendo la nueva rama entre el hemisferio derecho o izquierdo de forma simétrica.
+* **Crear Nodo Hermano (<kbd>Enter</kbd>):** Inserta un nodo al mismo nivel jerárquico inmediatamente debajo del seleccionado.
+* **Edición Rápida en Línea (<kbd>F2</kbd> o Doble Clic):** Abre el editor contextual directo sobre la tarjeta del nodo. Pulsa <kbd>Enter</kbd> o haz clic fuera para confirmar; pulsa <kbd>Escape</kbd> para descartar los cambios.
+* **Plegado / Desplegado Dinámico (<kbd>Espacio</kbd>):** Pulsa la barra espaciadora para ocultar o revelar la descendencia de una rama. Los nodos plegados exhiben un badge numérico circular (`+3`) indicando el número de tareas contenidas.
+* **Navegación Espacial por Teclado (<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd>):** Recorre el árbol saltando naturalmente entre nodos padres, hijos y hermanos adyacentes.
 
 ### Reorganización Espacial por Arrastre (Drag & Drop)
+
 * Haz clic sobre el asa lateral de arrastre de cualquier nodo y suéltalo sobre otro nodo para cambiar su pertenencia (*reparenting*).
 * **Guarda Anti-Ciclos Infinitos (`isDescendant`):** El motor implementa una verificación recursiva rigurosa en [useMindMapStore.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/hooks/useMindMapStore.ts). Si un usuario intenta arrastrar un nodo padre para convertirlo en hijo de uno de sus propios descendientes, la operación se bloquea de forma transparente impidiendo la corrupción del árbol.
 
 ### Portapapeles Inteligente con Reasignación de Identificadores
-* **Copiar Rama (`Ctrl + C`):** Almacena en la memoria del portapapeles el nodo seleccionado y todo su subárbol descendiente.
-* **Cortar Rama (`Ctrl + X`):** Copia el subárbol y lo remueve del mapa mental.
-* **Pegar Rama (`Ctrl + V`):** Clona el subárbol asignando **nuevos identificadores únicos (`node-${Date.now()}-${random}`)** a cada elemento clonado, preservando intactos sus colores, sombras, notas, enlaces y porcentajes de avance.
+
+* **Copiar Rama (<kbd>Ctrl</kbd> + <kbd>C</kbd>):** Almacena en la memoria del portapapeles el nodo seleccionado y todo su subárbol descendiente.
+* **Cortar Rama (<kbd>Ctrl</kbd> + <kbd>X</kbd>):** Copia el subárbol y lo remueve del mapa mental.
+* **Pegar Rama (<kbd>Ctrl</kbd> + <kbd>V</kbd>):** Clona el subárbol asignando **nuevos identificadores únicos (`node-${Date.now()}-${random}`)** a cada elemento clonado, preservando intactos sus colores, sombras, notas, enlaces y porcentajes de avance.
+
+> [!IMPORTANT]
+> Al duplicar o pegar ramas, todos los IDs se recalculan de inmediato, asegurando que los enlaces de conectores libres transversales o referencias a nodos no colisionen.
 
 ---
 
@@ -266,19 +293,19 @@ El árbol mental de FreeMind Map Studio se rige por un motor estructural de graf
 Supón que debes preparar el plan de lanzamiento de una solución SaaS antes de entrar a una reunión ejecutiva:
 
 1. **Establecer el Nodo Raíz:**
-   - Haz doble clic en el nodo central o presiona `F2`.
-   - Escribe `🚀 Lanzamiento SaaS Q4` y presiona `Enter`.
+   - Haz doble clic en el nodo central o presiona <kbd>F2</kbd>.
+   - Escribe `🚀 Lanzamiento SaaS Q4` y presiona <kbd>Enter</kbd>.
 2. **Crear las 4 Ramas Principales de Negocio:**
-   - Estando en el nodo raíz, pulsa `Tab`: El sistema abre una rama a la derecha. Escribe `⚙️ Producto & Backend` y presiona `Enter`.
-   - Pulsa `Enter` de nuevo: Se crea un hermano colateral debajo. Escribe `🎨 Experiencia & UI/UX` y presiona `Enter`.
-   - Selecciona nuevamente la raíz (flecha `←`) y pulsa `Tab`: El motor detecta el peso a la derecha y orienta automáticamente la rama hacia la izquierda. Escribe `📣 Marketing & Growth` y presiona `Enter`.
-   - Pulsa `Enter`: Escribe `⚖️ Cumplimiento & Legal` y presiona `Enter`.
+   - Estando en el nodo raíz, pulsa <kbd>Tab</kbd>: El sistema abre una rama a la derecha. Escribe `⚙️ Producto & Backend` y presiona <kbd>Enter</kbd>.
+   - Pulsa <kbd>Enter</kbd> de nuevo: Se crea un hermano colateral debajo. Escribe `🎨 Experiencia & UI/UX` y presiona <kbd>Enter</kbd>.
+   - Selecciona nuevamente la raíz (flecha <kbd>←</kbd>) y pulsa <kbd>Tab</kbd>: El motor detecta el peso a la derecha y orienta automáticamente la rama hacia la izquierda. Escribe `📣 Marketing & Growth` y presiona <kbd>Enter</kbd>.
+   - Pulsa <kbd>Enter</kbd>: Escribe `⚖️ Cumplimiento & Legal` y presiona <kbd>Enter</kbd>.
 3. **Desglosar Tareas Subordinadas:**
    - Con las flechas de dirección, sitúate en `⚙️ Producto & Backend`.
-   - Pulsa `Tab`: Escribe `API Gateway & Auth` y presiona `Enter`.
-   - Pulsa `Enter`: Escribe `Pasarela de Pagos Stripe` y confirma.
+   - Pulsa <kbd>Tab</kbd>: Escribe `API Gateway & Auth` y presiona <kbd>Enter</kbd>.
+   - Pulsa <kbd>Enter</kbd>: Escribe `Pasarela de Pagos Stripe` y confirma.
 4. **Plegar para una Exposición Ejecutiva Limpia:**
-   - Selecciona `Cumplimiento & Legal` y pulsa la barra espaciadora (`Espacio`). La rama se oculta mostrando una insignia `+1`, permitiéndote despejar el lienzo y enfocarte en las metas operativas.
+   - Selecciona `Cumplimiento & Legal` y pulsa la barra espaciadora (<kbd>Espacio</kbd>). La rama se oculta mostrando una insignia `+1`, permitiéndote despejar el lienzo y enfocarte en las metas operativas.
 
 ---
 
@@ -286,9 +313,9 @@ Supón que debes preparar el plan de lanzamiento de una solución SaaS antes de 
 
 A través del panel de propiedades (**ToolPanel**), cada nodo puede convertirse en una base de conocimiento técnica profunda:
 
-![Medidas de la Pestaña Contenido](img/medidas-content-tab.svg)
+![Editor de Contenido y Metadatos](img/screenshot-02-panel-contenido.png)
 
-![Medidas de la Pestaña Notas](img/medidas-notes-tab.svg)
+![Editor de Notas Markdown Integrado](img/screenshot-03-panel-notas-markdown.png)
 
 ### 1. Subtexto o Cuerpo Descriptivo (`body`)
 * Texto secundario renderizado debajo del título principal del nodo.
@@ -329,7 +356,9 @@ A través del panel de propiedades (**ToolPanel**), cada nodo puede convertirse 
 ### 7. Catálogo de Iconoteca Vectorial (520+ Iconos)
 * Modal especializado [IconPackModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/IconPackModal.tsx) con más de 520 glifos vectoriales clasificados en 12 categorías:
   * *Acciones, Negocios, Educación, Desarrollo, Emociones, Flechas, Estado, Clima, Multimedia, Seguridad, etc.*
-* Permite tintar individualmente cada icono y asignar múltiples iconos por nodo.
+* Permite tintar individualmente cada icono y asignar múltiples iconos por nodo:
+
+![Pestaña de Iconoteca](img/screenshot-04-panel-iconoteca.png)
 
 ---
 
@@ -338,10 +367,10 @@ A través del panel de propiedades (**ToolPanel**), cada nodo puede convertirse 
 Tomemos el nodo `Pasarela de Pagos Stripe` para dotarlo de especificaciones de ingeniería:
 
 1. **Seleccionar el Nodo y Abrir Inspector:**
-   - Haz clic sobre `Pasarela de Pagos Stripe` y pulsa `Alt + P`.
+   - Haz clic sobre `Pasarela de Pagos Stripe` y pulsa <kbd>Alt</kbd> + <kbd>P</kbd>.
 2. **Asignar Etiquetas y Nivel de Cumplimiento:**
-   - En la pestaña **Contenido**, escribe `urgente` en el gestor de etiquetas y presiona `Enter` (se crea `#urgente` en tono ámbar).
-   - Escribe `dev` y presiona `Enter` (se crea `#dev` en tono azul).
+   - En la pestaña **Contenido**, escribe `urgente` en el gestor de etiquetas y presiona <kbd>Enter</kbd> (se crea `#urgente` en tono ámbar).
+   - Escribe `dev` y presiona <kbd>Enter</kbd> (se crea `#dev` en tono azul).
    - Desplaza el selector de progreso al **90%**. En el lienzo, la tarjeta muestra una mini barra verde esmeralda y el badge `90%`.
 3. **Redactar Especificación Markdown Desplegada (Inline):**
    - Ve a la pestaña **Notas**. En el editor, redacta la ficha técnica:
@@ -363,9 +392,8 @@ Personaliza la apariencia estética de cada nodo en la pestaña **Estilos** (`Fo
 
 ![Guía Visual de Formas Geométricas y Bocadillos](img/manual-formas-bocadillos.svg)
 
-![Medidas de la Pestaña Formato](img/medidas-format-tab.svg)
-
 ### Las 10 Formas Geométricas de Nodo
+
 1. **`bubble` (Bocadillo de Diálogo / Cómic):** Tarjeta redondeada con colita anatómica orientable 360°.
 2. **`fork` (Subrayado / Rama Tony Buzan):** Estilo minimalista donde el texto descansa directamente sobre una línea horizontal coloreada.
 3. **`rectangle` (Rectángulo Puro):** Bordes rectos afilados de 90° para documentación técnica y diagramas de flujo formales.
@@ -375,7 +403,9 @@ Personaliza la apariencia estética de cada nodo en la pestaña **Estilos** (`Fo
 7. **`circle` (Círculo 1:1):** Tarjeta circular con auto-centrado del texto e iconos.
 8. **`pill` (Píldora / Cápsula):** Bordes laterales curvados al máximo (`radio 9999px`) ideal para etiquetas, estados o roles.
 9. **`hexagon` (Hexágono SVG):** Polígono geométrico celular de 6 vértices para arquitectura de software y biología.
-10. **`star` / `arrow` (Estrella y Flecha SVG):** Formas de llamada de atención visual para metas, hitos o alertas críticas.
+10. **`arrow` / `star` (Flecha SVG y Estrella):** 
+    * `arrow`: Nodos direccionales tipo Chevron para procesos paso a paso, cronogramas de hitos y pipelines. Soporta cola plana (`flat`), muesca chevron (`notch`) y modo bidireccional (`arrowBidirectional`).
+    * `star`: Estrella de 5 puntas para hitos supremos y llamadas de atención.
 
 ---
 
@@ -414,7 +444,7 @@ Al elegir la forma `bubble`, el sistema habilita el subpanel de control anatómi
 
 ## 6. Arquitectura del Sistema Modular de Sombras (6 Objetos)
 
-Para evitar la sobrecarga de GPU en ordenadores portátiles o mapas gigantes, FreeMind Map Studio implementa un **sistema de iluminación modular gobernado por interruptores dedicados `<Switch />`** (apagados por defecto, 0% costo de GPU):
+Para evitar la sobrecarga de GPU en ordenadores portátiles o mapas con cientos de nodos, FreeMind Map Studio implementa un **sistema de iluminación modular gobernado por interruptores dedicados `<Switch />`** (apagados por defecto, 0% costo de GPU):
 
 ![Sistema Modular de Sombras](img/manual-sombras-6-objetos.svg)
 
@@ -450,14 +480,16 @@ Para evitar la sobrecarga de GPU en ordenadores portátiles o mapas gigantes, Fr
 ## 7. Nubes de Territorio y Conectores Libres Transversales
 
 ### Nubes Envolventes de Territorio (Clouds)
+
 Las nubes permiten delimitar visualmente un nodo y toda su descendencia bajo un perímetro unificado:
 
-![Medidas de la Pestaña Nubes](img/medidas-clouds-tab.svg)
+![Pestaña de Nubes de Agrupación](img/screenshot-05-panel-nubes.png)
 
 * **8 Formas Perimetrales:** `cloud-scallop` (festoneada tradicional de Freeplane), `round-rectangle`, `rectangle`, `arc`, `oval`, `circle`, `star` y `hexagon`.
 * **Configuración Continua:** Selector de color de relleno, nivel de opacidad (de 5% a 100%), grosor y patrón de guiones del borde, y sombra Isla 3D envolvente.
 
 ### Conectores Libres Transversales (Relaciones Cruzadas)
+
 Permiten conectar dos ideas que pertenecen a distintas ramas o hemisferios del mapa mental:
 1. **Creación:** Pulsa el botón **"🔗 Conector"** en la ToolBar o selecciónalo en el menú contextual. Haz clic en el nodo origen y luego en el nodo destino.
 2. **Edición Interactiva:** Haz **doble clic sobre la curva del conector** para abrir el `ConnectorModal`:
@@ -466,7 +498,7 @@ Permiten conectar dos ideas que pertenecen a distintas ramas o hemisferios del m
    * Etiqueta de relación central con fondo tipo píldora para proteger la legibilidad.
    * Sombra perimetral flotante.
 3. **Deformación Bézier:** Arrastra el tirador circular central para combar la curva y esquivar otros nodos.
-4. **Eliminación:** Haz clic sobre el conector (se enciende un halo azul brillante) y presiona `Supr` (`Delete`).
+4. **Eliminación:** Haz clic sobre el conector (se enciende un halo azul brillante) y presiona <kbd>Supr</kbd> (<kbd>Delete</kbd>).
 
 ---
 
@@ -487,11 +519,12 @@ Permiten conectar dos ideas que pertenecen a distintas ramas o hemisferios del m
 
 El motor matemático en [layoutEngine.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/layoutEngine.ts) calcula las coordenadas $(x, y)$ de cada tarjeta de forma determinista:
 
+![Panel de Selección de Layout y Fondo](img/screenshot-06-panel-tema-lienzo.png)
+
 ![Catálogo Visual de Layouts](img/layouts.svg)
 
-![Medidas de la Pestaña Tema y Diseño](img/medidas-theme-tab.svg)
-
 ### Los 9 Algoritmos de Layout
+
 1. **Estándar Bilateral:** Distribuye las ramas secundarias alternando entre izquierda y derecha del nodo raíz.
 2. **Balanceado Horizontal:** Pesa la cantidad de descendientes de cada rama para equilibrar el centro de masa del mapa con precisión matemática.
 3. **Árbol Derecho:** Todas las ramas nacen hacia la derecha (óptimo para hojas de ruta cronológicas, sprints o procesos paso a paso).
@@ -503,6 +536,7 @@ El motor matemático en [layoutEngine.ts](file:///d:/admin/OneDrive/Documents/IA
 9. **Distribución Circular Cerrada:** Nodos distribuidos en órbitas concéntricas equidistantes.
 
 ### Los 8 Temas Cromáticos del Mapa
+
 * **Clásico Azul:** Paleta corporativa sobria (tonos azul zafiro, pizarra y gris frío).
 * **Bosque Orgánico:** Tonos verdes esmeralda, musgo y salvia para proyectos de ecología o crecimiento.
 * **Modo Oscuro Profundo:** Fondo carbón con tarjetas neón de alto impacto visual.
@@ -516,7 +550,9 @@ El motor matemático en [layoutEngine.ts](file:///d:/admin/OneDrive/Documents/IA
 
 ## 9. Búsqueda Avanzada, Filtros de Metadatos y Efecto Spotlight
 
-Presiona `Ctrl + F` para desplegar la barra de filtros avanzada:
+Presiona <kbd>Ctrl</kbd> + <kbd>F</kbd> para desplegar la barra de filtros avanzada:
+
+![Barra de Filtros y Efecto Spotlight en la Interfaz Real](img/screenshot-08-buscador-spotlight.png)
 
 ![Búsqueda Avanzada y Efecto Spotlight](img/manual-spotlight-filtros.svg)
 
@@ -526,6 +562,7 @@ Presiona `Ctrl + F` para desplegar la barra de filtros avanzada:
 ```
 
 ### El Efecto Visual Spotlight
+
 * **Aislamiento Visual Inmediato:** Cuando un filtro está activo, los nodos que coinciden se mantienen al **100% de opacidad y se enmarcan con un halo ámbar luminoso (`ring-2 ring-amber-400`)**.
 * **Atenuación al 22% de Ramas No Relevantes:** Todos los nodos y ramas que no cumplen los criterios se **desvanecen al 22% de opacidad**, permitiendo enfocar la mirada de inmediato sin perder la noción de dónde están ubicados en el mapa mental.
 * **Modo Árbol Contextual (`includeAncestors`):** Mantiene legibles al 85% de opacidad los nodos padres y ancestros directos hasta la raíz, para que las coincidencias no queden flotando huérfanas en el espacio.
@@ -536,7 +573,7 @@ Presiona `Ctrl + F` para desplegar la barra de filtros avanzada:
 
 Pregunta del líder de proyecto: *"¿Qué tareas urgentes de desarrollo están a medio camino y tienen notas técnicas adjuntas?"*
 
-1. **Abrir Filtros:** Pulsa `Ctrl + F`.
+1. **Abrir Filtros:** Pulsa <kbd>Ctrl</kbd> + <kbd>F</kbd>.
 2. **Establecer Criterios:**
    - En el desplegable de etiquetas, selecciona **`#urgente`**.
    - En el desplegable de progreso, selecciona **`Progreso ≥ 50%`**.
@@ -550,11 +587,14 @@ Pregunta del líder de proyecto: *"¿Qué tareas urgentes de desarrollo están a
 
 ## 10. Línea de Tiempo del Historial de Versiones (Undo / Redo)
 
-Presiona `Ctrl + Shift + H` para abrir el modal cronológico [HistoryTimelineModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/HistoryTimelineModal.tsx):
+Presiona <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> para abrir el modal cronológico [HistoryTimelineModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/HistoryTimelineModal.tsx):
+
+![Modal de la Línea de Tiempo del Historial](img/screenshot-12-linea-tiempo-historial.png)
 
 ![Línea de Tiempo del Historial de Versiones](img/manual-timeline-versiones.svg)
 
 ### Motor de Auditoría Semántica ([historyDiff.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/historyDiff.ts))
+
 * Registra hasta **40 estados completos e inmutables** del mapa mental.
 * En cada paso, el motor calcula la mutación exacta y redacta una explicación en español:
   * *Nodo añadido*, *Texto modificado*, *Color/Tema cambiado*, *Rama reubicada*, *Sombra activada*, *Nube creada*, etc.
@@ -566,12 +606,12 @@ Presiona `Ctrl + Shift + H` para abrir el modal cronológico [HistoryTimelineMod
 ### 🌟 Caso Práctico Real 7: Recuperar una Idea Eliminada sin Perder el Trabajo Reciente
 
 1. **El Incidente:** Has eliminado sin querer la rama `Auditoría RGPD & SOC-2`. Tras ello, has continuado trabajando y añadiste colores y tareas en marketing.
-2. **Abrir Historial:** Pulsa `Ctrl + Shift + H`.
+2. **Abrir Historial:** Pulsa <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd>.
 3. **Localizar el Paso:**
    - En el buscador escribe `RGPD` o navega con las flechas hacia abajo hasta el **Paso #6**.
    - En la tarjeta derecha de auditoría semántica se confirma: *"Paso #6: Rama 'Auditoría RGPD' presente (25 nodos vs 24 actuales)"*.
 4. **Restaurar con Seguridad:**
-   - Haz clic en **"↺ Restaurar a esta Versión"**. El lienzo restaura la rama completa al instante. Tus pasos posteriores se conservan en la pila de rehacer (`Ctrl + Y`).
+   - Haz clic en **"↺ Restaurar a esta Versión"**. El lienzo restaura la rama completa al instante. Tus pasos posteriores se conservan en la pila de rehacer (<kbd>Ctrl</kbd> + <kbd>Y</kbd>).
 
 ---
 
@@ -579,8 +619,10 @@ Presiona `Ctrl + Shift + H` para abrir el modal cronológico [HistoryTimelineMod
 
 Inspirada en entornos de máxima productividad como VS Code y Raycast, la paleta [CommandPaletteModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/CommandPaletteModal.tsx) permite operar el 100% de la aplicación sin tocar el ratón:
 
-* **Invocación:** Pulsa `Ctrl + K` (Windows/Linux) o `Cmd + K` (macOS), o pulsa el botón `⌘K` en la ToolBar.
-* **Búsqueda Universal con Vuelo Cinemático:** Escribe el nombre de cualquier tarea o concepto. Al pulsar `Enter`, la cámara del lienzo **vuela suavemente hacia el nodo objetivo (`focusTarget`) y lo enfoca en pantalla**.
+![Paleta de Comandos Universal](img/screenshot-13-paleta-comandos.png)
+
+* **Invocación:** Pulsa <kbd>Ctrl</kbd> + <kbd>K</kbd> (Windows/Linux) o <kbd>Cmd</kbd> + <kbd>K</kbd> (macOS), o pulsa el botón `⌘K` en la ToolBar.
+* **Búsqueda Universal con Vuelo Cinemático:** Escribe el nombre de cualquier tarea o concepto. Al pulsar <kbd>Enter</kbd>, la cámara del lienzo **vuela suavemente hacia el nodo objetivo (`focusTarget`) y lo enfoca en pantalla**.
 * **Sintaxis de Prefijos Especializados:**
   * `> texto`: Filtra exclusivamente **acciones, comandos de menú y herramientas**.
   * `@ texto`: Filtra exclusivamente **nodos e ideas del mapa mental**.
@@ -590,47 +632,50 @@ Inspirada en entornos de máxima productividad como VS Code y Raycast, la paleta
 
 ## 12. Modos de Presentación Cinematográficos (3 Modos)
 
-Pulsa `F5` para transformar tu mapa mental en una experiencia expositiva:
+Pulsa <kbd>F5</kbd> para transformar tu mapa mental en una experiencia expositiva cinematográfica. FreeMind Map Studio incluye **3 motores de presentación especializados**:
 
-### Modo 1: Presentación Dinámica (Vuelo Cinemático Estilo Mindomo)
-* **Recorrido Guiado:** La cámara vuela suavemente de nodo en nodo siguiendo la jerarquía lógica del árbol.
-* **Renderizado Vectorial Anti-Desenfoque:** Durante el desplazamiento se activa aceleración por hardware; al posarse sobre cada tarjeta, el motor conmuta a renderizado 1:1 vectorial para textos y bordes ultra-nítidos.
-* **Editor de Diapositivas (*Filmstrip*):** Reordena manualmente los pasos de la exposición y añade notas privadas del orador visibles solo en pantalla de control.
+![Los 3 Modos de Presentación Cinematográficos](img/manual-presentaciones-3-modos.svg)
 
-![Medidas Presentación Dinámica](img/medidas-presentation-dynamic.svg)
+### Modo 1: Presentación Dinámica (Vuelo Cinemático por el Lienzo)
+La cámara viaja con suavidad matemática de nodo en nodo siguiendo el árbol con aceleración GPU y visor de filmstrip con miniaturas inferiores:
 
----
+![Presentación Dinámica](img/screenshot-14-presentacion-dinamica.png)
 
-### Modo 2: Presentación Clásica (Diapositivas Temáticas)
-* Convierte las ramas primarias en diapositivas pantalla completa con tipografías legibles a larga distancia.
-* Incluye un radar minimapa interactivo para no perder el contexto global.
+### Modo 2: Presentación Clásica (Diapositivas en Cuadrícula 2×3)
+Tarjetas estructuradas pantalla completa con tipografía de alto impacto y radar minimapa interactivo:
 
-![Medidas Presentación Clásica](img/medidas-presentation-classic.svg)
-
----
+![Presentación Clásica](img/screenshot-15-presentacion-clasica.png)
 
 ### Modo 3: Presentación Elaborada (Espacial 3D Estilo Prezi)
-* Dispone las ideas en tarjetas tridimensionales de 720×440 píxeles suspendidas sobre un cosmos infinito.
-* **5 Estrategias de Acomodo Espacial:** *Espiral Áurea, Constelación Orbital, Matriz Modular, Línea de Tiempo Cósmica y Jerarquía Piramidal*.
-* Cámara con paneo tridimensional, zoom cinemático y rotación angular.
+Cosmos tridimensional donde las ideas flotan en tarjetas espaciales con paneo angular, inclinación y profundidad:
 
-![Medidas Presentación Elaborada](img/medidas-presentation-elaborate.svg)
+![Presentación Elaborada 3D](img/screenshot-16-presentacion-elaborada.png)
 
 ---
 
 ## 13. Exportación Profesional e Impresión Técnica
 
-Pulsa en Menú *"Archivo"* > *"Exportar..."* para generar entregables de nivel editorial:
+Pulsa en el Menú *"Archivo"* para acceder a la **Suite de Exportación Profesional** con 4 pilares fundamentales de salida:
 
-### 1. Motor de Impresión PDF Vectorial ([PdfExportModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/PdfExportModal.tsx))
-Genera documentos PDF de calidad vectorial sin rasterización:
+![Modal Universal de Exportación](img/screenshot-10-exportacion-formatos.png)
+
+![Suite de Exportación Profesional](img/manual-suite-exportacion.svg)
+
+---
+
+### 1. Motor de Impresión PDF Vectorial ([PdfExportModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/PdfExportModal.tsx) / [pdfExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/pdfExporter.ts))
+
+Genera documentos PDF de calidad vectorial sin pixelación:
+
+![Modal de Exportación a PDF Vectorial](img/screenshot-11-impresion-pdf-mural.png)
 
 ![Motor de Impresión en Mosaico](img/manual-pdf-mural-mosaico.svg)
 
 * **Formatos Físicos Soportados:** A4, A3, A2, Carta (Letter), Oficio (Legal), Tabloide y Póster Continuo.
-* **Orientación:** Horizontal (*Landscape*) o Vertical (*Portrait*).
+* **Orientación:** Horizontal (*Landscape*), Vertical (*Portrait*) o Detección Automática.
 * **Modos de Paginación:**
-  * `Póster de 1 Hoja`: Escala el mapa completo para encajar exactamente en una página.
+  * `Póster de 1 Hoja`: Escala el mapa completo para encajar exactamente en una página física.
+  * `Descarga Directa 1 Hoja (.pdf)`: Generación binaria instantánea mediante `jsPDF` (`downloadDirectPdf`) sin pasar por el diálogo de impresión del sistema operativo.
   * `Mosaico Multipágina (2×1, 2×2, 3×2, 3×3)`: Para mapas grandes, divide el diagrama en una cuadrícula de páginas con **marcas de corte en escuadra (L) y franjas de solapamiento de 15 mm**, listas para recortar y ensamblar un mural gigante en la pared.
 * **Acabados:** Opción de fondo blanco para ahorro de tóner, pie de imprenta técnico automático con fecha y autor, y descarga en formato `.svg` vectorial puro.
 
@@ -638,7 +683,7 @@ Genera documentos PDF de calidad vectorial sin rasterización:
 
 ### 🌟 Caso Práctico Real 8: Impresión de un Mural Gigante de 1 Metro para la Sala de Juntas
 
-1. **Abrir el Modal de Exportación:** Menú **Archivo** > **Exportar a PDF...** (o pulsa `Ctrl + K` y escribe `PDF`).
+1. **Abrir el Modal de Exportación:** Menú **Archivo** > **Exportar PDF Vectorial...** (o pulsa <kbd>Ctrl</kbd> + <kbd>K</kbd> y escribe `PDF`).
 2. **Configuración de Mosaico:**
    - Papel: **A4**. Orientación: **Horizontal (Landscape)**.
    - Modo de Paginación: **Mosaico 2×2 (4 Hojas)**.
@@ -650,27 +695,86 @@ Genera documentos PDF de calidad vectorial sin rasterización:
 
 ---
 
-### 2. Exportación a HTML Autónomo Single-File ([htmlExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/htmlExporter.ts))
-Genera un archivo `.html` independiente con scripts y estilos embebidos que funciona sin internet ni servidores.
+### 2. Exportación de Imágenes en Alta Definición y Portapapeles ([ImageExportModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/ImageExportModal.tsx) / [imageExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/imageExporter.ts))
 
-### 3. Formato Nativo Freeplane / FreeMind XML ([freeplaneConverter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/freeplaneConverter.ts))
-Exportación e importación bidireccional compatible con la suite de escritorio Freeplane 1.x.
+Accede desde Menú **Archivo** > **Exportar Imagen HD (PNG / JPG)...**:
 
-### 4. Esquema Markdown (.md) y Respaldo JSON (.json)
-Exporta la estructura como documento Markdown jerárquico o descarga el archivo JSON con el estado interno del mapa.
+* **Formatos Gráficos:**
+  * **PNG**: Con soporte de transparencia perimetral o fondo temático completo.
+  * **JPEG**: Compresión optimizada con selector de calidad ajustable (10% a 100%).
+  * **SVG Vectorial**: Archivo vectorial escalable sin pérdida de calidad a cualquier tamaño.
+* **Escalado y Resolución:**
+  * `1x (Web / Estándar)`: Peso ligero para documentación digital rápida.
+  * `2x (Retina / 4K)`: Resolución nítida para monitores de alta densidad de píxeles.
+  * `4x (Ultra HD / Editorial)`: Densidad extrema para cartelería, libros e impresión profesional.
+* **📋 Copiado Directo al Portapapeles:** Botón integrado que copia la imagen directamente al portapapeles con la API `navigator.clipboard.write`. Permite pegar de inmediato (<kbd>Ctrl</kbd> + <kbd>V</kbd>) en Word, Google Docs, Figma, Notion, Slack o Teams sin guardar archivos temporales en el disco.
+
+---
+
+### 3. Diapositivas de Presentación y Video Cinemático ([PresentationExportModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/PresentationExportModal.tsx))
+
+Accede desde Menú **Archivo** > **Exportar Diapositivas (ODF / PPTX / Video)...**:
+
+Transforma automáticamente la jerarquía del mapa mental en una presentación con diseño moderno en **cuadrícula de tarjetas 2×3**:
+
+* **LibreOffice Impress ODF (`.odp`)** ([presentationOdpExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/presentationOdpExporter.ts)):
+  * Generado bajo el estándar abierto internacional OASIS OpenDocument Presentation 1.3.
+  * Desacoplamiento de geometría `<draw:rect>` y texto `<draw:frame>` que garantiza que LibreOffice Impress y Apache OpenOffice rendericen todas las tarjetas, textos e insignias con total nitidez.
+  * Soporte de temas visuales: Modo Oscuro (*Deep Navy* `#0b132b`) y Modo Claro.
+* **Microsoft PowerPoint (`.pptx`)** ([presentationPptxExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/presentationPptxExporter.ts)):
+  * Presentaciones nativas PPTX en pantalla panorámica **16:9 Widescreen (13.333 × 7.5 pulgadas)**.
+  * Márgenes calibrados de 0.8" que aseguran que ninguna tarjeta quede recortada en proyectores o monitores.
+  * Tarjetas con badges temáticos, subtítulos estilizados y notas de orador integradas.
+* **Video Cinemático WebM (`.webm`)** ([presentationVideoRecorder.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/presentationVideoRecorder.ts)):
+  * Grabación directa del lienzo en tiempo real a 30 FPS en resoluciones Full HD (1080p) o HD (720p).
+  * Salida de video fluida y silenciosa (`audio: false`), compatible con todos los navegadores y reproductores multimedia modernos.
+
+---
+
+### 4. Exportación de Esquemas Jerárquicos ([outlineExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/outlineExporter.ts))
+
+Accede desde Menú **Archivo** > **Exportar Esquema (Markdown / OPML)...**:
+
+* **Markdown (`.md`)**: Estructura el mapa como documento Markdown editable. Permite elegir entre dos variantes:
+  * *Niveles de Encabezado*: `# H1`, `## H2`, `### H3` para importar en Obsidian, Notion o blogs.
+  * *Listas Anidadas con Viñetas*: `- Nivel 1`, `  - Nivel 2` para procesamiento de listas rápidas.
+* **OPML 2.0 (`.opml`)**: Estándar XML de esquemas compatible con OmniOutliner, Workflowy, Dynalist, MindNode y lectores de fuentes RSS.
+
+---
+
+### 5. Exportación a HTML Autónomo Single-File ([htmlExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/htmlExporter.ts))
+
+Genera un archivo `.html` independiente con scripts y estilos embebidos que funciona sin internet ni servidores, con visor interactivo, minimapa radar y botón "Imprimir / PDF".
+
+### 6. Formato Nativo Freeplane / FreeMind XML ([freeplaneConverter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/freeplaneConverter.ts))
+
+Exportación e importación bidireccional completa compatible con la suite de escritorio Freeplane 1.x.
+
+### 7. Respaldo Integral JSON ([storage.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/storage.ts))
+
+Descarga y restaura el estado completo del mapa en formato JSON sin ninguna pérdida de configuración.
 
 ---
 
 ## 14. Gestión de Mapas y Galería de Plantillas Profesionales
 
 ### Gestor de Mapas Guardados ([SavedMapsModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/SavedMapsModal.tsx))
+
 * Permite almacenar docenas de mapas independientes en el almacenamiento local.
 * Lista fecha de modificación, número de nodos y opciones para duplicar, renombrar o eliminar.
 
 ### Catálogo de Plantillas Especializadas ([TemplatesModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/TemplatesModal.tsx))
-Inicia proyectos al instante con más de 20 estructuras preconfiguradas:
+
+Inicia proyectos al instante con más de 20 estructuras preconfiguradas seleccionables visualmente:
+
+![Galería de Plantillas en la Aplicación Real](img/screenshot-09-galeria-plantillas.png)
+
+![Galería Visual de Plantillas](img/manual-galeria-plantillas.svg)
+
+* **Cronograma de Lanzamiento con Flechas Ágiles (Product Release Timeline):** Plantilla que utiliza la forma geométrica `arrow` (chevrons direccionales, colas con muesca `notch`, flechas bidireccionales de sincronización y bucles de feedback ágil).
 * **Estrategia y Negocios:** Modelo Canvas, Matriz FODA/DAFO, Plan de Lanzamiento SaaS, Organigrama Empresarial, Matriz de Decisión.
-* **Gestión de Proyectos:** Roadmap de Producto, Sprint Planning Ágil, Diagrama Causa-Efecto (Ishikawa / Espina de Pescado).
+* **Gestión de Proyectos & Producto:** AI Product Roadmap, OKRs Trimestrales, Sprint Planning Ágil, Customer Journey Map, Diagrama Ishikawa (Causa-Efecto).
+* **Diseño y Arquitectura:** Design System Tokens, Arquitectura Microservicios.
 * **Educación e Investigación:** Guía de Tesis, Síntesis de Libro, Temario de Examen.
 * **Creatividad y Productividad:** Lluvia de Ideas (Brainstorming), Mapa de Empatía, Método de los 6 Sombreros para Pensar, Metas Personales.
 
@@ -679,34 +783,36 @@ Inicia proyectos al instante con más de 20 estructuras preconfiguradas:
 ## 15. Tabla Maestra Completa de Atajos de Teclado
 
 ### Edición y Estructura del Árbol
+
 | Atajo | Acción |
 |---|---|
-| `Tab` o `Insert` | Crear nodo hijo (balanceo simétrico automático en nodo raíz) |
-| `Enter` | Crear nodo hermano al mismo nivel |
-| `F2` o `Doble clic` | Editar texto del nodo en línea |
-| `Espacio` | Plegar o desplegar rama descendiente |
-| `Supr` o `Delete` | Eliminar nodo seleccionado y su subárbol |
-| `Ctrl + C` / `Cmd + C` | Copiar nodo o rama seleccionada |
-| `Ctrl + X` / `Cmd + X` | Cortar nodo o rama seleccionada |
-| `Ctrl + V` / `Cmd + V` | Pegar rama con nuevos identificadores |
-| `Ctrl + B` / `Cmd + B` | Alternar texto en **Negrita** |
-| `Ctrl + I` / `Cmd + I` | Alternar texto en *Cursiva* |
+| <kbd>Tab</kbd> o <kbd>Insert</kbd> | Crear nodo hijo (balanceo simétrico automático en nodo raíz) |
+| <kbd>Enter</kbd> | Crear nodo hermano al mismo nivel |
+| <kbd>F2</kbd> o Doble clic | Editar texto del nodo en línea |
+| <kbd>Espacio</kbd> | Plegar o desplegar rama descendiente |
+| <kbd>Supr</kbd> o <kbd>Delete</kbd> | Eliminar nodo seleccionado y su subárbol |
+| <kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>Cmd</kbd> + <kbd>C</kbd> | Copiar nodo o rama seleccionada |
+| <kbd>Ctrl</kbd> + <kbd>X</kbd> / <kbd>Cmd</kbd> + <kbd>X</kbd> | Cortar nodo o rama seleccionada |
+| <kbd>Ctrl</kbd> + <kbd>V</kbd> / <kbd>Cmd</kbd> + <kbd>V</kbd> | Pegar rama con nuevos identificadores |
+| <kbd>Ctrl</kbd> + <kbd>B</kbd> / <kbd>Cmd</kbd> + <kbd>B</kbd> | Alternar texto en **Negrita** |
+| <kbd>Ctrl</kbd> + <kbd>I</kbd> / <kbd>Cmd</kbd> + <kbd>I</kbd> | Alternar texto en *Cursiva* |
 
 ### Navegación y Vistas del Sistema
+
 | Atajo | Acción |
 |---|---|
-| `↑` `↓` `←` `→` | Navegar entre nodos adyacentes por la estructura del árbol |
-| `Ctrl + K` / `Cmd + K` | Abrir la **Paleta de Comandos Universal** |
-| `Ctrl + F` / `Cmd + F` | Abrir / Cerrar la **Barra de Filtros y Búsqueda (Spotlight)** |
-| `Ctrl + Shift + H` | Abrir la **Línea de Tiempo del Historial de Versiones** |
-| `Ctrl + Z` / `Cmd + Z` | Deshacer último cambio (`Undo`) |
-| `Ctrl + Y` / `Cmd + Shift + Z` | Rehacer último cambio (`Redo`) |
-| `Alt + P` | Abrir / Cerrar el **ToolPanel** (Inspector lateral) |
-| `Alt + O` | Abrir / Cerrar la **OutlineView** (Esquema jerárquico) |
-| `F5` | Iniciar / Salir del modo de **Presentación** |
-| `Escape` | Cerrar cualquier modal, cancelar edición o deseleccionar |
-| `Rueda del ratón` | Zoom hacia adelante / atrás centrado en puntero |
-| `Arrastrar fondo` | Paneo libre del mapa mental |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> | Navegar entre nodos adyacentes por la estructura del árbol |
+| <kbd>Ctrl</kbd> + <kbd>K</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd> | Abrir la **Paleta de Comandos Universal** |
+| <kbd>Ctrl</kbd> + <kbd>F</kbd> / <kbd>Cmd</kbd> + <kbd>F</kbd> | Abrir / Cerrar la **Barra de Filtros y Búsqueda (Spotlight)** |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> | Abrir la **Línea de Tiempo del Historial de Versiones** |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Cmd</kbd> + <kbd>Z</kbd> | Deshacer último cambio (`Undo`) |
+| <kbd>Ctrl</kbd> + <kbd>Y</kbd> / <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> | Rehacer último cambio (`Redo`) |
+| <kbd>Alt</kbd> + <kbd>P</kbd> | Abrir / Cerrar el **ToolPanel** (Inspector lateral) |
+| <kbd>Alt</kbd> + <kbd>O</kbd> | Abrir / Cerrar la **OutlineView** (Esquema jerárquico) |
+| <kbd>F5</kbd> | Iniciar / Salir del modo de **Presentación** |
+| <kbd>Escape</kbd> | Cerrar cualquier modal, cancelar edición o deseleccionar |
+| Rueda del ratón | Zoom hacia adelante / atrás centrado en puntero |
+| Arrastrar fondo | Paneo libre del mapa mental |
 
 ---
 
@@ -717,8 +823,8 @@ Se guardan de forma exclusiva en el almacenamiento local (`localStorage`) de tu 
 
 ### ¿Qué hago si el mapa mental tiene más de 300 nodos y la animación pierde fluidez?
 1. Desactiva las sombras de contorno globales o ponlas en modo `Suave`.
-2. Pliega con la barra espaciadora (`Espacio`) las ramas que no estés editando activamente.
-3. El motor de FreeMind Map Studio continuará ejecutándose a 60 FPS.
+2. Pliega con la barra espaciadora (<kbd>Espacio</kbd>) las ramas que no estés editando activamente.
+3. El motor de FreeMind Map Studio continuará ejecutándose a 60 FPS sin ralentizaciones.
 
 ### ¿Cómo imprimo en hojas A4 normales un mapa muy extenso?
 Usa la modalidad **Mosaico 2×2 o 3×2** en el modal de exportación a PDF. El sistema añade 15 mm de solapamiento y marcas de corte para que ensambles las hojas como un puzzle sin que falte ni una sola letra.

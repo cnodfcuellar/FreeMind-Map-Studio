@@ -9,7 +9,7 @@
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Zustand](https://img.shields.io/badge/Zustand-5-433D37?style=for-the-badge)](https://zustand-demo.pmnd.rs/)
-[![Vitest](https://img.shields.io/badge/Tests-201%2F201%20Passing-22c55e?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev)
+[![Vitest](https://img.shields.io/badge/Tests-407%2F407%20Passing-22c55e?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev)
 [![Motion](https://img.shields.io/badge/Motion-12-ea580c?style=for-the-badge&logo=framer&logoColor=white)](https://motion.dev)
 [![Antigravity IDE](https://img.shields.io/badge/Antigravity%20IDE-2.0-4285F4?style=for-the-badge&logo=google&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
@@ -210,14 +210,17 @@ Filtros reactivos en tiempo real (`Ctrl+F`):
 
 ## 📤 Exportar e Importar
 
-| Formato | Descripción |
-|---------|-------------|
-| `.mm` (Freeplane XML) | Compatible con Freeplane 1.x — importación y exportación completa |
-| `.html` | Página web interactiva autónoma — **sin dependencias externas ni conexión a internet** (incluye botón "Imprimir / PDF") |
-| `.md` | Árbol jerárquico como encabezados Markdown |
-| `.json` | Copia de seguridad integral del estado interno |
+FreeMind Map Studio cuenta con una suite integral de exportación multipropósito que cubre desde entregables editoriales e imágenes en alta resolución hasta presentaciones de oficina, esquemas jerárquicos y compatibilidad con software de escritorio:
 
-> ⚠️ No hay exportación directa a imagen (PNG/SVG): para obtener una imagen, exporta el `.html` y usa "Imprimir / PDF" del navegador.
+| Formato / Módulo | Descripción y Capacidades |
+|------------------|---------------------------|
+| **PDF Vectorial (`.pdf`)** | Documentos de calidad imprenta sin rasterización vía `jsPDF`. Soporta **descarga directa de 1 hoja** autoajustada o **mosaico multipágina (2×1, 2×2, 3×2, 3×3)** con marcas de corte en escuadra (L) y franjas de solapamiento de 15 mm para murales gigantes en A4, A3, Carta u Oficio. |
+| **Imágenes HD (`.png`, `.jpg`, `.svg`)** | Renderizado de alta fidelidad en resoluciones **1x (Web), 2x (Retina) y 4x (Ultra HD)**. Incluye opción de fondo transparente o temático y botón para **copiar directamente al portapapeles** del sistema operativo. |
+| **Diapositivas (`.odp`, `.pptx`, `.webm`)** | Conversor automático de mapas a presentaciones de diapositivas con diseño de **tarjetas 2×3**:<br>• **LibreOffice Impress ODF (`.odp`)**: Estándar OASIS ODF 1.3 con soporte de temas y tipografía desacoplada.<br>• **PowerPoint (`.pptx`)**: Formato nativo en pantalla panorámica 16:9 Widescreen (13.333" × 7.5") con márgenes simétricos de 0.8".<br>• **Video cinemático (`.webm`)**: Grabación fluida a 30 FPS en 1080p o 720p sin audio para demos y video-tours. |
+| **Esquemas (`.md`, `.opml`)** | Exportación de estructura jerárquica a **Markdown** (encabezados `#` o listas `-`) y **OPML 2.0** para integración con herramientas de outliner (OmniOutliner, Workflowy, MindNode). |
+| **Freeplane XML (`.mm`)** | Compatibilidad bidireccional total con Freeplane 1.x / FreeMind (nodos, colores, notas, enlaces, iconos, conectores y nubes). |
+| **HTML Autónomo (`.html`)** | Página web interactiva single-file portable — **sin dependencias externas ni conexión a internet** (incluye visor completo, minimapa, búsqueda y botón "Imprimir / PDF"). |
+| **Respaldo JSON (`.json`)** | Copia de seguridad integral del estado interno del mapa para restauración exacta. |
 
 ---
 
@@ -318,8 +321,10 @@ freemind-map-studio/
 │   ├── 📂 Modals/                     # MODALES ESTANDARIZADOS (con ModalBackdrop + ModalHeader)
 │   │   ├── CommandPaletteModal.tsx    # Paleta de comandos spotlight (Ctrl+K) y buscador universal de nodos
 │   │   ├── HistoryTimelineModal.tsx   # Línea de tiempo interactiva del historial (40 niveles de undo/redo)
-│   │   ├── PdfExportModal.tsx         # Exportación a PDF vectorial profesional (póster o mosaico mural)
-│   │   ├── ExportImportModal.tsx      # Exportación a 4 formatos e importación .mm/.json
+│   │   ├── PdfExportModal.tsx         # Exportación a PDF vectorial profesional (póster, mosaico mural y 1 hoja)
+│   │   ├── ImageExportModal.tsx       # Exportación de imágenes HD (PNG/JPG/SVG) y esquemas (Markdown/OPML)
+│   │   ├── PresentationExportModal.tsx # Exportación de diapositivas (ODF, PPTX panorámico y Video WebM)
+│   │   ├── ExportImportModal.tsx      # Exportación a formatos base e importación .mm/.json
 │   │   ├── ShortcutsModal.tsx         # Guía de atajos de teclado
 │   │   ├── TemplatesModal.tsx         # Galería con +20 plantillas profesionales
 │   │   ├── SavedMapsModal.tsx         # Gestor de mapas guardados en localStorage
@@ -329,13 +334,19 @@ freemind-map-studio/
 │   └── 📂 utils/                      # UTILIDADES PURAS Y ALGORITMOS
 │       ├── layoutEngine.ts            # Motor matemático de layout (9 algoritmos)
 │       ├── historyDiff.ts             # Analizador semántico de diferencias del historial y formateador
-│       ├── pdfExporter.ts             # Motor de renderizado vectorial SVG/PDF con directivas @page
+│       ├── pdfExporter.ts             # Motor de renderizado vectorial SVG/PDF con directivas @page y jsPDF
+│       ├── imageExporter.ts           # Motor de exportación a PNG/JPG/SVG en 1x/2x/4x y portapapeles
+│       ├── presentationOdpExporter.ts # Generador ODF 1.3 (.odp) con tarjetas 2×3 para LibreOffice Impress
+│       ├── presentationPptxExporter.ts# Generador PowerPoint (.pptx) en relación 16:9 con tarjetas 2×3
+│       ├── presentationVideoRecorder.ts# Grabador cinemático de canvas a video WebM a 30 FPS
+│       ├── outlineExporter.ts         # Generador de esquemas jerárquicos OPML 2.0 y Markdown
 │       ├── themes.ts                  # Definición de 8 temas y 12 fondos de lienzo
 │       ├── markdownRenderer.tsx       # Parser Markdown propio sin dependencias
 │       ├── connectorUtils.ts          # Cálculo geométrico de curvas Bézier y filtros de sombra
 │       ├── bubbleTailUtils.ts         # Motor geométrico de colita de burbuja (4 dimensiones)
 │       ├── cloudUtils.ts              # Motor de silueta y sombras para nubes envolventes
 │       ├── edgeUtils.ts               # Motor de sombras de aristas (dual global/local y neón)
+│       ├── borderPathUtils.ts         # Geometría SVG avanzada y trazados perimetrales
 │       ├── freeplaneConverter.ts      # Importador y exportador nativo de XML .mm
 │       ├── htmlExporter.ts            # Generador de archivo HTML autónomo portable
 │       ├── storage.ts                 # Adaptador de almacenamiento en localStorage
@@ -343,8 +354,8 @@ freemind-map-studio/
 │       ├── additionalTemplates.ts     # Catálogo temático de plantillas
 │       ├── templateIllustrations.ts   # Ilustraciones vectoriales de vista previa
 │       ├── iconMap.tsx                # Mapeo de identificadores a iconos
-│       ├── vectorIconPack.tsx         # Paquete de iconos vectoriales premium
-│       └── 📂 __tests__/              # Pruebas unitarias de utilidades matemáticas y convertidores
+│       ├── vectorIconPack.tsx         # Paquete de iconos vectoriales premium (520+)
+│       └── 📂 __tests__/              # 62 suites de pruebas unitarias y de integración (407 tests)
 │
 ├── 📂 doc/                            # DOCUMENTACIÓN
 │   ├── MANUAL_DE_USUARIO.md           # Manual de usuario completo paso a paso (todas las funciones y atajos)

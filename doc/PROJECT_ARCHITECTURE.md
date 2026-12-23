@@ -34,7 +34,7 @@ FreeMind Map Studio es una suite de mapas mentales y presentaciones interactivas
 ### Comandos (fuente: `package.json`, manda sobre el README)
 - `pnpm install` / `pnpm dev` → http://localhost:3000 (`vite --port=3000 --host=0.0.0.0` fijado en `package.json`).
 - `pnpm lint` = `tsc --noEmit` (solo tipos, no hay ESLint). Verificado: exit 0.
-- `pnpm test` = `vitest run` (201 tests en 37 archivos). ⚠️ En Windows/OneDrive el pool de workers por defecto puede colgarse (timeout 60s, 0 tests); usar `pnpm test:regression` (`vitest run --pool=forks`). Un archivo: `pnpm vitest run src/utils/__tests__/<n>.test.ts`.
+- `pnpm test` = `vitest run` (407 tests en 62 archivos). ⚠️ En Windows/OneDrive el pool de workers por defecto puede colgarse (timeout 60s, 0 tests); usar `pnpm test:regression` (`vitest run --pool=forks`). Un archivo: `pnpm vitest run src/utils/__tests__/<n>.test.ts`.
 - `pnpm build` / `pnpm preview`. `pnpm clean` usa `rm -rf` → falla en PowerShell; borrar `dist/` a mano.
 - Alias `@/*` → raíz del repo (`./`), no `src/` (`tsconfig.json`, `vite.config.ts`). No tocar el bloque `DISABLE_HMR` de `vite.config.ts` (AI Studio lo usa durante ediciones de agentes).
 
@@ -338,7 +338,13 @@ Puro, sin DOM: `estimateNodeSize(node)` + `computeMindMapLayout(map, center)` en
 
 - **Freeplane `.mm`** (`freeplaneConverter.ts`): `exportToFreeplaneXML/importFromFreeplaneXML/exportToMarkdown/escapeXML`. `DOMParser`/`XMLSerializer`, compatible Freeplane 1.x (`<map version="freeplane 1.7.0">`, `TEXT/ID/POSITION/BACKGROUND_COLOR/COLOR/STYLE/LINK/FOLDED`, `<font>`, `<icon BUILTIN>`, `<cloud>`, `<hook><text>` notas, `<arrowlink>`).
 - **HTML autónomo** (`htmlExporter.ts`): `exportToStandaloneHTML(map)` — un solo archivo, JSON inline, sin CDN; réplica layout, clouds/edges/connectors, búsqueda, fold, impresión ("Imprimir / PDF" vía `window.print`), pan/zoom, notas en drawer.
-- **Markdown** (`exportToMarkdown`): jerarquía como encabezados. ⚠️ **No hay exportación SVG/PNG en la app** (solo mm/html/md/json); para una imagen se usa la impresión/PDF del navegador desde el HTML portátil.
+- **PDF Vectorial y Mosaico Mural** (`pdfExporter.ts` / `PdfExportModal.tsx`): Motor de compilación SVG/HTML con directivas CSS `@page` para impresión técnica en A4, A3, Carta, Oficio o Tabloide. Soporta modo póster de 1 hoja con auto-escalado, paginación en mosaico (2×1, 2×2, 3×2, 3×3) con marcas de corte perimetrales y solapes de 15 mm, y descarga directa de 1 página vectorial mediante `jsPDF` (`downloadDirectPdf`).
+- **Imágenes HD y Portapapeles** (`imageExporter.ts` / `ImageExportModal.tsx`): Rasterización de alta definición desde el SVG del mapa en canvas HTML5 a 1x (Web), 2x (Retina) y 4x (Ultra HD para publicaciones). Exportación a PNG, JPEG con compresión configurable, SVG nativo y copiado directo al portapapeles del sistema operativo (`copyImageToClipboard` con `navigator.clipboard.write`).
+- **Diapositivas y Video Cinemático** (`presentationOdpExporter.ts`, `presentationPptxExporter.ts`, `presentationVideoRecorder.ts` / `PresentationExportModal.tsx`):
+  - *LibreOffice Impress ODF (`.odp`)*: Generación de paquetes comprimidos OpenDocument Presentation 1.3 con arquitectura de diapositivas en cuadrícula 2×3 tarjetas y temas visuales desacoplados (`<draw:rect>` y `<draw:frame>`).
+  - *Microsoft PowerPoint (`.pptx`)*: Formato nativo PPTX mediante `pptxgenjs` con relación panorámica 16:9 Widescreen (`LAYOUT_WIDE`, 13.333" × 7.5"), 6 tarjetas por diapositiva y márgenes simétricos de 0.8".
+  - *Video cinemático (`.webm`)*: Grabador en tiempo real de canvas a 30 FPS en 1080p o 720p sin audio mediante `MediaRecorder` para demostraciones automatizadas.
+- **Esquemas Jerárquicos** (`outlineExporter.ts`): Conversor a Markdown estructurado (encabezados `#` o listas indentadas con viñetas) y OPML 2.0 (`.opml`) compatible con OmniOutliner, Workflowy, MindNode y lectores RSS.
 - **Persistencia** (`storage.ts`, solo `localStorage`): `freemind_current_map_v1` (auto-guardado) · `freemind_saved_maps_index_v1` (`{id,title,updatedAt,nodeCount}`) · `freemind_map_{id}`. `loadCurrentMap` valida rootId/nodes, fallback al tutorial.
 - **Path hosted AI Studio** (no local): `metadata.json` (`MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API`) + `.env` (`GEMINI_API_KEY`, `APP_URL` inyectadas en runtime) + deps `express`/`@google/genai` en `package.json`. No montar servidor local: en desarrollo la app es 100% frontend.
 - **Contenido**: `sampleMaps.ts` (`TUTORIAL_MAP`, `BLANK_MAP`, 9 mapas + 10 de `additionalTemplates` → `ALL_TEMPLATES` ~20) · `iconMap.tsx` (`AVAILABLE_ICONS`) + `vectorIconPack.tsx` (520+, 12 categorías, buscador) · `templateIllustrations.ts` (32 SVG DataURI) · `markdownRenderer.tsx` (parser propio: inline `[]() ** * code ~~`, bloques ``` `#` `>` `- []` `1.` `---`) · `enrich_shapes.py` (utilidad: reescribe `shape:'bubble'` por variedad en `additionalTemplates.ts`).
@@ -347,7 +353,7 @@ Puro, sin DOM: `estimateNodeSize(node)` + `computeMindMapLayout(map, center)` en
 
 ## 7. Infraestructura de Pruebas y Calidad de Código
 
-Vitest (`vite.config.ts`: `globals:true`, `jsdom`, setup `src/test/setup.ts` con polyfills `matchMedia`+`ResizeObserver`, `include: src/**/*.{test,spec}.{ts,tsx}`). **231 tests / 40 suites de archivos, 100% pasando** (verificado nov-2026 con `--pool=forks`):
+Vitest (`vite.config.ts`: `globals:true`, `jsdom`, setup `src/test/setup.ts` con polyfills `matchMedia`+`ResizeObserver`, `include: src/**/*.{test,spec}.{ts,tsx}`). **407 tests / 62 suites de archivos, 100% pasando** (verificado nov-2026 con `--pool=forks`):
 
 - `atoms/__tests__/Atoms.test.tsx` — Badge, Button (+loading), IconButton, Input onChange, ModalBackdrop cierre exterior.
 - `atoms/__tests__/Switch.test.tsx` — Switch conmutador accesible iOS-style con labels y aria-checked.
@@ -356,15 +362,24 @@ Vitest (`vite.config.ts`: `globals:true`, `jsdom`, setup `src/test/setup.ts` con
 - `Modals/__tests__/CommandPaletteModal.test.tsx` — Paleta spotlight con filtrado en tiempo real, búsqueda de nodos del mapa, categorías y navegación con flechas/Enter.
 - `Modals/__tests__/HistoryTimelineModal.test.tsx` — Línea de tiempo interactiva de historial con diferencias semánticas, filtrado de estados, restauración no destructiva y duplicación como mapa independiente.
 - `Modals/__tests__/PdfExportModal.test.tsx` — Exportador a PDF vectorial (póster y mosaico 2×2, 3×2, 3×3) con simulación de hoja y disparo de impresión.
+- `Modals/__tests__/ImageExportModal.test.tsx` — Exportador de imágenes HD (PNG/JPG/SVG) con escalas 1x/2x/4x, portapapeles y pestañas de esquema Markdown/OPML.
+- `Modals/__tests__/PresentationExportModal.test.tsx` — Modal de exportación de diapositivas con selector ODF (.odp), PowerPoint (.pptx) y Video cinemático (.webm).
 - `molecules/node/__tests__/NodeBackgroundRenderer.test.ts` — geometrías SVG, cálculo de luminancia y doble motor de sombras (`box-shadow` y `drop-shadow`).
 - `molecules/node/__tests__/NodeHeaderRow.test.ts` — renderizado de cabecera, imagen, iconos y sincronización de sombras de texto.
 - `utils/__tests__/historyDiff.test.ts` — Analizador semántico de diferencias entre estados del mapa, detección de acciones y formateador de timeline.
 - `utils/__tests__/pdfExporter.test.ts` — Cálculo de bounding box, paginación en mosaico, SVG vectorial de alta resolución y HTML de impresión.
+- `utils/__tests__/imageExporter.test.ts` — Rasterización Canvas, escalado de resolución y copia al portapapeles.
+- `utils/__tests__/presentationOdpExporter.test.ts` — Empaquetado ODF 1.3 con tarjetas 2×3 y estilos desacoplados.
+- `utils/__tests__/presentationPptxExporter.test.ts` — Generador PowerPoint Widescreen 16:9 con tarjetas 2×3 y márgenes calibrados.
+- `utils/__tests__/presentationVideoRecorder.test.ts` — Grabación cinemática de lienzo a 30 FPS en WebM silencioso.
+- `utils/__tests__/outlineExporter.test.ts` — Generación de esquemas jerárquicos en Markdown y OPML 2.0.
 - `utils/__tests__/layoutEngine.test.ts` — dimensiones y bifurcado estándar (9 layouts).
 - `utils/__tests__/connectorUtils.test.ts` — Bézier, step, anclajes perimetrales y filtros drop-shadow.
 - `utils/__tests__/bubbleTailUtils.test.ts` — Motor anatómico de colita de burbuja (4 cualidades: longitud, ancho base, cardinalidad, offset, estilos).
 - `utils/__tests__/cloudUtils.test.ts` — Silueta sólida subyacente y sombras envolventes para nubes.
 - `utils/__tests__/edgeUtils.test.ts` — Jerarquía dual de sombras de aristas (global, local y resplandor neón adaptativo).
+- `utils/__tests__/borderPathUtils.test.ts` — Generador de trazados perimetrales SVG avanzados.
+- `utils/__tests__/arrowShapeUtils.test.ts`, `ovalShapeUtils.test.ts`, `rectangleCornerUtils.test.ts` — Geometría de formas avanzadas.
 - `utils/__tests__/freeplaneConverter.test.ts` — parseo `.mm` y round-trip sin pérdida.
 - `hooks/__tests__/useMindMapStore.test.ts` — 17 pruebas de CRUD, inmutabilidad, salto no destructivo en el timeline y 40 pasos de historial.
 - `hooks/__tests__/useKeyboardShortcuts.test.ts` — 8 pruebas de atajos de teclado, navegación, apertura de paleta rápida (`Ctrl+K`) y timeline (`Ctrl+Shift+H`).
@@ -390,7 +405,7 @@ Comandos: `pnpm lint` (`tsc --noEmit`, 0 errores) · `pnpm test:regression` (eje
 | `PresentationMode.tsx` | Organismo | Clásica en slides (8 temas) |
 | `Presentation/*` (3) | Organismo | Espacial 3D + tarjetas + modal detalle |
 | `MenuBar/ToolBar/FilterBar/StatusBar/OutlineView/MiniMap` | Organismo | Shell: menús, accesos, búsqueda, métricas, esquema, radar |
-| `Modals/*` (10) | Organismo | Sobre `ModalBackdrop`+`ModalHeader` (incluye `HistoryTimelineModal.tsx`, `PdfExportModal.tsx`, `CommandPaletteModal.tsx` y `ConnectorModal.tsx`) |
+| `Modals/*` (11) | Organismo | Sobre `ModalBackdrop`+`ModalHeader` (incluye `HistoryTimelineModal`, `PdfExportModal`, `ImageExportModal`, `PresentationExportModal`, `CommandPaletteModal`, `ConnectorModal`, `ExportImportModal`, `SavedMapsModal`, `TemplatesModal`, `ShortcutsModal`, `IconPackModal`) |
 | `atoms/*` (12) | Átomo | Button, IconButton, Input, Badge, ModalBackdrop, ErrorBoundary, CollapsibleSection, ColorPicker, SliderInput, Switch, ToggleButton(+Group) |
 | `molecules/*` (7) | Molécula | ModalHeader, SearchInput, HistoryControls, ZoomControls, FontFormatToolbar, ShapeSelector, TagManager |
 | `hooks/useMindMapStore.ts` | Store | CRUD, historial 40, salto no destructivo a cualquier estado, clipboard con IDs nuevos, propagación estilos/iconos/sombras |
@@ -398,7 +413,14 @@ Comandos: `pnpm lint` (`tsc --noEmit`, 0 errores) · `pnpm test:regression` (eje
 | `hooks/useSearchFilter.ts` | Hook | Filtro avanzado acumulativo (texto/nota/cuerpo, multi-tags AND/OR, progreso, presencia de metadatos, fecha, árbol contextual) → `Set<string> \| undefined` |
 | `utils/layoutEngine.ts` | Motor | 9 layouts, colisiones, aristas Bézier, nubes |
 | `utils/historyDiff.ts` | Motor | Analizador semántico de diferencias del mapa y ensamblador de timeline |
-| `utils/pdfExporter.ts` | Motor | Compilador SVG/HTML vectorial con directivas @page y cálculo de cuadrículas de corte |
+| `utils/pdfExporter.ts` | Motor | Compilador SVG/HTML vectorial con directivas @page, mosaicos con marcas de corte y descarga directa 1 hoja con jsPDF |
+| `utils/imageExporter.ts` | Motor | Rasterización Canvas a 1x/2x/4x, exportación PNG/JPG/SVG nativo y portapapeles del SO |
+| `utils/presentationOdpExporter.ts` | Motor | Empaquetado ODF 1.3 (.odp) con tarjetas 2×3 y estilos desacoplados para LibreOffice Impress |
+| `utils/presentationPptxExporter.ts` | Motor | Generador nativo PowerPoint (.pptx) Widescreen 16:9 con tarjetas 2×3 y márgenes de 0.8" |
+| `utils/presentationVideoRecorder.ts` | Motor | Grabador cinemático de canvas a video WebM a 30 FPS silencioso |
+| `utils/outlineExporter.ts` | Generador | Exportación de esquemas jerárquicos OPML 2.0 y Markdown por viñetas/títulos |
+| `utils/borderPathUtils.ts` | Geometría | Trazados perimetrales SVG avanzados para formas de nodo |
+| `utils/arrowShapeUtils.ts` / `ovalShapeUtils.ts` / `rectangleCornerUtils.ts` | Geometría | Geometría de flechas, óvalos y esquinas configurables de rectángulos |
 | `utils/connectorUtils.ts` | Motor | Conectores flotantes + geometría etiquetas + filtros de sombra |
 | `utils/bubbleTailUtils.ts` | Motor | Geometría anatómica de colita de burbuja (recta, curva, pensamiento) |
 | `utils/cloudUtils.ts` | Motor | Cálculo de siluetas sólidas y sombras para nubes envolventes |
@@ -407,7 +429,6 @@ Comandos: `pnpm lint` (`tsc --noEmit`, 0 errores) · `pnpm test:regression` (eje
 | `utils/spatialPresentationGenerator.ts` | Generador | Tarjetas 720×440 (`spiral/constellation/grid`) |
 | `utils/freeplaneConverter.ts` | Conversor | `.mm` bidireccional + Markdown |
 | `utils/htmlExporter.ts` | Generador | HTML autónomo single-file |
-| `utils/pdfExporter.ts` | Generador | Motor vectorial SVG/PDF con directivas @page, bounding box y mosaicos |
 | `utils/markdownRenderer.tsx` | Parser | Markdown propio inline + bloques |
 | `utils/themes.ts` | Tokens | 8 temas + 12 fondos (+ usados por presentación) |
 | `utils/storage.ts` | Adaptador | `localStorage` con validación y fallback |

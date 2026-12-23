@@ -96,7 +96,15 @@ export type TabType = 'content' | 'format' | 'notes' | 'icons' | 'clouds' | 'the
 
 export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
   const store = useMindMapStore();
-  const [activeTab, setActiveTab] = useState<TabType>('format');
+  const [activeTab, setActiveTab] = useState<TabType>(() => {
+    if (typeof window !== 'undefined' && window.location?.search) {
+      const p = new URLSearchParams(window.location.search).get('tab');
+      if (p === 'content' || p === 'format' || p === 'notes' || p === 'icons' || p === 'clouds' || p === 'theme') {
+        return p;
+      }
+    }
+    return 'format';
+  });
 
   const isOpen = props.isOpen ?? store.isToolPanelOpen;
   const onClose = props.onClose ?? (() => store.setIsToolPanelOpen(false));

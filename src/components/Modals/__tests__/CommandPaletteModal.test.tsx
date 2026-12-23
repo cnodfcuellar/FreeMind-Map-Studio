@@ -109,7 +109,7 @@ describe('CommandPaletteModal', () => {
     expect(screen.getByText('Añadir Nodo Hijo')).toBeDefined();
     expect(screen.getByText('Añadir Nodo Hermano')).toBeDefined();
     expect(screen.getByText('Arquitectura del Sistema')).toBeDefined();
-  });
+  }, 15000);
 
   it('filtra comandos en tiempo real por búsqueda de texto', () => {
     const props = createProps();

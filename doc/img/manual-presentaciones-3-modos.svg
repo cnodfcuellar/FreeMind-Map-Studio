@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="shadow-modal" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <linearGradient id="grad-navy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#16223f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo General -->
+  <rect width="1200" height="680" fill="#090d16"/>
+
+  <!-- Encabezado -->
+  <g transform="translate(40, 24)">
+    <text x="0" y="24" fill="#38bdf8" font-size="20" font-weight="800">🎬 Los 3 Modos de Presentación Cinematográficos</text>
+    <text x="0" y="44" fill="#94a3b8" font-size="12">Transforma tu mapa mental en conferencias, diapositivas de reunión y experiencias espaciales 3D</text>
+  </g>
+
+  <!-- 3 COLUMNAS: CADA MODO DE PRESENTACIÓN -->
+
+  <!-- 1. MODO CLÁSICO (DIAPOSITIVAS & CARDS 2x3) -->
+  <g transform="translate(40, 90)" filter="url(#shadow-modal)">
+    <rect width="350" height="540" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <!-- Cabecera de tarjeta -->
+    <rect x="0" y="0" width="350" height="48" rx="14 14 0 0" fill="#1e293b"/>
+    <text x="20" y="30" fill="#38bdf8" font-size="14" font-weight="bold">1. Modo Clásico (Slides)</text>
+    <rect x="250" y="14" width="80" height="20" rx="10" fill="#0369a1"/>
+    <text x="290" y="28" fill="#e0f2fe" font-size="9.5" font-weight="bold" text-anchor="middle">Teclas ← →</text>
+
+    <!-- Miniatura de Diapositiva Real (Aspecto 16:9 con Cards 2x3) -->
+    <g transform="translate(20, 65)">
+      <rect width="310" height="175" rx="8" fill="url(#grad-navy)" stroke="#273860" stroke-width="1.2"/>
+      <!-- Header de Slide -->
+      <text x="14" y="24" fill="#ffffff" font-size="11" font-weight="bold">🧠 FreeMind Map Studio</text>
+      <rect x="210" y="12" width="85" height="15" rx="7.5" fill="#1e293b"/>
+      <text x="252" y="23" fill="#38bdf8" font-size="7.5" font-weight="bold" text-anchor="middle">Subtemas (1-6)</text>
+
+      <!-- Cuadrícula 2x3 de Tarjetas -->
+      <g transform="translate(10, 38)">
+        <!-- Fila 1 -->
+        <rect x="0" y="0" width="90" height="55" rx="5" fill="#16223f" stroke="#273860" stroke-width="0.8"/>
+        <text x="10" y="20" fill="#f8fafc" font-size="7.5" font-weight="bold">⚡ Atajos</text>
+        <text x="10" y="34" fill="#94a3b8" font-size="6.5">Navegación veloz</text>
+
+        <rect x="98" y="0" width="90" height="55" rx="5" fill="#16223f" stroke="#273860" stroke-width="0.8"/>
+        <text x="108" y="20" fill="#f8fafc" font-size="7.5" font-weight="bold">🎨 10 Formas</text>
+        <text x="108" y="34" fill="#94a3b8" font-size="6.5">Morfología rica</text>
+
+        <rect x="196" y="0" width="90" height="55" rx="5" fill="#16223f" stroke="#273860" stroke-width="0.8"/>
+        <text x="206" y="20" fill="#f8fafc" font-size="7.5" font-weight="bold">☁️ Nubes</text>
+        <text x="206" y="34" fill="#94a3b8" font-size="6.5">Agrupación visual</text>
+
+        <!-- Fila 2 -->
+        <rect x="0" y="62" width="90" height="55" rx="5" fill="#16223f" stroke="#273860" stroke-width="0.8"/>
+        <text x="10" y="82" fill="#f8fafc" font-size="7.5" font-weight="bold">🌈 Temas</text>
+        <text x="10" y="96" fill="#94a3b8" font-size="6.5">8 paletas pro</text>
+
+        <rect x="98" y="62" width="90" height="55" rx="5" fill="#16223f" stroke="#273860" stroke-width="0.8"/>
+        <text x="108" y="82" fill="#f8fafc" font-size="7.5" font-weight="bold">📊 Progreso</text>
+        <text x="108" y="96" fill="#94a3b8" font-size="6.5">0-100% interactivo</text>
+
+        <rect x="196" y="62" width="90" height="55" rx="5" fill="#16223f" stroke="#273860" stroke-width="0.8"/>
+        <text x="206" y="82" fill="#f8fafc" font-size="7.5" font-weight="bold">🖨️ Exportar</text>
+        <text x="206" y="96" fill="#94a3b8" font-size="6.5">PDF / ODF / PPTX</text>
+      </g>
+    </g>
+
+    <!-- Puntos Clave Explicativos -->
+    <g transform="translate(20, 260)" font-size="11" fill="#cbd5e1">
+      <text x="0" y="16" fill="#38bdf8" font-weight="bold">Características Principales:</text>
+      <text x="0" y="38">• Recorrido estructurado pre-order del árbol.</text>
+      <text x="0" y="58">• Diapositivas en 3 fases: Título ➔ Notas ➔ Subtemas.</text>
+      <text x="0" y="78">• Diseño en <tspan fill="#ffffff" font-weight="bold">cuadrícula 2×3 de tarjetas</tspan>.</text>
+      <text x="0" y="98">• 8 temas visuales (Deep Navy, Sunset, etc.).</text>
+      <text x="0" y="118">• Salto con clic a subtemas y retorno con <tspan fill="#f59e0b">Backspace</tspan>.</text>
+
+      <rect x="0" y="140" width="310" height="38" rx="6" fill="#1e293b"/>
+      <text x="12" y="163" fill="#38bdf8" font-size="10" font-weight="600">🎯 Ideal para: Reuniones ejecutivas y clases.</text>
+    </g>
+  </g>
+
+  <!-- 2. MODO DINÁMICO (VUELO DE CÁMARA POR EL LIENZO) -->
+  <g transform="translate(425, 90)" filter="url(#shadow-modal)">
+    <rect width="350" height="540" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="350" height="48" rx="14 14 0 0" fill="#1e293b"/>
+    <text x="20" y="30" fill="#a855f7" font-size="14" font-weight="bold">2. Modo Dinámico (Canvas)</text>
+    <rect x="250" y="14" width="80" height="20" rx="10" fill="#6b21a8"/>
+    <text x="290" y="28" fill="#f3e8ff" font-size="9.5" font-weight="bold" text-anchor="middle">HUD &amp; Marcos</text>
+
+    <!-- Miniatura de Vuelo de Cámara en Lienzo -->
+    <g transform="translate(20, 65)">
+      <rect width="310" height="175" rx="8" fill="#090d16" stroke="#475569" stroke-width="1.2"/>
+      <!-- Nodos de fondo simulados -->
+      <circle cx="80" cy="80" r="18" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+      <circle cx="210" cy="50" r="14" fill="#3b0764" stroke="#a855f7" stroke-width="1.5"/>
+      <circle cx="210" cy="120" r="14" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+      <path d="M 98 80 C 140 80, 160 50, 196 50" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+      <path d="M 98 80 C 140 80, 160 120, 196 120" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+
+      <!-- Marco de cámara activo enfocado -->
+      <rect x="45" y="45" width="80" height="70" rx="6" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="45" y="35" width="40" height="14" rx="3" fill="#38bdf8"/>
+      <text x="65" y="45" fill="#0f172a" font-size="8" font-weight="bold" text-anchor="middle">Marco 1</text>
+
+      <!-- Filmstrip inferior -->
+      <rect x="10" y="145" width="290" height="22" rx="4" fill="#1e293b"/>
+      <rect x="20" y="148" width="22" height="16" rx="2" fill="#38bdf8"/>
+      <rect x="46" y="148" width="22" height="16" rx="2" fill="#334155"/>
+      <rect x="72" y="148" width="22" height="16" rx="2" fill="#334155"/>
+      <text x="250" y="160" fill="#94a3b8" font-size="8">Tira de Marcos</text>
+    </g>
+
+    <!-- Puntos Clave Explicativos -->
+    <g transform="translate(20, 260)" font-size="11" fill="#cbd5e1">
+      <text x="0" y="16" fill="#a855f7" font-weight="bold">Características Principales:</text>
+      <text x="0" y="38">• Vuelo cinemático fluido en el lienzo infinito.</text>
+      <text x="0" y="58">• Paneo 3D y zoom suave (<tspan fill="#ffffff" font-weight="bold">cubic-bezier</tspan> de 750ms).</text>
+      <text x="0" y="78">• Dibuja marcos libres o créalos con 1 clic por nodo.</text>
+      <text x="0" y="98">• Filmstrip inferior para reordenar diapositivas.</text>
+      <text x="0" y="118">• Pizarra viva: el mapa sigue siendo editable.</text>
+
+      <rect x="0" y="140" width="310" height="38" rx="6" fill="#1e293b"/>
+      <text x="12" y="163" fill="#c084fc" font-size="10" font-weight="600">🎯 Ideal para: Demostraciones ágiles y conferencias.</text>
+    </g>
+  </g>
+
+  <!-- 3. MODO ESPACIAL 3D (PREZI STYLE) -->
+  <g transform="translate(810, 90)" filter="url(#shadow-modal)">
+    <rect width="350" height="540" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="350" height="48" rx="14 14 0 0" fill="#1e293b"/>
+    <text x="20" y="30" fill="#f59e0b" font-size="14" font-weight="bold">3. Espacial 3D (Elaborate)</text>
+    <rect x="250" y="14" width="80" height="20" rx="10" fill="#78350f"/>
+    <text x="290" y="28" fill="#fef3c7" font-size="9.5" font-weight="bold" text-anchor="middle">Motion 12</text>
+
+    <!-- Miniatura de Tarjetas 3D en perspectiva -->
+    <g transform="translate(20, 65)">
+      <rect width="310" height="175" rx="8" fill="#030712" stroke="#475569" stroke-width="1.2"/>
+      
+      <!-- Tarjeta en el fondo inclinada -->
+      <g transform="translate(50, 20) rotate(-10)">
+        <rect width="110" height="70" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1" opacity="0.6"/>
+        <text x="15" y="30" fill="#94a3b8" font-size="8">Órbita Espiral</text>
+      </g>
+
+      <!-- Tarjeta activa central en primer plano -->
+      <g transform="translate(110, 45)">
+        <rect width="130" height="85" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="2" filter="url(#shadow-modal)"/>
+        <text x="12" y="24" fill="#ffffff" font-size="9.5" font-weight="bold">🌌 Tarjeta 3D</text>
+        <text x="12" y="40" fill="#c7d2fe" font-size="8">720 × 440 px</text>
+        <rect x="12" y="52" width="70" height="14" rx="4" fill="#4338ca"/>
+        <text x="47" y="63" fill="#ffffff" font-size="7.5" text-anchor="middle">Spotlight ON</text>
+      </g>
+
+      <!-- Tarjeta derecha en perspectiva -->
+      <g transform="translate(210, 75) rotate(12)">
+        <rect width="90" height="60" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1" opacity="0.6"/>
+      </g>
+    </g>
+
+    <!-- Puntos Clave Explicativos -->
+    <g transform="translate(20, 260)" font-size="11" fill="#cbd5e1">
+      <text x="0" y="16" fill="#f59e0b" font-weight="bold">Características Principales:</text>
+      <text x="0" y="38">• Disposición de tarjetas en <tspan fill="#ffffff" font-weight="bold">Espiral, Constelación o Grid</tspan>.</text>
+      <text x="0" y="58">• Rotación angular y profundidad con aceleración física.</text>
+      <text x="0" y="78">• Arrastre con compensación angular y zoom infinito.</text>
+      <text x="0" y="98">• Modal de inspección detallada de tarjeta.</text>
+      <text x="0" y="118">• Persiste automáticamente en el mapa mental.</text>
+
+      <rect x="0" y="140" width="310" height="38" rx="6" fill="#1e293b"/>
+      <text x="12" y="163" fill="#fbbf24" font-size="10" font-weight="600">🎯 Ideal para: Pitches de startups y keynotes de impacto.</text>
+    </g>
+  </g>
+</svg>

@@ -3504,3 +3504,184 @@ El objetivo fue rediseñar y armonizar los exportadores de ODF Impress (`.odp`),
 - [x] Pruebas unitarias de presentación: **4 suites, 16/16 pruebas superadas (100%)**.
 - [x] `pnpm build`: **Compilación de producción exitosa en 9.96s (0 errores)**.
 
+---
+
+## 📌 [Fase 4.8] — 2026-11-20: Modernización Integral de la Documentación Técnica, Manuales de Usuario y Árbol de Características
+
+### 🎯 Objetivo y Diagnóstico
+Tras las sucesivas fases de expansión del sistema (motor de exportación a PDF vectorial y mosaico mural, exportación de imágenes HD a 1x/2x/4x con portapapeles, exportación de presentaciones en ODF, PPTX y Video cinemático con cuadrícula 2×3 de tarjetas, y exportación de esquemas jerárquicos OPML 2.0 y Markdown), la documentación del proyecto contenía secciones desactualizadas.
+En particular:
+1. `README.md` y `doc/PROJECT_ARCHITECTURE.md` afirmaban erróneamente que *"⚠️ No hay exportación directa a imagen (PNG/SVG)"*, omitiendo por completo los nuevos módulos `imageExporter.ts`, `ImageExportModal.tsx`, `presentationOdpExporter.ts`, `presentationPptxExporter.ts`, `presentationVideoRecorder.ts` y `outlineExporter.ts`.
+2. Las métricas de pruebas reportaban conteos obsoletos (201 o 231 tests en 37 o 40 suites), cuando la base de código real cuenta con **407 pruebas unitarias e integrales en 62 suites** con 100% de éxito.
+3. El `doc/MANUAL_DE_USUARIO.md` en su Sección 13 omitía los manuales de uso detallados para los modales de exportación de imágenes HD, presentaciones y esquemas.
+4. `doc/FEATURE_TREE.md` y `.opencode/memory/project.md` no reflejaban la suite de exportación completa ni las opciones reales del menú Archivo.
+
+El objetivo fue auditar, sincronizar y modernizar exhaustivamente todos los documentos del proyecto.
+
+### 🚀 Mejoras Realizadas
+
+1. **`README.md`**:
+   - Actualización del badge principal de pruebas Vitest a `Tests-407/407 Passing` en 62 suites.
+   - Reemplazo de la advertencia obsoleta por la tabla descriptiva de la **Suite de Exportación Integral**:
+     - PDF Vectorial (`.pdf`): Póster de 1 hoja, descarga directa instantánea con `jsPDF` y mosaico mural multipágina (2×1, 2×2, 3×2, 3×3) con marcas de corte en escuadra (L) y solapes de 15 mm.
+     - Imágenes HD (`.png`, `.jpg`, `.svg`): Resoluciones 1x, 2x Retina y 4x Ultra HD con opción de fondo transparente y copiado directo al portapapeles del sistema operativo.
+     - Diapositivas de Presentación (`.odp`, `.pptx`, `.webm`): LibreOffice Impress ODF 1.3 con tarjetas 2×3 y temas, Microsoft PowerPoint 16:9 Widescreen con márgenes de 0.8", y Video cinemático WebM a 30 FPS.
+     - Esquemas Jerárquicos (`.md`, `.opml`): Markdown con títulos o viñetas y OPML 2.0.
+     - Formato nativo Freeplane XML (`.mm`), visor HTML autónomo single-file y respaldo JSON.
+   - Incorporación al árbol de componentes de los nuevos modales (`PdfExportModal.tsx`, `ImageExportModal.tsx`, `PresentationExportModal.tsx`) y utilidades puras (`imageExporter.ts`, `presentationOdpExporter.ts`, `presentationPptxExporter.ts`, `presentationVideoRecorder.ts`, `outlineExporter.ts`, `borderPathUtils.ts`, etc.).
+
+2. **`doc/PROJECT_ARCHITECTURE.md`**:
+   - Ficha técnica actualizada en §1 con la cifra real de 407 tests en 62 suites.
+   - Enriquecimiento de la Sección 6 ("Interoperabilidad, Exportación y Almacenamiento") documentando todos los motores de exportación y eliminando avisos de limitaciones ya resueltas.
+   - Actualización de la Sección 7 ("Infraestructura de Pruebas") con el desglose de suites de pruebas añadidas.
+   - Expansión de la Sección 8 ("Matriz Código a Código") reflejando los 11 modales y todas las utilidades geométricas y de exportación.
+
+3. **`doc/MANUAL_DE_USUARIO.md`**:
+   - Reestructuración completa de la Sección 13 ("Exportación Profesional e Impresión Técnica"):
+     - Subsección detallada para el Motor de Impresión PDF Vectorial y descarga directa con `jsPDF`.
+     - Subsección para Exportación de Imágenes HD y Copiado al Portapapeles con caso de uso multiplataforma (Word, Notion, Figma, Slack).
+     - Subsección para Diapositivas de Presentación y Video Cinemático con especificaciones técnicas de ODF 1.3, PowerPoint 16:9 y WebM a 30 FPS.
+     - Subsección para Exportación de Esquemas en Markdown y OPML 2.0.
+
+4. **`doc/FEATURE_TREE.md` & `.opencode/memory/project.md`**:
+   - Sincronización del árbol funcional (§1) en la rama de persistencia y archivos.
+   - Sincronización del árbol por interfaz (§2) en el menú Archivo detallando cada uno de los 5 comandos de exportación e importación con sus respectivos badges y atajos.
+   - Memoria de proyecto actualizada con métricas de pruebas (407/407 en 62 suites) y módulos de exportación.
+
+### 📄 Archivos Modificados
+| Archivo | Nivel | Qué cambió |
+|---------|-------|-----------|
+| `README.md` | Documentación | Badges de tests, tabla completa de formatos de exportación, eliminación de advertencia obsoleta y árbol de directorios actualizado. |
+| `doc/PROJECT_ARCHITECTURE.md` | Documentación | Secciones 1, 6, 7 y 8 actualizadas con métricas de 407 tests y documentación de los 6 nuevos módulos de exportación. |
+| `doc/MANUAL_DE_USUARIO.md` | Documentación | Sección 13 ampliada con guías paso a paso para imágenes HD, portapapeles, ODF, PPTX, Video y OPML. |
+| `doc/FEATURE_TREE.md` | Documentación | Árbol funcional y árbol de interfaz actualizados con todos los controles de exportación del menú Archivo. |
+| `.opencode/memory/project.md` | Memoria | Comandos, conteo de suites/tests y módulos utilitarios actualizados. |
+| `doc/CHANGELOG.md` | Documentación | Bitácora de cambios para la Fase 4.8. |
+
+### 🔍 Verificación
+- [x] `pnpm lint` (`tsc --noEmit`): **0 errores de compilación**.
+- [x] `pnpm test:regression`: **407/407 pruebas unitarias exitosas en 62 suites (100% pasando)**.
+- [x] Consistencia cruzada de enlaces relativos y formato Markdown.
+
+---
+
+## 📌 [Fase 4.9] — 2026-11-20: Nueva Plantilla Especializada: "Pipeline de Lanzamiento & Cronograma por Fechas 2026" con Uso Ingenioso de Nodos Flecha
+
+### 🎯 Objetivo y Motivación
+Añadir al catálogo de plantillas profesionales un mapa especializado que explote de forma ingeniosa y atractiva la forma de nodo `arrow` (flecha) en combinación con una estructura cronológica de fechas/hitos temporales (*timeline roadmap*).
+
+### 🚀 Novedades Implementadas
+1. **Plantilla Maestra `PRODUCT_RELEASE_TIMELINE_MAP` (`src/utils/additionalTemplates.ts`)**:
+   - Disposición de árbol hacia la derecha (`layout: 'right'`) que simula de forma natural un diagrama cronológico o de Gantt interactivo.
+   - 4 fases trimestrales (Q1, Q2, Q3, Q4) implementadas como flechas chevron (`shape: 'arrow'`, `arrowDirection: 'right'`, `arrowTailStyle: 'notch'`), transmitiendo avance continuo.
+   - Nodos entregables con flechas direccionales planas (`arrowTailStyle: 'flat'`) y nodos de sincronización bidireccional (`arrowBidirectional: true`).
+   - Conectores Bézier dinámicos que representan dependencias críticas ("Go/No-Go Gate") y bucles de iteración ágil (*Feedback Loop*).
+2. **Ilustración Vectorial Exclusiva `timelinePipelineArrow` (`src/utils/templateIllustrations.ts`)**:
+   - Vector SVG 120×120 con chevrons degradados y flecha de feedback para la vista previa del catálogo.
+3. **Soporte de Previsualización de Flechas en `TemplatesModal.tsx`**:
+   - `TemplateMapPreview` ahora dibuja polígonos de flecha reales para nodos `shape === 'arrow'` usando `computeArrowPolygonPoints`.
+4. **Registro en `ALL_TEMPLATES` (`src/utils/sampleMaps.ts`)**:
+   - Añadida bajo la categoría "Gestión", con etiquetas `['Cronograma', 'Roadmap', 'Pipeline', 'Hitos']`.
+
+### 📄 Archivos Modificados
+| Archivo | Nivel | Qué cambió |
+|---------|-------|-----------|
+| `src/utils/additionalTemplates.ts` | Utilidad | Definición de `PRODUCT_RELEASE_TIMELINE_MAP`. |
+| `src/utils/templateIllustrations.ts` | Utilidad | Nueva ilustración SVG `timelinePipelineArrow`. |
+| `src/utils/sampleMaps.ts` | Utilidad | Importación, exportación y adición a `ALL_TEMPLATES`. |
+| `src/components/Modals/TemplatesModal.tsx` | Organismo / Modal | Soporte de forma `arrow` en `TemplateMapPreview`. |
+| `src/utils/__tests__/arrowShapeUtils.test.ts` | Tests | Nueva prueba unitaria para `PRODUCT_RELEASE_TIMELINE_MAP`. |
+| `doc/CHANGELOG.md` | Documentación | Bitácora de la Fase 4.9. |
+
+### 🔍 Verificación
+- [x] `pnpm lint` (`tsc --noEmit`): **0 errores de compilación**.
+- [x] Pruebas unitarias de `TemplatesModal` y `arrowShapeUtils`: **19/19 superadas**.
+- [x] Compilación de producción validada.
+
+---
+
+## 📌 [Fase 4.10] — 2026-11-20: Transformación Visual, Infográfica y Didáctica del Manual de Usuario
+
+### 🎯 Objetivo y Motivación
+Resolver la falta de riqueza visual y el tono excesivamente árido de la documentación de usuario: la versión anterior de `doc/MANUAL_DE_USUARIO.md` incluía esquemas técnicos de cotas en píxeles (`medidas-*.svg`) diseñados para desarrollo interno (`MEASURES.md`), pero carecía de infografías didácticas para el usuario final sobre la interfaz, los atajos de teclado, las presentaciones y las opciones de exportación.
+
+### 🎨 Infografías Vectoriales SVG Creadas (`doc/img/`)
+1. **`doc/img/manual-tour-interfaz.svg` (1280×720)**:
+   - Maqueta completa y detallada de la interfaz en modo oscuro/neón con 6 insignias numeradas (① MenuBar, ② ToolBar, ③ FilterBar, ④ MindMapCanvas, ⑤ ToolPanel, ⑥ StatusBar) con descripciones claras.
+2. **`doc/img/manual-flujo-teclado-nodos.svg` (1100×420)**:
+   - Diagrama ergonómico del flujo de mapeo rápido con el teclado: <kbd>Tab</kbd> (nodo hijo y balanceo), <kbd>Enter</kbd> (nodo hermano), <kbd>F2</kbd> (edición rápida), <kbd>Espacio</kbd> (plegar/desplegar con badge), flechas de navegación y atajos de portapapeles.
+3. **`doc/img/manual-presentaciones-3-modos.svg` (1100×460)**:
+   - Tarjetas comparativas de los 3 motores de presentación: Modo Dinámico (vuelo cinemático por el lienzo), Modo Clásico (diapositivas en cuadrícula 2×3) y Modo Elaborado (cosmos espacial 3D estilo Prezi).
+4. **`doc/img/manual-suite-exportacion.svg` (1100×460)**:
+   - Visión global de los 4 pilares de exportación profesional: Impresión PDF Vectorial/Mural, Imágenes HD y portapapeles directo, Diapositivas Office (LibreOffice ODF y PowerPoint PPTX) y Esquemas Jerárquicos (Markdown y OPML).
+5. **`doc/img/manual-galeria-plantillas.svg` (1100×460)**:
+   - Exhibición gráfica de las plantillas más destacadas del catálogo (Cronograma de Lanzamiento con Flechas, AI Roadmap, Matriz FODA, OKRs, Customer Journey y Design System).
+
+### 📄 Archivos Modificados
+| Archivo | Nivel | Qué cambió |
+|---------|-------|-----------|
+| `doc/MANUAL_DE_USUARIO.md` | Documentación | Rediseño integral: reemplazo de diagramas de ingeniería por 5 nuevas infografías pedagógicas, adición de bloques de alerta (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`), estandarización con etiquetas `<kbd>` para atajos, y referencia a `MEASURES.md` para especificaciones de píxeles. |
+| `doc/img/manual-tour-interfaz.svg` | Gráfico | Nueva infografía del tour de la interfaz de usuario. |
+| `doc/img/manual-flujo-teclado-nodos.svg` | Gráfico | Nueva infografía del flujo de creación de nodos por teclado. |
+| `doc/img/manual-presentaciones-3-modos.svg` | Gráfico | Nueva infografía comparativa de los 3 modos de presentación. |
+| `doc/img/manual-suite-exportacion.svg` | Gráfico | Nueva infografía de los 4 pilares de la suite de exportación. |
+| `doc/img/manual-galeria-plantillas.svg` | Gráfico | Nueva infografía de la galería visual de plantillas. |
+| `doc/CHANGELOG.md` | Documentación | Registro de cambios para la Fase 4.10. |
+
+### 🔍 Verificación
+- [x] Inclusión de todas las imágenes vectoriales SVG relativas sin enlaces rotos.
+- [x] Validación completa de tipos (`tsc --noEmit`): **0 errores**.
+- [x] Suite de regresión (`vitest run --pool=forks`): **100% pasando**.
+- [x] Compilación de producción (`vite build`): **0 errores**.
+
+---
+
+## 📌 [Fase 4.11] — 2026-11-20: Incorporación de 16 Capturas de Pantalla Reales en Alta Definición y Navegación por Parámetros URL
+
+### 🎯 Objetivo y Motivación
+Atender la solicitud del usuario ("sigue igual de simple no veo imagenes de como usar el proyecto"): complementar las infografías vectoriales con capturas de pantalla reales, nítidas y fidedignas de cada superficie, panel de herramientas, modalidades de presentación y diálogos modales de la aplicación en ejecución.
+
+### 🚀 Novedades Implementadas
+1. **Soporte de Navegación por Parámetros URL (`src/App.tsx`, `ToolPanel.tsx`)**:
+   - `?modal=templates|export|pdf|image|presentationExport|history|command|shortcuts|icons|saved`: Permite abrir de forma reactiva cualquier modal de la plataforma.
+   - `?tab=content|format|notes|icons|clouds|theme`: Permite enfocar directamente cualquiera de las 6 pestañas del inspector lateral de propiedades.
+   - `?outline=true`, `?filter=true`, `?presentation=true&pType=...`: Permite activar modos de vista y presentación directamente desde la URL.
+2. **Generador Automatizado de Capturas de Pantalla (`.py/capture_screenshots.py`)**:
+   - Script en Python que levanta un servidor de producción local y ejecuta Google Chrome en modo headless con ventana calibrada a 1440×900px, generando 16 imágenes PNG reales de alta fidelidad.
+3. **16 Capturas de Pantalla Integradas en `doc/MANUAL_DE_USUARIO.md` (`doc/img/`)**:
+   - `screenshot-01-editor-principal.png`: Vista panorámica del editor con lienzo, árbol mental y panel de estilos.
+   - `screenshot-02-panel-contenido.png`: Inspector de contenido con títulos, tipografía, paleta de colores y metadatos.
+   - `screenshot-03-panel-notas-markdown.png`: Editor enriquecido de notas Markdown con visualización en tarjeta.
+   - `screenshot-04-panel-iconoteca.png`: Catálogo interactivo de 520+ iconos vectoriales clasificados en 12 categorías.
+   - `screenshot-05-panel-nubes.png`: Selector de geometrías de nube festoneada, sombras 3D y opacidad.
+   - `screenshot-06-panel-tema-lienzo.png`: Configuración de los 9 layouts, temas cromáticos y tramas de fondo.
+   - `screenshot-07-outline-arbol.png`: Vista dual del panel de esquema jerárquico junto al lienzo infinito.
+   - `screenshot-08-buscador-spotlight.png`: Barra de filtros en vivo con selector de tags, progreso y spotlight.
+   - `screenshot-09-galeria-plantillas.png`: Catálogo modal con 21 plantillas preconfiguradas y previsualizaciones en vivo.
+   - `screenshot-10-exportacion-formatos.png`: Modal universal de exportación e importación.
+   - `screenshot-11-impresion-pdf-mural.png`: Motor de impresión PDF vectorial con simulación de hoja y modo mosaico.
+   - `screenshot-12-linea-tiempo-historial.png`: Línea de tiempo cronológica de 40 estados con auditoría semántica.
+   - `screenshot-13-paleta-comandos.png`: Paleta universal de comandos (`Ctrl+K`) con filtrado por acciones y nodos.
+   - `screenshot-14-presentacion-dinamica.png`: Modo de presentación dinámica con vuelo cinemático y filmstrip.
+   - `screenshot-15-presentacion-clasica.png`: Modo de presentación clásica en pantalla completa.
+   - `screenshot-16-presentacion-elaborada.png`: Modo de presentación espacial 3D con tarjetas en el cosmos.
+
+### 📄 Archivos Modificados
+| Archivo | Nivel | Qué cambió |
+|---------|-------|-----------|
+| `src/App.tsx` | Orquestador | `useEffect` para interpretar parámetros de búsqueda en la URL (`modal`, `tab`, `outline`, etc.). |
+| `src/components/organisms/toolpanel/ToolPanel.tsx` | Organismo | Inicialización de `activeTab` según parámetro `tab` en la URL. |
+| `.py/capture_screenshots.py` | Utilidad | Script automatizado para toma de capturas vía Chrome headless. |
+| `doc/img/screenshot-*.png` (16 archivos) | Gráficos | 16 capturas de pantalla reales en alta resolución. |
+| `doc/MANUAL_DE_USUARIO.md` | Documentación | Enriquecimiento con capturas reales embebidas en cada sección y caso de uso. |
+| `doc/CHANGELOG.md` | Documentación | Bitácora de la Fase 4.11. |
+
+### 🔍 Verificación
+- [x] Validación completa de tipos (`tsc --noEmit`): **0 errores**.
+- [x] Suite de regresión (`vitest run --pool=forks`): **408/408 tests superados (100% pasando)**.
+- [x] Compilación de producción (`vite build`): **Exitosa en 12.05s**.
+
+
+
+
+

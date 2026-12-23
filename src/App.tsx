@@ -120,6 +120,41 @@ export default function App() {
     applyUiTheme(uiTheme);
   }, [uiTheme]);
 
+  // Soporte de parámetros URL para navegación directa y previsualización de modales
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.location?.search) return;
+    const params = new URLSearchParams(window.location.search);
+    const modal = params.get('modal');
+    if (modal === 'templates') setIsTemplatesModalOpen(true);
+    else if (modal === 'export') setIsExportModalOpen(true);
+    else if (modal === 'pdf') setIsPdfModalOpen(true);
+    else if (modal === 'image') setIsImageExportModalOpen(true);
+    else if (modal === 'presentationExport') setIsPresentationExportOpen(true);
+    else if (modal === 'history') setIsHistoryModalOpen(true);
+    else if (modal === 'command') setIsCommandPaletteOpen(true);
+    else if (modal === 'shortcuts') setIsShortcutsModalOpen(true);
+    else if (modal === 'icons') setIsIconPackModalOpen(true);
+    else if (modal === 'saved') setIsSavedMapsModalOpen(true);
+
+    if (params.get('outline') === 'true') setIsOutlineOpen(true);
+    if (params.get('filter') === 'true') setIsFilterBarOpen(true);
+    if (params.get('toolpanel') === 'false') setIsToolPanelOpen(false);
+    if (params.get('toolpanel') === 'true') setIsToolPanelOpen(true);
+    if (params.get('presentation') === 'true') {
+      const pType = params.get('pType') as 'classic' | 'dynamic' | 'elaborate';
+      if (pType) setPresentationType(pType);
+      setIsPresentationMode(true);
+    }
+    const themeParam = params.get('theme');
+    if (themeParam === 'oscuro' || themeParam === 'claro' || themeParam === 'sepia') {
+      setUiTheme(themeParam);
+    } else if (themeParam === 'dark') {
+      setUiTheme('oscuro');
+    } else if (themeParam === 'light') {
+      setUiTheme('claro');
+    }
+  }, []);
+
   const isAnyModalOpen = Boolean(
     isExportModalOpen ||
       isPdfModalOpen ||

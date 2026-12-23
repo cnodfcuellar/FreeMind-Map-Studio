@@ -11,6 +11,7 @@ import {
   DESIGN_SYSTEM_MAP,
   CONTENT_CREATOR_SYSTEM_MAP,
   HEALTH_WELLNESS_MAP,
+  PRODUCT_RELEASE_TIMELINE_MAP,
 } from './additionalTemplates';
 
 export {
@@ -24,6 +25,7 @@ export {
   DESIGN_SYSTEM_MAP,
   CONTENT_CREATOR_SYSTEM_MAP,
   HEALTH_WELLNESS_MAP,
+  PRODUCT_RELEASE_TIMELINE_MAP,
 };
 
 // ============================================================================
@@ -4359,5 +4361,18 @@ export const ALL_TEMPLATES = [
     tags: ['Salud', 'Biohacking', 'Hábitos', 'Bienestar'],
     color: 'border-emerald-200 bg-emerald-50/50 hover:border-emerald-400',
     badgeColor: 'bg-emerald-100 text-emerald-800',
+  },
+  {
+    map: PRODUCT_RELEASE_TIMELINE_MAP,
+    id: 'release-timeline',
+    title: 'Pipeline de Lanzamiento & Cronograma por Fechas 2026',
+    category: 'Gestión',
+    desc: 'Cronograma por trimestres con nodos chevron direccionales, flechas de sincronización y bucles de feedback ágil.',
+    themeName: 'Modo Oscuro',
+    layoutLabel: 'Flujo Cronológico Derecha',
+    edgeDesc: 'Curva Bézier Cónica',
+    tags: ['Cronograma', 'Roadmap', 'Pipeline', 'Hitos'],
+    color: 'border-cyan-200 bg-cyan-50/50 hover:border-cyan-400',
+    badgeColor: 'bg-cyan-100 text-cyan-800 border border-cyan-200',
   },
 ];

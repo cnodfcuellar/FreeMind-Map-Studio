@@ -461,4 +461,33 @@ export const TEMPLATE_SVGS = {
       <path d="M72 70 Q 82 78 84 82" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round"/>
     </svg>
   `),
+
+  // 33. Cronograma & Pipeline con Flechas (Hitos por Fechas)
+  timelinePipelineArrow: toSvgDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+      <defs>
+        <linearGradient id="g-tl-1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0284c7"/>
+          <stop offset="100%" stop-color="#06b6d4"/>
+        </linearGradient>
+        <linearGradient id="g-tl-2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7c3aed"/>
+          <stop offset="100%" stop-color="#a855f7"/>
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" rx="28" fill="#0f172a"/>
+      <!-- Chevron Q1 -->
+      <polygon points="12,24 82,24 102,40 82,56 12,56 26,40" fill="url(#g-tl-1)" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="38" cy="40" r="3" fill="#ffffff"/>
+      <line x1="48" y1="40" x2="80" y2="40" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      
+      <!-- Chevron Q2 -->
+      <polygon points="12,64 82,64 102,80 82,96 12,96 26,80" fill="url(#g-tl-2)" stroke="#c084fc" stroke-width="1.5"/>
+      <circle cx="38" cy="80" r="3" fill="#ffffff"/>
+      <line x1="48" y1="80" x2="72" y2="80" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Flecha de feedback ágil -->
+      <path d="M 94 62 C 112 50, 112 36, 96 26" fill="none" stroke="#ec4899" stroke-width="2" stroke-dasharray="3 2"/>
+    </svg>
+  `),
 };
