@@ -38,7 +38,7 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
       icon={<Network className="w-3.5 h-3.5" />}
     >
       <div className="space-y-3">
-        <span className="text-[11px] font-semibold text-slate-600 block">Forma de la Conexión</span>
+        <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Forma de la Conexión</span>
         <div className="grid grid-cols-4 gap-1.5">
           {[
             {
@@ -113,8 +113,8 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
                 onClick={() => onUpdateNode(selectedNode.id, { edgeStyle: opt.id })}
                 className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                   isSelected
-                    ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                    ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                    : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                 }`}
               >
                 {opt.icon}
@@ -125,8 +125,8 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
         </div>
 
         {/* Perfil de Grosor de la Rama (Uniforme, Cónica, Huso, Reloj) */}
-        <div className="pt-2 border-t border-slate-200/80 space-y-1.5">
-          <span className="text-[11px] font-semibold text-slate-600 block">Perfil de Grosor (Ribbon)</span>
+        <div className="pt-2 border-t border-[var(--sp-border)] space-y-1.5">
+          <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Perfil de Grosor (Ribbon)</span>
           <div className="grid grid-cols-4 gap-1.5">
             {[
               { id: 'uniform' as EdgeProfile, label: 'Uniforme', desc: '═' },
@@ -143,8 +143,8 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
                   onClick={() => onUpdateNode(selectedNode.id, { edgeProfile: opt.id })}
                   className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                     isSelected
-                      ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                      ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                      : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                   }`}
                 >
                   <span className="text-xs font-bold">{opt.desc}</span>
@@ -156,8 +156,8 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
         </div>
 
         {/* Estilo de Línea de la Arista */}
-        <div className="pt-2 border-t border-slate-200/80 space-y-2">
-          <span className="text-[11px] font-semibold text-slate-600 block">Estilo de Línea</span>
+        <div className="pt-2 border-t border-[var(--sp-border)] space-y-2">
+          <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Estilo de Línea</span>
           <div className="grid grid-cols-3 gap-1.5">
             {[
               {
@@ -230,8 +230,8 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
                   }
                   className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                     isSelected
-                      ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                      ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                      : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                   }`}
                 >
                   {styleItem.icon}
@@ -269,7 +269,7 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
 
           {(selectedNode.edgeBorderStyle === 'dotted' || selectedNode.edgeDash === 'dotted') && (
             <div className="space-y-2.5 pt-1 animate-in fade-in duration-150">
-              <div className="flex p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px]">
+              <div className="flex p-0.5 bg-[var(--sp-bg2)] rounded-lg border border-[var(--sp-border)] text-[11px]">
                 {[
                   { id: 'circle' as const, label: '● Esfera' },
                   { id: 'square' as const, label: '■ Cuadrado' },
@@ -283,8 +283,8 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
                       onClick={() => onUpdateNode(selectedNode.id, { edgeDotShape: dot.id })}
                       className={`flex-1 py-1 rounded-md text-center font-medium transition-all cursor-pointer ${
                         isDotSel
-                          ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 font-semibold shadow-xs'
-                          : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                          ? 'bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold shadow-xs'
+                          : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
                       }`}
                     >
                       {dot.label}
@@ -379,11 +379,11 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
         />
 
         {/* Sombra de la Arista del Nodo */}
-        <div className="pt-3 border-t border-slate-200/80 space-y-3">
+        <div className="pt-3 border-t border-[var(--sp-border)] space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[11px] font-semibold text-slate-700 block">Sombra de la Rama</span>
-              <span className="text-[10px] text-slate-500 block">Relieve o resplandor de esta conexión</span>
+              <span className="text-[11px] font-semibold text-[var(--sp-text)] block">Sombra de la Rama</span>
+              <span className="text-[10px] text-[var(--sp-muted)] block">Relieve o resplandor de esta conexión</span>
             </div>
             <Switch
               checked={Boolean(selectedNode.edgeShadow)}
@@ -395,7 +395,7 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
             <div className="space-y-3 pt-1">
               {/* 3 Presets Rápidos */}
               <div>
-                <span className="text-[10px] font-medium text-slate-600 block mb-1.5">Presets Rápidos</span>
+                <span className="text-[10px] font-medium text-[var(--sp-muted)] block mb-1.5">Presets Rápidos</span>
                 <div className="grid grid-cols-3 gap-1">
                   {[
                     { id: 'soft' as const, label: 'Suave' },
@@ -429,8 +429,8 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
                         }}
                         className={`py-1 px-1.5 rounded-lg text-[10px] font-semibold border transition-all cursor-pointer ${
                           isCur
-                            ? 'border-blue-600 bg-blue-50/80 text-blue-700 shadow-2xs'
-                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                            ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 shadow-2xs'
+                            : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                         }`}
                       >
                         {preset.label}

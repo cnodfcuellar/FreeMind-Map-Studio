@@ -3681,6 +3681,88 @@ Atender la solicitud del usuario ("sigue igual de simple no veo imagenes de como
 - [x] Suite de regresión (`vitest run --pool=forks`): **408/408 tests superados (100% pasando)**.
 - [x] Compilación de producción (`vite build`): **Exitosa en 12.05s**.
 
+---
+
+## 📌 [Fase 4.12] — 2026-12-23: Contraste WCAG y Alineación Equilibrada en Presentación Clásica
+
+### 🎯 Objetivo y Motivación
+Al inspeccionar `doc/img/screenshot-15-presentacion-clasica.png`, se detectó que el subtítulo del nodo raíz (`#dbeafe` / azul pastel claro diseñado para tarjetas oscuras en el lienzo) se renderizaba casi invisible sobre el fondo blanco de la Presentación Clásica, porque `getContrastSafeColor` solo verificaba 6 valores hex fijos. Además, la cuadrícula `md:grid-cols-12` (`5/7`) dejaba la imagen del nodo raíz separada del título con espacio vacío innecesario.
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/presentation/PresentationMode.tsx`**:
+  - Se reemplazó la lista fija de colores por un cálculo real de **luminancia relativa WCAG** (`parseColorToRgb` + `getContrastSafeColor`), soportando `#rgb`, `#rrggbb`, `#rrggbbaa` y `rgb(...)`.
+  - Se exportó `getContrastSafeColor` para pruebas unitarias.
+  - Se ajustó el contenedor de imagen + título/cuerpo en la Fase 1 a `flex-col md:flex-row items-center justify-center gap-6 md:gap-10` con `shrink-0` en la imagen y `max-w-2xl` en el texto para mantenerlos agrupados de forma equilibrada.
+- **`src/components/__tests__/PresentationMode.test.tsx`**:
+  - Se añadieron 3 pruebas unitarias para `getContrastSafeColor` (tonos pastel en tema claro, tonos oscuros en tema oscuro y formato `rgb(...)`/fallback).
+- **Respaldo remoto**: `git push origin master` ejecutado (`aeb6693..73cfb5f`).
+
+### 🔍 Verificación
+- [x] `tsc --noEmit` + `vitest run src/components/__tests__/PresentationMode.test.tsx` + `vite build`.
+
+---
+
+## 📌 [Fase 4.13] — 2026-12-23: Cohesión Visual de Interfaz en Temas Claro, Oscuro y Sepia
+
+### 🎯 Objetivo y Motivación
+Eliminar el choque visual al cambiar entre temas de interfaz (`claro` / `oscuro` / `sepia`), respetando que el lienzo es independiente y se rige por el tema del mapa.
+
+### 🚀 Cambios Realizados
+- **`src/index.css`**:
+  - Completados los tokens faltantes en `:root[data-theme="sepia"]` (`--sp-text: #3b2d1f`, `--sp-muted: #7a6650`, `--sp-border: #d8c7a8`, `--sp-input: #fbf5e6`), eliminando el bloque duplicado y ajustando `--sp-hover` / `--sp-glass` / `--sp-pop`.
+  - Añadido `--chrome-bar: #0b1120` en `:root[data-theme="oscuro"]` para jerarquía limpia entre la barra superior y el panel lateral.
+- **`src/components/organisms/toolpanel/format/NodeShapeSection.tsx`**:
+  - Reemplazados colores fijos (`bg-white`, `bg-slate-50`, `bg-slate-100/80`, `border-slate-200`, `text-slate-700/600/400`) por tokens `--sp-*` y variantes `dark:` en la badge de forma, inputs de dimensiones `W`/`H`, botones de **Estilo de Bocadillo** (`Clásico`/`Cómic`/`Pensar`), selector cardinal (`Auto`/`Abajo`/`Arriba`/`Izq`/`Der`) y desplegable de **Ajustes milimétricos avanzados**.
+- **`src/components/ToolBar.tsx`**:
+  - Añadidas variantes `dark:` al botón **`+ Hijo`**, icono de **`+ Hermano`**, botón **Eliminar** (ahora con `text-[var(--sp-text)]` para que no desaparezca en oscuro) y separadores `bg-[var(--sp-border)]`.
+
+### 🔍 Verificación
+- [x] `tsc --noEmit` + `vite build` + capturas visuales comparativas en `claro`, `oscuro` y `sepia`.
+
+---
+
+## 📌 [Fase 4.14] — 2026-12-23: Unificación `--sp-*` en `OutlineView` y `ToolPanel` + Contraste Compartido WCAG
+
+### 🎯 Objetivo y Motivación
+Corregir la ilegibilidad del **Panel de Esquema (`OutlineView`)** en modo oscuro (textos oscuros del mapa renderizados sobre fondo `#0f172a`) y eliminar los "parches" blanco puro dentro del **`ToolPanel`** (barra de pestañas activa, `IconsTab`, `ThemeTab`, `NotesTab` y `CloudsTab`) en los temas `oscuro` y `sepia`, manteniendo intacto el lienzo del mapa.
+
+### 🚀 Cambios Realizados
+- **`src/utils/contrast.ts`** *(nuevo)*: Helper compartido `parseColorToRgb`, `getRelativeLuminance` y `getContrastSafeColor` (luminancia relativa WCAG). Reutilizado en `PresentationMode.tsx` y `OutlineView.tsx`.
+- **`src/utils/uiTheme.ts`**: Nuevo hook reactivo `useIsDarkUi()` (observa `.dark` / `data-theme` en `<html>`).
+- **`src/components/OutlineView.tsx`**: Reemplazada la función local de contraste solo-claro por `getContrastSafeColor` reactivo a `useIsDarkUi()`; encabezado, búsqueda, filas, tags, badges de progreso y pie migrados a tokens `--sp-*` y `dark:`.
+- **`src/components/organisms/toolpanel/ToolPanel.tsx`**: Tab activa cambiada de `bg-white` a `bg-[var(--sp-bg)]` con borde/texto azul adaptable; cabecera, divisores y estado vacío migrados a `--sp-*`.
+- **`src/components/organisms/toolpanel/IconsTab.tsx`**: Botones de propagación, iconos asignados, buscador, chips de categoría, quick-tags, cuadrícula de iconos y botón de galería migrados a `--sp-*`.
+- **`src/components/organisms/toolpanel/ThemeTab.tsx`**: Tarjetas de temas, 9 botones de layout, patrones de cuadrícula, formas de arista global, perfiles Ribbon, botones multicolor/randomizar, estilos de línea y presets de sombra migrados a `--sp-*`.
+- **`src/components/organisms/toolpanel/NotesTab.tsx`**: Cabecera, toggle *Mostrar en Nodo*, selector de modo, barra Markdown, textarea y vista previa migrados a `--sp-*`.
+- **`src/components/organisms/toolpanel/CloudsTab.tsx`**: Tarjeta maestra, formas de nube, estilos de borde y sombra envolvente migrados a `--sp-*`.
+- **`doc/DESIGN.md`**: §8 actualizado para reflejar el uso obligatorio de tokens `--sp-*` en `ToolPanel` y pestañas.
+
+### 🔍 Verificación
+- [x] `tsc --noEmit` + tests unitarios (`PresentationMode`, `ToolPanel`, `ThemeTab`, `FormatTab`) + `vite build` + capturas visuales en `oscuro` (`OutlineView`, `IconsTab`, `ThemeTab`).
+
+---
+
+## 📌 [Fase 4.15] — 2026-12-23: Cierre de Migración `--sp-*` en `Estilos`, `ContentTab` y `ToolBar`
+
+### 🎯 Objetivo y Motivación
+Eliminar los últimos bloques blancos dentro de la pestaña **`Estilos`** (`NodeEdgeSection`, `NodeBackgroundSection`, `NodeBorderSection`), **`ContentTab`** y los botones activos/apagados de la **`ToolBar`** (`Presentar`, `Esquema`, `B`, `I` y botón de `Panel de Propiedades`).
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/toolpanel/format/NodeEdgeSection.tsx`**: Forma de la Conexión, Perfil de Grosor (Ribbon), Estilo de Línea, selector de forma de punto y presets de sombra migrados a `--sp-*` + `dark:`.
+- **`src/components/organisms/toolpanel/format/NodeBackgroundSection.tsx`**: Selector de tipo de fondo, dirección de degradado, estilos de trama, input URL y modo de ajuste migrados a `--sp-*`.
+- **`src/components/organisms/toolpanel/format/NodeBorderSection.tsx`**: Selector de estilo de línea y forma de punto migrados a `--sp-*`.
+- **`src/components/organisms/toolpanel/ContentTab.tsx`**: Barra desplegar/plegar, textareas/inputs, selector de posición de imagen migrados a `--sp-*`.
+- **`src/components/ToolBar.tsx`**: Contrastes corregidos en `Presentar` (`text-[var(--sp-text)]`), y variantes `dark:` en estados activos de `B`, `I`, `Esquema` y `Panel de Propiedades`.
+
+### 🔍 Verificación
+- [x] `tsc --noEmit` + tests + `vite build`.
+- **Cierre final de `toolpanel/`**: Eliminadas las últimas 12 líneas sueltas de `bg-white` sin `dark:` en `ThemeTab.tsx` (465, 496), `NodeEdgeSection.tsx` (147, 234), `NodeBackgroundSection.tsx` (219, 377), `NodeShapeSection.tsx` (controles de *Horquilla*), `NodeBorderSection.tsx` (360), `CloudsTab.tsx` (359) y `ContentTab.tsx` (508) → **0** `bg-white` fijos restantes en `src/components/organisms/toolpanel/`.
+
+
+
+
+
+
 
 
 

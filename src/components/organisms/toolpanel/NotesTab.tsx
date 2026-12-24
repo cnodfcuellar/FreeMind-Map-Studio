@@ -50,8 +50,8 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
   return (
     <div className="space-y-3">
       {/* Selector de modo de vista y Toggle Mostrar debajo del cuerpo */}
-      <div className="flex items-center justify-between pb-1 border-b border-slate-200 gap-2 flex-wrap">
-        <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">
+      <div className="flex items-center justify-between pb-1 border-b border-[var(--sp-border)] gap-2 flex-wrap">
+        <span className="text-[10.5px] font-bold text-[var(--sp-muted)] uppercase tracking-wider">
           Nota Markdown
         </span>
         <div className="flex items-center gap-1.5">
@@ -66,7 +66,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
             className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[10.5px] font-semibold transition-all cursor-pointer border shadow-2xs ${
               selectedNode.showNoteInline
                 ? 'bg-amber-500 text-white border-amber-600 shadow-amber-500/20'
-                : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
+                : 'bg-[var(--sp-bg2)] text-[var(--sp-text)] border-[var(--sp-border)] hover:bg-[var(--sp-hover)]'
             }`}
             title={
               selectedNode.showNoteInline
@@ -78,12 +78,12 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
             <span>{selectedNode.showNoteInline ? 'Debajo del Cuerpo ✓' : 'Mostrar en Nodo'}</span>
           </button>
 
-          <div className="flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
+          <div className="flex rounded-lg border border-[var(--sp-border)] bg-[var(--sp-bg2)] p-0.5 shadow-2xs">
             <button
               type="button"
               onClick={() => setViewMode('edit')}
               className={`p-1.5 rounded-md transition-all cursor-pointer ${
-                viewMode === 'edit' ? 'bg-blue-100 text-blue-700 font-semibold' : 'text-slate-500 hover:text-slate-800'
+                viewMode === 'edit' ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-semibold' : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
               }`}
               title="Solo editor"
             >
@@ -93,7 +93,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
               type="button"
               onClick={() => setViewMode('split')}
               className={`p-1.5 rounded-md transition-all cursor-pointer ${
-                viewMode === 'split' ? 'bg-blue-100 text-blue-700 font-semibold' : 'text-slate-500 hover:text-slate-800'
+                viewMode === 'split' ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-semibold' : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
               }`}
               title="Vista dividida"
             >
@@ -103,7 +103,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
               type="button"
               onClick={() => setViewMode('preview')}
               className={`p-1.5 rounded-md transition-all cursor-pointer ${
-                viewMode === 'preview' ? 'bg-blue-100 text-blue-700 font-semibold' : 'text-slate-500 hover:text-slate-800'
+                viewMode === 'preview' ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-semibold' : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
               }`}
               title="Solo vista previa"
             >
@@ -115,11 +115,11 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
 
       {/* Toolbar de formato Markdown */}
       {(viewMode === 'edit' || viewMode === 'split') && (
-        <div className="flex items-center gap-1 flex-wrap bg-slate-50 p-1.5 rounded-xl border border-slate-200 shadow-2xs">
+        <div className="flex items-center gap-1 flex-wrap bg-[var(--sp-bg2)] p-1.5 rounded-xl border border-[var(--sp-border)] shadow-2xs">
           <button
             type="button"
             onClick={() => handleInsertMarkdown('**', '**', 'negrita')}
-            className="p-1 hover:bg-slate-200/80 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-[var(--sp-hover)] rounded text-[var(--sp-text)] cursor-pointer"
             title="Negrita"
           >
             <Bold className="w-3.5 h-3.5" />
@@ -127,7 +127,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
           <button
             type="button"
             onClick={() => handleInsertMarkdown('*', '*', 'cursiva')}
-            className="p-1 hover:bg-slate-200/80 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-[var(--sp-hover)] rounded text-[var(--sp-text)] cursor-pointer"
             title="Cursiva"
           >
             <Italic className="w-3.5 h-3.5" />
@@ -136,7 +136,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
           <button
             type="button"
             onClick={() => handleInsertMarkdown('# ', '', 'Encabezado 1')}
-            className="p-1 hover:bg-slate-200/80 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-[var(--sp-hover)] rounded text-[var(--sp-text)] cursor-pointer"
             title="H1"
           >
             <Heading1 className="w-3.5 h-3.5" />
@@ -144,7 +144,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
           <button
             type="button"
             onClick={() => handleInsertMarkdown('## ', '', 'Encabezado 2')}
-            className="p-1 hover:bg-slate-200/80 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-[var(--sp-hover)] rounded text-[var(--sp-text)] cursor-pointer"
             title="H2"
           >
             <Heading2 className="w-3.5 h-3.5" />
@@ -153,7 +153,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
           <button
             type="button"
             onClick={() => handleInsertMarkdown('- ', '', 'Elemento')}
-            className="p-1 hover:bg-slate-200/80 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-[var(--sp-hover)] rounded text-[var(--sp-text)] cursor-pointer"
             title="Lista con viñetas"
           >
             <List className="w-3.5 h-3.5" />
@@ -161,7 +161,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
           <button
             type="button"
             onClick={() => handleInsertMarkdown('1. ', '', 'Elemento')}
-            className="p-1 hover:bg-slate-200/80 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-[var(--sp-hover)] rounded text-[var(--sp-text)] cursor-pointer"
             title="Lista numerada"
           >
             <ListOrdered className="w-3.5 h-3.5" />
@@ -169,7 +169,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
           <button
             type="button"
             onClick={() => handleInsertMarkdown('- [ ] ', '', 'Tarea')}
-            className="p-1 hover:bg-slate-200/80 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-[var(--sp-hover)] rounded text-[var(--sp-text)] cursor-pointer"
             title="Casilla de verificación"
           >
             <CheckSquare className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
           <button
             type="button"
             onClick={() => handleInsertMarkdown('`', '`', 'código')}
-            className="p-1 hover:bg-slate-200/80 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-[var(--sp-hover)] rounded text-[var(--sp-text)] cursor-pointer"
             title="Código en línea"
           >
             <Code className="w-3.5 h-3.5" />
@@ -186,7 +186,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
           <button
             type="button"
             onClick={() => handleInsertMarkdown('> ', '', 'Cita')}
-            className="p-1 hover:bg-slate-200/80 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-[var(--sp-hover)] rounded text-[var(--sp-text)] cursor-pointer"
             title="Cita"
           >
             <Quote className="w-3.5 h-3.5" />
@@ -202,17 +202,17 @@ export const NotesTab: React.FC<NotesTabProps> = ({ selectedNode, onUpdateNode }
             value={selectedNode.note || ''}
             onChange={(e) => onUpdateNode(selectedNode.id, { note: e.target.value })}
             rows={viewMode === 'split' ? 6 : 12}
-            className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-800 outline-none focus:border-blue-500 font-mono resize-y shadow-2xs leading-relaxed"
+            className="w-full bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-xl p-3 text-xs text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] outline-none focus:border-blue-500 font-mono resize-y shadow-2xs leading-relaxed"
             placeholder="Escribe notas en formato Markdown aquí..."
           />
         )}
 
         {(viewMode === 'preview' || viewMode === 'split') && (
-          <div className="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs min-h-[120px] max-h-[350px] overflow-y-auto">
+          <div className="bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-xl p-3 shadow-2xs min-h-[120px] max-h-[350px] overflow-y-auto text-[var(--sp-text)]">
             {selectedNode.note ? (
               <MarkdownView content={selectedNode.note} />
             ) : (
-              <p className="text-slate-400 italic text-center py-6 text-xs">
+              <p className="text-[var(--sp-muted)] italic text-center py-6 text-xs">
                 Sin notas aún. Cambia al modo editor para escribir.
               </p>
             )}

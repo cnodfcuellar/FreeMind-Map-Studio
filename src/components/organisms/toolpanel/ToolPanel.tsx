@@ -147,29 +147,29 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
   return (
     <aside className="w-84 bg-[var(--sp-bg)] border-l border-[var(--sp-border)] shadow-xl flex flex-col z-10 h-full overflow-hidden transition-all select-none">
       {/* 1. Header del panel */}
-      <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-[var(--sp-bg2)]">
+      <div className="px-4 py-3 border-b border-[var(--sp-border)] flex items-center justify-between bg-[var(--sp-bg2)]">
         <div className="flex items-center gap-2">
-          <Sliders className="w-4 h-4 text-blue-600" />
+          <Sliders className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           <h2 className="font-semibold text-sm text-[var(--sp-text)]">Panel de Propiedades</h2>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer"
+          className="p-1 text-[var(--sp-muted)] hover:text-[var(--sp-text)] rounded-lg hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
       {/* 2. Navegación de pestañas en grid / scroll adaptable */}
-      <div className="grid grid-cols-6 border-b border-slate-200 bg-[var(--sp-bg2)] text-[11px] font-medium divide-x divide-slate-200/60 select-none">
+      <div className="grid grid-cols-6 border-b border-[var(--sp-border)] bg-[var(--sp-bg2)] text-[11px] font-medium divide-x divide-[var(--sp-border)] select-none">
         <button
           type="button"
           onClick={() => setActiveTab('content')}
           title="Texto & Contenido"
           className={`flex flex-col items-center justify-center py-2 px-1 transition-all cursor-pointer ${
             activeTab === 'content'
-              ? 'bg-white text-blue-600 font-semibold border-b-2 border-blue-600 shadow-2xs'
+              ? 'bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 shadow-2xs'
               : 'text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
           }`}
         >
@@ -182,7 +182,7 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
           title="Estilos & Forma"
           className={`flex flex-col items-center justify-center py-2 px-1 transition-all cursor-pointer ${
             activeTab === 'format'
-              ? 'bg-white text-blue-600 font-semibold border-b-2 border-blue-600 shadow-2xs'
+              ? 'bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 shadow-2xs'
               : 'text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
           }`}
         >
@@ -195,7 +195,7 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
           title="Notas Markdown"
           className={`flex flex-col items-center justify-center py-2 px-1 transition-all cursor-pointer ${
             activeTab === 'notes'
-              ? 'bg-white text-blue-600 font-semibold border-b-2 border-blue-600 shadow-2xs'
+              ? 'bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 shadow-2xs'
               : 'text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
           }`}
         >
@@ -208,7 +208,7 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
           title="Iconos"
           className={`flex flex-col items-center justify-center py-2 px-1 transition-all cursor-pointer ${
             activeTab === 'icons'
-              ? 'bg-white text-blue-600 font-semibold border-b-2 border-blue-600 shadow-2xs'
+              ? 'bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 shadow-2xs'
               : 'text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
           }`}
         >
@@ -221,7 +221,7 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
           title="Nubes de agrupación"
           className={`flex flex-col items-center justify-center py-2 px-1 transition-all cursor-pointer ${
             activeTab === 'clouds'
-              ? 'bg-white text-blue-600 font-semibold border-b-2 border-blue-600 shadow-2xs'
+              ? 'bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 shadow-2xs'
               : 'text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
           }`}
         >
@@ -234,7 +234,7 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
           title="Configuración del Mapa"
           className={`flex flex-col items-center justify-center py-2 px-1 transition-all cursor-pointer ${
             activeTab === 'theme'
-              ? 'bg-white text-blue-600 font-semibold border-b-2 border-blue-600 shadow-2xs'
+              ? 'bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 shadow-2xs'
               : 'text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
           }`}
         >
@@ -246,9 +246,9 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
       {/* 3. Contenido de las pestañas */}
       <div className="flex-1 overflow-y-auto p-4 space-y-5 text-xs text-[var(--sp-text)]">
         {!selectedNode && activeTab !== 'theme' ? (
-          <div className="py-12 text-center text-slate-400">
-            <p className="font-medium text-sm text-slate-600">Ningún nodo seleccionado</p>
-            <p className="text-xs mt-1 text-slate-400">Haz clic en cualquier nodo para modificar sus propiedades.</p>
+          <div className="py-12 text-center text-[var(--sp-muted)]">
+            <p className="font-medium text-sm text-[var(--sp-text)]">Ningún nodo seleccionado</p>
+            <p className="text-xs mt-1 text-[var(--sp-muted)]">Haz clic en cualquier nodo para modificar sus propiedades.</p>
           </div>
         ) : (
           <>

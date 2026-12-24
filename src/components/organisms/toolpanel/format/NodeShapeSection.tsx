@@ -43,7 +43,7 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
       onToggle={onToggle}
       icon={<Square className="w-3.5 h-3.5" />}
       badge={
-        <span className="text-[10px] font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full capitalize">
+        <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-950/60 px-2 py-0.5 rounded-full capitalize">
           {selectedNode.shape || 'Burbuja'}
         </span>
       }
@@ -54,24 +54,24 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
       />
 
       {/* Dimensiones personalizadas (Fila compacta W / H) */}
-      <div className="pt-2 border-t border-slate-200/80">
+      <div className="pt-2 border-t border-[var(--sp-border)]">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-[10.5px] font-semibold text-slate-600">Dimensiones (Ancho / Alto):</span>
+          <span className="text-[10.5px] font-semibold text-[var(--sp-text)]">Dimensiones (Ancho / Alto):</span>
           {(selectedNode.customWidth || selectedNode.customHeight) ? (
             <button
               type="button"
               onClick={() => onUpdateNode(selectedNode.id, { customWidth: undefined, customHeight: undefined })}
-              className="text-[10px] text-blue-600 hover:text-blue-800 font-semibold cursor-pointer"
+              className="text-[10px] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold cursor-pointer"
             >
               Resetear a Auto
             </button>
           ) : (
-            <span className="text-[10px] text-slate-400 font-medium">Automático al texto</span>
+            <span className="text-[10px] text-[var(--sp-muted)] font-medium">Automático al texto</span>
           )}
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 focus-within:border-blue-500 focus-within:bg-white transition-all">
-            <span className="text-[10px] font-bold text-slate-400">W</span>
+          <div className="flex items-center gap-1.5 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg px-2.5 py-1 focus-within:border-blue-500 transition-all">
+            <span className="text-[10px] font-bold text-[var(--sp-muted)]">W</span>
             <input
               type="number"
               min={0}
@@ -83,12 +83,12 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
                 const val = parseInt(e.target.value, 10);
                 onUpdateNode(selectedNode.id, { customWidth: !isNaN(val) && val > 0 ? val : undefined });
               }}
-              className="w-full text-xs font-semibold text-slate-700 bg-transparent outline-none"
+              className="w-full text-xs font-semibold text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] bg-transparent outline-none"
             />
-            <span className="text-[10px] text-slate-400">px</span>
+            <span className="text-[10px] text-[var(--sp-muted)]">px</span>
           </div>
-          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 focus-within:border-blue-500 focus-within:bg-white transition-all">
-            <span className="text-[10px] font-bold text-slate-400">H</span>
+          <div className="flex items-center gap-1.5 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg px-2.5 py-1 focus-within:border-blue-500 transition-all">
+            <span className="text-[10px] font-bold text-[var(--sp-muted)]">H</span>
             <input
               type="number"
               min={0}
@@ -100,22 +100,22 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
                 const val = parseInt(e.target.value, 10);
                 onUpdateNode(selectedNode.id, { customHeight: !isNaN(val) && val > 0 ? val : undefined });
               }}
-              className="w-full text-xs font-semibold text-slate-700 bg-transparent outline-none"
+              className="w-full text-xs font-semibold text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] bg-transparent outline-none"
             />
-            <span className="text-[10px] text-slate-400">px</span>
+            <span className="text-[10px] text-[var(--sp-muted)]">px</span>
           </div>
         </div>
       </div>
 
       {/* Anatomía de la Colita (Bocadillo / Speech Bubble - Modo Moderno Compacto) */}
       {(selectedNode.shape || 'bubble') === 'bubble' && (
-        <div className="pt-2.5 border-t border-slate-200/80 space-y-2.5">
+        <div className="pt-2.5 border-t border-[var(--sp-border)] space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-              <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
+            <span className="text-[11px] font-bold text-[var(--sp-text)] flex items-center gap-1.5">
+              <MessageSquare className="w-3.5 h-3.5 text-blue-500" />
               Estilo de Bocadillo
             </span>
-            <span className="text-[9.5px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-full">
+            <span className="text-[9.5px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/60 dark:border-emerald-700/60 px-2 py-0.5 rounded-full">
               1 Clic
             </span>
           </div>
@@ -151,14 +151,14 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
                 onClick={preset.apply}
                 className={`py-1.5 px-1 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
                   preset.isActive
-                    ? 'border-blue-600 bg-blue-50/90 shadow-xs ring-2 ring-blue-500/20'
-                    : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300'
+                    ? 'border-blue-600 dark:border-blue-400 bg-blue-50/90 dark:bg-blue-950/60 shadow-xs ring-2 ring-blue-500/20'
+                    : 'border-[var(--sp-border)] bg-[var(--sp-input)] hover:bg-[var(--sp-hover)]'
                 }`}
               >
-                <div className={`text-[10.5px] font-bold ${preset.isActive ? 'text-blue-700' : 'text-slate-700'}`}>
+                <div className={`text-[10.5px] font-bold ${preset.isActive ? 'text-blue-700 dark:text-blue-300' : 'text-[var(--sp-text)]'}`}>
                   {preset.label}
                 </div>
-                <div className={`text-[9px] ${preset.isActive ? 'text-blue-600/80' : 'text-slate-400'}`}>
+                <div className={`text-[9px] ${preset.isActive ? 'text-blue-600/80 dark:text-blue-300/80' : 'text-[var(--sp-muted)]'}`}>
                   {preset.sub}
                 </div>
               </button>
@@ -167,10 +167,10 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
 
           {/* Orientación Cardinal */}
           <div className="space-y-1">
-            <span className="text-[10.5px] font-semibold text-slate-600 block">
+            <span className="text-[10.5px] font-semibold text-[var(--sp-muted)] block">
               Hacia dónde apunta:
             </span>
-            <div className="grid grid-cols-5 gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/80">
+            <div className="grid grid-cols-5 gap-1 bg-[var(--sp-bg2)] p-1 rounded-xl border border-[var(--sp-border)]">
               {[
                 { id: 'auto' as BubbleTailSide, label: 'Auto', icon: '🎯' },
                 { id: 'bottom' as BubbleTailSide, label: 'Abajo', icon: '↓' },
@@ -187,8 +187,8 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
                     onClick={() => onUpdateNode(selectedNode.id, { tailSide: sideOpt.id })}
                     className={`py-1 px-1 rounded-lg text-center transition-all cursor-pointer text-[10px] font-semibold flex flex-col items-center justify-center ${
                       isSelected
-                        ? 'bg-white text-blue-700 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[var(--sp-bg)] text-blue-700 dark:text-blue-300 shadow-xs ring-1 ring-[var(--sp-border)]'
+                        : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                     }`}
                   >
                     <span className="text-xs leading-none">{sideOpt.icon}</span>
@@ -204,17 +204,17 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
             <button
               type="button"
               onClick={() => setShowAdvancedTail(!showAdvancedTail)}
-              className="w-full flex items-center justify-between py-1.5 px-2.5 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-slate-100 text-slate-600 text-[10px] font-semibold transition-all cursor-pointer"
+              className="w-full flex items-center justify-between py-1.5 px-2.5 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-bg2)] hover:bg-[var(--sp-hover)] text-[var(--sp-text)] text-[10px] font-semibold transition-all cursor-pointer"
             >
               <span className="flex items-center gap-1.5">
-                <SlidersHorizontal className="w-3 h-3 text-slate-500" />
+                <SlidersHorizontal className="w-3 h-3 text-[var(--sp-muted)]" />
                 {showAdvancedTail ? 'Ocultar ajustes milimétricos' : 'Ajustes milimétricos avanzados'}
               </span>
               <ChevronDown className={`w-3 h-3 transition-transform ${showAdvancedTail ? 'rotate-180' : ''}`} />
             </button>
 
             {showAdvancedTail && (
-              <div className="mt-2 p-2.5 bg-slate-50/80 rounded-xl border border-slate-200/80 space-y-2.5 animate-in fade-in duration-150">
+              <div className="mt-2 p-2.5 bg-[var(--sp-bg2)] rounded-xl border border-[var(--sp-border)] space-y-2.5 animate-in fade-in duration-150">
                 <SliderInput
                   label="Longitud de punta"
                   value={selectedNode.tailLength !== undefined ? selectedNode.tailLength : 12}
@@ -323,8 +323,8 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
                 onClick={preset.apply}
                 className={`py-1.5 px-1 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
                   preset.isActive
-                    ? 'border-blue-600 bg-blue-50/90 shadow-xs ring-2 ring-blue-500/20'
-                    : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300'
+                    ? 'border-blue-600 dark:border-blue-400 bg-blue-50/90 dark:bg-blue-950/60 shadow-xs ring-2 ring-blue-500/20'
+                    : 'border-[var(--sp-border)] bg-[var(--sp-input)] hover:bg-[var(--sp-hover)]'
                 }`}
               >
                 <div className={`text-[10.5px] font-bold ${preset.isActive ? 'text-blue-700' : 'text-slate-700'}`}>
@@ -364,8 +364,8 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
                     }
                     className={`py-1 px-1 rounded-lg text-center transition-all cursor-pointer text-[10px] font-semibold flex flex-col items-center justify-center ${
                       isSelected
-                        ? 'bg-white text-blue-700 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[var(--sp-bg)] text-blue-700 dark:text-blue-300 shadow-xs ring-1 ring-[var(--sp-border)]'
+                        : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                     }`}
                   >
                     <span className="text-xs leading-none font-bold">{hookOpt.icon}</span>
@@ -439,8 +439,8 @@ export const NodeShapeSection: React.FC<NodeShapeSectionProps> = ({
                           }
                           className={`py-1 px-1 rounded-lg text-center transition-all cursor-pointer text-[10px] font-medium border flex items-center justify-center gap-1 ${
                             isSelected
-                              ? 'bg-white text-blue-700 border-blue-500 font-bold shadow-2xs'
-                              : 'bg-white/60 border-slate-200 text-slate-600 hover:bg-white'
+                              ? 'bg-[var(--sp-bg)] text-blue-700 dark:text-blue-300 border-blue-500 font-bold shadow-2xs'
+                              : 'bg-[var(--sp-input)] border-[var(--sp-border)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                           }`}
                         >
                           <span className="font-bold text-xs">{cornerOpt.icon}</span>

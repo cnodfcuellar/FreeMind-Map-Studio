@@ -98,12 +98,12 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
   return (
     <div className="space-y-3.5">
       {/* Interruptor maestro de nube */}
-      <div className="flex items-center justify-between p-3 bg-blue-50/80 border border-blue-200/80 rounded-2xl shadow-2xs">
+      <div className="flex items-center justify-between p-3 bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/60 rounded-2xl shadow-2xs">
         <div className="flex items-center gap-2">
-          <Cloud className="w-4 h-4 text-blue-600" />
+          <Cloud className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           <div>
-            <span className="font-semibold text-xs text-blue-900 block">Nube de Agrupación</span>
-            <span className="text-[10px] text-blue-600 font-normal">
+            <span className="font-semibold text-xs text-blue-900 dark:text-blue-200 block">Nube de Agrupación</span>
+            <span className="text-[10px] text-blue-600 dark:text-blue-300/80 font-normal">
               Envuelve visualmente este nodo y sus descendientes
             </span>
           </div>
@@ -159,8 +159,8 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
                     onClick={() => updateCloudProps({ shape: s.id })}
                     className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                       isSelected
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                        ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                        : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                     }`}
                   >
                     {s.icon}
@@ -283,8 +283,8 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
                       onClick={() => updateCloudProps({ borderDash: dash.id })}
                       className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                         isSelected
-                          ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                          ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                          : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                       }`}
                     >
                       <div className={`w-8 border-t-2 ${dash.stroke} border-current my-1`} />
@@ -295,11 +295,11 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
               </div>
 
               {/* Sombra Envolvente de Isla Conceptual */}
-              <div className="pt-3 border-t border-slate-200/80 space-y-3">
+              <div className="pt-3 border-t border-[var(--sp-border)] space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-semibold text-slate-700 block">Sombra Envolvente</span>
-                    <span className="text-[10px] text-slate-500 block">Efecto isla conceptual flotante</span>
+                    <span className="text-[11px] font-semibold text-[var(--sp-text)] block">Sombra Envolvente</span>
+                    <span className="text-[10px] text-[var(--sp-muted)] block">Efecto isla conceptual flotante</span>
                   </div>
                   <Switch
                     checked={Boolean(currentCloud.shadow)}
@@ -355,8 +355,8 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
                               }}
                               className={`py-1 px-1.5 rounded-lg text-[10px] font-semibold border transition-all cursor-pointer ${
                                 isCur
-                                  ? 'border-blue-600 bg-blue-50/80 text-blue-700 shadow-2xs'
-                                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                  ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 shadow-2xs'
+                                  : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                               }`}
                             >
                               {preset.label}

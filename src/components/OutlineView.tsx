@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { MindMap, MindNode } from '../types/mindmap';
 import { renderNodeIcon } from '../utils/iconMap';
+import { getContrastSafeColor } from '../utils/contrast';
+import { useIsDarkUi } from '../utils/uiTheme';
 import {
   ChevronRight,
   ChevronDown,
@@ -20,42 +22,7 @@ import {
   Tag,
 } from 'lucide-react';
 
-// Utility to ensure optimal contrast against the outline panel's white/light background
-function getReadableOutlineTextColor(customColor?: string, defaultColor: string = '#1e293b'): string {
-  if (!customColor) return defaultColor;
-
-  const clean = customColor.trim().toLowerCase();
-  // Handle white or near-white CSS strings
-  if (
-    clean === '#fff' ||
-    clean === '#ffffff' ||
-    clean === 'white' ||
-    clean.startsWith('rgba(255, 255, 255') ||
-    clean.startsWith('rgba(255,255,255') ||
-    clean.startsWith('rgb(255, 255, 255') ||
-    clean.startsWith('rgb(255,255,255')
-  ) {
-    return defaultColor;
-  }
-
-  // Check luminance for hex colors
-  const hex = clean.replace('#', '');
-  if (hex.length === 6 || hex.length === 3) {
-    const r = parseInt(hex.length === 3 ? hex[0] + hex[0] : hex.substring(0, 2), 16);
-    const g = parseInt(hex.length === 3 ? hex[1] + hex[1] : hex.substring(2, 4), 16);
-    const b = parseInt(hex.length === 3 ? hex[2] + hex[2] : hex.substring(4, 6), 16);
-    if (!isNaN(r) && !isNaN(g) && !isNaN(b)) {
-      // YIQ perceptual brightness calculation
-      const yiq = (r * 299 + g * 587 + b * 114) / 1000;
-      // If the color is too light for a light panel background (brightness > 180), fallback to high-contrast dark color
-      if (yiq > 180) {
-        return defaultColor;
-      }
-    }
-  }
-
-  return customColor;
-}
+// Utility removed: now uses shared WCAG getContrastSafeColor from '../utils/contrast'
 
 interface OutlineViewProps {
   mindMap: MindMap;
@@ -93,6 +60,7 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearch, setShowSearch] = useState(false);
+  const isDarkUi = useIsDarkUi();
 
   const rootNode = mindMap.nodes[mindMap.rootId];
   const totalNodesCount = useMemo(() => Object.keys(mindMap.nodes).length, [mindMap.nodes]);
@@ -150,9 +118,9 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
           onClick={() => onSelectNode(node.id)}
           className={`flex items-start gap-1.5 py-1.5 pr-2.5 border-l-2 transition-all cursor-pointer group text-xs ${
             isSelected
-              ? 'bg-blue-50/90 border-blue-600 text-blue-950 font-medium shadow-2xs'
+              ? 'bg-blue-50/90 dark:bg-blue-950/50 border-blue-600 dark:border-blue-400 text-blue-950 dark:text-blue-100 font-medium shadow-2xs'
               : isSearchMatch
-              ? 'bg-amber-50/80 border-amber-400 text-slate-800'
+              ? 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-400 text-[var(--sp-text)]'
               : 'border-transparent hover:bg-[var(--sp-hover)] text-[var(--sp-text)]'
           }`}
         >
@@ -165,12 +133,12 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
                   e.stopPropagation();
                   onToggleFold(node.id);
                 }}
-                className="p-0.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded transition-colors"
+                className="p-0.5 text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)] rounded transition-colors"
               >
                 {node.folded ? (
                   <ChevronRight className="w-3.5 h-3.5" />
                 ) : (
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-600" />
+                  <ChevronDown className="w-3.5 h-3.5 text-[var(--sp-muted)]" />
                 )}
               </button>
             ) : (
@@ -200,8 +168,8 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
             <span
               className={`text-[9px] font-bold px-1 py-0.2 rounded shrink-0 mt-0.5 ${
                 node.progress === 100
-                  ? 'bg-emerald-100 text-emerald-700'
-                  : 'bg-slate-100 text-slate-600'
+                  ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-[var(--sp-bg2)] text-[var(--sp-muted)] border border-[var(--sp-border)]'
               }`}
             >
               {node.progress}%
@@ -229,7 +197,7 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
                     setEditingId(null);
                   }
                 }}
-                className="w-full bg-white border border-blue-500 rounded px-1.5 py-0.5 text-xs text-slate-900 outline-none font-medium shadow-2xs"
+                className="w-full bg-[var(--sp-input)] border border-blue-500 rounded px-1.5 py-0.5 text-xs text-[var(--sp-text)] outline-none font-medium shadow-2xs"
               />
             ) : (
               <div className="flex flex-col">
@@ -237,9 +205,11 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
                   onDoubleClick={() => setEditingId(node.id)}
                   title="Doble clic para editar título"
                   style={{
-                    color: getReadableOutlineTextColor(
+                    color: getContrastSafeColor(
                       node.textColor,
-                      isRoot ? '#0f172a' : isSelected ? '#1e3a8a' : '#1e293b'
+                      !isDarkUi,
+                      isRoot ? '#0f172a' : isSelected ? '#1e3a8a' : '#1e293b',
+                      isRoot ? '#f8fafc' : isSelected ? '#bfdbfe' : '#e2e8f0'
                     ),
                     fontWeight: node.bold || isRoot ? 'bold' : 'normal',
                     fontStyle: node.italic ? 'italic' : 'normal',
@@ -255,7 +225,7 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
                 {node.body && (
                   <span
                     style={{
-                      color: getReadableOutlineTextColor(node.bodyColor, '#64748b'),
+                      color: getContrastSafeColor(node.bodyColor, !isDarkUi, '#64748b', '#94a3b8'),
                       fontWeight: node.bodyBold ? 'bold' : 'normal',
                       fontStyle: node.bodyItalic ? 'italic' : 'normal',
                     }}
@@ -271,7 +241,7 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
                     {node.tags.map((t, idx) => (
                       <span
                         key={idx}
-                        className="text-[9px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 font-medium"
+                        className="text-[9px] px-1.5 py-0.2 rounded bg-[var(--sp-bg2)] border border-[var(--sp-border)] text-[var(--sp-muted)] font-medium"
                       >
                         #{t}
                       </span>
@@ -349,19 +319,19 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
       } bg-[var(--sp-bg)] flex flex-col h-full overflow-hidden transition-all select-none`}
     >
       {/* Outline Panel Header */}
-      <div className="px-3.5 py-2.5 border-b border-slate-100 bg-[var(--sp-bg2)] flex items-center justify-between shrink-0">
+      <div className="px-3.5 py-2.5 border-b border-[var(--sp-border)] bg-[var(--sp-bg2)] flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-md bg-indigo-50 border border-indigo-200/60 flex items-center justify-center text-indigo-600">
+          <div className="w-6 h-6 rounded-md bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-700/60 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
             <ChevronsUpDown className="w-3.5 h-3.5" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
               <h2 className="font-bold text-xs text-[var(--sp-text)]">Panel de Esquema</h2>
-              <span className="px-1.5 py-0.2 rounded-full bg-slate-200/70 text-[10px] font-semibold text-slate-600">
+              <span className="px-1.5 py-0.2 rounded-full bg-[var(--sp-hover)] text-[10px] font-semibold text-[var(--sp-muted)]">
                 {totalNodesCount}
               </span>
             </div>
-            <p className="text-[10px] text-slate-400">Jerarquía y vista outline</p>
+            <p className="text-[10px] text-[var(--sp-muted)]">Jerarquía y vista outline</p>
           </div>
         </div>
 
@@ -427,7 +397,7 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
 
       {/* Quick Search Input (when search active) */}
       {(showSearch || searchQuery) && (
-        <div className="px-3 py-2 border-b border-slate-100 bg-slate-50/50 flex items-center gap-1.5">
+        <div className="px-3 py-2 border-b border-[var(--sp-border)] bg-[var(--sp-bg2)] flex items-center gap-1.5">
           <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           <input
             type="text"
@@ -454,7 +424,7 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
       </div>
 
       {/* Outline Footer Helper */}
-      <div className="px-3 py-2 border-t border-slate-100 bg-[var(--sp-bg2)] text-[10px] text-slate-400 flex items-center justify-between">
+      <div className="px-3 py-2 border-t border-[var(--sp-border)] bg-[var(--sp-bg2)] text-[10px] text-[var(--sp-muted)] flex items-center justify-between">
         <span>Tab: hijo • Enter: hermano</span>
         <span>Doble clic: editar</span>
       </div>

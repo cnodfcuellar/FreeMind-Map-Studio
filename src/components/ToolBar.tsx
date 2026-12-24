@@ -165,13 +165,13 @@ export const ToolBar: React.FC<ToolBarProps> = ({
           )}
         </div>
 
-        <div className="w-px h-5 bg-slate-200 mx-0.5 sm:mx-1 shrink-0" />
+        <div className="w-px h-5 bg-[var(--sp-border)] mx-0.5 sm:mx-1 shrink-0" />
 
         {/* Add Child */}
         <button
           title="Agregar Nodo Hijo (Tab o Insert)"
           onClick={onAddChild}
-          className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 font-semibold text-xs transition-colors shrink-0"
+          className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-600/20 dark:text-blue-300 dark:hover:bg-blue-600/30 font-semibold text-xs transition-colors shrink-0"
         >
           <Plus className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Hijo</span>
@@ -183,7 +183,7 @@ export const ToolBar: React.FC<ToolBarProps> = ({
           onClick={onAddSibling}
           className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-[var(--sp-text)] hover:bg-[var(--sp-hover)] font-semibold text-xs transition-colors shrink-0"
         >
-          <FolderPlus className="w-3.5 h-3.5 text-emerald-600" />
+          <FolderPlus className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span className="hidden sm:inline">Hermano</span>
         </button>
 
@@ -192,7 +192,7 @@ export const ToolBar: React.FC<ToolBarProps> = ({
           title="Eliminar Nodo Seleccionado (Supr / Delete)"
           disabled={!selectedNode || selectedNode.parentId === null}
           onClick={onDeleteNode}
-          className="p-1.5 rounded-lg text-slate-700 hover:bg-red-50 hover:text-red-600 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-700 transition-colors min-w-[30px] min-h-[30px] flex items-center justify-center shrink-0"
+          className="p-1.5 rounded-lg text-[var(--sp-text)] hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[var(--sp-text)] transition-colors min-w-[30px] min-h-[30px] flex items-center justify-center shrink-0"
         >
           <Trash2 className="w-4 h-4" />
         </button>
@@ -207,7 +207,7 @@ export const ToolBar: React.FC<ToolBarProps> = ({
           {selectedNode?.folded ? <Maximize2 className="w-4 h-4" /> : <Minimize2 className="w-4 h-4" />}
         </button>
 
-        <div className="w-px h-5 bg-slate-200 mx-0.5 sm:mx-1 shrink-0" />
+        <div className="w-px h-5 bg-[var(--sp-border)] mx-0.5 sm:mx-1 shrink-0" />
 
         {/* Typography Quick Formats (visible from sm and up) */}
         <div className="hidden sm:flex items-center gap-0.5">
@@ -216,7 +216,7 @@ export const ToolBar: React.FC<ToolBarProps> = ({
             disabled={!selectedNode}
             onClick={onToggleBold}
             className={`p-1.5 rounded-lg transition-colors min-w-[30px] min-h-[30px] flex items-center justify-center ${
-              selectedNode?.bold ? 'bg-blue-100 text-blue-700 font-bold' : 'text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+              selectedNode?.bold ? 'bg-blue-100 dark:bg-blue-600/30 text-blue-700 dark:text-blue-300 font-bold' : 'text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
             } disabled:opacity-30 disabled:hover:bg-transparent`}
           >
             <Bold className="w-3.5 h-3.5" />
@@ -227,7 +227,7 @@ export const ToolBar: React.FC<ToolBarProps> = ({
             disabled={!selectedNode}
             onClick={onToggleItalic}
             className={`p-1.5 rounded-lg transition-colors min-w-[30px] min-h-[30px] flex items-center justify-center ${
-              selectedNode?.italic ? 'bg-blue-100 text-blue-700' : 'text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+              selectedNode?.italic ? 'bg-blue-100 dark:bg-blue-600/30 text-blue-700 dark:text-blue-300' : 'text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
             } disabled:opacity-30 disabled:hover:bg-transparent`}
           >
             <Italic className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export const ToolBar: React.FC<ToolBarProps> = ({
           </select>
         </div>
 
-        <div className="hidden md:block w-px h-5 bg-slate-200 mx-1 shrink-0" />
+        <div className="hidden md:block w-px h-5 bg-[var(--sp-border)] mx-1 shrink-0" />
 
         {/* Connector (Desktop & Tablets) */}
         <button
@@ -535,7 +535,7 @@ export const ToolBar: React.FC<ToolBarProps> = ({
           title="Mostrar / Ocultar panel lateral de esquema (Alt+O)"
           onClick={onToggleOutline}
           className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg font-semibold text-xs transition-colors shrink-0 ${
-            isOutlineMode ? 'bg-indigo-100 text-indigo-700 font-bold shadow-2xs' : 'text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+            isOutlineMode ? 'bg-indigo-100 dark:bg-indigo-600/30 text-indigo-700 dark:text-indigo-300 font-bold shadow-2xs' : 'text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
           }`}
         >
           <ListTree className="w-3.5 h-3.5" />
@@ -549,13 +549,13 @@ export const ToolBar: React.FC<ToolBarProps> = ({
             onClick={() => setIsPresentationMenuOpen(!isPresentationMenuOpen)}
             className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg font-semibold text-xs transition-colors shrink-0 cursor-pointer ${
               isPresentationMenuOpen
-                ? 'bg-purple-100 text-purple-800 shadow-2xs'
-                : 'text-slate-700 hover:bg-purple-50 hover:text-purple-700'
+                ? 'bg-purple-100 dark:bg-purple-600/30 text-purple-800 dark:text-purple-200 shadow-2xs'
+                : 'text-[var(--sp-text)] hover:bg-purple-50 dark:hover:bg-purple-950/50 hover:text-purple-700 dark:hover:text-purple-300'
             }`}
           >
-            <Presentation className="w-3.5 h-3.5 text-purple-600" />
+            <Presentation className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
             <span className="hidden lg:inline">Presentar</span>
-            <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-150 ${isPresentationMenuOpen ? 'rotate-180 text-purple-600' : ''}`} />
+            <ChevronDown className={`w-3 h-3 text-[var(--sp-muted)] transition-transform duration-150 ${isPresentationMenuOpen ? 'rotate-180 text-purple-600 dark:text-purple-400' : ''}`} />
           </button>
 
           {isPresentationMenuOpen && (
@@ -660,14 +660,14 @@ export const ToolBar: React.FC<ToolBarProps> = ({
           <span className="hidden sm:inline">Exportar</span>
         </button>
 
-        <div className="w-px h-5 bg-slate-200 mx-0.5 sm:mx-1 shrink-0" />
+        <div className="w-px h-5 bg-[var(--sp-border)] mx-0.5 sm:mx-1 shrink-0" />
 
         {/* Toggle Tool Panel */}
         <button
           title="Alternar Panel de Propiedades (Alt+P)"
           onClick={onToggleToolPanel}
           className={`p-1.5 rounded-lg transition-colors min-w-[30px] min-h-[30px] flex items-center justify-center shrink-0 ${
-            isToolPanelOpen ? 'bg-blue-100 text-blue-700' : 'text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+            isToolPanelOpen ? 'bg-blue-100 dark:bg-blue-600/30 text-blue-700 dark:text-blue-300' : 'text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
           }`}
         >
           <Sliders className="w-4 h-4" />

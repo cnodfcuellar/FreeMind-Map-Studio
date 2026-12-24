@@ -147,15 +147,15 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
           <button
             type="button"
             onClick={() => handleExpandAll(true)}
-            className="text-[10.5px] text-blue-600 hover:text-blue-800 font-semibold hover:underline cursor-pointer"
+            className="text-[10.5px] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold hover:underline cursor-pointer"
           >
             Desplegar todo
           </button>
-          <span className="text-slate-300 text-[10px]">|</span>
+          <span className="text-[var(--sp-border)] text-[10px]">|</span>
           <button
             type="button"
             onClick={() => handleExpandAll(false)}
-            className="text-[10.5px] text-slate-500 hover:text-slate-700 font-medium hover:underline cursor-pointer"
+            className="text-[10.5px] text-[var(--sp-muted)] hover:text-[var(--sp-text)] font-medium hover:underline cursor-pointer"
           >
             Plegar todo
           </button>
@@ -170,7 +170,7 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
         onToggle={() => toggleSection('theme')}
         icon={<Palette className="w-3.5 h-3.5" />}
         badge={
-          <span className="text-[10px] font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
+          <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-950/60 px-2 py-0.5 rounded-full">
             {currentTheme.name}
           </span>
         }
@@ -185,13 +185,13 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                 onClick={() => onUpdateMapTheme(thm.id)}
                 className={`flex flex-col p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-blue-600 bg-blue-50/70 shadow-2xs ring-1 ring-blue-500'
-                    : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300'
+                    ? 'border-blue-600 dark:border-blue-400 bg-blue-50/70 dark:bg-blue-950/50 shadow-2xs ring-1 ring-blue-500'
+                    : 'border-[var(--sp-border)] bg-[var(--sp-input)] hover:bg-[var(--sp-hover)]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-semibold text-slate-800 text-xs truncate">{thm.name}</span>
-                  {isSelected && <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />}
+                  <span className="font-semibold text-[var(--sp-text)] text-xs truncate">{thm.name}</span>
+                  {isSelected && <Check className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />}
                 </div>
                 <div className="flex items-center gap-1">
                   <div
@@ -233,8 +233,8 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                 onClick={() => onUpdateMapLayout(opt.id)}
                 className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-blue-600 bg-blue-50 text-blue-700 font-semibold shadow-2xs'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    ? 'border-blue-600 dark:border-blue-400 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                    : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                 }`}
               >
                 {opt.icon}
@@ -262,7 +262,7 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
           />
 
           <div className="space-y-1.5">
-            <span className="text-[11px] font-semibold text-slate-700 block">Patrón de Cuadrícula</span>
+            <span className="text-[11px] font-semibold text-[var(--sp-text)] block">Patrón de Cuadrícula</span>
             <div className="grid grid-cols-3 gap-1.5">
               {[
                 {
@@ -342,8 +342,8 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                     }
                     className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                       isSelected
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                        ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                        : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                     }`}
                   >
                     <div className="flex items-center justify-center h-4 my-0.5">{opt.icon}</div>
@@ -400,7 +400,7 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
         icon={<GitFork className="w-3.5 h-3.5" />}
       >
         <div className="space-y-3">
-          <span className="text-[11px] font-semibold text-slate-600 block">Forma de Conexión Global</span>
+          <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Forma de Conexión Global</span>
           <div className="grid grid-cols-5 gap-1.5">
             {[
               {
@@ -461,8 +461,8 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                   }}
                   className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                     isSelected
-                      ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                      ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                      : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                   }`}
                 >
                   {opt.icon}
@@ -472,7 +472,7 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
             })}
           </div>
 
-          <span className="text-[11px] font-semibold text-slate-600 block">Perfil de Grosor (Ribbon)</span>
+          <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Perfil de Grosor (Ribbon)</span>
           <div className="grid grid-cols-4 gap-1.5">
             {[
               { id: 'uniform' as EdgeProfile, label: 'Uniforme', desc: '═' },
@@ -492,8 +492,8 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                   }}
                   className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                     isSelected
-                      ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                      ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                      : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                   }`}
                 >
                   <span className="text-xs font-bold">{opt.desc}</span>
@@ -504,9 +504,9 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
           </div>
 
           {/* Color de Aristas Global & Modo Multicolor & Randomizador */}
-          <div className="pt-2 border-t border-slate-200/80 space-y-2">
+          <div className="pt-2 border-t border-[var(--sp-border)] space-y-2">
             <div className="flex items-center justify-between gap-1.5 flex-wrap">
-              <span className="text-[11px] font-semibold text-slate-700">Color de Aristas</span>
+              <span className="text-[11px] font-semibold text-[var(--sp-text)]">Color de Aristas</span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
@@ -516,7 +516,7 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                   className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[10.5px] font-semibold transition-all cursor-pointer border ${
                     !mindMap?.edgeColor
                       ? 'bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white border-transparent shadow-2xs'
-                      : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
+                      : 'bg-[var(--sp-bg2)] text-[var(--sp-text)] border-[var(--sp-border)] hover:bg-[var(--sp-hover)]'
                   }`}
                   title="Cada rama principal tiene su propio color del tema"
                 >
@@ -528,10 +528,10 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                   <button
                     type="button"
                     onClick={onRandomizeEdgeColors}
-                    className="flex items-center gap-1 px-2 py-1 rounded-lg text-[10.5px] font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95"
+                    className="flex items-center gap-1 px-2 py-1 rounded-lg text-[10.5px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border border-indigo-200 dark:border-indigo-800/70 transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95"
                     title="Aleatorizar colores en todos los enlaces del mapa con una paleta amplia y vibrante"
                   >
-                    <Dices className="w-3.5 h-3.5 text-indigo-600" />
+                    <Dices className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                     <span>Randomizar</span>
                   </button>
                 )}
@@ -547,19 +547,19 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
           </div>
 
           {/* Estilo de Trazo Global (Sólido / Guiones / Puntos / Doble / Zigzag / Ondulado) */}
-          <div className="pt-2 border-t border-slate-200/80 space-y-1.5">
-            <span className="text-[11px] font-semibold text-slate-600 block">Estilo de Línea Global</span>
+          <div className="pt-2 border-t border-[var(--sp-border)] space-y-1.5">
+            <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Estilo de Línea Global</span>
             <div className="grid grid-cols-3 gap-1.5">
               {[
-                { id: 'solid' as EdgeBorderStyle, label: 'Sólido', preview: 'border-t-2 border-slate-600' },
-                { id: 'dashed' as EdgeBorderStyle, label: 'Guiones', preview: 'border-t-2 border-dashed border-slate-600' },
-                { id: 'dotted' as EdgeBorderStyle, label: 'Puntos', preview: 'border-t-2 border-dotted border-slate-600' },
-                { id: 'double' as EdgeBorderStyle, label: 'Doble', preview: 'border-t-4 border-double border-slate-600' },
+                { id: 'solid' as EdgeBorderStyle, label: 'Sólido', preview: 'border-t-2 border-current' },
+                { id: 'dashed' as EdgeBorderStyle, label: 'Guiones', preview: 'border-t-2 border-dashed border-current' },
+                { id: 'dotted' as EdgeBorderStyle, label: 'Puntos', preview: 'border-t-2 border-dotted border-current' },
+                { id: 'double' as EdgeBorderStyle, label: 'Doble', preview: 'border-t-4 border-double border-current' },
                 {
                   id: 'zigzag' as EdgeBorderStyle,
                   label: 'Zigzag',
                   customIcon: (
-                    <svg className="w-8 h-3 text-slate-600" viewBox="0 0 32 12" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg className="w-8 h-3 text-current" viewBox="0 0 32 12" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M0 6 L4 2 L10 10 L16 2 L22 10 L28 2 L32 6" strokeLinejoin="round" />
                     </svg>
                   ),
@@ -568,7 +568,7 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                   id: 'wavy' as EdgeBorderStyle,
                   label: 'Ondulado',
                   customIcon: (
-                    <svg className="w-8 h-3 text-slate-600" viewBox="0 0 32 12" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg className="w-8 h-3 text-current" viewBox="0 0 32 12" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M0 6 Q8 0, 16 6 T32 6" strokeLinecap="round" />
                     </svg>
                   ),
@@ -583,8 +583,8 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                     onClick={() => onUpdateMapEdgeDash && onUpdateMapEdgeDash(opt.id)}
                     className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                       isSelected
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                        ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                        : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                     }`}
                   >
                     <div className="w-8 my-1 flex items-center justify-center">
@@ -612,11 +612,11 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
           />
 
           {/* Sombra de Aristas Global del Mapa */}
-          <div className="pt-3 border-t border-slate-200/80 space-y-3">
+          <div className="pt-3 border-t border-[var(--sp-border)] space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-semibold text-slate-700 block">Sombra de Aristas Global</span>
-                <span className="text-[10px] text-slate-500 block">Relieve o resplandor neón en todas las ramas</span>
+                <span className="text-[11px] font-semibold text-[var(--sp-text)] block">Sombra de Aristas Global</span>
+                <span className="text-[10px] text-[var(--sp-muted)] block">Relieve o resplandor neón en todas las ramas</span>
               </div>
               <Switch
                 checked={Boolean(mindMap?.edgeShadow)}
@@ -634,7 +634,7 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
               <div className="space-y-3 pt-1">
                 {/* 3 Presets Rápidos */}
                 <div>
-                  <span className="text-[10px] font-medium text-slate-600 block mb-1.5">Presets Rápidos</span>
+                  <span className="text-[10px] font-medium text-[var(--sp-muted)] block mb-1.5">Presets Rápidos</span>
                   <div className="grid grid-cols-3 gap-1">
                     {[
                       { id: 'soft' as const, label: 'Suave' },
@@ -670,8 +670,8 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                           }}
                           className={`py-1 px-1.5 rounded-lg text-[10px] font-semibold border transition-all cursor-pointer ${
                             isCur
-                              ? 'border-blue-600 bg-blue-50/80 text-blue-700 shadow-2xs'
-                              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                              ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 shadow-2xs'
+                              : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                           }`}
                         >
                           {preset.label}

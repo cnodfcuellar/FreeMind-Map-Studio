@@ -278,12 +278,12 @@ Verificado en `ToolBar.tsx` completo (643 líneas).
 ## 8. ToolPanel (`aside w-84`)
 
 - `aside w-84 bg-[var(--sp-bg)] border-l border-[var(--sp-border)] shadow-xl flex flex-col z-10 h-full overflow-hidden`.
-- Header `px-4 py-3 border-b border-slate-100 bg-[var(--sp-bg2)]`, `h2 font-semibold text-sm text-[var(--sp-text)]` + icono `Sliders w-4 h-4 text-blue-600`; cierre `X` `p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200/60`.
-- Tabs `grid grid-cols-6 border-b border-slate-200 bg-[var(--sp-bg2)] text-[11px] font-medium divide-x divide-slate-200/60`; botón `flex flex-col items-center justify-center py-2 px-1` con icono Lucide `w-3.5 h-3.5 mb-0.5` + label `truncate w-full text-center`; activa `bg-white text-blue-600 font-semibold border-b-2 border-blue-600 shadow-2xs`, resto `text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]`.
+- Header `px-4 py-3 border-b border-[var(--sp-border)] bg-[var(--sp-bg2)]`, `h2 font-semibold text-sm text-[var(--sp-text)]` + icono `Sliders w-4 h-4 text-blue-600 dark:text-blue-400`; cierre `X` `p-1 text-[var(--sp-muted)] hover:text-[var(--sp-text)] rounded-lg hover:bg-[var(--sp-hover)]`.
+- Tabs `grid grid-cols-6 border-b border-[var(--sp-border)] bg-[var(--sp-bg2)] text-[11px] font-medium divide-x divide-[var(--sp-border)]`; botón `flex flex-col items-center justify-center py-2 px-1` con icono Lucide `w-3.5 h-3.5 mb-0.5` + label `truncate w-full text-center`; activa `bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 shadow-2xs`, resto `text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]`.
 - Contenido `flex-1 overflow-y-auto p-4 space-y-5 text-xs text-[var(--sp-text)]`; sin nodo seleccionado (salvo tab `theme`) muestra placeholder "Ningún nodo seleccionado".
-- Grid de opciones `grid grid-cols-3/4/5 gap-1.5`; botón `flex flex-col items-center p-2 rounded-xl border`: sel `border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs`, base `border-slate-200 bg-white text-slate-600 hover:bg-slate-50`.
-- Inputs `w-full bg-white border border-slate-200 rounded-lg p-2 text-xs focus:border-blue-500 shadow-2xs`.
-- Tarjetas de tema `grid grid-cols-2 gap-2`; card `p-2.5 rounded-xl border`, sel `border-blue-600 bg-blue-50/70 ring-1 ring-blue-500`; dots `w-3.5 h-3.5 rounded-full border border-slate-300`.
+- Grid de opciones `grid grid-cols-3/4/5 gap-1.5`; botón `flex flex-col items-center p-2 rounded-xl border`: sel `border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs`, base `border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]`.
+- Inputs `w-full bg-[var(--sp-input)] border border-[var(--sp-border)] text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] rounded-lg p-2 text-xs focus:border-blue-500 shadow-2xs`.
+- Tarjetas de tema `grid grid-cols-2 gap-2`; card `p-2.5 rounded-xl border`, sel `border-blue-600 dark:border-blue-400 bg-blue-50/70 dark:bg-blue-950/50 ring-1 ring-blue-500`, base `border-[var(--sp-border)] bg-[var(--sp-input)] hover:bg-[var(--sp-hover)]`; dots `w-3.5 h-3.5 rounded-full border border-slate-300`.
 - 6 pestañas → delegan a `organisms/toolpanel/*`. Icono Lucide, etiqueta visible y tooltip (`title`), verificados en `ToolPanel.tsx`:
 
 | Tab (interno) | Icono | Etiqueta visible | Tooltip |

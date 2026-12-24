@@ -39,7 +39,7 @@ export const NodeBorderSection: React.FC<NodeBorderSectionProps> = ({
       <div className="space-y-3.5">
         {/* Estilo de Línea (Grid 3x2) */}
         <div>
-          <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+          <span className="text-[11px] font-semibold text-[var(--sp-text)] block mb-1.5">
             Estilo de Línea
           </span>
           <div className="grid grid-cols-3 gap-1.5">
@@ -117,7 +117,7 @@ export const NodeBorderSection: React.FC<NodeBorderSectionProps> = ({
                   className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                     isSelected
                       ? 'border-amber-600 bg-amber-50/90 text-amber-800 font-semibold shadow-2xs ring-1 ring-amber-500/50 dark:border-amber-500 dark:bg-amber-950/40 dark:text-amber-300'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300'
+                      : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                   }`}
                 >
                   {styleItem.icon}
@@ -159,7 +159,7 @@ export const NodeBorderSection: React.FC<NodeBorderSectionProps> = ({
         {/* 2. Modo Puntos: Selector de Forma y Separación */}
         {(selectedNode.borderStyle === 'dotted' || selectedNode.borderDash === 'dotted') && (
           <div className="space-y-2.5 pt-1 animate-in fade-in duration-150">
-            <div className="flex p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px]">
+            <div className="flex p-0.5 bg-[var(--sp-bg2)] rounded-lg border border-[var(--sp-border)] text-[11px]">
               {[
                 { id: 'circle' as const, label: '● Esfera' },
                 { id: 'square' as const, label: '■ Cuadrado' },
@@ -173,8 +173,8 @@ export const NodeBorderSection: React.FC<NodeBorderSectionProps> = ({
                     onClick={() => onUpdateNode(selectedNode.id, { borderDotShape: dot.id })}
                     className={`flex-1 py-1 rounded-md text-center font-medium transition-all cursor-pointer ${
                       isDotSel
-                        ? 'bg-white dark:bg-slate-700 text-amber-900 dark:text-amber-300 font-semibold shadow-2xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                        ? 'bg-[var(--sp-bg)] text-amber-900 dark:text-amber-300 font-semibold shadow-2xs'
+                        : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
                     }`}
                   >
                     {dot.label}
@@ -356,8 +356,8 @@ export const NodeBorderSection: React.FC<NodeBorderSectionProps> = ({
                         }}
                         className={`py-1 px-1.5 rounded-lg text-[10px] font-semibold border transition-all cursor-pointer ${
                           isCur
-                            ? 'border-blue-600 bg-blue-50/80 text-blue-700 shadow-2xs'
-                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                            ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 shadow-2xs'
+                            : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                         }`}
                       >
                         {preset.label}

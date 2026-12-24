@@ -20,6 +20,7 @@
   --sp-input: #ffffff;
 }
 :root[data-theme="oscuro"] {
+  --chrome-bar: #0b1120;
   --chrome-toolbar: #1e293b;
   --sp-bg: #0f172a;
   --sp-bg2: #1e293b;
@@ -30,24 +31,21 @@
   --sp-muted: #94a3b8;
   --sp-border: #334155;
   --sp-input: #1e293b;
+  color-scheme: dark;
 }
 :root[data-theme="sepia"] {
   --chrome-bar: #433422;
   --chrome-toolbar: #efe3c8;
   --sp-bg: #f7efdc;
   --sp-bg2: #efe2c6;
-  --sp-hover: #e9dcc0;
-  --sp-glass: rgba(247, 239, 220, 0.65);
-  --sp-pop: rgba(247, 239, 220, 0.95);
+  --sp-hover: #e5d4b2;
+  --sp-glass: rgba(247, 239, 220, 0.72);
+  --sp-pop: rgba(247, 239, 220, 0.96);
+  --sp-text: #3b2d1f;
+  --sp-muted: #7a6650;
+  --sp-border: #d8c7a8;
+  --sp-input: #fbf5e6;
   color-scheme: light;
-}
-:root[data-theme="sepia"] {
-  --chrome-bar: #433422;
-  --chrome-toolbar: #efe3c8;
-  color-scheme: light;
-}
-:root[data-theme="oscuro"] {
-  color-scheme: dark;
 }
 
 @layer base {

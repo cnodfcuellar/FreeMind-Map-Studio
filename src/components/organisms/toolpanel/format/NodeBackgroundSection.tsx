@@ -155,9 +155,9 @@ export const NodeBackgroundSection: React.FC<NodeBackgroundSectionProps> = ({
           {[
             { id: 'color' as NodeBackgroundType, label: 'Sólido', icon: <div className="w-4 h-4 rounded bg-blue-500 border border-blue-600/40" /> },
             { id: 'gradient' as NodeBackgroundType, label: 'Gradiente', icon: <div className="w-4 h-4 rounded bg-gradient-to-br from-blue-500 to-purple-600" /> },
-            { id: 'pattern' as NodeBackgroundType, label: 'Trama', icon: <Sparkles className="w-4 h-4 text-slate-700" /> },
-            { id: 'image' as NodeBackgroundType, label: 'Imagen', icon: <Layers className="w-4 h-4 text-slate-700" /> },
-            { id: 'transparent' as NodeBackgroundType, label: 'Transp.', icon: <div className="w-4 h-4 rounded border-2 border-dashed border-slate-400" /> },
+            { id: 'pattern' as NodeBackgroundType, label: 'Trama', icon: <Sparkles className="w-4 h-4 text-current" /> },
+            { id: 'image' as NodeBackgroundType, label: 'Imagen', icon: <Layers className="w-4 h-4 text-current" /> },
+            { id: 'transparent' as NodeBackgroundType, label: 'Transp.', icon: <div className="w-4 h-4 rounded border-2 border-dashed border-current opacity-60" /> },
           ].map((opt) => {
             const isSelected = bgType === opt.id;
             return (
@@ -167,8 +167,8 @@ export const NodeBackgroundSection: React.FC<NodeBackgroundSectionProps> = ({
                 onClick={() => onUpdateNode(selectedNode.id, { bgType: opt.id })}
                 className={`flex flex-col items-center justify-center p-1.5 rounded-xl border transition-all cursor-pointer select-none ${
                   isSelected
-                    ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                    ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                    : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                 }`}
               >
                 {opt.icon}
@@ -199,7 +199,7 @@ export const NodeBackgroundSection: React.FC<NodeBackgroundSectionProps> = ({
               value={selectedNode.gradientColor2 || '#1d4ed8'}
               onChange={(c) => onUpdateNode(selectedNode.id, { gradientColor2: c })}
             />
-            <span className="text-[11px] font-semibold text-slate-600 block">Dirección del Degradado</span>
+            <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Dirección del Degradado</span>
             <div className="grid grid-cols-4 gap-1.5">
               {[
                 { id: 'to-r' as NodeGradientDirection, label: 'Horizontal', icon: <ArrowRight className="w-3.5 h-3.5" /> },
@@ -215,8 +215,8 @@ export const NodeBackgroundSection: React.FC<NodeBackgroundSectionProps> = ({
                     onClick={() => onUpdateNode(selectedNode.id, { gradientDirection: opt.id })}
                     className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                       isSelected
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                        ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                        : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                     }`}
                   >
                     {opt.icon}
@@ -230,7 +230,7 @@ export const NodeBackgroundSection: React.FC<NodeBackgroundSectionProps> = ({
 
         {bgType === 'pattern' && (
           <div className="space-y-3">
-            <span className="text-[11px] font-semibold text-slate-600 block">Estilo de Trama</span>
+            <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Estilo de Trama</span>
             <div className="grid grid-cols-4 gap-1.5">
               {PATTERN_OPTIONS.map((p) => {
                 const isSelected =
@@ -245,7 +245,7 @@ export const NodeBackgroundSection: React.FC<NodeBackgroundSectionProps> = ({
                     className={`py-2 px-1 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
                       isSelected
                         ? 'border-amber-600 bg-amber-50/90 text-amber-800 dark:border-amber-500 dark:bg-amber-950/40 dark:text-amber-300 font-semibold shadow-2xs'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300'
+                        : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                     }`}
                   >
                     <div className="h-5 flex items-center justify-center">
@@ -300,7 +300,7 @@ export const NodeBackgroundSection: React.FC<NodeBackgroundSectionProps> = ({
                 placeholder="URL de imagen (https://...)"
                 value={selectedNode.bgImageUrl || ''}
                 onChange={(e) => onUpdateNode(selectedNode.id, { bgImageUrl: e.target.value })}
-                className="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-800 outline-none focus:border-blue-500 shadow-2xs"
+                className="flex-1 min-w-0 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg p-2 text-xs text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] outline-none focus:border-blue-500 shadow-2xs"
               />
               
               {/* Botón Explorar Archivo Local */}
@@ -358,7 +358,7 @@ export const NodeBackgroundSection: React.FC<NodeBackgroundSectionProps> = ({
               </div>
             )}
 
-            <span className="text-[11px] font-semibold text-slate-600 block">Modo de Ajuste</span>
+            <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Modo de Ajuste</span>
             <div className="grid grid-cols-3 gap-1.5">
               {[
                 { id: 'cover' as NodeBgImageMode, label: 'Cubrir', desc: 'Expandir' },
@@ -373,8 +373,8 @@ export const NodeBackgroundSection: React.FC<NodeBackgroundSectionProps> = ({
                     onClick={() => onUpdateNode(selectedNode.id, { bgImageMode: opt.id })}
                     className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                       isSelected
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                        ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                        : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                     }`}
                   >
                     <span className="text-xs font-semibold">{opt.desc}</span>

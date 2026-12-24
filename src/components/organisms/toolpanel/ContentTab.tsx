@@ -71,15 +71,15 @@ export const ContentTab: React.FC<ContentTabProps> = ({
           <button
             type="button"
             onClick={() => handleExpandAll(true)}
-            className="text-[10.5px] text-blue-600 hover:text-blue-800 font-semibold hover:underline cursor-pointer"
+            className="text-[10.5px] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold hover:underline cursor-pointer"
           >
             Desplegar todo
           </button>
-          <span className="text-slate-300 text-[10px]">|</span>
+          <span className="text-[var(--sp-border)] text-[10px]">|</span>
           <button
             type="button"
             onClick={() => handleExpandAll(false)}
-            className="text-[10.5px] text-slate-500 hover:text-slate-700 font-medium hover:underline cursor-pointer"
+            className="text-[10.5px] text-[var(--sp-muted)] hover:text-[var(--sp-text)] font-medium hover:underline cursor-pointer"
           >
             Plegar todo
           </button>
@@ -112,7 +112,7 @@ export const ContentTab: React.FC<ContentTabProps> = ({
           value={selectedNode.text}
           onChange={(e) => onUpdateNode(selectedNode.id, { text: e.target.value })}
           rows={2}
-          className="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs font-medium text-slate-800 outline-none focus:border-blue-500 resize-y shadow-2xs"
+          className="w-full bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg p-2 text-xs font-medium text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] outline-none focus:border-blue-500 resize-y shadow-2xs"
           placeholder="Escribe el título..."
         />
 
@@ -199,7 +199,7 @@ export const ContentTab: React.FC<ContentTabProps> = ({
           value={selectedNode.body || ''}
           onChange={(e) => onUpdateNode(selectedNode.id, { body: e.target.value || undefined })}
           rows={3}
-          className="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-800 outline-none focus:border-blue-500 resize-y shadow-2xs"
+          className="w-full bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg p-2 text-xs text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] outline-none focus:border-blue-500 resize-y shadow-2xs"
           placeholder="Escribe detalles o párrafos explicativos..."
         />
 
@@ -272,7 +272,7 @@ export const ContentTab: React.FC<ContentTabProps> = ({
               placeholder="URL de la imagen (https://...)"
               value={selectedNode.imageUrl || ''}
               onChange={(e) => onUpdateNode(selectedNode.id, { imageUrl: e.target.value || undefined })}
-              className="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-800 outline-none focus:border-blue-500 shadow-2xs"
+              className="flex-1 min-w-0 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg p-2 text-xs text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] outline-none focus:border-blue-500 shadow-2xs"
             />
             {/* Botón Examinar Archivo Local */}
             <label
@@ -315,7 +315,7 @@ export const ContentTab: React.FC<ContentTabProps> = ({
 
           {selectedNode.imageUrl && (
             <div className="space-y-2.5 pt-1">
-              <span className="text-[11px] font-semibold text-slate-600 block">Posición de Imagen</span>
+              <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Posición de Imagen</span>
               <div className="grid grid-cols-3 gap-1.5">
                 {[
                   { id: 'top' as const, label: 'Arriba', icon: <ArrowUp className="w-3.5 h-3.5" /> },
@@ -333,8 +333,8 @@ export const ContentTab: React.FC<ContentTabProps> = ({
                       onClick={() => onUpdateNode(selectedNode.id, { imagePosition: opt.id })}
                       className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                         isSelected
-                          ? 'border-blue-600 bg-blue-50/80 text-blue-700 font-semibold shadow-2xs'
-                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:border-slate-300'
+                          ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                          : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                       }`}
                     >
                       {opt.icon}
@@ -505,7 +505,7 @@ export const ContentTab: React.FC<ContentTabProps> = ({
                 placeholder="https://ejemplo.com"
                 value={selectedNode.link || ''}
                 onChange={(e) => onUpdateNode(selectedNode.id, { link: e.target.value || undefined })}
-                className="flex-1 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-blue-500 shadow-2xs"
+                className="flex-1 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] outline-none focus:border-blue-500 shadow-2xs"
               />
             </div>
           </div>

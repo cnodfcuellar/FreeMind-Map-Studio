@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 export type UiTheme = 'claro' | 'oscuro' | 'sepia';
 
 export const UI_THEMES: UiTheme[] = ['claro', 'oscuro', 'sepia'];
@@ -38,4 +40,22 @@ export function applyUiTheme(theme: UiTheme): void {
   } catch {
     // sin almacenamiento: el tema vive solo en memoria
   }
+}
+
+/** Reactivo: devuelve true cuando la interfaz está en modo oscuro (.dark en <html>). */
+export function useIsDarkUi(): boolean {
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  );
+
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+    const sync = () => setIsDark(document.documentElement.classList.contains('dark'));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    return () => observer.disconnect();
+  }, []);
+
+  return isDark;
 }

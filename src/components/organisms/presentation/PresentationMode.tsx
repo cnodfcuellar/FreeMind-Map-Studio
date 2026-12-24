@@ -31,6 +31,8 @@ import { THEMES } from '../../../utils/themes';
 import { computeMindMapLayout } from '../../../utils/layoutEngine';
 import { CalculatedNodeLayout } from '../../../types/mindmap';
 import { PresentationExportModal } from '../../Modals/PresentationExportModal';
+import { getContrastSafeColor } from '../../../utils/contrast';
+export { getContrastSafeColor };
 
 interface PresentationThemeConfig {
   id: string;
@@ -262,43 +264,6 @@ function splitMarkdownIntoSlideChunks(markdown: string | undefined): string[] {
   }
 
   return chunks.length > 0 ? chunks : [markdown.trim()];
-}
-
-/**
- * Intelligent contrast resolver: guarantees 100% legibility in all presentation themes.
- */
-function getContrastSafeColor(
-  customColor: string | undefined,
-  isLightTheme: boolean,
-  defaultLightBgText: string,
-  defaultDarkBgText: string
-): string {
-  if (!customColor) {
-    return isLightTheme ? defaultLightBgText : defaultDarkBgText;
-  }
-  const hex = customColor.replace('#', '').toLowerCase();
-  const isColorLight =
-    hex === 'fff' ||
-    hex === 'ffffff' ||
-    hex === 'f8fafc' ||
-    hex === 'f1f5f9' ||
-    hex === 'e2e8f0' ||
-    hex === 'cbd5e1';
-  const isColorDark =
-    hex === '000' ||
-    hex === '000000' ||
-    hex === '0f172a' ||
-    hex === '1e293b' ||
-    hex === '334155' ||
-    hex === '475569';
-
-  if (isLightTheme) {
-    if (isColorLight) return defaultLightBgText;
-    return customColor;
-  } else {
-    if (isColorDark) return defaultDarkBgText;
-    return customColor;
-  }
 }
 
 export const PresentationMode: React.FC<PresentationModeProps> = ({
@@ -1054,11 +1019,11 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
               </div>
             )}
 
-            {/* Layout inteligente: Si hay imagen + cuerpo, distribuir armoniosamente */}
+            {/* Layout inteligente: Si hay imagen + cuerpo, agruparlos en un bloque equilibrado */}
             {currentNode.imageUrl && imageSize !== 'hidden' && currentSlide.bodySubset ? (
-              <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-2">
+              <div className="w-full flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 my-2">
                 {/* Imagen siempre visible en tamaño generoso */}
-                <div className="md:col-span-5 flex justify-center items-center">
+                <div className="shrink-0 flex justify-center items-center">
                   <div className={`overflow-hidden rounded-2xl shadow-2xl border ${isLight ? 'border-slate-300 bg-white p-2' : 'border-white/10'}`}>
                     <img
                       src={currentNode.imageUrl}
@@ -1069,7 +1034,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
                 </div>
 
                 {/* Título y Cuerpo correspondiente a esta parte */}
-                <div className={`md:col-span-7 flex flex-col justify-center ${contentAlign === 'center' ? 'items-center text-center' : 'items-start text-left'}`}>
+                <div className={`max-w-2xl flex flex-col justify-center ${contentAlign === 'center' ? 'items-center text-center' : 'items-start text-left'}`}>
                   <h1
                     style={{
                       color: isRoot
