@@ -2042,7 +2042,7 @@ Auditoría y resolución exhaustiva de 6 inconsistencias técnicas detectadas en
 ## 🚀 [Funcionalidad / UX] — 2026-11-13: Paleta de Comandos Rápida (Ctrl + K / Cmd + K)
 
 ### 🎯 Motivo
-Implementación de la funcionalidad #1 del Roadmap ([doc/mejoras.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/mejoras.md)): **Paleta de Comandos Rápida (`Ctrl + K` / `Cmd + K`)** para permitir un flujo de trabajo 100% asistido por teclado (Keyboard-First).
+Implementación de la funcionalidad #1 del Roadmap ([doc/mejoras.md](mejoras.md)): **Paleta de Comandos Rápida (`Ctrl + K` / `Cmd + K`)** para permitir un flujo de trabajo 100% asistido por teclado (Keyboard-First).
 Permite:
 1. **Búsqueda Instantánea y Salto a Nodos**: Buscar cualquier nodo del mapa por texto, notas o etiquetas (`#tag`), centrar suavemente la cámara del lienzo (`focusTarget`) y seleccionarlo.
 2. **Ejecución Instantánea de Comandos**: Crear hijos (`Tab`), hermanos (`Enter`), editar texto (`F2`), cambiar temas del mapa, cambiar layouts (bilateral, árbol, organigrama, radial, circular), alternar formas de nodo (bocadillo, píldora, hexágono, estrella, etc.), alternar sombras, cambiar vistas y exportar.
@@ -2071,7 +2071,7 @@ Permite:
 ## 🖨️ [Exportación / Vectorial] — 2026-11-13: Exportación Mejorada a PDF Vectorial e Impresión Profesional (Póster & Mosaico)
 
 ### 🎯 Motivo
-Implementación de la funcionalidad #2 del Roadmap ([doc/mejoras.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb\Freemind\doc\mejoras.md)): **Exportación Mejorada a PDF Vectorial e Impresión Profesional**.
+Implementación de la funcionalidad #2 del Roadmap ([doc/mejoras.md](mejoras.md)): **Exportación Mejorada a PDF Vectorial e Impresión Profesional**.
 Permite a los usuarios generar documentos PDF de calidad editorial sin pérdida de resolución (100% vectorial, tipografía seleccionable y curvas SVG nativas), tanto en formato de **póster de una sola página** (A4, A3, A2, Carta, Oficio, Tabloide o Póster continuo) como en **mosaico inteligente multipágina** (2×1, 2×2, 3×2, 3×3) con marcas de corte (*crop marks*) y líneas guía de solapamiento de 15mm para ensamblar murales gigantes en pared.
 
 ### ✏️ Cambios
@@ -2096,7 +2096,7 @@ Permite a los usuarios generar documentos PDF de calidad editorial sin pérdida 
 ## ⏳ [Historial / Versiones] — 2026-11-13: Línea de Tiempo del Historial de Versiones (Undo / Redo Timeline)
 
 ### 🎯 Motivo
-Implementación de la funcionalidad de la Hoja de Ruta ([doc/mejoras.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/mejoras.md)): **Historial Visual de Versiones (`Undo / Redo Timeline`)**.
+Implementación de la funcionalidad de la Hoja de Ruta ([doc/mejoras.md](mejoras.md)): **Historial Visual de Versiones (`Undo / Redo Timeline`)**.
 Permite a los usuarios:
 1. **Línea de Tiempo Cronológica Completa:** Visualizar de forma integrada todos los pasos registrados en la pila de deshacer (`historyPast`), el estado activo (`mindMap`) y la pila de rehacer (`historyFuture`), hasta 40+ niveles de snapshots históricos.
 2. **Motor de Diferencias Semánticas Inteligente (`src/utils/historyDiff.ts`):** Analiza en tiempo real qué cambió entre dos versiones consecutivas del mapa y produce descripciones humanas (e.g. `Nodo añadido: "Objetivos Q4"`, `Texto editado: "Borrador" → "Final"`, `Color/Estilo modificado en "Estrategia"`, `Nube envolvente activada`, `Conector libre añadido`, `Tema cambiado a "dark"`, `Diseño cambiado a "tree-down"`).
@@ -2137,7 +2137,7 @@ Permite a los usuarios:
 ## 🔍 [Filtros / Metadatos] — 2026-11-13: Filtros Avanzados por Metadatos y Spotlight en el Lienzo
 
 ### 🎯 Motivo
-Implementación de la funcionalidad de la Hoja de Ruta ([doc/mejoras.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/mejoras.md)): **Filtros Avanzados por Metadatos**.
+Implementación de la funcionalidad de la Hoja de Ruta ([doc/mejoras.md](mejoras.md)): **Filtros Avanzados por Metadatos**.
 Permite a los usuarios realizar consultas complejas, focalizadas y multinivel sobre el mapa mental con atenuación dinámica (Spotlight):
 1. **Búsqueda Textual Integral:** Ahora busca en título, notas enriquecidas (`note`), cuerpo/subtexto (`body`) y `#etiquetas`.
 2. **Multi-Etiquetas con Lógica Booleana:** Filtrado por múltiples tags con modos `AND` (debe contener todas) y `OR` (al menos una).
@@ -2167,7 +2167,7 @@ Permite a los usuarios realizar consultas complejas, focalizadas y multinivel so
 ## 📖 [Documentación] — 2026-11-13: Creación del Manual de Usuario Exhaustivo
 
 ### 🎯 Motivo
-Creación del documento maestro [doc/MANUAL_DE_USUARIO.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/MANUAL_DE_USUARIO.md), una guía exhaustiva y detallada de 15 secciones que cubre todas las funcionalidades del sistema:
+Creación del documento maestro [doc/MANUAL_DE_USUARIO.md](MANUAL_DE_USUARIO.md), una guía exhaustiva y detallada de 15 secciones que cubre todas las funcionalidades del sistema:
 - Filosofía 100% offline y privacidad de datos.
 - Arquitectura de la interfaz y herramientas.
 - Gestión de nodos, edición, atajos de teclado y anti-ciclos.
@@ -2228,7 +2228,7 @@ Atender la solicitud del usuario para enriquecer el Manual de Usuario con ejempl
 ### 🎯 Motivo
 Atender la solicitud del usuario ("manual de usuario muy detallado") para transformar el manual en una guía enciclopédica definitiva (720+ líneas, 16 capítulos), integrando la totalidad de diagramas de arquitectura de la interfaz, medidas acotadas de paneles, especificaciones matemáticas de algoritmos de layout, desgloses exhaustivos de los menús y submenús, y guías de diagnóstico técnico.
 
-### ✏️ Cambios Realizados en [doc/MANUAL_DE_USUARIO.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/MANUAL_DE_USUARIO.md)
+### ✏️ Cambios Realizados en [doc/MANUAL_DE_USUARIO.md](MANUAL_DE_USUARIO.md)
 1. **Desglose Exhaustivo de la Interfaz (Capítulo 2):**
    - Integración de los diagramas acotados de ingeniería vectorial: `wireframe-interfaz.svg`, `medidas-areas.svg`, `medidas-menubar.svg`, `medidas-toolbar.svg`, `medidas-filterbar.svg`, `medidas-toolpanel.svg`, `medidas-outline.svg`, `medidas-minimap.svg` y `medidas-statusbar.svg`.
    - Documentación exhaustiva opción por opción de los 6 menús del `MenuBar` (Archivo, Editar, Insertar, Formato, Ver, Ayuda) con sus atajos y comportamientos internos.
@@ -3763,7 +3763,7 @@ Eliminar los últimos bloques blancos dentro de la pestaña **`Estilos`** (`Node
 ## 📌 [Fase 4.16] — 2026-12-23: Actualización Integral del Manual de Usuario y 18 Capturas Reales
 
 ### 🎯 Objetivo y Motivación
-Sincronizar [doc/MANUAL_DE_USUARIO.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/MANUAL_DE_USUARIO.md) y toda su galería de capturas reales en `doc/img/` tras la unificación de tokens `--sp-*` y el contraste automático WCAG en `ToolPanel`, `OutlineView`, `ToolBar` y `PresentationMode`.
+Sincronizar [doc/MANUAL_DE_USUARIO.md](MANUAL_DE_USUARIO.md) y toda su galería de capturas reales en `doc/img/` tras la unificación de tokens `--sp-*` y el contraste automático WCAG en `ToolPanel`, `OutlineView`, `ToolBar` y `PresentationMode`.
 
 ### 🚀 Cambios Realizados
 - **`.py/capture_screenshots.py`**: Ampliado de 16 a 18 capturas añadiendo `screenshot-17-tema-claro.png` (`?theme=claro&outline=true&tab=format`) y `screenshot-18-tema-sepia.png` (`?theme=sepia&outline=true&tab=notes`).
@@ -3906,6 +3906,33 @@ Al abrir `PresentationExportModal` desde **Presentación Dinámica** (`CanvasPre
 - **`src/utils/presentationVideoRecorder.ts`**: Añadidos `easeInOutCubic`, `interpolateViewport` y `recordDynamicCameraVideo` (pausa en cada marco + vuelo suave de `1.0s` hacia el siguiente, salida estrictamente topada a `1920×1080` o inferior).
 - **`src/components/Modals/PresentationExportModal.tsx`**: Selector compartido **Rango de Diapositivas (`Desde` / `Hasta`)** válido para los 3 modos; en **Dinámica** recorta `dynamicSlides` antes de rasterizar y usa `recordDynamicCameraVideo` cuando hay ≥ 2 marcos en rango.
 - **Pruebas**: Cobertura añadida en `presentationGenerators.test.ts` (`sliceSlidesByRange` + `buildExportDeck` con rango) y `dynamicFrameRenderer.test.ts` (`easeInOutCubic` + `interpolateViewport`).
+
+---
+
+## 📌 [Fase 4.25] — 2026-12-25: Conversión de Enlaces `file:///` a Rutas Relativas Compatibles con GitHub
+
+### 🎯 Objetivo y Motivación
+Los enlaces absolutos `file:///d:/admin/...` en la documentación local no funcionan en GitHub ni en otros equipos.
+
+### 🚀 Cambios Realizados
+- **`doc/MANUAL_DE_USUARIO.md`**: 33 enlaces convertidos a rutas relativas (`../src/...`, `DESIGN.md`, etc.).
+- **`doc/CHANGELOG.md`**: 7 enlaces convertidos a rutas relativas (incluido uno con separadores `\`).
+- **`doc/mejoras.md`**: 1 enlace convertido a ruta relativa.
+
+---
+
+## 📌 [Fase 4.26] — 2026-12-25: Exportación Visual Real y Vuelo Espacial con Rotación en Elaborada 3D
+
+### 🎯 Objetivo y Motivación
+Completar la paridad de los 3 modos de presentación: ahora **Elaborada 3D** también exporta cada `SpatialSlideCard` real (gradientes, patrones SVG, bordes, radio, alineación, sub-ítems, progreso `%`, `#tags` y notas) a `.odp`/`.pptx`, y su video `.webm` ejecuta un **vuelo continuo de cámara** (paneo, zoom y rotación por el ángulo más corto, topado a ≤ 1080p).
+
+### 🚀 Cambios Realizados
+- **`src/utils/spatialCardRenderer.ts`** *(nuevo)*: `generateSpatialCardSvg`, `renderSpatialCardsToImages` y `renderSpatialCardTexture`.
+- **`src/utils/presentationOdpExporter.ts`**: En `buildExportDeck` para `'elaborate'`, conecta `imageDataUrl: options.frameImages?.[card.id]`.
+- **`src/utils/presentationVideoRecorder.ts`**: Añadidos `SpatialCameraState`, `lerpAngleDeg`, `interpolateSpatialCamera` y `recordSpatialCameraVideo` (escena completa con spotlight y transición suave de `1.1s`, salida topada a `1920×1080` o `1280×720`).
+- **`src/components/Modals/PresentationExportModal.tsx`**: Conectada la vista previa SVG real de la primera tarjeta espacial, rasterización de `rangedSpatialSlides` para `.odp`/`.pptx` y `recordSpatialCameraVideo` cuando hay ≥ 2 tarjetas en rango.
+- **Pruebas**: Nuevo `src/utils/__tests__/spatialCardRenderer.test.ts`.
+- **Fix sombra en video (`presentationVideoRecorder.ts`)**: En `recordSpatialCameraVideo`, se eliminó el `globalAlpha: 0.22 / 0.3` sobre tarjetas inactivas; ahora durante la pausa solo se pinta la tarjeta activa al 100% y durante el vuelo se hace cross-fade suave (`easeInOutCubic`) entre saliente y entrante sin sombras fantasma.
 
 
 

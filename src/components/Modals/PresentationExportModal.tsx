@@ -16,6 +16,7 @@ import { downloadPptxPresentation } from '../../utils/presentationPptxExporter';
 import {
   recordPresentationVideo,
   recordDynamicCameraVideo,
+  recordSpatialCameraVideo,
   downloadRecordedVideo,
   isVideoExportSupported,
 } from '../../utils/presentationVideoRecorder';
@@ -23,6 +24,10 @@ import {
   generateDynamicFrameSvg,
   renderDynamicFramesToImages,
 } from '../../utils/dynamicFrameRenderer';
+import {
+  generateSpatialCardSvg,
+  renderSpatialCardsToImages,
+} from '../../utils/spatialCardRenderer';
 import {
   Tv,
   FileSpreadsheet,
@@ -162,12 +167,19 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
   }, [slides, mindMap.title]);
 
   const isDynamicWithFrames = sourceMode === 'dynamic' && Boolean(dynamicSlides && dynamicSlides.length > 0);
+  const isElaborateWithCards = sourceMode === 'elaborate' && Boolean(spatialSlides && spatialSlides.length > 0);
 
   const rangedDynamicSlides = useMemo(() => {
     if (!isDynamicWithFrames || !dynamicSlides) return [];
     const ordered = [...dynamicSlides].sort((a, b) => a.order - b.order);
     return sliceSlidesByRange(ordered, effectiveStart, effectiveEnd);
   }, [isDynamicWithFrames, dynamicSlides, effectiveStart, effectiveEnd]);
+
+  const rangedSpatialSlides = useMemo(() => {
+    if (!isElaborateWithCards || !spatialSlides) return [];
+    const ordered = [...spatialSlides].sort((a, b) => a.order - b.order);
+    return sliceSlidesByRange(ordered, effectiveStart, effectiveEnd);
+  }, [isElaborateWithCards, spatialSlides, effectiveStart, effectiveEnd]);
 
   const dynamicPreviewSvgUrl = useMemo(() => {
     if (!isDynamicWithFrames || rangedDynamicSlides.length === 0) return null;
@@ -181,12 +193,27 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
     }
   }, [isDynamicWithFrames, rangedDynamicSlides, mindMap, aspectRatio]);
 
+  const spatialPreviewSvgUrl = useMemo(() => {
+    if (!isElaborateWithCards || rangedSpatialSlides.length === 0) return null;
+    const firstCard = rangedSpatialSlides[0];
+    if (!firstCard) return null;
+    try {
+      const svg = generateSpatialCardSvg(firstCard, aspectRatio, mindMap.backgroundColor);
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    } catch {
+      return null;
+    }
+  }, [isElaborateWithCards, rangedSpatialSlides, mindMap.backgroundColor, aspectRatio]);
+
   const handleExportOffice = async () => {
     try {
       setIsExporting(true);
       let finalOptions = exportOptions;
       if (isDynamicWithFrames && rangedDynamicSlides.length > 0) {
         const frameImages = await renderDynamicFramesToImages(mindMap, rangedDynamicSlides, aspectRatio);
+        finalOptions = { ...exportOptions, frameImages };
+      } else if (isElaborateWithCards && rangedSpatialSlides.length > 0) {
+        const frameImages = await renderSpatialCardsToImages(mindMap, rangedSpatialSlides, aspectRatio);
         finalOptions = { ...exportOptions, frameImages };
       }
       if (officeFormat === 'odp') {
@@ -222,10 +249,24 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
             setVideoProgress({ current, total, percent });
           },
         });
+      } else if (isElaborateWithCards && rangedSpatialSlides.length >= 2) {
+        // Smooth uncut Prezi-style pan/zoom/rotation flight across spatial cards (capped <= 1080p)
+        videoBlob = await recordSpatialCameraVideo(mindMap, rangedSpatialSlides, {
+          secondsPerSlide,
+          transitionSeconds: 1.1,
+          width,
+          height,
+          onProgress: (current, total, percent) => {
+            setVideoProgress({ current, total, percent });
+          },
+        });
       } else {
         let finalOptions = exportOptions;
         if (isDynamicWithFrames && rangedDynamicSlides.length > 0) {
           const frameImages = await renderDynamicFramesToImages(mindMap, rangedDynamicSlides, aspectRatio);
+          finalOptions = { ...exportOptions, frameImages };
+        } else if (isElaborateWithCards && rangedSpatialSlides.length > 0) {
+          const frameImages = await renderSpatialCardsToImages(mindMap, rangedSpatialSlides, aspectRatio);
           finalOptions = { ...exportOptions, frameImages };
         }
         videoBlob = await recordPresentationVideo(mindMap, {
@@ -341,9 +382,11 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                     />
                   </label>
                 </div>
-                {sourceMode === 'dynamic' && activeTab === 'video' && rangedDynamicSlides.length >= 2 && (
+                {activeTab === 'video' &&
+                  ((sourceMode === 'dynamic' && rangedDynamicSlides.length >= 2) ||
+                    (sourceMode === 'elaborate' && rangedSpatialSlides.length >= 2)) && (
                   <p className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                    Animación continua de cámara (paneo y zoom sin cortes, máx. 1080p)
+                    Animación continua de cámara ({sourceMode === 'elaborate' ? 'paneo, zoom y rotación' : 'paneo y zoom'} sin cortes, máx. 1080p)
                   </p>
                 )}
               </div>
@@ -681,8 +724,8 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
               </span>
             </div>
 
-            {/* Virtual Slide Card (Real dynamic frame SVG when in Dynamic mode; Classic card preview otherwise) */}
-            {isDynamicWithFrames && dynamicPreviewSvgUrl ? (
+            {/* Virtual Slide Card (Real frame/card SVG when in Dynamic or Elaborate mode; Classic card preview otherwise) */}
+            {(isDynamicWithFrames && dynamicPreviewSvgUrl) || (isElaborateWithCards && spatialPreviewSvgUrl) ? (
               <div
                 className={`w-full shadow-2xl rounded-xl border overflow-hidden max-w-[500px] ${
                   aspectRatio === '16:9' ? 'aspect-[16/9]' : 'aspect-[4/3]'
@@ -693,12 +736,14 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                 }}
               >
                 <img
-                  src={dynamicPreviewSvgUrl}
+                  src={(isDynamicWithFrames ? dynamicPreviewSvgUrl : spatialPreviewSvgUrl) || ''}
                   alt={previewSlide.title}
                   className="w-full h-full object-contain"
                 />
                 <span className="absolute bottom-2 left-2 text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-900/75 text-white backdrop-blur-sm">
-                  Marco 1 de {dynamicSlides?.length}: {previewSlide.title}
+                  {isDynamicWithFrames
+                    ? `Marco ${effectiveStart} de ${totalAvailable}: ${previewSlide.title}`
+                    : `Tarjeta ${effectiveStart} de ${totalAvailable}: ${previewSlide.title}`}
                 </span>
               </div>
             ) : (

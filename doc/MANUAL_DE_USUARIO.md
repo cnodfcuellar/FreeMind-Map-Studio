@@ -52,7 +52,7 @@ Este manual ofrece una descripción didáctica, visual y completa de cada funcio
 **FreeMind Map Studio** es una aplicación de escritorio web moderna concebida bajo el principio de **soberanía total de datos y ejecución puramente local**:
 
 * **Filosofía 100% Offline (Zero-Cloud):** No existe ninguna base de datos remota, servidor intermedio ni telemetría oculta. La aplicación funciona de manera óptima sin conexión a internet, en aviones o entornos corporativos de alta confidencialidad.
-* **Persistencia Inmediata en `localStorage`:** Los cambios se persisten automáticamente en milisegundos tras cada mutación del árbol mediante el módulo [storage.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/storage.ts).
+* **Persistencia Inmediata en `localStorage`:** Los cambios se persisten automáticamente en milisegundos tras cada mutación del árbol mediante el módulo [storage.ts](../src/utils/storage.ts).
 * **Claves de Almacenamiento Gobernadas:**
   * `freemind_current_map_v1`: Contiene el estado íntegro del mapa activo en sesión (nodos, estilos, posiciones relativas, historial de versiones y configuraciones de lienzo).
   * `freemind_saved_maps_index_v1`: Índice de catálogo de todos los mapas almacenados en el navegador con fecha de modificación, conteo de nodos y metadatos.
@@ -101,13 +101,13 @@ La interfaz de usuario ha sido concebida siguiendo una arquitectura modular de *
 ```
 
 > [!NOTE]
-> Las especificaciones técnicas de píxeles, cotas exactas y clases Tailwind de cada superficie se encuentran consolidadas en el documento de ingeniería [MEASURES.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/MEASURES.md).
+> Las especificaciones técnicas de píxeles, cotas exactas y clases Tailwind de cada superficie se encuentran consolidadas en el documento de ingeniería [MEASURES.md](MEASURES.md).
 
 ---
 
 ### 2.1 Menú Superior (MenuBar)
 
-El componente [MenuBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/MenuBar.tsx) proporciona acceso estructurado a todas las capacidades de la plataforma:
+El componente [MenuBar.tsx](../src/components/MenuBar.tsx) proporciona acceso estructurado a todas las capacidades de la plataforma:
 
 1. **Menú Archivo:**
    * **Nuevo Mapa (<kbd>Ctrl</kbd> + <kbd>N</kbd>):** Inicializa un mapa limpio con un nodo raíz predeterminado.
@@ -155,7 +155,7 @@ El componente [MenuBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/Freeplan
 
 ### 2.2 Barra de Acceso Rápido (ToolBar)
 
-Ubicada en la franja superior debajo del menú, la [ToolBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/ToolBar.tsx) reúne los controles de más alta frecuencia:
+Ubicada en la franja superior debajo del menú, la [ToolBar.tsx](../src/components/ToolBar.tsx) reúne los controles de más alta frecuencia:
 
 * **Grupo Estructural:** Botones directos para crear nodo hijo (`+Hijo`), hermano (`+Hermano`) y eliminar (`Eliminar`).
 * **Grupo de Modificación Rápida:** Selector visual de forma geométrica desplegable, conmutador de nube envolvente y herramienta de trazado de conectores transversales (`🔗 Conector`).
@@ -166,7 +166,7 @@ Ubicada en la franja superior debajo del menú, la [ToolBar.tsx](file:///d:/admi
 
 ### 2.3 Barra de Búsqueda y Filtros (FilterBar)
 
-Invocada con <kbd>Ctrl</kbd> + <kbd>F</kbd>, la [FilterBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/FilterBar.tsx) incorpora un sistema de filtrado multicampo en vivo con atenuación Spotlight:
+Invocada con <kbd>Ctrl</kbd> + <kbd>F</kbd>, la [FilterBar.tsx](../src/components/FilterBar.tsx) incorpora un sistema de filtrado multicampo en vivo con atenuación Spotlight:
 
 ![Barra de Filtros y Búsqueda en la Interfaz Real](img/screenshot-08-buscador-spotlight.png)
 
@@ -179,7 +179,7 @@ Invocada con <kbd>Ctrl</kbd> + <kbd>F</kbd>, la [FilterBar.tsx](file:///d:/admin
 
 ### 2.4 Lienzo Infinito Vectorial (MindMapCanvas)
 
-El componente orquestador visual [MindMapCanvas.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/MindMapCanvas.tsx) gestiona la física y renderizado del espacio:
+El componente orquestador visual [MindMapCanvas.tsx](../src/components/MindMapCanvas.tsx) gestiona la física y renderizado del espacio:
 
 * **Paneo Libre (Arrastre):**
   * Arrastra con el botón principal del ratón sobre cualquier área vacía del fondo.
@@ -196,7 +196,7 @@ El componente orquestador visual [MindMapCanvas.tsx](file:///d:/admin/OneDrive/D
 
 ### 2.5 Inspector Lateral de Propiedades (ToolPanel: 6 Pestañas Reales)
 
-Deslizable desde el costado derecho con <kbd>Alt</kbd> + <kbd>P</kbd>, el [ToolPanel.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/ToolPanel.tsx) se organiza en 6 pestañas especializadas con interfaces diseñadas al detalle:
+Deslizable desde el costado derecho con <kbd>Alt</kbd> + <kbd>P</kbd>, el [ToolPanel.tsx](../src/components/organisms/toolpanel/ToolPanel.tsx) se organiza en 6 pestañas especializadas con interfaces diseñadas al detalle:
 
 #### 1. 📝 Pestaña Contenido
 Configura el texto del nodo, tamaño de fuente, alineación, color, cuerpo/subtexto, fotos y metadatos:
@@ -226,7 +226,7 @@ Conmuta entre los 9 algoritmos de distribución espacial (layouts), 8 temas crom
 
 ### 2.6 Vista de Esquema Jerárquico (OutlineView)
 
-Invocada con <kbd>Alt</kbd> + <kbd>O</kbd>, la [OutlineView.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/OutlineView.tsx) ofrece una representación textual estructurada del mapa mental junto al lienzo:
+Invocada con <kbd>Alt</kbd> + <kbd>O</kbd>, la [OutlineView.tsx](../src/components/OutlineView.tsx) ofrece una representación textual estructurada del mapa mental junto al lienzo:
 
 ![Panel de Esquema Jerárquico](img/screenshot-07-outline-arbol.png)
 
@@ -238,7 +238,7 @@ Invocada con <kbd>Alt</kbd> + <kbd>O</kbd>, la [OutlineView.tsx](file:///d:/admi
 
 ### 2.7 Radar Minimapa y Controles Ópticos (MiniMap)
 
-Ubicado en la esquina inferior derecha, el componente [MiniMap.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/MiniMap.tsx) mantiene la orientación espacial en mapas extensos:
+Ubicado en la esquina inferior derecha, el componente [MiniMap.tsx](../src/components/MiniMap.tsx) mantiene la orientación espacial en mapas extensos:
 
 * **Ventana de Radar 180×120px:** Dibuja una miniatura en tiempo real de todos los nodos y ramas del mapa mental con tres tamaños seleccionables (`S`, `M`, `L`).
 * **Marco de Visor Arrastrable:** El rectángulo translúcido representa la porción de lienzo actualmente visible en tu pantalla. Puedes hacer clic y arrastrar este rectángulo dentro del minimapa para navegar velozmente sin tener que hacer scroll.
@@ -248,7 +248,7 @@ Ubicado en la esquina inferior derecha, el componente [MiniMap.tsx](file:///d:/a
 
 ### 2.8 Barra de Estado del Sistema (StatusBar)
 
-En la base de la pantalla, la [StatusBar.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/StatusBar.tsx) expone telemetría en tiempo real:
+En la base de la pantalla, la [StatusBar.tsx](../src/components/StatusBar.tsx) expone telemetría en tiempo real:
 
 * Conteo total de nodos activos en el árbol mental.
 * Título del nodo seleccionado actualmente y su identificador interno.
@@ -269,7 +269,7 @@ Desde el botón circular al extremo derecho de la **MenuBar** (Sol / Luna / Caf�
 > **Lienzo Independiente:** El tema de interfaz **no modifica el fondo ni los colores de tu mapa** — el lienzo se controla por separado desde los **8 Temas del Mapa** en la pestaña *Mapa* (`ThemeTab`).
 
 > [!TIP]
-> **Contraste Automático WCAG ([contrast.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/contrast.ts)):** Tanto el **Panel de Esquema (`OutlineView`)** como el **Modo Presentación Clásica** calculan la luminancia relativa de los colores personalizados del nodo para garantizar que los textos oscuros nunca desaparezcan sobre fondos oscuros ni los tonos pastel se laven sobre fondos blancos.
+> **Contraste Automático WCAG ([contrast.ts](../src/utils/contrast.ts)):** Tanto el **Panel de Esquema (`OutlineView`)** como el **Modo Presentación Clásica** calculan la luminancia relativa de los colores personalizados del nodo para garantizar que los textos oscuros nunca desaparezcan sobre fondos oscuros ni los tonos pastel se laven sobre fondos blancos.
 
 #### Vista en Tema Claro
 ![Interfaz en Tema Claro](img/screenshot-17-tema-claro.png)
@@ -298,7 +298,7 @@ El árbol mental de FreeMind Map Studio se rige por un motor estructural de graf
 ### Reorganización Espacial por Arrastre (Drag & Drop)
 
 * Haz clic sobre el asa lateral de arrastre de cualquier nodo y suéltalo sobre otro nodo para cambiar su pertenencia (*reparenting*).
-* **Guarda Anti-Ciclos Infinitos (`isDescendant`):** El motor implementa una verificación recursiva rigurosa en [useMindMapStore.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/hooks/useMindMapStore.ts). Si un usuario intenta arrastrar un nodo padre para convertirlo en hijo de uno de sus propios descendientes, la operación se bloquea de forma transparente impidiendo la corrupción del árbol.
+* **Guarda Anti-Ciclos Infinitos (`isDescendant`):** El motor implementa una verificación recursiva rigurosa en [useMindMapStore.ts](../src/hooks/useMindMapStore.ts). Si un usuario intenta arrastrar un nodo padre para convertirlo en hijo de uno de sus propios descendientes, la operación se bloquea de forma transparente impidiendo la corrupción del árbol.
 
 ### Portapapeles Inteligente con Reasignación de Identificadores
 
@@ -377,7 +377,7 @@ A través del panel de propiedades (**ToolPanel**), cada nodo puede convertirse 
 * Se renderizan como píldoras de colores y habilitan el filtrado instantáneo por metadatos.
 
 ### 7. Catálogo de Iconoteca Vectorial (520+ Iconos)
-* Modal especializado [IconPackModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/IconPackModal.tsx) con más de 520 glifos vectoriales clasificados en 12 categorías:
+* Modal especializado [IconPackModal.tsx](../src/components/Modals/IconPackModal.tsx) con más de 520 glifos vectoriales clasificados en 12 categorías:
   * *Acciones, Negocios, Educación, Desarrollo, Emociones, Flechas, Estado, Clima, Multimedia, Seguridad, etc.*
 * Permite tintar individualmente cada icono y asignar múltiples iconos por nodo:
 
@@ -467,7 +467,7 @@ Al elegir la forma `bubble`, el sistema habilita el subpanel de control anatómi
 
 ### 🧱 Bordes y Contornos de Nodos (6 Estilos de Línea)
 
-Además de la forma geométrica, en **ToolPanel > Estilos > Bordes y Contorno** ([NodeBorderSection.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/format/NodeBorderSection.tsx)) puedes personalizar el perímetro de cada nodo con **6 estilos de línea** y controles milimétricos contextuales:
+Además de la forma geométrica, en **ToolPanel > Estilos > Bordes y Contorno** ([NodeBorderSection.tsx](../src/components/organisms/toolpanel/format/NodeBorderSection.tsx)) puedes personalizar el perímetro de cada nodo con **6 estilos de línea** y controles milimétricos contextuales:
 
 ![Bordes y Contornos de Nodos — 6 Estilos de Línea](img/manual-bordes-contornos-nodos.svg)
 
@@ -524,7 +524,7 @@ Para evitar la sobrecarga de GPU en ordenadores portátiles o mapas con cientos 
 
 ### Tipos de Aristas y Enlaces del Árbol (7 Formas + 4 Perfiles Ribbon)
 
-Las ramas que unen padres e hijos pueden configurarse **de forma global** (ToolPanel > **Mapa** > *Aristas Globales*) o **por rama individual** (ToolPanel > **Estilos** > *Aristas y Propagación*, [NodeEdgeSection.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/format/NodeEdgeSection.tsx)):
+Las ramas que unen padres e hijos pueden configurarse **de forma global** (ToolPanel > **Mapa** > *Aristas Globales*) o **por rama individual** (ToolPanel > **Estilos** > *Aristas y Propagación*, [NodeEdgeSection.tsx](../src/components/organisms/toolpanel/format/NodeEdgeSection.tsx)):
 
 ![Tipos de Aristas y Enlaces del Árbol](img/manual-aristas-enlaces-tipos.svg)
 
@@ -584,7 +584,7 @@ Permiten conectar dos ideas que pertenecen a distintas ramas o hemisferios del m
 
 ## 8. Los 9 Algoritmos de Distribución Espacial (Layout Engine) y Temas
 
-El motor matemático en [layoutEngine.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/layoutEngine.ts) calcula las coordenadas $(x, y)$ de cada tarjeta de forma determinista:
+El motor matemático en [layoutEngine.ts](../src/utils/layoutEngine.ts) calcula las coordenadas $(x, y)$ de cada tarjeta de forma determinista:
 
 ![Panel de Selección de Layout y Fondo](img/screenshot-06-panel-tema-lienzo.png)
 
@@ -654,13 +654,13 @@ Pregunta del líder de proyecto: *"¿Qué tareas urgentes de desarrollo están a
 
 ## 10. Línea de Tiempo del Historial de Versiones (Undo / Redo)
 
-Presiona <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> para abrir el modal cronológico [HistoryTimelineModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/HistoryTimelineModal.tsx):
+Presiona <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> para abrir el modal cronológico [HistoryTimelineModal.tsx](../src/components/Modals/HistoryTimelineModal.tsx):
 
 ![Modal de la Línea de Tiempo del Historial](img/screenshot-12-linea-tiempo-historial.png)
 
 ![Línea de Tiempo del Historial de Versiones](img/manual-timeline-versiones.svg)
 
-### Motor de Auditoría Semántica ([historyDiff.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/historyDiff.ts))
+### Motor de Auditoría Semántica ([historyDiff.ts](../src/utils/historyDiff.ts))
 
 * Registra hasta **40 estados completos e inmutables** del mapa mental.
 * En cada paso, el motor calcula la mutación exacta y redacta una explicación en español:
@@ -684,7 +684,7 @@ Presiona <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> para abrir el modal c
 
 ## 11. Paleta de Comandos Universal (Ctrl + K / Cmd + K)
 
-Inspirada en entornos de máxima productividad como VS Code y Raycast, la paleta [CommandPaletteModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/CommandPaletteModal.tsx) permite operar el 100% de la aplicación sin tocar el ratón:
+Inspirada en entornos de máxima productividad como VS Code y Raycast, la paleta [CommandPaletteModal.tsx](../src/components/Modals/CommandPaletteModal.tsx) permite operar el 100% de la aplicación sin tocar el ratón:
 
 ![Paleta de Comandos Universal](img/screenshot-13-paleta-comandos.png)
 
@@ -730,7 +730,7 @@ Pulsa en el Menú *"Archivo"* para acceder a la **Suite de Exportación Profesio
 
 ---
 
-### 1. Motor de Impresión PDF Vectorial ([PdfExportModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/PdfExportModal.tsx) / [pdfExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/pdfExporter.ts))
+### 1. Motor de Impresión PDF Vectorial ([PdfExportModal.tsx](../src/components/Modals/PdfExportModal.tsx) / [pdfExporter.ts](../src/utils/pdfExporter.ts))
 
 Genera documentos PDF de calidad vectorial sin pixelación:
 
@@ -762,7 +762,7 @@ Genera documentos PDF de calidad vectorial sin pixelación:
 
 ---
 
-### 2. Exportación de Imágenes en Alta Definición y Portapapeles ([ImageExportModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/ImageExportModal.tsx) / [imageExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/imageExporter.ts))
+### 2. Exportación de Imágenes en Alta Definición y Portapapeles ([ImageExportModal.tsx](../src/components/Modals/ImageExportModal.tsx) / [imageExporter.ts](../src/utils/imageExporter.ts))
 
 Accede desde Menú **Archivo** > **Exportar Imagen HD (PNG / JPG)...**:
 
@@ -778,27 +778,27 @@ Accede desde Menú **Archivo** > **Exportar Imagen HD (PNG / JPG)...**:
 
 ---
 
-### 3. Diapositivas de Presentación y Video Cinemático ([PresentationExportModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/PresentationExportModal.tsx))
+### 3. Diapositivas de Presentación y Video Cinemático ([PresentationExportModal.tsx](../src/components/Modals/PresentationExportModal.tsx))
 
 Accede desde Menú **Archivo** > **Exportar Diapositivas (ODF / PPTX / Video)...**:
 
 Transforma tu presentación en un archivo descargable **respetando el modo activo (`buildExportDeck`)**: desde **Clásica** exporta la jerarquía paginada en tarjetas 2×3, desde **Dinámica** conserva el orden y notas de tus marcos (`SlideFrame[]`) y desde **Elaborada 3D** genera una diapositiva por cada tarjeta espacial (`SpatialSlideCard[]`). Además permite elegir **Tema del mapa** (colores reales con contraste WCAG), **Oscuro** o **Claro**:
 
-* **LibreOffice Impress ODF (`.odp`)** ([presentationOdpExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/presentationOdpExporter.ts)):
+* **LibreOffice Impress ODF (`.odp`)** ([presentationOdpExporter.ts](../src/utils/presentationOdpExporter.ts)):
   * Generado bajo el estándar abierto internacional OASIS OpenDocument Presentation 1.3.
   * Desacoplamiento de geometría `<draw:rect>` y texto `<draw:frame>` que garantiza que LibreOffice Impress y Apache OpenOffice rendericen todas las tarjetas, textos e insignias con total nitidez.
   * Soporte de temas visuales: Modo Oscuro (*Deep Navy* `#0b132b`) y Modo Claro.
-* **Microsoft PowerPoint (`.pptx`)** ([presentationPptxExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/presentationPptxExporter.ts)):
+* **Microsoft PowerPoint (`.pptx`)** ([presentationPptxExporter.ts](../src/utils/presentationPptxExporter.ts)):
   * Presentaciones nativas PPTX en pantalla panorámica **16:9 Widescreen (13.333 × 7.5 pulgadas)**.
   * Márgenes calibrados de 0.8" que aseguran que ninguna tarjeta quede recortada en proyectores o monitores.
   * Tarjetas con badges temáticos, subtítulos estilizados y notas de orador integradas.
-* **Video Cinemático WebM (`.webm`)** ([presentationVideoRecorder.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/presentationVideoRecorder.ts)):
+* **Video Cinemático WebM (`.webm`)** ([presentationVideoRecorder.ts](../src/utils/presentationVideoRecorder.ts)):
   * Grabación directa del lienzo en tiempo real a 30 FPS en resoluciones Full HD (1080p) o HD (720p).
   * Salida de video fluida y silenciosa (`audio: false`), compatible con todos los navegadores y reproductores multimedia modernos.
 
 ---
 
-### 4. Exportación de Esquemas Jerárquicos ([outlineExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/outlineExporter.ts))
+### 4. Exportación de Esquemas Jerárquicos ([outlineExporter.ts](../src/utils/outlineExporter.ts))
 
 Accede desde Menú **Archivo** > **Exportar Esquema (Markdown / OPML)...**:
 
@@ -809,15 +809,15 @@ Accede desde Menú **Archivo** > **Exportar Esquema (Markdown / OPML)...**:
 
 ---
 
-### 5. Exportación a HTML Autónomo Single-File ([htmlExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/htmlExporter.ts))
+### 5. Exportación a HTML Autónomo Single-File ([htmlExporter.ts](../src/utils/htmlExporter.ts))
 
 Genera un archivo `.html` independiente con scripts y estilos embebidos que funciona sin internet ni servidores, con visor interactivo, minimapa radar y botón "Imprimir / PDF".
 
-### 6. Formato Nativo Freeplane / FreeMind XML ([freeplaneConverter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/freeplaneConverter.ts))
+### 6. Formato Nativo Freeplane / FreeMind XML ([freeplaneConverter.ts](../src/utils/freeplaneConverter.ts))
 
 Exportación e importación bidireccional completa compatible con la suite de escritorio Freeplane 1.x.
 
-### 7. Respaldo Integral JSON ([storage.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/storage.ts))
+### 7. Respaldo Integral JSON ([storage.ts](../src/utils/storage.ts))
 
 Descarga y restaura el estado completo del mapa en formato JSON sin ninguna pérdida de configuración.
 
@@ -825,12 +825,12 @@ Descarga y restaura el estado completo del mapa en formato JSON sin ninguna pér
 
 ## 14. Gestión de Mapas y Galería de Plantillas Profesionales
 
-### Gestor de Mapas Guardados ([SavedMapsModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/SavedMapsModal.tsx))
+### Gestor de Mapas Guardados ([SavedMapsModal.tsx](../src/components/Modals/SavedMapsModal.tsx))
 
 * Permite almacenar docenas de mapas independientes en el almacenamiento local.
 * Lista fecha de modificación, número de nodos y opciones para duplicar, renombrar o eliminar.
 
-### Catálogo de Plantillas Especializadas ([TemplatesModal.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/Modals/TemplatesModal.tsx))
+### Catálogo de Plantillas Especializadas ([TemplatesModal.tsx](../src/components/Modals/TemplatesModal.tsx))
 
 Inicia proyectos al instante con más de 20 estructuras preconfiguradas seleccionables visualmente:
 

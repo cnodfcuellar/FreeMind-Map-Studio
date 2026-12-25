@@ -362,6 +362,7 @@ export function buildExportDeck(
         bullets: [],
         depth: idx === 0 ? 0 : 1,
         color: refNode?.color,
+        imageDataUrl: options.frameImages?.[card.id],
       };
     });
   } else {

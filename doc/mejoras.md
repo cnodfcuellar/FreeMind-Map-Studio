@@ -107,7 +107,7 @@ Arquitectura modular donde cada objeto posee su propio subpanel e interruptor de
 ---
 
 ### 1.3. 💬 Anatomía Configurable de la Colita de Bocadillo (`NodeBubbleTail`) (Completado)
-* **Diagrama de Especificación:** [📄 `doc/img/propuesta-anatomia-colita-burbuja.svg`](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/img/propuesta-anatomia-colita-burbuja.svg)
+* **Diagrama de Especificación:** [📄 `doc/img/propuesta-anatomia-colita-burbuja.svg`](img/propuesta-anatomia-colita-burbuja.svg)
 * **Ubicación:** ToolPanel > Pestaña **Estilos** (`FormatTab.tsx`), dentro de *"Forma y Geometría"* al seleccionar la forma `bubble`.
 * **4 Cualidades Anatómicas Totalmente Configurables:**
   1. **Tamaño y Longitud de la Colita (`tailLength`):**

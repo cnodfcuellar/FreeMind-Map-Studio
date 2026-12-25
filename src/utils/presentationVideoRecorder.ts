@@ -1,4 +1,4 @@
-import { MindMap, SlideFrame } from '../types/mindmap';
+import { MindMap, SlideFrame, SpatialSlideCard } from '../types/mindmap';
 import {
   buildExportDeck,
   StructuredSlideData,
@@ -11,6 +11,8 @@ import {
   getFrameViewportRect,
   renderMasterMapTexture,
 } from './dynamicFrameRenderer';
+import { renderSpatialCardTexture } from './spatialCardRenderer';
+import { THEMES } from './themes';
 
 export interface VideoRecordOptions {
   secondsPerSlide?: number;
@@ -560,6 +562,199 @@ export async function recordDynamicCameraVideo(
         const t = (inSeg - holdFrames) / Math.max(1, transFrames);
         const vp = interpolateViewport(viewports[segIdx], viewports[segIdx + 1], t);
         drawViewport(vp);
+      }
+
+      frameIdx++;
+      if (options.onProgress) {
+        const percent = Math.min(100, Math.round((frameIdx / totalFrames) * 100));
+        options.onProgress(segIdx + 1, ordered.length, percent);
+      }
+
+      if (frameIdx >= totalFrames) {
+        clearInterval(interval);
+        setTimeout(() => recorder.stop(), 200);
+      }
+    }, 1000 / fps);
+  });
+}
+
+export interface SpatialCameraState {
+  cx: number;
+  cy: number;
+  zoom: number;
+  rotation: number; // degrees
+}
+
+/**
+ * Shortest-angle interpolation between two angles in degrees.
+ */
+export function lerpAngleDeg(from: number, to: number, t: number): number {
+  const delta = ((((to - from) % 360) + 540) % 360) - 180;
+  return from + delta * t;
+}
+
+/**
+ * Smoothly interpolates spatial camera position, zoom, and rotation (shortest path).
+ */
+export function interpolateSpatialCamera(
+  from: SpatialCameraState,
+  to: SpatialCameraState,
+  rawT: number
+): SpatialCameraState {
+  const t = easeInOutCubic(rawT);
+  return {
+    cx: from.cx + (to.cx - from.cx) * t,
+    cy: from.cy + (to.cy - from.cy) * t,
+    zoom: from.zoom + (to.zoom - from.zoom) * t,
+    rotation: lerpAngleDeg(from.rotation, to.rotation, t),
+  };
+}
+
+/**
+ * Records a smooth, uncut Prezi-style camera flight across Elaborada 3D SpatialSlideCards
+ * (pan + zoom + rotation, capped at <= 1080p).
+ */
+export async function recordSpatialCameraVideo(
+  mindMap: MindMap,
+  cards: SpatialSlideCard[],
+  options: VideoRecordOptions & { transitionSeconds?: number } = {}
+): Promise<Blob> {
+  if (!isVideoExportSupported()) {
+    throw new Error('Tu navegador no soporta la grabación de video local (MediaRecorder API).');
+  }
+
+  const ordered = [...cards].sort((a, b) => a.order - b.order);
+  if (ordered.length === 0) {
+    throw new Error('No hay tarjetas espaciales para grabar.');
+  }
+
+  // Strictly cap output resolution at 1080p or lower
+  const width = Math.min(1920, options.width || 1920);
+  const height = Math.min(1080, options.height || 1080);
+  const fps = options.fps || 30;
+  const secondsPerSlide = Math.max(1, options.secondsPerSlide || 4);
+  const transitionSeconds = Math.max(0.5, options.transitionSeconds ?? 1.1);
+
+  const holdFrames = Math.round(fps * secondsPerSlide);
+  const transFrames = Math.round(fps * transitionSeconds);
+
+  const theme = THEMES[mindMap.themeId] || THEMES.default;
+  const boardBg = mindMap.backgroundColor || theme.background || '#0f172a';
+
+  // Render each spatial card texture once
+  const cardTextures = await Promise.all(ordered.map((c) => renderSpatialCardTexture(c)));
+
+  // Compute target camera state framing each card upright at ~82% of viewport
+  const cameraTargets: SpatialCameraState[] = ordered.map((c) => {
+    const cw = Math.max(320, c.spatial.width || 720) * (c.spatial.scale || 1);
+    const ch = Math.max(220, c.spatial.height || 440) * (c.spatial.scale || 1);
+    const zoomX = (width * 0.82) / cw;
+    const zoomY = (height * 0.82) / ch;
+    return {
+      cx: c.spatial.x,
+      cy: c.spatial.y,
+      zoom: Math.min(zoomX, zoomY),
+      rotation: c.spatial.rotation || 0,
+    };
+  });
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('No se pudo inicializar el contexto 2D del Canvas.');
+  }
+
+  const drawScene = (cam: SpatialCameraState, activeIndex: number, isTransitioning: boolean, transitionT: number = 0) => {
+    ctx.fillStyle = boardBg;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.save();
+    ctx.translate(width / 2, height / 2);
+    ctx.scale(cam.zoom, cam.zoom);
+    ctx.rotate((-cam.rotation * Math.PI) / 180);
+    ctx.translate(-cam.cx, -cam.cy);
+
+    ordered.forEach((card, idx) => {
+      // Only draw active card during hold (zero ghost/shadow of upcoming slides);
+      // during flight cross-fade smoothly between outgoing and incoming cards.
+      let alpha = 0;
+      if (!isTransitioning) {
+        alpha = idx === activeIndex ? 1 : 0;
+      } else if (idx === activeIndex) {
+        alpha = Math.max(0, 1 - transitionT);
+      } else if (idx === activeIndex + 1) {
+        alpha = Math.min(1, transitionT);
+      }
+      if (alpha <= 0.005) return;
+
+      const tex = cardTextures[idx];
+      const w = Math.max(320, card.spatial.width || 720);
+      const h = Math.max(220, card.spatial.height || 440);
+      const s = card.spatial.scale || 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(card.spatial.x, card.spatial.y);
+      ctx.rotate(((card.spatial.rotation || 0) * Math.PI) / 180);
+      ctx.scale(s, s);
+      ctx.drawImage(tex, -w / 2, -h / 2, w, h);
+      ctx.restore();
+    });
+
+    ctx.restore();
+  };
+
+  const totalFrames =
+    ordered.length * holdFrames + Math.max(0, ordered.length - 1) * transFrames;
+
+  const stream = canvas.captureStream(fps);
+  let mimeType = 'video/webm;codecs=vp9';
+  if (typeof MediaRecorder !== 'undefined') {
+    if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')) {
+      mimeType = 'video/mp4;codecs=avc1';
+    } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
+      mimeType = 'video/webm;codecs=vp9';
+    } else if (MediaRecorder.isTypeSupported('video/webm')) {
+      mimeType = 'video/webm';
+    }
+  }
+
+  const recordedChunks: Blob[] = [];
+  const recorder = new MediaRecorder(stream, {
+    mimeType: mimeType.split(';')[0],
+    videoBitsPerSecond: width >= 1920 ? 4_000_000 : 2_500_000,
+  });
+
+  recorder.ondataavailable = (event) => {
+    if (event.data && event.data.size > 0) {
+      recordedChunks.push(event.data);
+    }
+  };
+
+  return new Promise<Blob>((resolve, reject) => {
+    recorder.onstop = () => {
+      resolve(new Blob(recordedChunks, { type: mimeType.split(';')[0] }));
+    };
+    recorder.onerror = (err) => reject(err);
+
+    drawScene(cameraTargets[0], 0, false);
+    recorder.start(100);
+
+    let frameIdx = 0;
+    const cycleLen = holdFrames + transFrames;
+
+    const interval = setInterval(() => {
+      const segIdx = Math.min(ordered.length - 1, Math.floor(frameIdx / cycleLen));
+      const inSeg = frameIdx - segIdx * cycleLen;
+
+      if (inSeg < holdFrames || segIdx === ordered.length - 1) {
+        drawScene(cameraTargets[segIdx], segIdx, false, 0);
+      } else {
+        const t = (inSeg - holdFrames) / Math.max(1, transFrames);
+        const easedT = easeInOutCubic(t);
+        const cam = interpolateSpatialCamera(cameraTargets[segIdx], cameraTargets[segIdx + 1], t);
+        drawScene(cam, segIdx, true, easedT);
       }
 
       frameIdx++;
