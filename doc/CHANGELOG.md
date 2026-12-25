@@ -3758,6 +3758,60 @@ Eliminar los últimos bloques blancos dentro de la pestaña **`Estilos`** (`Node
 - [x] `tsc --noEmit` + tests + `vite build`.
 - **Cierre final de `toolpanel/`**: Eliminadas las últimas 12 líneas sueltas de `bg-white` sin `dark:` en `ThemeTab.tsx` (465, 496), `NodeEdgeSection.tsx` (147, 234), `NodeBackgroundSection.tsx` (219, 377), `NodeShapeSection.tsx` (controles de *Horquilla*), `NodeBorderSection.tsx` (360), `CloudsTab.tsx` (359) y `ContentTab.tsx` (508) → **0** `bg-white` fijos restantes en `src/components/organisms/toolpanel/`.
 
+---
+
+## 📌 [Fase 4.16] — 2026-12-23: Actualización Integral del Manual de Usuario y 18 Capturas Reales
+
+### 🎯 Objetivo y Motivación
+Sincronizar [doc/MANUAL_DE_USUARIO.md](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/doc/MANUAL_DE_USUARIO.md) y toda su galería de capturas reales en `doc/img/` tras la unificación de tokens `--sp-*` y el contraste automático WCAG en `ToolPanel`, `OutlineView`, `ToolBar` y `PresentationMode`.
+
+### 🚀 Cambios Realizados
+- **`.py/capture_screenshots.py`**: Ampliado de 16 a 18 capturas añadiendo `screenshot-17-tema-claro.png` (`?theme=claro&outline=true&tab=format`) y `screenshot-18-tema-sepia.png` (`?theme=sepia&outline=true&tab=notes`).
+- **`doc/img/screenshot-01..18.png`**: Regeneradas las **18/18 capturas reales** en 1440×900 sobre el build de producción actualizado.
+- **`doc/MANUAL_DE_USUARIO.md`**:
+  - Añadida la nueva sección **§ 2.9 Temas de Interfaz (Claro / Oscuro / Sepia) y Contraste Automático** (e incorporada al Índice).
+  - Documentada la independencia del lienzo frente al tema de interfaz y el ajuste automático de luminancia relativa WCAG (`src/utils/contrast.ts`) en `OutlineView` y Presentación Clásica.
+  - Embebidas las nuevas capturas de tema claro y tema sepia.
+
+### 🔍 Verificación
+- [x] `python .py\capture_screenshots.py`: **18/18 imágenes generadas correctamente**.
+- [x] Revisión visual de `screenshot-04`, `07`, `17` y `18`: contraste, legibilidad y cohesión de los 3 temas confirmados.
+
+---
+
+## 📌 [Fase 4.17] — 2026-12-23: Nueva Plantilla Tipo Manual de Usuario Completo (`USER_MANUAL_MAP`)
+
+### 🎯 Objetivo y Motivación
+Incorporar en la Galería de Plantillas un mapa estructurado tipo manual de referencia que contenga **toda la información de `doc/MANUAL_DE_USUARIO.md`** (las 16 secciones, 8 casos prácticos, tabla de atajos, 3 temas UI con contraste WCAG, sistema de sombras, exportación y FAQ) navegable e interactivo dentro del propio editor.
+
+### 🚀 Cambios Realizados
+- **`src/utils/userManualTemplate.ts`** *(nuevo)*: Definición de `USER_MANUAL_MAP` (`layout: 'right'`, 16 capítulos, 50+ nodos, 3 conectores transversales y notas Markdown incluyendo tabla maestra de atajos desplegada inline).
+- **`src/utils/templateIllustrations.ts`**: Nueva ilustración vectorial SVG `userManualBook` para la portada del nodo raíz.
+- **`src/utils/sampleMaps.ts`**: Exportación y registro de `USER_MANUAL_MAP` en `ALL_TEMPLATES` bajo la categoría `Destacada` (`id: 'user-manual-complete'`).
+
+### 🔍 Verificación
+- [x] `tsc --noEmit` + `vitest run src/components/Modals/__tests__/TemplatesModal.test.tsx` + `vite build`.
+
+---
+
+## 📌 [Fase 4.18] — 2026-12-23: Imágenes Reales e Infografías SVG Integradas en `USER_MANUAL_MAP`
+
+### 🎯 Objetivo y Motivación
+Atender el reporte de que la plantilla del manual no mostraba las imágenes del manual Markdown. Como `doc/img/` no es servido por Vite en producción, se replicaron los recursos en `public/manual/` para servirlos 100% offline sin inflar el bundle JS.
+
+### 🚀 Cambios Realizados
+- **`public/manual/`** *(nuevo directorio, 30 archivos)*: Copiadas las 18 capturas PNG reales (`screenshot-01..18.png`), las infografías `manual-*.svg` y `layouts.svg`.
+- **`src/utils/userManualTemplate.ts`**: Asignadas 25 imágenes (`imageUrl` con `imagePosition: 'bottom'`) a los nodos de las secciones 2 a 14.
+- **`.py/capture_screenshots.py`**: Asegurada la sincronización de `public/manual/`.
+
+### 🔍 Verificación
+- [x] `tsc --noEmit` + `vitest run src/components/Modals/__tests__/TemplatesModal.test.tsx` + `vite build` (assets copiados a `dist/manual/`).
+- **Actualización (sin duplicación):** Eliminada la carpeta `public/manual/` y revertida la copia en `.py/capture_screenshots.py`. Añadido `src/vite-env.d.ts` (`vite/client`) y cambiados los `imageUrl` en `src/utils/userManualTemplate.ts` a **imports ES directos desde `../../doc/img/...`** — una sola fuente de verdad en `doc/img/`.
+
+
+
+
+
 
 
 

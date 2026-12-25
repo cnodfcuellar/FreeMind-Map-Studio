@@ -21,6 +21,7 @@ Este manual ofrece una descripción didáctica, visual y completa de cada funcio
    * [2.6 Vista de Esquema Jerárquico (OutlineView)](#26-vista-de-esquema-jerárquico-outlineview)
    * [2.7 Radar Minimapa y Controles Ópticos (MiniMap)](#27-radar-minimapa-y-controles-ópticos-minimap)
    * [2.8 Barra de Estado del Sistema (StatusBar)](#28-barra-de-estado-del-sistema-statusbar)
+   * [2.9 Temas de Interfaz (Claro / Oscuro / Sepia) y Contraste Automático](#29-temas-de-interfaz-claro--oscuro--sepia-y-contraste-automático)
 3. [Creación y Gestión Avanzada de Nodos (El Árbol Mental)](#3-creación-y-gestión-avanzada-de-nodos-el-árbol-mental)
    * 🌟 **[Caso Práctico Real 1: Construcción de un Mapa Estratégico en 3 Minutos con el Teclado](#caso-práctico-real-1-construcción-de-un-mapa-estratégico-en-3-minutos-solo-con-el-teclado)**
 4. [Metadatos y Enriquecimiento Técnico de Contenido](#4-metadatos-y-enriquecimiento-técnico-de-contenido)
@@ -253,6 +254,28 @@ En la base de la pantalla, la [StatusBar.tsx](file:///d:/admin/OneDrive/Document
 * Título del nodo seleccionado actualmente y su identificador interno.
 * Porcentaje exacto de escala óptica del zoom y coordenadas cartesianas $(X, Y)$.
 * Indicador de guardado local persistente (`Modo: Listo`).
+
+---
+
+### 2.9 Temas de Interfaz (Claro / Oscuro / Sepia) y Contraste Automático
+
+Desde el botón circular al extremo derecho de la **MenuBar** (Sol / Luna / Café) puedes alternar entre **3 temas de interfaz** persistidos en `localStorage` (`freemind_ui_theme_v1`):
+
+* **Claro (`claro`):** Barras blancas, paneles neutros y contraste limpio para entornos bien iluminados.
+* **Oscuro (`oscuro`):** Superficies azul noche (`#0f172a` / `#1e293b`) unificadas mediante tokens `--sp-*` en todo el **Panel de Propiedades** (`ToolPanel`), el **Panel de Esquema** (`OutlineView`) y la **ToolBar**.
+* **Sepia (`sepia`):** Tonos crema y marrón cálido (`#f7efdc` / `#efe3c8` / `#3b2d1f`) pensados para sesiones largas de lectura y estudio.
+
+> [!NOTE]
+> **Lienzo Independiente:** El tema de interfaz **no modifica el fondo ni los colores de tu mapa** — el lienzo se controla por separado desde los **8 Temas del Mapa** en la pestaña *Mapa* (`ThemeTab`).
+
+> [!TIP]
+> **Contraste Automático WCAG ([contrast.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/contrast.ts)):** Tanto el **Panel de Esquema (`OutlineView`)** como el **Modo Presentación Clásica** calculan la luminancia relativa de los colores personalizados del nodo para garantizar que los textos oscuros nunca desaparezcan sobre fondos oscuros ni los tonos pastel se laven sobre fondos blancos.
+
+#### Vista en Tema Claro
+![Interfaz en Tema Claro](img/screenshot-17-tema-claro.png)
+
+#### Vista en Tema Sepia
+![Interfaz en Tema Sepia](img/screenshot-18-tema-sepia.png)
 
 ---
 

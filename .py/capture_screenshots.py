@@ -120,6 +120,16 @@ shots = [
         "file": "screenshot-16-presentacion-elaborada.png",
         "url": f"http://127.0.0.1:{PORT}/?presentation=true&pType=elaborate",
         "size": "1440,900"
+    },
+    {
+        "file": "screenshot-17-tema-claro.png",
+        "url": f"http://127.0.0.1:{PORT}/?theme=claro&outline=true&tab=format",
+        "size": "1440,900"
+    },
+    {
+        "file": "screenshot-18-tema-sepia.png",
+        "url": f"http://127.0.0.1:{PORT}/?theme=sepia&outline=true&tab=notes",
+        "size": "1440,900"
     }
 ]
 

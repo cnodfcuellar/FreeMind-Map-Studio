@@ -13,6 +13,7 @@ import {
   HEALTH_WELLNESS_MAP,
   PRODUCT_RELEASE_TIMELINE_MAP,
 } from './additionalTemplates';
+import { USER_MANUAL_MAP } from './userManualTemplate';
 
 export {
   AI_PRODUCT_ROADMAP_MAP,
@@ -26,6 +27,7 @@ export {
   CONTENT_CREATOR_SYSTEM_MAP,
   HEALTH_WELLNESS_MAP,
   PRODUCT_RELEASE_TIMELINE_MAP,
+  USER_MANUAL_MAP,
 };
 
 // ============================================================================
@@ -4374,5 +4376,18 @@ export const ALL_TEMPLATES = [
     tags: ['Cronograma', 'Roadmap', 'Pipeline', 'Hitos'],
     color: 'border-cyan-200 bg-cyan-50/50 hover:border-cyan-400',
     badgeColor: 'bg-cyan-100 text-cyan-800 border border-cyan-200',
+  },
+  {
+    map: USER_MANUAL_MAP,
+    id: 'user-manual-complete',
+    title: 'Manual de Usuario Completo (16 Secciones)',
+    category: 'Destacada',
+    desc: 'Plantilla tipo libro interactivo con toda la información de MANUAL_DE_USUARIO.md: 8 casos prácticos, temas UI, atajos, exportación y FAQ.',
+    themeName: 'Clásico Azul',
+    layoutLabel: 'Índice Derecha',
+    edgeDesc: 'Curva Bézier Cónica',
+    tags: ['Manual', 'Guía', 'Referencia', 'Atajos'],
+    color: 'border-blue-300 bg-blue-50/60 hover:border-blue-500',
+    badgeColor: 'bg-blue-100 text-blue-800 border border-blue-200',
   },
 ];

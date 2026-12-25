@@ -490,4 +490,25 @@ export const TEMPLATE_SVGS = {
       <path d="M 94 62 C 112 50, 112 36, 96 26" fill="none" stroke="#ec4899" stroke-width="2" stroke-dasharray="3 2"/>
     </svg>
   `),
+
+  // 34. Manual de Usuario Completo (Libro / Guía de Referencia)
+  userManualBook: toSvgDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+      <defs>
+        <linearGradient id="g-man" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e40af"/>
+          <stop offset="100%" stop-color="#3b82f6"/>
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" rx="28" fill="#eff6ff"/>
+      <rect x="26" y="20" width="68" height="80" rx="8" fill="url(#g-man)"/>
+      <rect x="26" y="20" width="12" height="80" rx="4" fill="#1e3a8a"/>
+      <rect x="46" y="34" width="36" height="6" rx="3" fill="#ffffff"/>
+      <rect x="46" y="46" width="28" height="4" rx="2" fill="#bfdbfe"/>
+      <rect x="46" y="56" width="34" height="4" rx="2" fill="#bfdbfe"/>
+      <rect x="46" y="66" width="24" height="4" rx="2" fill="#bfdbfe"/>
+      <circle cx="80" cy="84" r="10" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+      <path d="M76 84 L79 87 L85 81" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  `),
 };
