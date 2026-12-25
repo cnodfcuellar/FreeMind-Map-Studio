@@ -1,11 +1,16 @@
-import { MindMap } from '../types/mindmap';
+import { MindMap, SlideFrame } from '../types/mindmap';
 import {
-  extractStructuredSlides,
+  buildExportDeck,
   StructuredSlideData,
   resolvePresentationTheme,
   ResolvedPresentationTheme,
   PresentationExportOptions,
 } from './presentationOdpExporter';
+import {
+  ViewportRect,
+  getFrameViewportRect,
+  renderMasterMapTexture,
+} from './dynamicFrameRenderer';
 
 export interface VideoRecordOptions {
   secondsPerSlide?: number;
@@ -96,20 +101,28 @@ export function renderSlideToCanvas(
   // SUBTOPICS SLIDE (2x3 Grid of Cards, identical to in-app presentation)
   // =========================================================================
   if (slide.type === 'subtopics') {
-    // Header: Parent Title & Subtitle
-    ctx.fillStyle = theme.accentColor;
-    ctx.font = 'bold 44px system-ui, -apple-system, sans-serif';
-    ctx.fillText(slide.title, 80, 95);
-
-    ctx.fillStyle = theme.subtitleColor;
-    ctx.font = '22px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Exploración de Subtemas', 80, 138);
-
-    // Header: Badge Pill
+    // Header: Badge Pill (measure first so title wraps safely without overlapping)
     const badgeText = `Subtemas (${(slide.pageIndex || 0) * 6 + 1}-${Math.min(((slide.pageIndex || 0) + 1) * 6, slide.totalChildrenCount || 6)} de ${slide.totalChildrenCount || 6})`;
     ctx.font = 'bold 20px system-ui, -apple-system, sans-serif';
     const badgeW = ctx.measureText(badgeText).width + 36;
     const badgeX = width - 80 - badgeW;
+
+    // Header: Parent Title & Subtitle with safe maxWidth wrapping
+    const maxTitleW = Math.max(260, badgeX - 110);
+    const titleFont = 'bold 42px system-ui, -apple-system, sans-serif';
+    const titleLines = wrapText(slide.title, maxTitleW, titleFont).slice(0, 2);
+    ctx.fillStyle = theme.accentColor;
+    ctx.font = titleFont;
+    titleLines.forEach((line, i) => {
+      const displayLine = i === 1 && wrapText(slide.title, maxTitleW, titleFont).length > 2
+        ? `${line.slice(0, -1)}…`
+        : line;
+      ctx.fillText(displayLine, 80, 92 + i * 46, maxTitleW);
+    });
+
+    ctx.fillStyle = theme.subtitleColor;
+    ctx.font = '22px system-ui, -apple-system, sans-serif';
+    ctx.fillText(slide.subtitle || 'Exploración de Subtemas', 80, titleLines.length > 1 ? 176 : 138, maxTitleW);
 
     ctx.fillStyle = theme.badgeBgColor;
     ctx.strokeStyle = theme.badgeBorderColor;
@@ -270,7 +283,7 @@ export async function recordPresentationVideo(
   mindMap: MindMap,
   options: VideoRecordOptions = {}
 ): Promise<Blob> {
-  const slides = extractStructuredSlides(mindMap);
+  const slides = buildExportDeck(mindMap, options);
   const totalSlides = slides.length;
   if (totalSlides === 0) {
     throw new Error('El mapa mental no contiene diapositivas para grabar.');
@@ -282,8 +295,29 @@ export async function recordPresentationVideo(
   const secondsPerSlide = options.secondsPerSlide || 4;
   const framesPerSlide = fps * secondsPerSlide;
 
-  const theme = resolvePresentationTheme(mindMap, { useDarkTheme: options.useDarkTheme });
+  const theme = resolvePresentationTheme(mindMap, options);
   const mindMapTitle = mindMap.title || 'Presentación';
+
+  // Preload any full-bleed captured slide images (Dynamic frames / Spatial cards)
+  const preloadedImages: Record<string, HTMLImageElement> = {};
+  await Promise.all(
+    slides.map(
+      (s) =>
+        new Promise<void>((resolve) => {
+          if (!s.imageDataUrl) {
+            resolve();
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            preloadedImages[s.id] = img;
+            resolve();
+          };
+          img.onerror = () => resolve();
+          img.src = s.imageDataUrl;
+        })
+    )
+  );
 
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -338,16 +372,24 @@ export async function recordPresentationVideo(
 
     const interval = setInterval(() => {
       if (currentFrameInSlide === 0) {
-        renderSlideToCanvas(
-          ctx,
-          slides[currentSlideIdx],
-          currentSlideIdx,
-          totalSlides,
-          mindMapTitle,
-          theme,
-          width,
-          height
-        );
+        const currentSlide = slides[currentSlideIdx];
+        const preloaded = preloadedImages[currentSlide.id];
+        if (preloaded) {
+          ctx.fillStyle = theme.bgColor;
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(preloaded, 0, 0, width, height);
+        } else {
+          renderSlideToCanvas(
+            ctx,
+            currentSlide,
+            currentSlideIdx,
+            totalSlides,
+            mindMapTitle,
+            theme,
+            width,
+            height
+          );
+        }
       }
 
       currentFrameInSlide++;
@@ -368,6 +410,167 @@ export async function recordPresentationVideo(
             recorder.stop();
           }, 200);
         }
+      }
+    }, 1000 / fps);
+  });
+}
+
+/**
+ * Cubic ease-in-out curve for smooth camera flights.
+ */
+export function easeInOutCubic(t: number): number {
+  const x = Math.max(0, Math.min(1, t));
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+
+/**
+ * Smoothly interpolates between two camera viewport rectangles (center + size).
+ */
+export function interpolateViewport(
+  from: ViewportRect,
+  to: ViewportRect,
+  rawT: number
+): ViewportRect {
+  const t = easeInOutCubic(rawT);
+  const fromCx = from.x + from.width / 2;
+  const fromCy = from.y + from.height / 2;
+  const toCx = to.x + to.width / 2;
+  const toCy = to.y + to.height / 2;
+  const cx = fromCx + (toCx - fromCx) * t;
+  const cy = fromCy + (toCy - fromCy) * t;
+  const width = from.width + (to.width - from.width) * t;
+  const height = from.height + (to.height - from.height) * t;
+  return {
+    x: cx - width / 2,
+    y: cy - height / 2,
+    width,
+    height,
+  };
+}
+
+/**
+ * Records a smooth, uncut camera-flight video across dynamic SlideFrames (capped at <= 1080p).
+ * Holds on each frame for `secondsPerSlide` and smoothly pans/zooms for `transitionSeconds` to the next.
+ */
+export async function recordDynamicCameraVideo(
+  mindMap: MindMap,
+  frames: SlideFrame[],
+  options: VideoRecordOptions & { transitionSeconds?: number; aspectRatio?: '16:9' | '4:3' } = {}
+): Promise<Blob> {
+  if (!isVideoExportSupported()) {
+    throw new Error('Tu navegador no soporta la grabación de video local (MediaRecorder API).');
+  }
+
+  const ordered = [...frames].sort((a, b) => a.order - b.order);
+  if (ordered.length === 0) {
+    throw new Error('No hay marcos dinámicos para grabar.');
+  }
+
+  // Strictly cap output resolution at 1080p or lower
+  const width = Math.min(1920, options.width || 1920);
+  const height = Math.min(1080, options.height || 1080);
+  const fps = options.fps || 30;
+  const secondsPerSlide = Math.max(1, options.secondsPerSlide || 4);
+  const transitionSeconds = Math.max(0.4, options.transitionSeconds ?? 1.0);
+  const aspectRatio: '16:9' | '4:3' = options.aspectRatio || (width / height < 1.5 ? '4:3' : '16:9');
+
+  const holdFrames = Math.round(fps * secondsPerSlide);
+  const transFrames = Math.round(fps * transitionSeconds);
+  const viewports = ordered.map((f) => getFrameViewportRect(f, aspectRatio, 0.08, mindMap));
+
+  // Single capped-resolution master texture (max 2560px) for silky smooth camera flight
+  const { canvas: masterCanvas, bounds: masterBounds } = await renderMasterMapTexture(mindMap, 2560);
+  const texScaleX = masterCanvas.width / masterBounds.width;
+  const texScaleY = masterCanvas.height / masterBounds.height;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('No se pudo inicializar el contexto 2D del Canvas.');
+  }
+
+  const bgColor = mindMap.backgroundColor || '#ffffff';
+
+  const drawViewport = (vp: ViewportRect) => {
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, width, height);
+    const sx = (vp.x - masterBounds.x) * texScaleX;
+    const sy = (vp.y - masterBounds.y) * texScaleY;
+    const sw = vp.width * texScaleX;
+    const sh = vp.height * texScaleY;
+    // Map source rectangle to destination rectangle (clamped cleanly by browser, preserves aspect)
+    const dstScaleX = width / sw;
+    const dstScaleY = height / sh;
+    ctx.save();
+    ctx.scale(dstScaleX, dstScaleY);
+    ctx.drawImage(masterCanvas, -sx, -sy);
+    ctx.restore();
+  };
+
+  // Build timeline: hold_0, trans_0->1, hold_1, trans_1->2, ..., hold_{n-1}
+  const totalFrames =
+    ordered.length * holdFrames + Math.max(0, ordered.length - 1) * transFrames;
+
+  const stream = canvas.captureStream(fps);
+  let mimeType = 'video/webm;codecs=vp9';
+  if (typeof MediaRecorder !== 'undefined') {
+    if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')) {
+      mimeType = 'video/mp4;codecs=avc1';
+    } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
+      mimeType = 'video/webm;codecs=vp9';
+    } else if (MediaRecorder.isTypeSupported('video/webm')) {
+      mimeType = 'video/webm';
+    }
+  }
+
+  const recordedChunks: Blob[] = [];
+  const recorder = new MediaRecorder(stream, {
+    mimeType: mimeType.split(';')[0],
+    videoBitsPerSecond: width >= 1920 ? 4_000_000 : 2_500_000,
+  });
+
+  recorder.ondataavailable = (event) => {
+    if (event.data && event.data.size > 0) {
+      recordedChunks.push(event.data);
+    }
+  };
+
+  return new Promise<Blob>((resolve, reject) => {
+    recorder.onstop = () => {
+      resolve(new Blob(recordedChunks, { type: mimeType.split(';')[0] }));
+    };
+    recorder.onerror = (err) => reject(err);
+
+    // Draw initial frame before starting recorder
+    drawViewport(viewports[0]);
+    recorder.start(100);
+
+    let frameIdx = 0;
+    const cycleLen = holdFrames + transFrames;
+
+    const interval = setInterval(() => {
+      const segIdx = Math.min(ordered.length - 1, Math.floor(frameIdx / cycleLen));
+      const inSeg = frameIdx - segIdx * cycleLen;
+
+      if (inSeg < holdFrames || segIdx === ordered.length - 1) {
+        drawViewport(viewports[segIdx]);
+      } else {
+        const t = (inSeg - holdFrames) / Math.max(1, transFrames);
+        const vp = interpolateViewport(viewports[segIdx], viewports[segIdx + 1], t);
+        drawViewport(vp);
+      }
+
+      frameIdx++;
+      if (options.onProgress) {
+        const percent = Math.min(100, Math.round((frameIdx / totalFrames) * 100));
+        options.onProgress(segIdx + 1, ordered.length, percent);
+      }
+
+      if (frameIdx >= totalFrames) {
+        clearInterval(interval);
+        setTimeout(() => recorder.stop(), 200);
       }
     }, 1000 / fps);
   });

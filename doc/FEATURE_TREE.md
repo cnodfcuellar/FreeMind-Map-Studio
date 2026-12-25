@@ -52,7 +52,7 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │   ├── Vista Esquema (Outline): búsqueda interna, edición en línea, recursión con fold
 │   └── Filtro global: texto (título+notas), tags exactos, progreso mínimo
 │
-├── 🎬 Presentaciones (3 modos)
+├── 🎬 Presentaciones (3 modos, todos con botón nativo de Pantalla Completa)
 │   ├── Clásica: slides por fase (tema/notas/subtemas), paginación, 8 temas, radar minimapa
 │   ├── Dinámica: marcos sobre el lienzo (selección de nodo/dibujo libre), editor+play,
 │   │   filmstrip, notas del orador, auto-generación por jerarquía, undo propio

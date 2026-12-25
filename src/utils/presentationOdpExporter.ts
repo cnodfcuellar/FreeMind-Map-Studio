@@ -1,6 +1,9 @@
 import JSZip from 'jszip';
-import { MindMap, MindNode } from '../types/mindmap';
+import { MindMap, MindNode, SlideFrame, SpatialSlideCard } from '../types/mindmap';
 import { THEMES } from './themes';
+import { getRelativeLuminance } from './contrast';
+
+export type PresentationSourceMode = 'classic' | 'dynamic' | 'elaborate';
 
 export interface PresentationExportOptions {
   includeNotes?: boolean;
@@ -9,6 +12,15 @@ export interface PresentationExportOptions {
   authorName?: string;
   themeId?: string;
   useDarkTheme?: boolean;
+  useMapTheme?: boolean;
+  sourceMode?: PresentationSourceMode;
+  dynamicSlides?: SlideFrame[];
+  spatialSlides?: SpatialSlideCard[];
+  frameImages?: Record<string, string>;
+  /** 1-indexed inclusive start slide for range export (all modes). */
+  startSlide?: number;
+  /** 1-indexed inclusive end slide for range export (all modes). */
+  endSlide?: number;
 }
 
 function escapeXML(str: string): string {
@@ -42,6 +54,7 @@ export interface StructuredSlideData {
   pageIndex?: number;
   totalPages?: number;
   totalChildrenCount?: number;
+  imageDataUrl?: string;
 }
 
 export interface ResolvedPresentationTheme {
@@ -74,6 +87,55 @@ export function resolvePresentationTheme(
   mindMap: MindMap,
   options?: PresentationExportOptions
 ): ResolvedPresentationTheme {
+  if (options?.useMapTheme) {
+    const mapTheme = THEMES[options.themeId || mindMap.themeId] || THEMES.default;
+    const bgColor = mindMap.backgroundColor || mapTheme.background || '#f8fafc';
+    const lum = getRelativeLuminance(bgColor);
+    const isLightBg = lum === null ? true : lum >= 0.45;
+    const stripHash = (hex: string, fallback: string) => {
+      const clean = (hex || fallback).replace('#', '');
+      return clean.length === 3
+        ? clean.split('').map((c) => c + c).join('')
+        : clean.slice(0, 6);
+    };
+    const accentColor = mapTheme.rootBg || (isLightBg ? '#2563eb' : '#38bdf8');
+    const cardBgColor = mapTheme.nodeBg || (isLightBg ? '#ffffff' : '#1e293b');
+    const cardBorderColor = mapTheme.nodeBorder || (isLightBg ? '#cbd5e1' : '#334155');
+    const textColor = isLightBg ? '#0f172a' : '#f8fafc';
+    const subtitleColor = isLightBg ? '#475569' : '#94a3b8';
+    const cardTextColor = mapTheme.nodeText || textColor;
+    const cardBodyColor = isLightBg ? '#334155' : '#cbd5e1';
+    const badgeBgColor = isLightBg ? '#e0f2fe' : '#0c2744';
+    const badgeBorderColor = isLightBg ? '#0284c7' : accentColor;
+    const badgeTextColor = isLightBg ? '#0369a1' : '#e0f2fe';
+
+    return {
+      isDark: !isLightBg,
+      bgColor,
+      bgHex: stripHash(bgColor, isLightBg ? 'f8fafc' : '0f172a'),
+      textColor,
+      textHex: stripHash(textColor, isLightBg ? '0f172a' : 'f8fafc'),
+      subtitleColor,
+      subtitleHex: stripHash(subtitleColor, isLightBg ? '475569' : '94a3b8'),
+      accentColor,
+      accentHex: stripHash(accentColor, isLightBg ? '2563eb' : '38bdf8'),
+      cardBgColor,
+      cardBgHex: stripHash(cardBgColor, isLightBg ? 'ffffff' : '1e293b'),
+      cardBorderColor,
+      cardBorderHex: stripHash(cardBorderColor, isLightBg ? 'cbd5e1' : '334155'),
+      cardTextColor,
+      cardTextHex: stripHash(cardTextColor, isLightBg ? '0f172a' : 'f8fafc'),
+      cardBodyColor,
+      cardBodyHex: stripHash(cardBodyColor, isLightBg ? '334155' : 'cbd5e1'),
+      badgeBgColor,
+      badgeBgHex: stripHash(badgeBgColor, isLightBg ? 'e0f2fe' : '0c2744'),
+      badgeBorderColor,
+      badgeBorderHex: stripHash(badgeBorderColor, isLightBg ? '0284c7' : '38bdf8'),
+      badgeTextColor,
+      badgeTextHex: stripHash(badgeTextColor, isLightBg ? '0369a1' : 'e0f2fe'),
+    };
+  }
+
   const isDark = options?.useDarkTheme !== false;
 
   if (isDark) {
@@ -204,6 +266,112 @@ export function extractStructuredSlides(mindMap: MindMap): StructuredSlideData[]
 }
 
 /**
+ * Slices an array of slides using 1-indexed inclusive start/end bounds.
+ */
+export function sliceSlidesByRange<T>(
+  items: T[],
+  startSlide?: number,
+  endSlide?: number
+): T[] {
+  if (items.length === 0) return items;
+  if (startSlide === undefined && endSlide === undefined) return items;
+  const start = Math.max(1, Math.min(items.length, Math.floor(startSlide ?? 1)));
+  const end = Math.max(start, Math.min(items.length, Math.floor(endSlide ?? items.length)));
+  return items.slice(start - 1, end);
+}
+
+/**
+ * Unified deck builder: respects the active presentation mode and its real slide sequence.
+ * - 'classic': paginated hierarchy (extractStructuredSlides)
+ * - 'dynamic': user's SlideFrame[] in filmstrip order
+ * - 'elaborate': user's SpatialSlideCard[] in spatial order
+ */
+export function buildExportDeck(
+  mindMap: MindMap,
+  options: PresentationExportOptions = {}
+): StructuredSlideData[] {
+  let deck: StructuredSlideData[];
+
+  if (options.sourceMode === 'dynamic' && options.dynamicSlides && options.dynamicSlides.length > 0) {
+    const ordered = [...options.dynamicSlides].sort((a, b) => a.order - b.order);
+    deck = ordered.map((frame, idx) => {
+      const primaryNode = frame.nodeId ? mindMap.nodes[frame.nodeId] : undefined;
+      const groupNodes = (frame.nodeIds || [])
+        .map((id) => mindMap.nodes[id])
+        .filter((n): n is MindNode => Boolean(n));
+      const childNodes =
+        groupNodes.length > 1
+          ? groupNodes
+          : primaryNode
+          ? (primaryNode.children || []).map((cid) => mindMap.nodes[cid]).filter((n): n is MindNode => Boolean(n))
+          : [];
+
+      const title = (frame.title || primaryNode?.text || `Marco ${idx + 1}`).trim();
+      const notes = frame.showNotes === false ? undefined : primaryNode?.note?.trim();
+      const imageDataUrl = options.frameImages?.[frame.id];
+
+      if (frame.type === 'branch' || groupNodes.length > 1) {
+        return {
+          id: frame.id,
+          type: 'subtopics',
+          title,
+          subtitle: `Marco ${idx + 1} de ${ordered.length}`,
+          body: primaryNode?.body?.trim(),
+          notes,
+          bullets: childNodes.map((n) => n.text.trim()).filter(Boolean),
+          cards: childNodes.slice(0, 6).map((c) => ({
+            id: c.id,
+            title: c.text.trim() || 'Subtema',
+            body: c.body?.trim(),
+            icon: c.icons && c.icons.length > 0 ? c.icons[0] : undefined,
+            color: c.color,
+          })),
+          depth: primaryNode?.parentId === null ? 0 : 1,
+          color: frame.color || primaryNode?.color,
+          pageIndex: 0,
+          totalPages: 1,
+          totalChildrenCount: childNodes.length,
+          imageDataUrl,
+        };
+      }
+
+      return {
+        id: frame.id,
+        type: 'content',
+        title,
+        subtitle: frame.type === 'overview' ? 'Vista General' : `Marco ${idx + 1}`,
+        body: primaryNode?.body?.trim(),
+        notes,
+        bullets: childNodes.map((n) => n.text.trim()).filter(Boolean),
+        depth: frame.type === 'overview' || primaryNode?.parentId === null ? 0 : 1,
+        color: frame.color || primaryNode?.color,
+        imageDataUrl,
+      };
+    });
+  } else if (options.sourceMode === 'elaborate' && options.spatialSlides && options.spatialSlides.length > 0) {
+    const ordered = [...options.spatialSlides].sort((a, b) => a.order - b.order);
+    deck = ordered.map((card, idx) => {
+      const refNode = card.content.nodeId ? mindMap.nodes[card.content.nodeId] : undefined;
+      return {
+        id: card.id,
+        type: 'content',
+        title: (card.content.titleText || card.title || `Tarjeta ${idx + 1}`).trim(),
+        subtitle: card.isNoteSlide ? 'Notas de Diapositiva' : `Tarjeta Espacial ${idx + 1} de ${ordered.length}`,
+        body: card.content.bodyText?.trim() || (card.isNoteSlide ? card.content.notesMarkdown?.trim() : refNode?.body?.trim()),
+        notes: card.content.notesMarkdown?.trim() || refNode?.note?.trim(),
+        bullets: [],
+        depth: idx === 0 ? 0 : 1,
+        color: refNode?.color,
+      };
+    });
+  } else {
+    deck = extractStructuredSlides(mindMap);
+  }
+
+  return sliceSlidesByRange(deck, options.startSlide, options.endSlide);
+}
+
+/**
  * Generates an ODF Presentation (.odp) standard package
  * Compliant with OASIS OpenDocument Standard ISO/IEC 26300
  * Renders Theme Background (Dark Navy / Light) and 2x3 Grid of Subtopic Cards
@@ -214,7 +382,7 @@ export async function generateOdpBlob(
 ): Promise<Blob> {
   const zip = new JSZip();
   const theme = resolvePresentationTheme(mindMap, options);
-  const slides = extractStructuredSlides(mindMap);
+  const slides = buildExportDeck(mindMap, options);
   const includeNotes = options.includeNotes ?? true;
   const includeCover = options.includeCover ?? true;
   const is16x9 = (options.aspectRatio || '16:9') === '16:9';
@@ -228,14 +396,8 @@ export async function generateOdpBlob(
     compression: 'STORE',
   });
 
-  // 2. META-INF/manifest.xml
-  const manifestXml = `<?xml version="1.0" encoding="UTF-8"?>
-<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3">
-  <manifest:file-entry manifest:full-path="/" manifest:version="1.3" manifest:media-type="application/vnd.oasis.opendocument.presentation"/>
-  <manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>
-  <manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>
-</manifest:manifest>`;
-  zip.file('META-INF/manifest.xml', manifestXml);
+  // Track embedded slide images for META-INF/manifest.xml
+  const pictureManifestEntries: string[] = [];
 
   // 3. styles.xml
   const stylesXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -295,8 +457,8 @@ export async function generateOdpBlob(
 
   // Slides 2..N: Node Slides
   slides.forEach((slide, idx) => {
-    // If cover is included and this is the root content slide without body, skip to avoid immediate repetition
-    if (slide.depth === 0 && slide.type === 'content' && !slide.body && includeCover) return;
+    // If cover is included and this is the root content slide without body or image, skip to avoid immediate repetition
+    if (slide.depth === 0 && slide.type === 'content' && !slide.body && !slide.imageDataUrl && includeCover) return;
 
     const pageName = `page-${idx + 1}`;
     const slideTitle = escapeXML(slide.title);
@@ -311,6 +473,27 @@ export async function generateOdpBlob(
         </draw:frame>
       </presentation:notes>`
       : '';
+
+    // =========================================================================
+    // FULL-BLEED CAPTURED SLIDE IMAGE (Dynamic canvas frame / Spatial card)
+    // =========================================================================
+    if (slide.imageDataUrl && slide.imageDataUrl.startsWith('data:image/png;base64,')) {
+      const picPath = `Pictures/slide_${idx + 1}.png`;
+      const base64Data = slide.imageDataUrl.slice('data:image/png;base64,'.length);
+      zip.file(picPath, base64Data, { base64: true });
+      pictureManifestEntries.push(
+        `  <manifest:file-entry manifest:full-path="${picPath}" manifest:media-type="image/png"/>`
+      );
+
+      pagesXml.push(`
+      <draw:page draw:name="${pageName}" draw:master-page-name="Default">
+        <draw:frame draw:name="${slideTitle}" svg:x="0cm" svg:y="0cm" svg:width="${pageWidthCm}cm" svg:height="${pageHeightCm}cm">
+          <draw:image xlink:href="${picPath}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/>
+        </draw:frame>
+        ${notesXml}
+      </draw:page>`);
+      return;
+    }
 
     // =========================================================================
     // SUBTOPICS SLIDE (2x3 Grid Cards, identical to in-app presentation)
@@ -450,6 +633,7 @@ export async function generateOdpBlob(
   xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0"
   xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
   xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
   office:version="1.3">
   <office:automatic-styles>
     <!-- Shapes Styles -->
@@ -518,6 +702,16 @@ export async function generateOdpBlob(
 </office:document-content>`;
 
   zip.file('content.xml', contentXml);
+
+  // 2. META-INF/manifest.xml (written after slides so embedded images are declared)
+  const manifestXml = `<?xml version="1.0" encoding="UTF-8"?>
+<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3">
+  <manifest:file-entry manifest:full-path="/" manifest:version="1.3" manifest:media-type="application/vnd.oasis.opendocument.presentation"/>
+  <manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>
+  <manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>
+${pictureManifestEntries.join('\n')}
+</manifest:manifest>`;
+  zip.file('META-INF/manifest.xml', manifestXml);
 
   return zip.generateAsync({
     type: 'blob',

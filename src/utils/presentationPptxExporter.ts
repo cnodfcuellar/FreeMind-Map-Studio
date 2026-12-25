@@ -1,7 +1,7 @@
 import PptxGenJS from 'pptxgenjs';
 import { MindMap } from '../types/mindmap';
 import {
-  extractStructuredSlides,
+  buildExportDeck,
   PresentationExportOptions,
   resolvePresentationTheme,
 } from './presentationOdpExporter';
@@ -17,7 +17,7 @@ export async function downloadPptxPresentation(
 ): Promise<void> {
   const pptx = new PptxGenJS();
   const theme = resolvePresentationTheme(mindMap, options);
-  const slidesData = extractStructuredSlides(mindMap);
+  const slidesData = buildExportDeck(mindMap, options);
 
   const is16x9 = (options.aspectRatio || '16:9') === '16:9';
   pptx.layout = is16x9 ? 'LAYOUT_WIDE' : 'LAYOUT_4x3';
@@ -86,11 +86,26 @@ export async function downloadPptxPresentation(
 
   // 2. Content & Subtopics Slides
   slidesData.forEach((s) => {
-    // If cover is included and this is the root content slide without body, skip
-    if (s.depth === 0 && s.type === 'content' && !s.body && options.includeCover !== false) return;
+    // If cover is included and this is the root content slide without body or image, skip
+    if (s.depth === 0 && s.type === 'content' && !s.body && !s.imageDataUrl && options.includeCover !== false) return;
 
     const slide = pptx.addSlide();
     slide.background = { color: theme.bgHex };
+
+    // Full-bleed captured slide image (Dynamic frame / Spatial card)
+    if (s.imageDataUrl) {
+      slide.addImage({
+        data: s.imageDataUrl,
+        x: 0,
+        y: 0,
+        w: slideW,
+        h: slideH,
+      });
+      if (options.includeNotes !== false && s.notes) {
+        slide.addNotes(s.notes);
+      }
+      return;
+    }
 
     // Top thin accent bar
     slide.addShape(pptx.ShapeType.rect, {

@@ -3808,6 +3808,108 @@ Atender el reporte de que la plantilla del manual no mostraba las imágenes del 
 - [x] `tsc --noEmit` + `vitest run src/components/Modals/__tests__/TemplatesModal.test.tsx` + `vite build` (assets copiados a `dist/manual/`).
 - **Actualización (sin duplicación):** Eliminada la carpeta `public/manual/` y revertida la copia en `.py/capture_screenshots.py`. Añadido `src/vite-env.d.ts` (`vite/client`) y cambiados los `imageUrl` en `src/utils/userManualTemplate.ts` a **imports ES directos desde `../../doc/img/...`** — una sola fuente de verdad en `doc/img/`.
 
+---
+
+## 📌 [Fase 4.19] — 2026-12-25: Botón Nativo de Pantalla Completa (`FullscreenButton`) en los 3 Modos de Presentación
+
+### 🎯 Objetivo y Motivación
+Los 3 modos de presentación solo se dibujaban como overlays `fixed inset-0` y ocultaban la `MenuBar` (donde residía el único botón de Pantalla Completa). Ahora los 3 modos ofrecen un botón de pantalla completa nativa a 1 clic.
+
+### 🚀 Cambios Realizados
+- **`src/components/atoms/FullscreenButton.tsx`** *(nuevo)*: Átomo reutilizable que gestiona `document.documentElement.requestFullscreen()` / `document.exitFullscreen()` y escucha el evento `fullscreenchange` para sincronizar los iconos `Maximize2` / `Minimize2`.
+- **`src/components/organisms/presentation/PresentationMode.tsx`** *(Clásica)*, **`src/components/organisms/canvas/CanvasPresentationHUD.tsx`** *(Dinámica)* y **`src/components/organisms/presentation/ElaboratePresentationSystem.tsx`** *(Elaborada 3D)*: Integrado `<FullscreenButton />` en la barra superior junto al botón de cierre.
+- **`doc/MANUAL_DE_USUARIO.md`** y **`doc/FEATURE_TREE.md`**: Documentado el botón nativo de pantalla completa en los 3 modos.
+- **`doc/img/screenshot-14/15/16-*.png`**: Re-capturadas sobre el build actualizado.
+
+### 🔍 Verificación
+- [x] `tsc --noEmit` + `vitest run src/components/__tests__/PresentationMode.test.tsx` + `vite build`.
+
+---
+
+## 📌 [Fase 4.20] — 2026-12-25: Documentación Visual de Bordes/Contornos y Tipos de Aristas/Enlaces
+
+### 🎯 Objetivo y Motivación
+Completar dos vacíos detectados por el usuario en `doc/MANUAL_DE_USUARIO.md` y en la plantilla `USER_MANUAL_MAP`: faltaba la documentación y las ilustraciones de los **6 estilos de borde/contorno de nodos** (`NodeBorderSection`) y de las **7 formas de aristas + 4 perfiles de grosor (Ribbon)** (`NodeEdgeSection` / `ThemeTab`).
+
+### 🚀 Cambios Realizados
+- **`doc/img/manual-bordes-contornos-nodos.svg`** *(nuevo)*: Infografía con los 6 estilos de contorno (`solid`, `dashed`, `dotted ●/■/◆`, `double` bicromático, `zigzag`, `wavy`) y sus controles.
+- **`doc/img/manual-aristas-enlaces-tipos.svg`** *(nuevo)*: Infografía con las 7 formas de conexión (`bezier`, `linear`, `sharp`, `horizontal`, `bracket-bevel-45`, `bracket-square`, `bracket`) y los 4 perfiles de grosor (`uniform`, `tapered`, `spindle`, `hourglass`).
+- **`doc/MANUAL_DE_USUARIO.md`**: Añadidas subsecciones ilustradas en **§ 5** (*Bordes y Contornos de Nodos*) y **§ 7** (*Tipos de Aristas y Enlaces del Árbol*).
+- **`src/utils/userManualTemplate.ts`**: Añadidos nodos `um-s5-borders` (con borde doble real como ejemplo en vivo) y `um-s7-edges`, con imports ES directos desde `../../doc/img/...` (cero duplicación).
+
+### 🔍 Verificación
+- [x] `tsc --noEmit` + `vitest run src/components/Modals/__tests__/TemplatesModal.test.tsx` + `vite build`.
+
+---
+
+## 📌 [Fase 4.21] — 2026-12-25: Exportación Fiel por Modo de Presentación (`buildExportDeck`), Tema del Mapa y Wrap Seguro en Video
+
+### 🎯 Objetivo y Motivación
+Corregir los problemas de exportación detectados al auditar los 3 modos: antes todos exportaban una lista genérica desde el árbol, ignoraban el tema real del mapa y el renderizador de video no envolvía títulos largos.
+
+### 🚀 Cambios Realizados
+- **`src/utils/presentationOdpExporter.ts`**:
+  - Ampliado `PresentationExportOptions` con `useMapTheme`, `sourceMode` (`'classic' | 'dynamic' | 'elaborate'`), `dynamicSlides` y `spatialSlides`.
+  - Actualizado `resolvePresentationTheme` para leer `THEMES[mindMap.themeId]` con luminancia relativa WCAG (`src/utils/contrast.ts`).
+  - Añadido **`buildExportDeck(mindMap, options)`** que respeta el orden, títulos, contenido y notas reales de `SlideFrame[]` (Dinámica) y `SpatialSlideCard[]` (Elaborada), manteniendo `extractStructuredSlides` para Clásica.
+- **`src/utils/presentationPptxExporter.ts`** y **`src/utils/presentationVideoRecorder.ts`**: Migrados a `buildExportDeck`; además, `renderSlideToCanvas` ahora envuelve y recorta con `maxWidth` dinámico los títulos largos de cabecera para evitar desbordes.
+- **`src/components/Modals/PresentationExportModal.tsx`**: Nuevo indicador `Origen: ...` del modo activo y selector de tema de 3 opciones (**Tema del mapa** por defecto, **Oscuro**, **Claro**).
+- **`PresentationMode.tsx`**, **`CanvasPresentationHUD.tsx`** y **`ElaboratePresentationSystem.tsx`**: Conectados `sourceMode`, `dynamicSlides` y `spatialSlides` reales al modal.
+- **Verificación real ZIP/XML**: Nuevos tests en `presentationGenerators.test.ts` que abren el `.odp` generado con `JSZip` y verifican `content.xml` (orden exacto de `<draw:page>`, títulos, notas y color del tema `sunset`), más test del modal en `PresentationExportModal.test.tsx`.
+- **`doc/MANUAL_DE_USUARIO.md`** (§ 13.3): Documentada la exportación fiel por modo y la opción *Tema del mapa*.
+
+### 🔍 Verificación
+- [x] `tsc --noEmit` + `vitest run` (`presentationGenerators`, `PresentationExportModal`) + `vite build`.
+
+---
+
+## 📌 [Fase 4.22] — 2026-12-25: Captura Visual Real de Marcos en Presentación Dinámica (`.odp`, `.pptx`, `.webm`)
+
+### 🎯 Objetivo y Motivación
+Corregir la exportación del modo **Dinámica**: antes los 3 exportadores aplastaban cada `SlideFrame` al molde de texto/tarjetas de la presentación Clásica. Ahora cada marco dinámico se renderiza desde el motor vectorial real del mapa (`generateMindMapVectorSvg`) respetando nodos, aristas, nubes, colores, tema y encuadre.
+
+### 🚀 Cambios Realizados
+- **`src/utils/dynamicFrameRenderer.ts`** *(nuevo)*:
+  - `computeFrameViewBox`: ajusta `frame.bounds` al ratio `16:9` o `4:3` centrado y con margen sin recortar contenido.
+  - `generateDynamicFrameSvg`: reutiliza `generateMindMapVectorSvg(mindMap, viewBox, { includeBackground: true })`.
+  - `rasterizeSvgToPngDataUrl` y `renderDynamicFramesToImages`: rasteriza cada marco en orden a PNG (`1920×1080` en 16:9 / `1600×1200` en 4:3).
+- **`src/utils/presentationOdpExporter.ts`**:
+  - Añadido `frameImages?: Record<string, string>` a `PresentationExportOptions` e `imageDataUrl?: string` a `StructuredSlideData`.
+  - Incrustación real de PNG en `Pictures/slide_*.png` con declaración en `META-INF/manifest.xml`, `xmlns:xlink` en `content.xml` y `<draw:image>` a pantalla completa + `<presentation:notes>` editables.
+- **`src/utils/presentationPptxExporter.ts`**: Usa `slide.addImage` a pantalla completa + `slide.addNotes` cuando la diapositiva trae `imageDataUrl`.
+- **`src/utils/presentationVideoRecorder.ts`**: Precarga `imageDataUrl` y dibuja cada marco real a pantalla completa con `ctx.drawImage`; además corrige el paso completo de `options` (`useMapTheme`) a `resolvePresentationTheme`.
+- **`src/components/Modals/PresentationExportModal.tsx`**: Al exportar desde **Dinámica** (`sourceMode="dynamic"` con `dynamicSlides`), captura los PNG de los marcos reales antes de generar `.odp`, `.pptx` o `.webm`, y en la vista previa muestra el **SVG real del primer marco** en lugar de la maqueta Clásica.
+- **Pruebas**: Nuevo `src/utils/__tests__/dynamicFrameRenderer.test.ts` y verificación real `JSZip` de `Pictures/slide_1.png`, `META-INF/manifest.xml` y `<draw:image>` en `presentationGenerators.test.ts`.
+
+---
+
+## 📌 [Fase 4.23] — 2026-12-25: Fix de Modal de Exportación Bloqueado en Presentación Dinámica
+
+### 🎯 Objetivo y Motivación
+Al abrir `PresentationExportModal` desde **Presentación Dinámica** (`CanvasPresentationHUD`), la ventana quedaba completamente inclicable porque heredaba `pointer-events-none` del contenedor HUD (`z-50`).
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/canvas/CanvasPresentationHUD.tsx`**: Movido `<PresentationExportModal />` fuera del `<div className="... pointer-events-none z-50">` (envuelto en fragmento `<>...</>`).
+- **`src/components/atoms/ModalBackdrop.tsx`**: Añadido `pointer-events-auto` y elevado `z-50` → `z-[100]` para blindar todos los modales frente a contenedores HUD.
+
+---
+
+## 📌 [Fase 4.24] — 2026-12-25: Rango `Desde / Hasta` (3 Modos) y Video con Animación Continua de Cámara en Dinámica (≤ 1080p)
+
+### 🎯 Objetivo y Motivación
+1. Permitir elegir qué diapositivas exportar (**Desde / Hasta**) en los **3 modos** (Clásica, Dinámica y Elaborada 3D) para `.odp`, `.pptx` y `.webm`.
+2. Evitar cortes secos en el video `.webm` de **Presentación Dinámica**: sustituir la secuencia de imágenes estáticas por un **vuelo continuo de cámara** (paneo y zoom con `easeInOutCubic`), limitando la salida a **≤ 1080p** (`1920×1080` o `1280×720`).
+
+### 🚀 Cambios Realizados
+- **`src/utils/presentationOdpExporter.ts`**: Añadidos `startSlide` / `endSlide` en `PresentationExportOptions` y helper `sliceSlidesByRange` aplicado dentro de `buildExportDeck` para los 3 modos.
+- **`src/utils/dynamicFrameRenderer.ts`**: Añadidos `ViewportRect`, `getFrameViewportRect` y `renderMasterMapTexture(mindMap, 2560)` (textura maestra única tope `2560px`).
+- **`src/utils/presentationVideoRecorder.ts`**: Añadidos `easeInOutCubic`, `interpolateViewport` y `recordDynamicCameraVideo` (pausa en cada marco + vuelo suave de `1.0s` hacia el siguiente, salida estrictamente topada a `1920×1080` o inferior).
+- **`src/components/Modals/PresentationExportModal.tsx`**: Selector compartido **Rango de Diapositivas (`Desde` / `Hasta`)** válido para los 3 modos; en **Dinámica** recorta `dynamicSlides` antes de rasterizar y usa `recordDynamicCameraVideo` cuando hay ≥ 2 marcos en rango.
+- **Pruebas**: Cobertura añadida en `presentationGenerators.test.ts` (`sliceSlidesByRange` + `buildExportDeck` con rango) y `dynamicFrameRenderer.test.ts` (`easeInOutCubic` + `interpolateViewport`).
+
+
+
+
 
 
 

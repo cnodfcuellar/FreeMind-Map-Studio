@@ -86,4 +86,26 @@ describe('PresentationExportModal', () => {
       expect(downloadSpy).toHaveBeenCalledTimes(1);
     });
   });
+
+  it('muestra el origen exacto del modo activo y la opción Tema del mapa', () => {
+    render(
+      <PresentationExportModal
+        {...defaultProps}
+        sourceMode="dynamic"
+        dynamicSlides={[
+          {
+            id: 'f1',
+            order: 1,
+            title: 'Marco Inicial',
+            type: 'node',
+            nodeId: 'root',
+            bounds: { x: 0, y: 0, width: 300, height: 200 },
+          },
+        ]}
+      />
+    );
+
+    expect(screen.getByText(/Origen: Presentación Dinámica \(1 marco\)/i)).toBeDefined();
+    expect(screen.getByText('Tema del mapa')).toBeDefined();
+  });
 });

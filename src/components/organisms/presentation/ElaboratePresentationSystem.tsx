@@ -24,6 +24,7 @@ import {
   FileDown,
 } from 'lucide-react';
 import { PresentationExportModal } from '../../Modals/PresentationExportModal';
+import { FullscreenButton } from '../../atoms/FullscreenButton';
 
 interface ElaboratePresentationSystemProps {
   mindMap: MindMap;
@@ -529,6 +530,8 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
             <span>Exportar</span>
           </button>
 
+          <FullscreenButton className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer" />
+
           <button
             onClick={onClose}
             title="Salir al Mapa Mental (ESC)"
@@ -831,6 +834,8 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
         mindMap={mindMap}
         isOpen={isExportModalOpen}
         onClose={() => setIsExportModalOpen(false)}
+        sourceMode="elaborate"
+        spatialSlides={slides}
       />
     </div>
   );

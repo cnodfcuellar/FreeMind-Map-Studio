@@ -31,6 +31,7 @@ import { THEMES } from '../../../utils/themes';
 import { computeMindMapLayout } from '../../../utils/layoutEngine';
 import { CalculatedNodeLayout } from '../../../types/mindmap';
 import { PresentationExportModal } from '../../Modals/PresentationExportModal';
+import { FullscreenButton } from '../../atoms/FullscreenButton';
 import { getContrastSafeColor } from '../../../utils/contrast';
 export { getContrastSafeColor };
 
@@ -676,6 +677,9 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
           >
             {currentIndex + 1} / {slides.length}
           </span>
+
+          {/* Fullscreen Toggle */}
+          <FullscreenButton isLight={isLight} className={`p-2 rounded-xl transition-colors cursor-pointer ${isLight ? 'text-slate-700 hover:text-black hover:bg-slate-200' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} />
 
           {/* Exit Presentation */}
           <button
@@ -1590,6 +1594,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
         mindMap={mindMap}
         isOpen={isExportModalOpen}
         onClose={() => setIsExportModalOpen(false)}
+        sourceMode="classic"
       />
     </div>
   );

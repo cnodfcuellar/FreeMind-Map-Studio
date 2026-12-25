@@ -23,6 +23,7 @@ import {
 import { MindMap, MindNode, SlideFrame, CalculatedNodeLayout } from '../../../types/mindmap';
 import { MarkdownView } from '../../../utils/markdownRenderer';
 import { PresentationExportModal } from '../../Modals/PresentationExportModal';
+import { FullscreenButton } from '../../atoms/FullscreenButton';
 
 export interface CanvasPresentationHUDProps {
   mindMap: MindMap;
@@ -92,6 +93,7 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   return (
+    <>
     <div className="absolute inset-0 pointer-events-none flex flex-col justify-between z-50">
       {/* Top Presentation Bar */}
       <div className="pointer-events-auto h-14 px-4 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 flex items-center justify-between shadow-xl">
@@ -194,6 +196,8 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
             <FileDown className="w-3.5 h-3.5 text-emerald-400" />
             <span className="hidden sm:inline">Exportar</span>
           </button>
+
+          <FullscreenButton />
 
           {onClosePresentation && (
             <button
@@ -498,13 +502,16 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
           </div>
         </div>
       </div>
+    </div>
 
-      {/* Presentation Export Modal */}
+      {/* Presentation Export Modal (outside pointer-events-none HUD container) */}
       <PresentationExportModal
         mindMap={mindMap}
         isOpen={isExportModalOpen}
         onClose={() => setIsExportModalOpen(false)}
+        sourceMode="dynamic"
+        dynamicSlides={slides}
       />
-    </div>
+    </>
   );
 };

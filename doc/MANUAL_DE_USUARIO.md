@@ -465,6 +465,26 @@ Al elegir la forma `bubble`, el sistema habilita el subpanel de control anatómi
 
 ---
 
+### 🧱 Bordes y Contornos de Nodos (6 Estilos de Línea)
+
+Además de la forma geométrica, en **ToolPanel > Estilos > Bordes y Contorno** ([NodeBorderSection.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/format/NodeBorderSection.tsx)) puedes personalizar el perímetro de cada nodo con **6 estilos de línea** y controles milimétricos contextuales:
+
+![Bordes y Contornos de Nodos — 6 Estilos de Línea](img/manual-bordes-contornos-nodos.svg)
+
+| Estilo | Uso recomendado | Controles adicionales |
+|---|---|---|
+| **Sólido (`solid`)** | Tarjetas estándar y diagramas formales | Grosor (0–8px), color personalizado o `Auto` |
+| **Guiones (`dashed`)** | Ideas en borrador, tareas opcionales o hipótesis | *Largo guión* (2–32px) y *Espacio* (2–32px) |
+| **Puntos (`dotted`)** | Notas secundarias o énfasis ligero | Forma: `● Esfera`, `■ Cuadrado`, `◆ Rombo` + *Separación* (2–24px) |
+| **Doble (`double`)** | Nodos clave, portadas o hitos principales | *Separación* (1–16px), **Color línea interior** y **Color línea exterior** |
+| **Zigzag (`zigzag`)** | Alertas, riesgos o puntos críticos | *Altura picos* (2–20px) y *Frecuencia* (6–40px) |
+| **Ondulado (`wavy`)** | Conceptos creativos o recordatorios suaves | *Altura ondas* y *Ancho de onda* |
+
+> [!TIP]
+> **Propagación rápida:** tras diseñar un borde llamativo (por ejemplo, doble carril bicromático o guiones), pulsa **"Aplicar a Hijos"** o **"Aplicar a Hermanos"** en la sección de Aristas para unificar toda una rama en un clic.
+
+---
+
 ## 6. Arquitectura del Sistema Modular de Sombras (6 Objetos)
 
 Para evitar la sobrecarga de GPU en ordenadores portátiles o mapas con cientos de nodos, FreeMind Map Studio implementa un **sistema de iluminación modular gobernado por interruptores dedicados `<Switch />`** (apagados por defecto, 0% costo de GPU):
@@ -500,7 +520,31 @@ Para evitar la sobrecarga de GPU en ordenadores portátiles o mapas con cientos 
 
 ---
 
-## 7. Nubes de Territorio y Conectores Libres Transversales
+## 7. Nubes de Territorio, Tipos de Aristas y Conectores Libres Transversales
+
+### Tipos de Aristas y Enlaces del Árbol (7 Formas + 4 Perfiles Ribbon)
+
+Las ramas que unen padres e hijos pueden configurarse **de forma global** (ToolPanel > **Mapa** > *Aristas Globales*) o **por rama individual** (ToolPanel > **Estilos** > *Aristas y Propagación*, [NodeEdgeSection.tsx](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/components/organisms/toolpanel/format/NodeEdgeSection.tsx)):
+
+![Tipos de Aristas y Enlaces del Árbol](img/manual-aristas-enlaces-tipos.svg)
+
+1. **7 Formas de Conexión:**
+   * **`bezier` (Curva Bézier):** curva orgánica suave clásica de mapas mentales.
+   * **`linear` (Recta directa):** segmento diagonal limpio para esquemas compactos.
+   * **`sharp` (Escuadra 90°):** codo ortogonal estricto.
+   * **`horizontal` (Horizontal escalón):** tramo horizontal-vertical ideal para árboles de decisión.
+   * **`bracket-bevel-45` (Corchete Bisel 45°):** bifurcación con chaflanes técnicos a 45° y bus común entre hermanos.
+   * **`bracket-square` (Corchete Ortogonal 90°):** bus vertical recto a 90° estilo organigrama de ingeniería.
+   * **`bracket` (Bisel Simple):** diagonal directa desde el origen común hacia cada hijo.
+2. **4 Perfiles de Grosor (Ribbon):**
+   * **`uniform` (Uniforme):** grosor constante de inicio a fin.
+   * **`tapered` (Cónica):** más ancha en el padre y se estrecha hacia los hijos (estilo Tony Buzan).
+   * **`spindle` (Huso):** ensanchamiento en el centro de la curva.
+   * **`hourglass` (Reloj):** ancha en los extremos y estrecha en el medio.
+3. **Color, Trazo y Sombra:**
+   * Se combinan con los **6 estilos de línea** (*Sólido, Guiones, Puntos ●/■/◆, Doble, Zigzag y Ondulado*), modo **Multicolor**, **Randomizador** de paleta y **Sombra / Glow neón** por rama o global.
+
+---
 
 ### Nubes Envolventes de Territorio (Clouds)
 
@@ -655,7 +699,7 @@ Inspirada en entornos de máxima productividad como VS Code y Raycast, la paleta
 
 ## 12. Modos de Presentación Cinematográficos (3 Modos)
 
-Pulsa <kbd>F5</kbd> para transformar tu mapa mental en una experiencia expositiva cinematográfica. FreeMind Map Studio incluye **3 motores de presentación especializados**:
+Pulsa <kbd>F5</kbd> para transformar tu mapa mental en una experiencia expositiva cinematográfica. FreeMind Map Studio incluye **3 motores de presentación especializados**, todos con botón nativo de **Pantalla Completa** (`FullscreenButton`, o <kbd>F11</kbd>) en su barra superior:
 
 ![Los 3 Modos de Presentación Cinematográficos](img/manual-presentaciones-3-modos.svg)
 
@@ -738,7 +782,7 @@ Accede desde Menú **Archivo** > **Exportar Imagen HD (PNG / JPG)...**:
 
 Accede desde Menú **Archivo** > **Exportar Diapositivas (ODF / PPTX / Video)...**:
 
-Transforma automáticamente la jerarquía del mapa mental en una presentación con diseño moderno en **cuadrícula de tarjetas 2×3**:
+Transforma tu presentación en un archivo descargable **respetando el modo activo (`buildExportDeck`)**: desde **Clásica** exporta la jerarquía paginada en tarjetas 2×3, desde **Dinámica** conserva el orden y notas de tus marcos (`SlideFrame[]`) y desde **Elaborada 3D** genera una diapositiva por cada tarjeta espacial (`SpatialSlideCard[]`). Además permite elegir **Tema del mapa** (colores reales con contraste WCAG), **Oscuro** o **Claro**:
 
 * **LibreOffice Impress ODF (`.odp`)** ([presentationOdpExporter.ts](file:///d:/admin/OneDrive/Documents/IA-code/FreeplaneWeb/Freemind/src/utils/presentationOdpExporter.ts)):
   * Generado bajo el estándar abierto internacional OASIS OpenDocument Presentation 1.3.

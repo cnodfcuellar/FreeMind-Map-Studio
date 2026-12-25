@@ -1,21 +1,28 @@
 import React, { useState, useMemo } from 'react';
-import { MindMap } from '../../types/mindmap';
+import { MindMap, SlideFrame, SpatialSlideCard } from '../../types/mindmap';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
 import { Button } from '../atoms/Button';
 import {
   downloadOdpPresentation,
-  extractStructuredSlides,
+  buildExportDeck,
+  sliceSlidesByRange,
   PresentationExportOptions,
+  PresentationSourceMode,
   resolvePresentationTheme,
   StructuredSlideData,
 } from '../../utils/presentationOdpExporter';
 import { downloadPptxPresentation } from '../../utils/presentationPptxExporter';
 import {
   recordPresentationVideo,
+  recordDynamicCameraVideo,
   downloadRecordedVideo,
   isVideoExportSupported,
 } from '../../utils/presentationVideoRecorder';
+import {
+  generateDynamicFrameSvg,
+  renderDynamicFramesToImages,
+} from '../../utils/dynamicFrameRenderer';
 import {
   Tv,
   FileSpreadsheet,
@@ -36,6 +43,9 @@ export interface PresentationExportModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultTab?: 'office' | 'video' | 'docs';
+  sourceMode?: PresentationSourceMode;
+  dynamicSlides?: SlideFrame[];
+  spatialSlides?: SpatialSlideCard[];
 }
 
 export const PresentationExportModal: React.FC<PresentationExportModalProps> = ({
@@ -43,6 +53,9 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
   isOpen,
   onClose,
   defaultTab = 'office',
+  sourceMode = 'classic',
+  dynamicSlides,
+  spatialSlides,
 }) => {
   const [activeTab, setActiveTab] = useState<'office' | 'video' | 'docs'>(defaultTab);
 
@@ -51,7 +64,9 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
   const [includeNotes, setIncludeNotes] = useState(true);
   const [includeCover, setIncludeCover] = useState(true);
   const [aspectRatio, setAspectRatio] = useState<'16:9' | '4:3'>('16:9');
-  const [useDarkTheme, setUseDarkTheme] = useState(true);
+  const [visualThemeMode, setVisualThemeMode] = useState<'map' | 'dark' | 'light'>('map');
+  const useMapTheme = visualThemeMode === 'map';
+  const useDarkTheme = visualThemeMode === 'dark';
 
   // Video settings: strictly pure visual (NO audio track)
   const [secondsPerSlide, setSecondsPerSlide] = useState(4);
@@ -62,13 +77,70 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
   // Loading state
   const [isExporting, setIsExporting] = useState(false);
 
+  // Slide range selector (applies to ALL 3 modes)
+  const fullSlides = useMemo(
+    () =>
+      buildExportDeck(mindMap, {
+        sourceMode,
+        dynamicSlides,
+        spatialSlides,
+      }),
+    [mindMap, sourceMode, dynamicSlides, spatialSlides]
+  );
+  const totalAvailable = Math.max(1, fullSlides.length);
+  const [rangeStart, setRangeStart] = useState(1);
+  const [rangeEnd, setRangeEnd] = useState(totalAvailable);
+
+  // Keep range clamped if the map/mode slide count changes
+  React.useEffect(() => {
+    setRangeStart(1);
+    setRangeEnd(totalAvailable);
+  }, [totalAvailable, sourceMode]);
+
+  const effectiveStart = Math.max(1, Math.min(totalAvailable, rangeStart));
+  const effectiveEnd = Math.max(effectiveStart, Math.min(totalAvailable, rangeEnd));
+
+  const exportOptions: PresentationExportOptions = useMemo(
+    () => ({
+      includeNotes,
+      includeCover,
+      aspectRatio,
+      useDarkTheme,
+      useMapTheme,
+      sourceMode,
+      dynamicSlides,
+      spatialSlides,
+      startSlide: effectiveStart,
+      endSlide: effectiveEnd,
+    }),
+    [
+      includeNotes,
+      includeCover,
+      aspectRatio,
+      useDarkTheme,
+      useMapTheme,
+      sourceMode,
+      dynamicSlides,
+      spatialSlides,
+      effectiveStart,
+      effectiveEnd,
+    ]
+  );
+
   const slides = useMemo(() => {
-    return extractStructuredSlides(mindMap);
-  }, [mindMap]);
+    return buildExportDeck(mindMap, exportOptions);
+  }, [mindMap, exportOptions]);
 
   const theme = useMemo(() => {
-    return resolvePresentationTheme(mindMap, { useDarkTheme });
-  }, [mindMap, useDarkTheme]);
+    return resolvePresentationTheme(mindMap, exportOptions);
+  }, [mindMap, exportOptions]);
+
+  const sourceLabel =
+    sourceMode === 'dynamic' && dynamicSlides?.length
+      ? `Presentación Dinámica (${dynamicSlides.length} ${dynamicSlides.length === 1 ? 'marco' : 'marcos'})`
+      : sourceMode === 'elaborate' && spatialSlides?.length
+      ? `Presentación Elaborada 3D (${spatialSlides.length} ${spatialSlides.length === 1 ? 'tarjeta' : 'tarjetas'})`
+      : `Presentación Clásica (${slides.length} diapositivas)`;
 
   // Preview current sample slide (Prefer showing a subtopics exploration slide with 6 cards)
   const previewSlide = useMemo((): StructuredSlideData => {
@@ -89,20 +161,38 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
     );
   }, [slides, mindMap.title]);
 
+  const isDynamicWithFrames = sourceMode === 'dynamic' && Boolean(dynamicSlides && dynamicSlides.length > 0);
+
+  const rangedDynamicSlides = useMemo(() => {
+    if (!isDynamicWithFrames || !dynamicSlides) return [];
+    const ordered = [...dynamicSlides].sort((a, b) => a.order - b.order);
+    return sliceSlidesByRange(ordered, effectiveStart, effectiveEnd);
+  }, [isDynamicWithFrames, dynamicSlides, effectiveStart, effectiveEnd]);
+
+  const dynamicPreviewSvgUrl = useMemo(() => {
+    if (!isDynamicWithFrames || rangedDynamicSlides.length === 0) return null;
+    const firstFrame = rangedDynamicSlides[0];
+    if (!firstFrame) return null;
+    try {
+      const svg = generateDynamicFrameSvg(mindMap, firstFrame, aspectRatio);
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    } catch {
+      return null;
+    }
+  }, [isDynamicWithFrames, rangedDynamicSlides, mindMap, aspectRatio]);
+
   const handleExportOffice = async () => {
     try {
       setIsExporting(true);
-      const options: PresentationExportOptions = {
-        includeNotes,
-        includeCover,
-        aspectRatio,
-        useDarkTheme,
-      };
-
+      let finalOptions = exportOptions;
+      if (isDynamicWithFrames && rangedDynamicSlides.length > 0) {
+        const frameImages = await renderDynamicFramesToImages(mindMap, rangedDynamicSlides, aspectRatio);
+        finalOptions = { ...exportOptions, frameImages };
+      }
       if (officeFormat === 'odp') {
-        await downloadOdpPresentation(mindMap, options);
+        await downloadOdpPresentation(mindMap, finalOptions);
       } else {
-        await downloadPptxPresentation(mindMap, options);
+        await downloadPptxPresentation(mindMap, finalOptions);
       }
     } catch (err) {
       console.error('Error al exportar presentación:', err);
@@ -119,15 +209,35 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
       const width = videoResolution === '1080p' ? 1920 : 1280;
       const height = videoResolution === '1080p' ? 1080 : 720;
 
-      const videoBlob = await recordPresentationVideo(mindMap, {
-        secondsPerSlide,
-        width,
-        height,
-        useDarkTheme,
-        onProgress: (current, total, percent) => {
-          setVideoProgress({ current, total, percent });
-        },
-      });
+      let videoBlob: Blob;
+      if (isDynamicWithFrames && rangedDynamicSlides.length >= 2) {
+        // Smooth uncut camera pan/zoom flight across dynamic frames (capped <= 1080p)
+        videoBlob = await recordDynamicCameraVideo(mindMap, rangedDynamicSlides, {
+          secondsPerSlide,
+          transitionSeconds: 1.0,
+          width,
+          height,
+          aspectRatio,
+          onProgress: (current, total, percent) => {
+            setVideoProgress({ current, total, percent });
+          },
+        });
+      } else {
+        let finalOptions = exportOptions;
+        if (isDynamicWithFrames && rangedDynamicSlides.length > 0) {
+          const frameImages = await renderDynamicFramesToImages(mindMap, rangedDynamicSlides, aspectRatio);
+          finalOptions = { ...exportOptions, frameImages };
+        }
+        videoBlob = await recordPresentationVideo(mindMap, {
+          ...finalOptions,
+          secondsPerSlide,
+          width,
+          height,
+          onProgress: (current, total, percent) => {
+            setVideoProgress({ current, total, percent });
+          },
+        });
+      }
 
       const safeTitle = mindMap.title.replace(/[^a-zA-Z0-9_-]/g, '_') || 'presentacion_video';
       downloadRecordedVideo(videoBlob, `${safeTitle}.webm`);
@@ -143,7 +253,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
     <ModalBackdrop isOpen={isOpen} onClose={onClose} maxWidth="4xl">
       <ModalHeader
         title="Exportar Presentación Multi-Formato"
-        subtitle="Generación de diapositivas en ODF Impress, PowerPoint y Video Cinemático sin audio"
+        subtitle={`Origen: ${sourceLabel} · ODF Impress, PowerPoint y Video sin audio`}
         icon={<Tv className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />}
         onClose={onClose}
       />
@@ -188,6 +298,57 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: Configuration Controls (5 cols) */}
           <div className="lg:col-span-5 space-y-4 text-xs">
+            {/* Shared Slide Range Selector (applies to ALL 3 modes & all formats) */}
+            {totalAvailable > 1 && (
+              <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                    Rango de Diapositivas
+                  </label>
+                  <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                    {slides.length} de {totalAvailable}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex items-center gap-1.5 text-[10.5px] text-slate-600 dark:text-slate-400">
+                    <span>Desde</span>
+                    <input
+                      type="number"
+                      aria-label="Diapositiva inicial"
+                      min={1}
+                      max={effectiveEnd}
+                      value={effectiveStart}
+                      onChange={(e) => {
+                        const v = Math.max(1, Math.min(effectiveEnd, Number(e.target.value) || 1));
+                        setRangeStart(v);
+                      }}
+                      className="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-mono text-xs"
+                    />
+                  </label>
+                  <label className="flex items-center gap-1.5 text-[10.5px] text-slate-600 dark:text-slate-400">
+                    <span>Hasta</span>
+                    <input
+                      type="number"
+                      aria-label="Diapositiva final"
+                      min={effectiveStart}
+                      max={totalAvailable}
+                      value={effectiveEnd}
+                      onChange={(e) => {
+                        const v = Math.max(effectiveStart, Math.min(totalAvailable, Number(e.target.value) || totalAvailable));
+                        setRangeEnd(v);
+                      }}
+                      className="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-mono text-xs"
+                    />
+                  </label>
+                </div>
+                {sourceMode === 'dynamic' && activeTab === 'video' && rangedDynamicSlides.length >= 2 && (
+                  <p className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
+                    Animación continua de cámara (paneo y zoom sin cortes, máx. 1080p)
+                  </p>
+                )}
+              </div>
+            )}
+
             {activeTab === 'office' && (
               <>
                 {/* Format Selector: ODF vs PPTX */}
@@ -253,46 +414,64 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                   </div>
                 </div>
 
-                {/* Visual Theme Selector (Dark vs Light) */}
+                {/* Visual Theme Selector (Map Theme / Dark / Light) */}
                 <div>
                   <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>Estilo Visual de Diapositiva</span>
                   </label>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     <button
                       type="button"
-                      onClick={() => setUseDarkTheme(true)}
-                      className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-                        useDarkTheme
+                      onClick={() => setVisualThemeMode('map')}
+                      className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
+                        visualThemeMode === 'map'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 text-xs font-bold">
-                        <span className="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-600 shrink-0" />
-                        <span>Tema Oscuro (Moderno)</span>
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold">
+                        <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-blue-500 to-emerald-500 shrink-0" />
+                        <span>Tema del mapa</span>
                       </div>
-                      <p className="text-[9.5px] text-slate-400 mt-0.5">
-                        Fondo marino y cards 2×3 idéntico al visor
+                      <p className="text-[9px] text-slate-400 mt-0.5">
+                        Respeta los colores activos
                       </p>
                     </button>
 
                     <button
                       type="button"
-                      onClick={() => setUseDarkTheme(false)}
-                      className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-                        !useDarkTheme
+                      onClick={() => setVisualThemeMode('dark')}
+                      className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
+                        visualThemeMode === 'dark'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 text-xs font-bold">
-                        <span className="w-2.5 h-2.5 rounded-full bg-slate-100 border border-slate-300 shrink-0" />
-                        <span>Tema Claro (Elegante)</span>
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold">
+                        <span className="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-600 shrink-0" />
+                        <span>Oscuro</span>
                       </div>
-                      <p className="text-[9.5px] text-slate-400 mt-0.5">
-                        Fondo claro y cards con bordes suaves
+                      <p className="text-[9px] text-slate-400 mt-0.5">
+                        Fondo marino 2×3
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setVisualThemeMode('light')}
+                      className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
+                        visualThemeMode === 'light'
+                          ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold shadow-xs'
+                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold">
+                        <span className="w-2.5 h-2.5 rounded-full bg-slate-100 border border-slate-300 shrink-0" />
+                        <span>Claro</span>
+                      </div>
+                      <p className="text-[9px] text-slate-400 mt-0.5">
+                        Fondo claro y suave
                       </p>
                     </button>
                   </div>
@@ -372,30 +551,42 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>Estilo Visual de Video</span>
                   </label>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     <button
                       type="button"
-                      onClick={() => setUseDarkTheme(true)}
+                      onClick={() => setVisualThemeMode('map')}
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
-                        useDarkTheme
+                        visualThemeMode === 'map'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
-                      <div className="text-xs font-bold">Tema Oscuro</div>
-                      <div className="text-[9px] text-slate-400">Cards marinas 2×3</div>
+                      <div className="text-[11px] font-bold">Tema mapa</div>
+                      <div className="text-[9px] text-slate-400">Colores activos</div>
                     </button>
                     <button
                       type="button"
-                      onClick={() => setUseDarkTheme(false)}
+                      onClick={() => setVisualThemeMode('dark')}
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
-                        !useDarkTheme
+                        visualThemeMode === 'dark'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
-                      <div className="text-xs font-bold">Tema Claro</div>
-                      <div className="text-[9px] text-slate-400">Cards claras suaves</div>
+                      <div className="text-[11px] font-bold">Oscuro</div>
+                      <div className="text-[9px] text-slate-400">Marino 2×3</div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisualThemeMode('light')}
+                      className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
+                        visualThemeMode === 'light'
+                          ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
+                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                      }`}
+                    >
+                      <div className="text-[11px] font-bold">Claro</div>
+                      <div className="text-[9px] text-slate-400">Suave</div>
                     </button>
                   </div>
                 </div>
@@ -490,7 +681,27 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
               </span>
             </div>
 
-            {/* Virtual Slide Card (Styled with Cards Grid & Theme!) */}
+            {/* Virtual Slide Card (Real dynamic frame SVG when in Dynamic mode; Classic card preview otherwise) */}
+            {isDynamicWithFrames && dynamicPreviewSvgUrl ? (
+              <div
+                className={`w-full shadow-2xl rounded-xl border overflow-hidden max-w-[500px] ${
+                  aspectRatio === '16:9' ? 'aspect-[16/9]' : 'aspect-[4/3]'
+                } transition-all flex items-center justify-center relative`}
+                style={{
+                  backgroundColor: mindMap.backgroundColor || theme.bgColor,
+                  borderColor: theme.cardBorderColor,
+                }}
+              >
+                <img
+                  src={dynamicPreviewSvgUrl}
+                  alt={previewSlide.title}
+                  className="w-full h-full object-contain"
+                />
+                <span className="absolute bottom-2 left-2 text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-900/75 text-white backdrop-blur-sm">
+                  Marco 1 de {dynamicSlides?.length}: {previewSlide.title}
+                </span>
+              </div>
+            ) : (
             <div
               className="w-full shadow-2xl rounded-xl border overflow-hidden flex flex-col p-4 max-w-[500px] aspect-[16/9] transition-all"
               style={{
@@ -593,6 +804,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                 <span>Diapositiva 16:9 • Diseño Cards</span>
               </div>
             </div>
+            )}
 
             {/* Notes preview box */}
             {includeNotes && previewSlide.notes && (

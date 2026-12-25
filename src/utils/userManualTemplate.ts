@@ -9,6 +9,8 @@ import imgSpotlightFiltros from '../../doc/img/manual-spotlight-filtros.svg';
 import imgPresentaciones3 from '../../doc/img/manual-presentaciones-3-modos.svg';
 import imgSuiteExportacion from '../../doc/img/manual-suite-exportacion.svg';
 import imgPdfMural from '../../doc/img/manual-pdf-mural-mosaico.svg';
+import imgBordesContornos from '../../doc/img/manual-bordes-contornos-nodos.svg';
+import imgAristasTipos from '../../doc/img/manual-aristas-enlaces-tipos.svg';
 import imgShot01 from '../../doc/img/screenshot-01-editor-principal.png';
 import imgShot02 from '../../doc/img/screenshot-02-panel-contenido.png';
 import imgShot03 from '../../doc/img/screenshot-03-panel-notas-markdown.png';
@@ -449,17 +451,17 @@ export const USER_MANUAL_MAP: MindMap = {
     // 5. FORMAS Y BOCADILLOS
     'um-s5': {
       id: 'um-s5',
-      text: '5. Estilos, 10 Formas y Bocadillos',
-      body: 'bubble, fork, rectangle, rounded, square, oval, circle, pill, hexagon, arrow/star.',
+      text: '5. Estilos, 10 Formas, Bordes y Bocadillos',
+      body: '10 formas, 6 estilos de borde/contorno y anatomía de bocadillo.',
       parentId: 'um-root',
-      children: ['um-s5-shapes', 'um-s5-tail', 'um-s5-case3'],
+      children: ['um-s5-shapes', 'um-s5-borders', 'um-s5-tail', 'um-s5-case3'],
       shape: 'bubble',
       color: '#fff1f2',
       textColor: '#881337',
       borderColor: '#f43f5e',
       borderWidth: 2,
       bold: true,
-      tags: ['Formas', 'Bocadillo', 'Flecha'],
+      tags: ['Formas', 'Bordes', 'Bocadillo', 'Flecha'],
     },
     'um-s5-shapes': {
       id: 'um-s5-shapes',
@@ -473,6 +475,24 @@ export const USER_MANUAL_MAP: MindMap = {
       imageUrl: imgFormasBocadillos,
       imagePosition: 'bottom',
       imageWidth: 260,
+    },
+    'um-s5-borders': {
+      id: 'um-s5-borders',
+      text: '6 Estilos de Borde / Contorno',
+      body: 'Sólido, Guiones, Puntos (●/■/◆), Doble bicromático, Zigzag y Ondulado + sombra modular.',
+      parentId: 'um-s5',
+      children: [],
+      shape: 'rectangle', rectCornerStyle: 'rounded',
+      color: '#ffffff',
+      borderColor: '#fecdd3',
+      borderStyle: 'double',
+      borderColorInner: '#f43f5e',
+      borderColorOuter: '#fda4af',
+      borderGap: 3,
+      imageUrl: imgBordesContornos,
+      imagePosition: 'bottom',
+      imageWidth: 260,
+      note: '### Bordes y Contornos (`NodeBorderSection`)\n- **Sólido**: 0–8px.\n- **Guiones**: largo y espacio 2–32px.\n- **Puntos**: esfera, cuadrado o rombo.\n- **Doble**: separación 1–16px + color interior/exterior.\n- **Zigzag**: altura 2–20px + frecuencia 6–40px.\n- **Ondulado**: altura y ancho de onda.',
     },
     'um-s5-tail': {
       id: 'um-s5-tail',
@@ -540,17 +560,31 @@ export const USER_MANUAL_MAP: MindMap = {
     // 7. NUBES Y CONECTORES
     'um-s7': {
       id: 'um-s7',
-      text: '7. Nubes de Territorio y Conectores Libres',
-      body: '8 geometrías perimetrales y relaciones cruzadas Bézier con etiqueta.',
+      text: '7. Nubes, Tipos de Aristas y Conectores',
+      body: '7 formas de arista, 4 perfiles Ribbon, 8 nubes y conectores Bézier con etiqueta.',
       parentId: 'um-root',
-      children: ['um-s7-clouds', 'um-s7-connectors', 'um-s7-case5'],
+      children: ['um-s7-edges', 'um-s7-clouds', 'um-s7-connectors', 'um-s7-case5'],
       shape: 'bubble',
       color: '#ecfeff',
       textColor: '#155e75',
       borderColor: '#06b6d4',
       borderWidth: 2,
       bold: true,
-      tags: ['Nubes', 'Conectores'],
+      tags: ['Aristas', 'Nubes', 'Conectores'],
+    },
+    'um-s7-edges': {
+      id: 'um-s7-edges',
+      text: '7 Formas de Arista y 4 Perfiles Ribbon',
+      body: 'Curva, Recta, Escuadra 90°, Horiz., Bisel 45°, Ortogonal, Bisel Simple + Uniforme/Cónica/Huso/Reloj.',
+      parentId: 'um-s7',
+      children: [],
+      shape: 'rectangle', rectCornerStyle: 'rounded',
+      color: '#ffffff',
+      borderColor: '#a5f3fc',
+      imageUrl: imgAristasTipos,
+      imagePosition: 'bottom',
+      imageWidth: 260,
+      note: '### Aristas y Enlaces (`NodeEdgeSection` / `ThemeTab`)\n- **Formas**: `bezier`, `linear`, `sharp`, `horizontal`, `bracket-bevel-45`, `bracket-square`, `bracket`.\n- **Perfiles Ribbon**: `uniform`, `tapered`, `spindle`, `hourglass`.\n- **Extras**: 6 estilos de línea, Multicolor, Randomizador y Sombra/Glow neón.',
     },
     'um-s7-clouds': {
       id: 'um-s7-clouds',
