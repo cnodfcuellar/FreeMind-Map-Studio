@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { generateSpatialCardSvg } from '../spatialCardRenderer';
-import { lerpAngleDeg, interpolateSpatialCamera } from '../presentationVideoRecorder';
+import { lerpAngleDeg, interpolateSpatialCamera, resolveSlideDurationFrames } from '../presentationVideoRecorder';
 import type { SpatialSlideCard } from '../../types/mindmap';
 
 describe('spatialCardRenderer', () => {
@@ -74,5 +74,12 @@ describe('spatialCardRenderer', () => {
     expect(cam.cy).toBeCloseTo(100, 3);
     expect(cam.zoom).toBeCloseTo(1.5, 3);
     expect(cam.rotation).toBeCloseTo(360, 3);
+  });
+
+  it('resuelve la duración individual por diapositiva (con fallback y clamping 1..60s)', () => {
+    expect(resolveSlideDurationFrames('s1', 4, 30, { s1: 8 })).toBe(240);
+    expect(resolveSlideDurationFrames('s2', 4, 30, { s1: 8 })).toBe(120);
+    expect(resolveSlideDurationFrames('s3', 4, 30, { s3: 0 })).toBe(30);
+    expect(resolveSlideDurationFrames('s4', 4, 30, { s4: 120 })).toBe(1800);
   });
 });

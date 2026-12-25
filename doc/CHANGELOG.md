@@ -3963,6 +3963,44 @@ Corregir el fallo silencioso al grabar video: las 3 funciones recortaban `;codec
   - Dibuja el primer fotograma antes de `recorder.start(100)`, envuelve `setInterval` en `try/catch` y valida que `recordedChunks.length > 0`.
 - **`src/components/Modals/PresentationExportModal.tsx`**: Banner visible `exportError` cuando falla la grabación o exportación, y extensión real (`.mp4` o `.webm`) según `videoBlob.type`.
 
+---
+
+## 📌 [Fase 4.29] — 2026-12-25: Unificación Visual de las Cabeceras de los 3 Modos de Presentación (Estilo Clásica)
+
+### 🎯 Objetivo y Motivación
+Conservar las herramientas propias de cada modo (**Dinámica** y **Elaborada 3D**), pero unificando la gramática visual de sus cabeceras al estilo limpio del modo **Clásica** (`badge` pill `rounded-full`, botones `rounded-xl`, contador `X / Y`, `Exportar`, `FullscreenButton` y `X` idénticos).
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/canvas/CanvasPresentationHUD.tsx`**: Altura compacta `h-12`, badge `rounded-full` (`Modo Presentación Dinámica`), contador `X / Y`, botones secundarios y bloque derecho (`Exportar`, `FullscreenButton`, `X`) alineados al diseño exacto de Clásica.
+- **`src/components/organisms/presentation/ElaboratePresentationSystem.tsx`**: Altura compacta `h-12`, badge `rounded-full` (`Modo Presentación Elaborada 3D`), contador `X / Y`, controles `Acomodar` en `xl` para evitar saturación y bloque derecho idéntico al de Clásica.
+
+---
+
+## 📌 [Fase 4.30] — 2026-12-25: Adaptación de las Cabeceras de Dinámica y Elaborada 3D al Tema de la Interfaz (`claro` / `oscuro` / `sepia`)
+
+### 🎯 Objetivo y Motivación
+Las cabeceras de **Dinámica** y **Elaborada 3D** tenían colores oscuros fijos (`bg-slate-950/95`), mientras que el resto de la aplicación cambia con el tema de interfaz (`claro`, `oscuro`, `sepia`).
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/canvas/CanvasPresentationHUD.tsx`** y **`src/components/organisms/presentation/ElaboratePresentationSystem.tsx`**: Migradas sus cabeceras superiores a los tokens `--sp-pop`, `--sp-bg2`, `--sp-input`, `--sp-hover`, `--sp-border`, `--sp-text` y `--sp-muted` con variantes `dark:` en los badges de modo.
+- **Barras inferiores y controles flotantes**: Migrados también la tira de diapositivas (filmstrip), barra de navegación inferior, píldora de herramientas flotante (`Crear marco`) y controles de zoom a `--sp-*`, unificando todo el chrome en `claro / oscuro / sepia`.
+- **`src/components/organisms/presentation/SlideDetailModal.tsx`**: Migrado por completo a tokens `--sp-*` + `useIsDarkUi()` en vista previa Markdown, `z-[100] pointer-events-auto` y miniatura junto al campo de URL de imagen adjunta.
+
+---
+
+## 📌 [Fase 4.31] — 2026-12-25: Duración Personalizada por Diapositiva en Exportación de Video (3 Modos)
+
+### 🎯 Objetivo y Motivación
+Permitir definir un tiempo de permanencia individual (`1–60 s`) para cada diapositiva al exportar video en **Clásica**, **Dinámica** y **Elaborada 3D**, además de un valor global editable.
+
+### 🚀 Cambios Realizados
+- **`src/utils/presentationVideoRecorder.ts`**:
+  - Añadido `slideDurations?: Record<string, number>` a `VideoRecordOptions` y helper `resolveSlideDurationFrames`.
+  - Integrado el conteo individual de fotogramas por diapositiva en `recordPresentationVideo`, `recordDynamicCameraVideo` y `recordSpatialCameraVideo`.
+- **`src/components/Modals/PresentationExportModal.tsx`**:
+  - Lista directa de **tiempo único por cada diapositiva (`1–60 s`)** siempre visible en la pestaña **Video** (sin toggle oculto), cálculo en vivo del tiempo total estimado, atajo compacto **Aplicar a todas** y **sincronización en vivo con la vista previa** al hacer clic/enfocar cada fila (en Clásica, Dinámica y Elaborada 3D).
+- **Pruebas**: Test de `resolveSlideDurationFrames` en `src/utils/__tests__/spatialCardRenderer.test.ts`.
+
 
 
 

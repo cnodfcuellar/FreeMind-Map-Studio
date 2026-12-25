@@ -75,7 +75,9 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
 
   // Video settings: strictly pure visual (NO audio track)
   const [secondsPerSlide, setSecondsPerSlide] = useState(4);
+  const [slideDurations, setSlideDurations] = useState<Record<string, number>>({});
   const [videoResolution, setVideoResolution] = useState<'1080p' | '720p'>('1080p');
+  const [previewIndex, setPreviewIndex] = useState(0);
   const [isRecordingVideo, setIsRecordingVideo] = useState(false);
   const [videoProgress, setVideoProgress] = useState<{ current: number; total: number; percent: number } | null>(null);
 
@@ -101,6 +103,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
   React.useEffect(() => {
     setRangeStart(1);
     setRangeEnd(totalAvailable);
+    setPreviewIndex(0);
   }, [totalAvailable, sourceMode]);
 
   const effectiveStart = Math.max(1, Math.min(totalAvailable, rangeStart));
@@ -137,6 +140,8 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
     return buildExportDeck(mindMap, exportOptions);
   }, [mindMap, exportOptions]);
 
+  const clampedPreviewIndex = Math.max(0, Math.min(Math.max(0, slides.length - 1), previewIndex));
+
   const theme = useMemo(() => {
     return resolvePresentationTheme(mindMap, exportOptions);
   }, [mindMap, exportOptions]);
@@ -148,8 +153,9 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
       ? `Presentación Elaborada 3D (${spatialSlides.length} ${spatialSlides.length === 1 ? 'tarjeta' : 'tarjetas'})`
       : `Presentación Clásica (${slides.length} diapositivas)`;
 
-  // Preview current sample slide (Prefer showing a subtopics exploration slide with 6 cards)
+  // Preview the currently focused slide (or fallback to sample)
   const previewSlide = useMemo((): StructuredSlideData => {
+    if (slides[clampedPreviewIndex]) return slides[clampedPreviewIndex];
     const subtopicSlide = slides.find((s) => s.type === 'subtopics');
     if (subtopicSlide) return subtopicSlide;
     if (slides.length > 1) return slides[1];
@@ -165,7 +171,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
         body: '',
       }
     );
-  }, [slides, mindMap.title]);
+  }, [slides, clampedPreviewIndex, mindMap.title]);
 
   const isDynamicWithFrames = sourceMode === 'dynamic' && Boolean(dynamicSlides && dynamicSlides.length > 0);
   const isElaborateWithCards = sourceMode === 'elaborate' && Boolean(spatialSlides && spatialSlides.length > 0);
@@ -184,27 +190,27 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
 
   const dynamicPreviewSvgUrl = useMemo(() => {
     if (!isDynamicWithFrames || rangedDynamicSlides.length === 0) return null;
-    const firstFrame = rangedDynamicSlides[0];
-    if (!firstFrame) return null;
+    const targetFrame = rangedDynamicSlides[Math.min(clampedPreviewIndex, rangedDynamicSlides.length - 1)];
+    if (!targetFrame) return null;
     try {
-      const svg = generateDynamicFrameSvg(mindMap, firstFrame, aspectRatio);
+      const svg = generateDynamicFrameSvg(mindMap, targetFrame, aspectRatio);
       return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     } catch {
       return null;
     }
-  }, [isDynamicWithFrames, rangedDynamicSlides, mindMap, aspectRatio]);
+  }, [isDynamicWithFrames, rangedDynamicSlides, clampedPreviewIndex, mindMap, aspectRatio]);
 
   const spatialPreviewSvgUrl = useMemo(() => {
     if (!isElaborateWithCards || rangedSpatialSlides.length === 0) return null;
-    const firstCard = rangedSpatialSlides[0];
-    if (!firstCard) return null;
+    const targetCard = rangedSpatialSlides[Math.min(clampedPreviewIndex, rangedSpatialSlides.length - 1)];
+    if (!targetCard) return null;
     try {
-      const svg = generateSpatialCardSvg(firstCard, aspectRatio, mindMap.backgroundColor);
+      const svg = generateSpatialCardSvg(targetCard, aspectRatio, mindMap.backgroundColor);
       return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     } catch {
       return null;
     }
-  }, [isElaborateWithCards, rangedSpatialSlides, mindMap.backgroundColor, aspectRatio]);
+  }, [isElaborateWithCards, rangedSpatialSlides, clampedPreviewIndex, mindMap.backgroundColor, aspectRatio]);
 
   const handleExportOffice = async () => {
     try {
@@ -245,6 +251,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
         // Smooth uncut camera pan/zoom flight across dynamic frames (capped <= 1080p)
         videoBlob = await recordDynamicCameraVideo(mindMap, rangedDynamicSlides, {
           secondsPerSlide,
+          slideDurations,
           transitionSeconds: 1.0,
           width,
           height,
@@ -257,6 +264,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
         // Smooth uncut Prezi-style pan/zoom/rotation flight across spatial cards (capped <= 1080p)
         videoBlob = await recordSpatialCameraVideo(mindMap, rangedSpatialSlides, {
           secondsPerSlide,
+          slideDurations,
           transitionSeconds: 1.1,
           width,
           height,
@@ -276,6 +284,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
         videoBlob = await recordPresentationVideo(mindMap, {
           ...finalOptions,
           secondsPerSlide,
+          slideDurations,
           width,
           height,
           onProgress: (current, total, percent) => {
@@ -640,30 +649,91 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                   </div>
                 </div>
 
-                {/* Seconds per slide */}
-                <div>
-                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5 flex items-center justify-between">
-                    <span className="flex items-center gap-1.5">
+                {/* Unique duration per slide (always visible across ALL 3 modes) */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-slate-700 dark:text-slate-300 font-semibold flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-indigo-600" />
                       <span>Duración por Diapositiva</span>
+                    </label>
+                    <span className="font-mono text-indigo-600 dark:text-indigo-400 font-bold text-[11px]">
+                      Total ~{slides.reduce((acc, s) => acc + (slideDurations[s.id] ?? secondsPerSlide), 0) + (sourceMode === 'dynamic' && rangedDynamicSlides.length >= 2 ? rangedDynamicSlides.length - 1 : sourceMode === 'elaborate' && rangedSpatialSlides.length >= 2 ? Math.round((rangedSpatialSlides.length - 1) * 1.1) : 0)} s
                     </span>
-                    <span className="font-mono text-indigo-600 font-bold">{secondsPerSlide} segundos</span>
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[3, 4, 6].map((sec) => (
-                      <button
-                        key={sec}
-                        type="button"
-                        onClick={() => setSecondsPerSlide(sec)}
-                        className={`p-2 rounded-xl border text-center transition-all cursor-pointer font-medium ${
-                          secondsPerSlide === sec
-                            ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
-                            : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                  </div>
+
+                  {/* Direct per-slide list (clicking/focusing updates live preview) */}
+                  <div className="max-h-48 overflow-y-auto space-y-1 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-bg2)] p-2">
+                    {slides.map((s, idx) => {
+                      const isPreviewed = idx === clampedPreviewIndex;
+                      return (
+                      <div
+                        key={s.id}
+                        onClick={() => setPreviewIndex(idx)}
+                        className={`flex items-center justify-between gap-2 text-[11px] py-1 px-1.5 rounded-lg cursor-pointer transition-colors ${
+                          isPreviewed
+                            ? 'bg-indigo-100/80 dark:bg-indigo-950/60 border border-indigo-400/70'
+                            : 'border border-transparent hover:bg-[var(--sp-hover)]'
                         }`}
                       >
-                        {sec} s
+                        <span className="truncate text-[var(--sp-text)] min-w-0">
+                          <span className={`font-mono font-bold mr-1.5 ${isPreviewed ? 'text-indigo-600 dark:text-indigo-400' : 'text-[var(--sp-muted)]'}`}>
+                            {effectiveStart + idx}.
+                          </span>
+                          {s.title}
+                        </span>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <input
+                            type="number"
+                            aria-label={`Duración diapositiva ${effectiveStart + idx}`}
+                            min={1}
+                            max={60}
+                            value={slideDurations[s.id] ?? secondsPerSlide}
+                            onFocus={() => setPreviewIndex(idx)}
+                            onChange={(e) => {
+                              setPreviewIndex(idx);
+                              const v = Math.max(1, Math.min(60, Number(e.target.value) || 1));
+                              setSlideDurations((prev) => ({ ...prev, [s.id]: v }));
+                            }}
+                            className="w-14 px-1.5 py-0.5 rounded-md border border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] text-center font-mono text-[11px] font-semibold"
+                          />
+                          <span className="text-[var(--sp-muted)] text-[10px]">s</span>
+                        </div>
+                      </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Quick bulk helper */}
+                  <div className="flex items-center justify-between gap-2 text-[10.5px] text-[var(--sp-muted)]">
+                    <span>Aplicar a todas:</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="number"
+                        aria-label="Duración para aplicar a todas"
+                        min={1}
+                        max={60}
+                        value={secondsPerSlide}
+                        onChange={(e) => {
+                          const v = Math.max(1, Math.min(60, Number(e.target.value) || 1));
+                          setSecondsPerSlide(v);
+                        }}
+                        className="w-12 px-1.5 py-0.5 rounded-md border border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] text-center font-mono text-[10.5px]"
+                      />
+                      <span>s</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next: Record<string, number> = {};
+                          slides.forEach((s) => {
+                            next[s.id] = secondsPerSlide;
+                          });
+                          setSlideDurations(next);
+                        }}
+                        className="px-2 py-0.5 rounded-md border border-[var(--sp-border)] bg-[var(--sp-input)] hover:bg-[var(--sp-hover)] text-[var(--sp-text)] font-semibold cursor-pointer"
+                      >
+                        Aplicar
                       </button>
-                    ))}
+                    </div>
                   </div>
                 </div>
 
@@ -755,8 +825,8 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                 />
                 <span className="absolute bottom-2 left-2 text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-900/75 text-white backdrop-blur-sm">
                   {isDynamicWithFrames
-                    ? `Marco ${effectiveStart} de ${totalAvailable}: ${previewSlide.title}`
-                    : `Tarjeta ${effectiveStart} de ${totalAvailable}: ${previewSlide.title}`}
+                    ? `Marco ${effectiveStart + clampedPreviewIndex} de ${totalAvailable}: ${previewSlide.title}`
+                    : `Tarjeta ${effectiveStart + clampedPreviewIndex} de ${totalAvailable}: ${previewSlide.title}`}
                 </span>
               </div>
             ) : (

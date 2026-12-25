@@ -408,31 +408,31 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950 text-slate-100 flex flex-col overflow-hidden font-sans select-none">
-      {/* 1. TOP HUD BAR (Floating Controls) */}
-      <div className="h-14 px-4 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 flex items-center justify-between z-50 shadow-xl">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-3 py-1 rounded-xl shadow-md text-xs font-bold">
+      {/* 1. TOP HUD BAR (unified with Classic mode style & UI theme tokens) */}
+      <div className="h-12 px-4 bg-[var(--sp-pop)] backdrop-blur-md border-b border-[var(--sp-border)] flex items-center justify-between gap-3 z-50 shadow-sm transition-colors">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold shadow-2xs border bg-indigo-100/90 dark:bg-indigo-950/80 border-indigo-300 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300 shrink-0">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Presentación Elaborada (Prezi Espacial)</span>
+            <span>Modo Presentación Elaborada 3D</span>
           </div>
-          <span className="text-sm font-semibold text-slate-300 truncate max-w-xs sm:max-w-md">
+          <span className="text-xs font-medium text-[var(--sp-muted)] truncate max-w-[180px] sm:max-w-xs hidden md:inline">
             {mindMap.title}
           </span>
         </div>
 
         {/* Center Mode Switcher */}
-        <div className="flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700/60 text-xs font-bold">
+        <div className="flex items-center bg-[var(--sp-bg2)] p-0.5 rounded-xl border border-[var(--sp-border)] text-xs font-semibold shrink-0">
           <button
             onClick={() => {
               setIsPresenterMode(false);
               setIsOverviewActive(false);
             }}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition-all cursor-pointer ${
-              !isPresenterMode ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
+              !isPresenterMode ? 'bg-indigo-600 text-white shadow-sm' : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />
-            <span>Editor del Lienzo</span>
+            <span>Editor Espacial</span>
           </button>
           <button
             onClick={() => {
@@ -440,7 +440,7 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
               setIsOverviewActive(false);
             }}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition-all cursor-pointer ${
-              isPresenterMode ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
+              isPresenterMode ? 'bg-emerald-600 text-white shadow-sm' : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
             }`}
           >
             <Play className="w-3.5 h-3.5 fill-current" />
@@ -448,44 +448,44 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
           </button>
         </div>
 
-        {/* Right Tools & Exit */}
-        <div className="flex items-center gap-2">
+        {/* Right Tools & Exit (matching Classic cluster) */}
+        <div className="flex items-center gap-2 shrink-0">
           {!isPresenterMode && (
             <>
               {/* Auto-arrangements */}
-              <div className="hidden md:flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700/60 text-xs">
-                <span className="text-[11px] text-slate-400 px-2 font-semibold">Acomodar:</span>
+              <div className="hidden xl:flex items-center bg-[var(--sp-input)] p-0.5 rounded-xl border border-[var(--sp-border)] text-xs">
+                <span className="text-[11px] text-[var(--sp-muted)] px-2 font-semibold">Acomodar:</span>
                 <button
                   onClick={() => handleReArrange('spiral')}
-                  className="px-2 py-1 rounded hover:bg-slate-700 text-slate-200 cursor-pointer font-medium"
+                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
                 >
                   Espiral
                 </button>
                 <button
                   onClick={() => handleReArrange('constellation')}
-                  className="px-2 py-1 rounded hover:bg-slate-700 text-slate-200 cursor-pointer font-medium"
+                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
                 >
                   Constelación
                 </button>
                 <button
                   onClick={() => handleReArrange('grid')}
-                  className="px-2 py-1 rounded hover:bg-slate-700 text-slate-200 cursor-pointer font-medium"
+                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
                 >
                   Matriz
                 </button>
                 <button
                   onClick={() => handleReArrange('random')}
-                  className="px-2 py-1 rounded hover:bg-slate-700 text-slate-200 cursor-pointer font-medium"
+                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
                   title="Acomodar de forma artística/aleatoria"
                 >
                   Randómico
                 </button>
                 <button
                   onClick={() => handleReArrange('stacked')}
-                  className="px-2 py-1 rounded hover:bg-slate-700 text-slate-200 cursor-pointer font-medium"
+                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
                   title="Acomodar en pila (uno sobre otro con ligera inclinación)"
                 >
-                  En Pila (Mazo)
+                  En Pila
                 </button>
               </div>
 
@@ -513,9 +513,9 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
                   setSelectedSlideId(newCard.id);
                   setEditingCardId(newCard.id);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow cursor-pointer transition-all active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--sp-input)] hover:bg-[var(--sp-hover)] border border-[var(--sp-border)] text-[var(--sp-text)] font-semibold text-xs rounded-xl cursor-pointer transition-all"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>Nueva Tarjeta</span>
               </button>
             </>
@@ -524,18 +524,22 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
           <button
             onClick={() => setIsExportModalOpen(true)}
             title="Exportar presentación en ODF (.odp), PowerPoint (.pptx) o Video"
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-300 font-bold text-xs rounded-xl shadow cursor-pointer transition-all active:scale-95"
+            className="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-[var(--sp-input)] border border-[var(--sp-border)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]"
           >
-            <FileDown className="w-3.5 h-3.5 text-emerald-400" />
+            <FileDown className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-500" />
             <span>Exportar</span>
           </button>
 
-          <FullscreenButton className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer" />
+          <span className="text-xs font-mono px-3 py-1.5 rounded-xl border bg-[var(--sp-input)] border-[var(--sp-border)] text-[var(--sp-muted)] hidden sm:inline">
+            {slides.length > 0 ? currentSlideIndex + 1 : 0} / {slides.length}
+          </span>
+
+          <FullscreenButton className="p-2 rounded-xl text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)] transition-colors cursor-pointer" />
 
           <button
             onClick={onClose}
             title="Salir al Mapa Mental (ESC)"
-            className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -685,25 +689,25 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
 
         {/* Floating Quick Navigation & Zoom Buttons */}
         {!isPresenterMode && (
-          <div className="absolute bottom-20 left-4 z-40 bg-slate-900/90 backdrop-blur-md p-1 rounded-2xl border border-slate-800 shadow-2xl flex flex-col gap-1">
+          <div className="absolute bottom-20 left-4 z-40 bg-[var(--sp-pop)] backdrop-blur-md p-1 rounded-2xl border border-[var(--sp-border)] shadow-xl flex flex-col gap-1">
             <button
               onClick={() => setCamZoom((z) => Math.min(z * 1.2, 3.0))}
               title="Acercar (Zoom In)"
-              className="p-2 hover:bg-slate-800 rounded-xl text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="p-2 hover:bg-[var(--sp-hover)] rounded-xl text-[var(--sp-text)] transition-colors cursor-pointer"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
             <button
               onClick={() => setCamZoom((z) => Math.max(z * 0.8, 0.15))}
               title="Alejar (Zoom Out)"
-              className="p-2 hover:bg-slate-800 rounded-xl text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="p-2 hover:bg-[var(--sp-hover)] rounded-xl text-[var(--sp-text)] transition-colors cursor-pointer"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
             <button
               onClick={flyToOverview}
               title="Ver todo el tablero (O)"
-              className="p-2 hover:bg-blue-600 rounded-xl text-blue-400 hover:text-white transition-colors cursor-pointer"
+              className="p-2 hover:bg-blue-600 rounded-xl text-blue-600 dark:text-blue-400 hover:text-white transition-colors cursor-pointer"
             >
               <Compass className="w-4 h-4" />
             </button>
@@ -711,21 +715,21 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
         )}
       </div>
 
-      {/* 3. BOTTOM FILMSTRIP & CONTROLS HUD */}
-      <div className="bg-slate-900/95 backdrop-blur-md border-t border-slate-800 flex flex-col z-50 shadow-2xl">
+      {/* 3. BOTTOM FILMSTRIP & CONTROLS HUD (unified with UI theme tokens) */}
+      <div className="bg-[var(--sp-pop)] backdrop-blur-md border-t border-[var(--sp-border)] flex flex-col z-50 shadow-xl transition-colors">
         {/* Progress Line */}
-        <div className="w-full bg-slate-800 h-1">
+        <div className="w-full bg-[var(--sp-border)] h-1">
           <div
             style={{
               width: `${((currentSlideIndex + 1) / Math.max(1, slides.length)) * 100}%`,
             }}
-            className="h-full bg-gradient-to-r from-purple-500 to-blue-500 transition-all duration-300 shadow-[0_0_10px_rgba(139,92,246,0.8)]"
+            className="h-full bg-gradient-to-r from-indigo-500 to-blue-500 transition-all duration-300"
           />
         </div>
 
         {/* Filmstrip Bar */}
         {isFilmstripOpen && (
-          <div className="px-4 py-2 overflow-x-auto flex items-center gap-2 border-b border-slate-800/80 scrollbar-thin">
+          <div className="px-4 py-2 overflow-x-auto flex items-center gap-2 border-b border-[var(--sp-border)] scrollbar-thin">
             {slides.map((s, idx) => {
               const isCurrent = idx === currentSlideIndex;
               return (
@@ -739,11 +743,15 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
                   }}
                   className={`group relative shrink-0 px-3 py-1.5 rounded-xl border transition-all cursor-pointer flex items-center gap-2 ${
                     isCurrent
-                      ? 'bg-blue-600/30 border-blue-500 text-white font-bold shadow-md'
-                      : 'bg-slate-800/60 border-slate-700/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                      ? 'bg-indigo-100/90 dark:bg-blue-600/30 border-indigo-500 dark:border-blue-500 text-indigo-900 dark:text-white font-bold shadow-sm'
+                      : 'bg-[var(--sp-input)] border-[var(--sp-border)] text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
                   }`}
                 >
-                  <span className="w-4 h-4 rounded-full bg-slate-700 group-hover:bg-blue-600 text-white text-[10px] flex items-center justify-center font-bold">
+                  <span className={`w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-bold ${
+                    isCurrent
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-[var(--sp-border)] text-[var(--sp-text)] group-hover:bg-indigo-600 group-hover:text-white'
+                  }`}>
                     {s.order}
                   </span>
                   <span className="text-xs max-w-[130px] truncate">{s.title}</span>
@@ -755,8 +763,8 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
 
         {/* Bottom Control Actions */}
         <div className="h-12 px-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <span className="font-bold text-white font-mono">
+          <div className="flex items-center gap-2 text-xs text-[var(--sp-muted)]">
+            <span className="font-bold text-[var(--sp-text)] font-mono">
               {currentSlideIndex + 1} / {slides.length}
             </span>
             <span className="hidden sm:inline opacity-60">• {activeSlide?.title}</span>
@@ -769,7 +777,7 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
                 setCurrentSlideIndex((prev) => (prev > 0 ? prev - 1 : slides.length - 1));
               }}
               title="Anterior (←)"
-              className="p-2 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl transition-colors cursor-pointer"
+              className="p-2 hover:bg-[var(--sp-hover)] text-[var(--sp-muted)] hover:text-[var(--sp-text)] rounded-xl transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -785,7 +793,7 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
               }}
               title={isOverviewActive ? 'Volver al foco' : 'Vista Panorámica (O)'}
               className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                isOverviewActive ? 'bg-blue-600 text-white' : 'hover:bg-slate-800 text-slate-300 hover:text-white'
+                isOverviewActive ? 'bg-blue-600 text-white' : 'hover:bg-[var(--sp-hover)] text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
               }`}
             >
               <Compass className="w-5 h-5" />
@@ -804,11 +812,11 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
             </button>
           </div>
 
-          <div className="flex items-center gap-1 text-xs text-slate-400">
+          <div className="flex items-center gap-1 text-xs text-[var(--sp-muted)]">
             <button
               onClick={() => setIsFilmstripOpen((prev) => !prev)}
               title="Mostrar/Ocultar Tira de Diapositivas"
-              className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 hover:bg-[var(--sp-hover)] rounded-lg text-[var(--sp-muted)] hover:text-[var(--sp-text)] transition-colors cursor-pointer"
             >
               <Layers className="w-4 h-4" />
             </button>

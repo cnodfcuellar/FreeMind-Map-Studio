@@ -16,11 +16,27 @@ import { THEMES } from './themes';
 
 export interface VideoRecordOptions {
   secondsPerSlide?: number;
+  /** Optional per-slide duration overrides in seconds, keyed by slide/frame/card id. */
+  slideDurations?: Record<string, number>;
   width?: number;
   height?: number;
   fps?: number;
   useDarkTheme?: boolean;
   onProgress?: (current: number, total: number, percent: number) => void;
+}
+
+/**
+ * Resolves the hold duration in frames for a given slide id (clamped between 1s and 60s).
+ */
+export function resolveSlideDurationFrames(
+  slideId: string,
+  defaultSeconds: number,
+  fps: number,
+  slideDurations?: Record<string, number>
+): number {
+  const raw = slideDurations?.[slideId] ?? defaultSeconds;
+  const clamped = Math.max(1, Math.min(60, Number.isFinite(raw) ? raw : defaultSeconds));
+  return Math.max(1, Math.round(fps * clamped));
 }
 
 /**
@@ -357,7 +373,10 @@ export async function recordPresentationVideo(
   const height = options.height || 1080;
   const fps = options.fps || 30;
   const secondsPerSlide = options.secondsPerSlide || 4;
-  const framesPerSlide = fps * secondsPerSlide;
+  const slideHoldFrames = slides.map((s) =>
+    resolveSlideDurationFrames(s.id, secondsPerSlide, fps, options.slideDurations)
+  );
+  const totalFrames = slideHoldFrames.reduce((acc, n) => acc + n, 0);
 
   const theme = resolvePresentationTheme(mindMap, options);
   const mindMapTitle = mindMap.title || 'Presentación';
@@ -439,7 +458,6 @@ export async function recordPresentationVideo(
 
     let currentSlideIdx = 0;
     let currentFrameInSlide = 0;
-    const totalFrames = totalSlides * framesPerSlide;
     let absoluteFrame = 0;
 
     const interval = setInterval(() => {
@@ -483,7 +501,7 @@ export async function recordPresentationVideo(
         options.onProgress(currentSlideIdx + 1, totalSlides, percent);
       }
 
-      if (currentFrameInSlide >= framesPerSlide) {
+      if (currentFrameInSlide >= slideHoldFrames[currentSlideIdx]) {
         currentFrameInSlide = 0;
         currentSlideIdx++;
 
@@ -557,7 +575,9 @@ export async function recordDynamicCameraVideo(
   const transitionSeconds = Math.max(0.4, options.transitionSeconds ?? 1.0);
   const aspectRatio: '16:9' | '4:3' = options.aspectRatio || (width / height < 1.5 ? '4:3' : '16:9');
 
-  const holdFrames = Math.round(fps * secondsPerSlide);
+  const holdFramesList = ordered.map((f) =>
+    resolveSlideDurationFrames(f.id, secondsPerSlide, fps, options.slideDurations)
+  );
   const transFrames = Math.round(fps * transitionSeconds);
   const viewports = ordered.map((f) => getFrameViewportRect(f, aspectRatio, 0.08, mindMap));
 
@@ -594,7 +614,7 @@ export async function recordDynamicCameraVideo(
 
   // Build timeline: hold_0, trans_0->1, hold_1, trans_1->2, ..., hold_{n-1}
   const totalFrames =
-    ordered.length * holdFrames + Math.max(0, ordered.length - 1) * transFrames;
+    holdFramesList.reduce((acc, n) => acc + n, 0) + Math.max(0, ordered.length - 1) * transFrames;
 
   const stream = canvas.captureStream(fps);
   const { recorder, mimeType } = createSafeMediaRecorder(
@@ -628,22 +648,28 @@ export async function recordDynamicCameraVideo(
     drawViewport(viewports[0]);
     recorder.start(100);
 
+    let segIdx = 0;
+    let inSeg = 0;
     let frameIdx = 0;
-    const cycleLen = holdFrames + transFrames;
 
     const interval = setInterval(() => {
-      const segIdx = Math.min(ordered.length - 1, Math.floor(frameIdx / cycleLen));
-      const inSeg = frameIdx - segIdx * cycleLen;
-
-      if (inSeg < holdFrames || segIdx === ordered.length - 1) {
+      const segHold = holdFramesList[segIdx];
+      if (inSeg < segHold || segIdx === ordered.length - 1) {
         drawViewport(viewports[segIdx]);
       } else {
-        const t = (inSeg - holdFrames) / Math.max(1, transFrames);
+        const t = (inSeg - segHold) / Math.max(1, transFrames);
         const vp = interpolateViewport(viewports[segIdx], viewports[segIdx + 1], t);
         drawViewport(vp);
       }
 
       frameIdx++;
+      inSeg++;
+      const segTotal = segIdx < ordered.length - 1 ? segHold + transFrames : segHold;
+      if (inSeg >= segTotal && segIdx < ordered.length - 1) {
+        segIdx++;
+        inSeg = 0;
+      }
+
       if (options.onProgress) {
         const percent = Math.min(100, Math.round((frameIdx / totalFrames) * 100));
         options.onProgress(segIdx + 1, ordered.length, percent);
@@ -714,7 +740,9 @@ export async function recordSpatialCameraVideo(
   const secondsPerSlide = Math.max(1, options.secondsPerSlide || 4);
   const transitionSeconds = Math.max(0.5, options.transitionSeconds ?? 1.1);
 
-  const holdFrames = Math.round(fps * secondsPerSlide);
+  const holdFramesList = ordered.map((c) =>
+    resolveSlideDurationFrames(c.id, secondsPerSlide, fps, options.slideDurations)
+  );
   const transFrames = Math.round(fps * transitionSeconds);
 
   const theme = THEMES[mindMap.themeId] || THEMES.default;
@@ -785,7 +813,7 @@ export async function recordSpatialCameraVideo(
   };
 
   const totalFrames =
-    ordered.length * holdFrames + Math.max(0, ordered.length - 1) * transFrames;
+    holdFramesList.reduce((acc, n) => acc + n, 0) + Math.max(0, ordered.length - 1) * transFrames;
 
   const stream = canvas.captureStream(fps);
   const { recorder, mimeType } = createSafeMediaRecorder(
@@ -818,23 +846,29 @@ export async function recordSpatialCameraVideo(
     drawScene(cameraTargets[0], 0, false);
     recorder.start(100);
 
+    let segIdx = 0;
+    let inSeg = 0;
     let frameIdx = 0;
-    const cycleLen = holdFrames + transFrames;
 
     const interval = setInterval(() => {
-      const segIdx = Math.min(ordered.length - 1, Math.floor(frameIdx / cycleLen));
-      const inSeg = frameIdx - segIdx * cycleLen;
-
-      if (inSeg < holdFrames || segIdx === ordered.length - 1) {
+      const segHold = holdFramesList[segIdx];
+      if (inSeg < segHold || segIdx === ordered.length - 1) {
         drawScene(cameraTargets[segIdx], segIdx, false, 0);
       } else {
-        const t = (inSeg - holdFrames) / Math.max(1, transFrames);
+        const t = (inSeg - segHold) / Math.max(1, transFrames);
         const easedT = easeInOutCubic(t);
         const cam = interpolateSpatialCamera(cameraTargets[segIdx], cameraTargets[segIdx + 1], t);
         drawScene(cam, segIdx, true, easedT);
       }
 
       frameIdx++;
+      inSeg++;
+      const segTotal = segIdx < ordered.length - 1 ? segHold + transFrames : segHold;
+      if (inSeg >= segTotal && segIdx < ordered.length - 1) {
+        segIdx++;
+        inSeg = 0;
+      }
+
       if (options.onProgress) {
         const percent = Math.min(100, Math.round((frameIdx / totalFrames) * 100));
         options.onProgress(segIdx + 1, ordered.length, percent);

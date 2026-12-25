@@ -95,25 +95,25 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
   return (
     <>
     <div className="absolute inset-0 pointer-events-none flex flex-col justify-between z-50">
-      {/* Top Presentation Bar */}
-      <div className="pointer-events-auto h-14 px-4 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 flex items-center justify-between shadow-xl">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-blue-600/20 text-blue-400 px-3 py-1 rounded-xl border border-blue-500/30 text-xs font-bold">
+      {/* Top Presentation Bar (unified with Classic mode style & UI theme tokens) */}
+      <div className="pointer-events-auto h-12 px-4 bg-[var(--sp-pop)] backdrop-blur-md border-b border-[var(--sp-border)] flex items-center justify-between gap-3 shadow-sm transition-colors">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold shadow-2xs border bg-blue-100/90 dark:bg-blue-950/80 border-blue-300 dark:border-blue-800 text-blue-800 dark:text-blue-300 shrink-0">
             <Layers className="w-3.5 h-3.5" />
-            <span>Presentación Dinámica</span>
+            <span>Modo Presentación Dinámica</span>
           </div>
-          <span className="text-sm font-semibold text-slate-300 truncate max-w-[260px] sm:max-w-md">
+          <span className="text-xs font-medium text-[var(--sp-muted)] truncate max-w-[180px] sm:max-w-xs hidden md:inline">
             {mindMap.title}
           </span>
         </div>
 
         {/* Mode Switcher */}
-        <div className="flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700/60 text-xs font-bold">
+        <div className="flex items-center bg-[var(--sp-bg2)] p-0.5 rounded-xl border border-[var(--sp-border)] text-xs font-semibold shrink-0">
           <button
             type="button"
             onClick={() => setPresMode('editor')}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition-all cursor-pointer ${
-              presMode === 'editor' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
+              presMode === 'editor' ? 'bg-blue-600 text-white shadow-sm' : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
             type="button"
             onClick={() => setPresMode('play')}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition-all cursor-pointer ${
-              presMode === 'play' ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
+              presMode === 'play' ? 'bg-emerald-600 text-white shadow-sm' : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
             }`}
           >
             <Play className="w-3.5 h-3.5 fill-current" />
@@ -131,28 +131,28 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
           </button>
         </div>
 
-        {/* Right Exit & Actions */}
-        <div className="flex items-center gap-2">
+        {/* Right Exit & Actions (matching Classic cluster) */}
+        <div className="flex items-center gap-2 shrink-0">
           {presMode === 'editor' && (
             <>
-              <div className="flex items-center bg-slate-800/80 p-0.5 rounded-lg border border-slate-700/60 mr-1">
+              <div className="flex items-center bg-[var(--sp-input)] p-0.5 rounded-xl border border-[var(--sp-border)]">
                 <button
                   type="button"
                   onClick={handleUndo}
                   disabled={undoStack.length === 0}
                   title="Deshacer (Ctrl+Z)"
-                  className="p-1.5 rounded text-slate-300 hover:text-white hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-[var(--sp-text)] hover:bg-[var(--sp-hover)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                 >
-                  <Undo2 className="w-4 h-4" />
+                  <Undo2 className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={handleRedo}
                   disabled={redoStack.length === 0}
                   title="Rehacer (Ctrl+Y / Ctrl+Shift+Z)"
-                  className="p-1.5 rounded text-slate-300 hover:text-white hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-[var(--sp-text)] hover:bg-[var(--sp-hover)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                 >
-                  <Redo2 className="w-4 h-4" />
+                  <Redo2 className="w-3.5 h-3.5" />
                 </button>
               </div>
 
@@ -164,12 +164,11 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
                   setStagedNodeIds(new Set());
                 }}
                 title="Empezar desde cero (Eliminar todos los marcos)"
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 text-red-300 text-xs font-semibold transition-colors cursor-pointer border border-red-800/60"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--sp-input)] hover:bg-red-50 dark:hover:bg-red-950/60 text-red-600 dark:text-red-300 text-xs font-semibold transition-colors cursor-pointer border border-red-200 dark:border-red-900/60"
               >
-                <Trash2 className="w-3.5 h-3.5 text-red-400" />
-                <span>Empezar de Cero</span>
+                <Trash2 className="w-3.5 h-3.5 text-red-500 dark:text-red-400" />
+                <span className="hidden lg:inline">Empezar de Cero</span>
               </button>
-
 
               <button
                 type="button"
@@ -179,10 +178,10 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
                   setCurrentSlideIndex(0);
                 }}
                 title="Generar marcos según la jerarquía"
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors cursor-pointer border border-slate-700"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--sp-input)] hover:bg-[var(--sp-hover)] text-[var(--sp-text)] text-xs font-semibold transition-colors cursor-pointer border border-[var(--sp-border)]"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-blue-400" />
-                <span className="hidden sm:inline">Auto-generar</span>
+                <RotateCcw className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                <span className="hidden lg:inline">Auto-generar</span>
               </button>
             </>
           )}
@@ -191,20 +190,24 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
             type="button"
             onClick={() => setIsExportModalOpen(true)}
             title="Exportar presentación en ODF (.odp), PowerPoint (.pptx) o Video"
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-950/50 hover:bg-emerald-900/70 text-emerald-300 text-xs font-semibold transition-colors cursor-pointer border border-emerald-800/60"
+            className="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-[var(--sp-input)] border border-[var(--sp-border)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]"
           >
-            <FileDown className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="hidden sm:inline">Exportar</span>
+            <FileDown className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-500" />
+            <span>Exportar</span>
           </button>
 
-          <FullscreenButton />
+          <span className="text-xs font-mono px-3 py-1.5 rounded-xl border bg-[var(--sp-input)] border-[var(--sp-border)] text-[var(--sp-muted)] hidden sm:inline">
+            {slides.length > 0 ? currentSlideIndex + 1 : 0} / {slides.length}
+          </span>
+
+          <FullscreenButton className="p-2 rounded-xl text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)] transition-colors cursor-pointer" />
 
           {onClosePresentation && (
             <button
               type="button"
               onClick={onClosePresentation}
               title="Salir de la presentación (ESC)"
-              className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              className="p-2 rounded-xl text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -214,13 +217,13 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
 
       {/* Editor Floating Tools Pill */}
       {presMode === 'editor' && (
-        <div className="pointer-events-auto absolute top-16 left-1/2 -translate-x-1/2 bg-slate-900/95 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-slate-700/80 shadow-2xl flex items-center gap-2 text-xs z-40">
-          <span className="text-slate-400 font-semibold mr-1">Crear marco:</span>
+        <div className="pointer-events-auto absolute top-14 left-1/2 -translate-x-1/2 bg-[var(--sp-pop)] backdrop-blur-md px-3 py-1.5 rounded-2xl border border-[var(--sp-border)] shadow-xl flex items-center gap-2 text-xs z-40">
+          <span className="text-[var(--sp-muted)] font-semibold mr-1">Crear marco:</span>
           <button
             type="button"
             onClick={() => setEditorTool('pick_nodes')}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-xl font-bold transition-all cursor-pointer ${
-              editorTool === 'pick_nodes' ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              editorTool === 'pick_nodes' ? 'bg-blue-600 text-white shadow-md' : 'bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)] border border-[var(--sp-border)]'
             }`}
           >
             <CheckSquare className="w-3.5 h-3.5" />
@@ -382,21 +385,21 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
         );
       })()}
 
-      {/* Bottom Filmstrip & Controls HUD */}
-      <div className="pointer-events-auto bg-slate-900/95 backdrop-blur-md border-t border-slate-800 flex flex-col z-30 shadow-2xl">
+      {/* Bottom Filmstrip & Controls HUD (unified with UI theme tokens) */}
+      <div className="pointer-events-auto bg-[var(--sp-pop)] backdrop-blur-md border-t border-[var(--sp-border)] flex flex-col z-30 shadow-xl transition-colors">
         {/* Progress Line */}
-        <div className="w-full bg-slate-800 h-1">
+        <div className="w-full bg-[var(--sp-border)] h-1">
           <div
             style={{
               width: `${((currentSlideIndex + 1) / Math.max(1, slides.length)) * 100}%`,
             }}
-            className="h-full bg-blue-500 transition-all duration-300 shadow-[0_0_10px_rgba(59,130,246,0.8)]"
+            className="h-full bg-blue-600 dark:bg-blue-500 transition-all duration-300"
           />
         </div>
 
         {/* Filmstrip Bar */}
         {isFilmstripOpen && (
-          <div className="px-4 py-2 overflow-x-auto flex items-center gap-2 border-b border-slate-800/80 scrollbar-thin">
+          <div className="px-4 py-2 overflow-x-auto flex items-center gap-2 border-b border-[var(--sp-border)] scrollbar-thin">
             {slides.map((s, idx) => {
               const isCurrent = idx === currentSlideIndex;
               return (
@@ -408,11 +411,15 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
                   }}
                   className={`group relative shrink-0 px-3 py-1.5 rounded-xl border transition-all cursor-pointer flex items-center gap-2 ${
                     isCurrent
-                      ? 'bg-blue-600/30 border-blue-500 text-white font-bold shadow-md'
-                      : 'bg-slate-800/60 border-slate-700/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                      ? 'bg-blue-100/90 dark:bg-blue-600/30 border-blue-500 text-blue-900 dark:text-white font-bold shadow-sm'
+                      : 'bg-[var(--sp-input)] border-[var(--sp-border)] text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
                   }`}
                 >
-                  <span className="w-4 h-4 rounded-full bg-slate-700 group-hover:bg-blue-600 text-white text-[10px] flex items-center justify-center font-bold">
+                  <span className={`w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-bold ${
+                    isCurrent
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-[var(--sp-border)] text-[var(--sp-text)] group-hover:bg-blue-600 group-hover:text-white'
+                  }`}>
                     {s.order}
                   </span>
                   <span className="text-xs max-w-[130px] truncate">{s.title}</span>
@@ -424,7 +431,7 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
                         const updated = slides.filter((_, i) => i !== idx).map((item, i) => ({ ...item, order: i + 1 }));
                         updateSlides(updated);
                       }}
-                      className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/20 text-red-400 rounded transition-opacity cursor-pointer"
+                      className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/20 text-red-500 dark:text-red-400 rounded transition-opacity cursor-pointer"
                     >
                       <Trash2 className="w-3 h-3" />
                     </button>
@@ -437,8 +444,8 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
 
         {/* Action Controls Bar */}
         <div className="h-12 px-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <span className="font-bold text-white font-mono">
+          <div className="flex items-center gap-2 text-xs text-[var(--sp-muted)]">
+            <span className="font-bold text-[var(--sp-text)] font-mono">
               {slides.length > 0 ? currentSlideIndex + 1 : 0} / {slides.length}
             </span>
             <span className="opacity-50">|</span>
@@ -451,7 +458,7 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
               type="button"
               onClick={handlePrevSlide}
               title="Anterior (← o Retroceso)"
-              className="p-2 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl transition-colors cursor-pointer"
+              className="p-2 hover:bg-[var(--sp-hover)] text-[var(--sp-muted)] hover:text-[var(--sp-text)] rounded-xl transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -461,7 +468,7 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
               onClick={handleToggleOverview}
               title={isOverviewActive ? 'Volver al foco' : 'Vista General (O / Home)'}
               className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                isOverviewActive ? 'bg-blue-600 text-white' : 'hover:bg-slate-800 text-slate-300 hover:text-white'
+                isOverviewActive ? 'bg-blue-600 text-white' : 'hover:bg-[var(--sp-hover)] text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
               }`}
             >
               <Compass className="w-5 h-5" />
@@ -478,14 +485,14 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
             </button>
           </div>
 
-          <div className="flex items-center gap-1 text-xs text-slate-400">
+          <div className="flex items-center gap-1 text-xs text-[var(--sp-muted)]">
             {activeNode?.note && (
               <button
                 type="button"
                 onClick={() => setShowNotesDrawer((prev) => !prev)}
                 title="Notas del Orador (N)"
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  showNotesDrawer ? 'bg-blue-500/20 text-blue-400' : 'hover:bg-slate-800 text-slate-400'
+                  showNotesDrawer ? 'bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400' : 'hover:bg-[var(--sp-hover)] text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
                 }`}
               >
                 <FileText className="w-4 h-4" />
@@ -495,7 +502,7 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
               type="button"
               onClick={() => setIsFilmstripOpen((prev) => !prev)}
               title="Tira de Diapositivas"
-              className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 hover:bg-[var(--sp-hover)] rounded-lg text-[var(--sp-muted)] hover:text-[var(--sp-text)] transition-colors cursor-pointer"
             >
               <Layers className="w-4 h-4" />
             </button>
