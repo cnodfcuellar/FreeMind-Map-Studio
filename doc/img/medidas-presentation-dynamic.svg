@@ -65,8 +65,8 @@
     <rect x="426" y="166" width="150" height="22" rx="11" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.15))"/>
     <text x="501" y="181" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">Slide 2 • Plan Estratégico</text>
 
-    <!-- 3. TOP PRESENTATION BAR (h-14 = 56px, y: 110) -->
-    <rect x="50" y="110" width="880" height="56" rx="14" fill="#0f172a" fill-opacity="0.95" stroke="#1e293b"/>
+    <!-- 3. TOP PRESENTATION BAR (h-12 = 48px, y: 110, tokens --sp-*) -->
+    <rect x="50" y="110" width="880" height="48" rx="14" fill="#0f172a" fill-opacity="0.95" stroke="#1e293b"/>
     <!-- Izquierda: Badge + Título Mapa -->
     <rect x="66" y="123" width="180" height="30" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-opacity="0.4"/>
     <text x="76" y="142" class="badge-txt" fill="#93c5fd">✦ Presentación Dinámica</text>
@@ -88,7 +88,7 @@
     <rect x="888" y="124" width="26" height="28" rx="6" fill="#1e293b"/>
     <text x="897" y="142" font-size="12" font-weight="700" fill="#94a3b8">✕</text>
 
-    <!-- 4. PÍLDORA FLOTANTE DE HERRAMIENTAS DEL EDITOR (top-16 = y: 174, centrado en x: 490) -->
+    <!-- 4. PÍLDORA FLOTANTE DE HERRAMIENTAS DEL EDITOR (top-14 = 56px, centrado en x: 490) -->
     <rect x="235" y="174" width="510" height="34" rx="17" fill="#0f172a" fill-opacity="0.95" stroke="#334155" filter="drop-shadow(0 4px 12px rgba(0,0,0,0.25))"/>
     <text x="248" y="195" font-size="10.5" font-weight="600" fill="#94a3b8">Crear marco:</text>
     <!-- Tool 1: Pick Nodes (Activo) -->
@@ -170,11 +170,11 @@
   <line x1="24" y1="690" x2="36" y2="690" class="cota"/>
   <text x="18" y="405" class="cota-txt" text-anchor="middle" transform="rotate(-90 18 405)">100vh (h-screen)</text>
 
-  <!-- Cota Top HUD h-14 = 56px (x=942) -->
-  <line x1="942" y1="110" x2="942" y2="166" class="cota"/>
+  <!-- Cota Top HUD h-12 = 48px (x=942) -->
+  <line x1="942" y1="110" x2="942" y2="158" class="cota"/>
   <line x1="936" y1="110" x2="948" y2="110" class="cota"/>
-  <line x1="936" y1="166" x2="948" y2="166" class="cota"/>
-  <text x="955" y="142" class="cota-txt">56px (h-14) Top Bar</text>
+  <line x1="936" y1="158" x2="948" y2="158" class="cota"/>
+  <text x="955" y="138" class="cota-txt">48px (h-12) Top Bar</text>
 
   <!-- Cota Canvas flex-1 (x=942) -->
   <line x1="942" y1="166" x2="942" y2="620" class="cota"/>
@@ -252,14 +252,14 @@
     <!-- Fila 2 -->
     <rect x="16" y="134" width="358" height="66" rx="8" fill="#0f172a"/>
     <text x="26" y="154" font-size="11.5" font-weight="700" fill="#38bdf8">Top Presentation Bar</text>
-    <text x="26" y="172" font-size="10.5" fill="#cbd5e1">Alto 56px (h-14) · px-4 · bg-slate-900/90 backdrop-blur</text>
-    <text x="26" y="188" font-size="9.5" fill="#64748b">Conmutador Editor/Play · Deshacer/Rehacer · Auto-generar</text>
+    <text x="26" y="172" font-size="10.5" fill="#cbd5e1">Alto 48px (h-12) · px-4 · tokens --sp-pop / --sp-border</text>
+    <text x="26" y="188" font-size="9.5" fill="#64748b">Editor/Play · Undo/Redo · Auto-generar · Exportar · X/Y · Fullscreen</text>
 
     <!-- Fila 3 -->
     <rect x="16" y="208" width="358" height="86" rx="8" fill="#0f172a"/>
     <text x="26" y="228" font-size="11.5" font-weight="700" fill="#38bdf8">Píldora Flotante de Herramientas</text>
-    <text x="26" y="246" font-size="10.5" fill="#cbd5e1">Posición: absolute top-16 left-1/2 -translate-x-1/2 z-40</text>
-    <text x="26" y="262" font-size="10" fill="#cbd5e1">Padding: px-3 py-1.5 rounded-2xl border slate-700/80</text>
+    <text x="26" y="246" font-size="10.5" fill="#cbd5e1">Posición: absolute top-14 left-1/2 -translate-x-1/2 z-40</text>
+    <text x="26" y="262" font-size="10" fill="#cbd5e1">Padding: px-3 py-1.5 rounded-2xl border --sp-border</text>
     <text x="26" y="278" font-size="9.5" fill="#64748b">3 herramientas: Seleccionar Nodos · Dibujar · Navegar</text>
 
     <!-- Fila 4 -->
