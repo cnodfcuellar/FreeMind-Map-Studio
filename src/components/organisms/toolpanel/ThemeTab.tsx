@@ -292,8 +292,8 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                     <div
                       className="w-6 h-4 rounded border border-slate-200"
                       style={{
-                        backgroundImage: 'linear-gradient(to right, #64748b 1px, transparent 1px)',
-                        backgroundSize: '5px 5px',
+                        backgroundImage: 'linear-gradient(to bottom, #64748b 1px, transparent 1px)',
+                        backgroundSize: '4px 4px',
                       }}
                     />
                   ),
@@ -316,9 +316,11 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                   id: 'triangles' as BackgroundPatternStyle,
                   label: 'Triángulos',
                   icon: (
-                    <svg className="w-6 h-4" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.2">
-                      <polygon points="12,1 23,15 1,15" />
-                      <line x1="12" y1="1" x2="12" y2="15" />
+                    <svg className="w-6 h-4" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinejoin="round">
+                      <rect x="1" y="1" width="22" height="14" rx="1.5" />
+                      <line x1="1" y1="8" x2="23" y2="8" />
+                      <polyline points="1,8 6,1 12,8 18,1 23,8" />
+                      <polyline points="1,8 6,15 12,8 18,15 23,8" />
                     </svg>
                   ),
                 },
@@ -326,8 +328,11 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                   id: 'hexagons' as BackgroundPatternStyle,
                   label: 'Panal',
                   icon: (
-                    <svg className="w-6 h-4" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.2">
-                      <polygon points="6,2 18,2 23,8 18,14 6,14 1,8" />
+                    <svg className="w-6 h-4" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinejoin="round">
+                      <polygon points="8,1 13,4 13,10 8,13 3,10 3,4" />
+                      <polygon points="18,1 23,4 23,10 18,13 13,10 13,4" />
+                      <polyline points="8,13 8,15.5" />
+                      <polyline points="18,13 18,15.5" />
                     </svg>
                   ),
                 },

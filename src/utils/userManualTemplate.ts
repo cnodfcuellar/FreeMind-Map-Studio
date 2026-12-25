@@ -574,8 +574,8 @@ export const USER_MANUAL_MAP: MindMap = {
     },
     'um-s7-edges': {
       id: 'um-s7-edges',
-      text: '7 Formas de Arista y 4 Perfiles Ribbon',
-      body: 'Curva, Recta, Escuadra 90°, Horiz., Bisel 45°, Ortogonal, Bisel Simple + Uniforme/Cónica/Huso/Reloj.',
+      text: 'Aristas, Perfiles, Líneas y Conectores',
+      body: '7 formas + 4 perfiles Ribbon + 6 estilos de línea (Sólido, Guiones, Puntos, Doble, Zigzag, Ondulado) + 3 conectores transversales.',
       parentId: 'um-s7',
       children: [],
       shape: 'rectangle', rectCornerStyle: 'rounded',
@@ -792,8 +792,8 @@ export const USER_MANUAL_MAP: MindMap = {
     },
     'um-s12-modes': {
       id: 'um-s12-modes',
-      text: 'Dinámica y Elaborada 3D',
-      body: 'Dinámica (vuelo sobre lienzo + filmstrip) y Elaborada (tarjetas 3D estilo Prezi).',
+      text: 'Dinámica y Elaborada 3D (HUD Unificado)',
+      body: 'Dinámica (marcos + filmstrip) y Elaborada 3D (tarjetas Prezi + SlideDetailModal), con cabecera unificada estilo Clásica, pantalla completa y tema UI claro/oscuro/sepia (--sp-*).',
       parentId: 'um-s12',
       children: [],
       shape: 'rectangle', rectCornerStyle: 'rounded',
@@ -863,8 +863,8 @@ export const USER_MANUAL_MAP: MindMap = {
     },
     'um-s13-slides': {
       id: 'um-s13-slides',
-      text: 'Presentaciones ODF, PPTX y Video',
-      body: 'Cuadrícula 2×3 para LibreOffice (.odp), PowerPoint 16:9 (.pptx) y video WebM 30 FPS.',
+      text: 'Presentaciones ODF, PPTX y Video Fluido',
+      body: 'Exportación fiel de los 3 modos (Clásica con #tags/%/imágenes, Dinámica con marcos vectoriales y Elaborada 3D con tarjetas fieles), rango Desde/Hasta, tiempo único por diapositiva con preview sincronizado y vuelo continuo ≤1080p.',
       parentId: 'um-s13',
       children: [],
       shape: 'rectangle', rectCornerStyle: 'rounded',

@@ -373,26 +373,26 @@ Interfaz de FreeMind Map Studio
 │   │   └── Modal de opciones (Tecla E) — selector de 8 temas, switch de notas ON/OFF, selector tamaño de imagen (4), switch de tarjetas de hijos, conectores y minimapa, alineación y escala de fuente
 │   │
 │   ├── 🎬 Presentación Elaborada (`ElaboratePresentationSystem`, Prezi Espacial 2.5D)
-│   │   ├── Top HUD Bar (`h-14`) — conmutador [Editor del Lienzo] ↔ [Presentar (F5)] ·
-│   │   │     [Acomodar:] 5 botones de algoritmo (Espiral, Constelación, Matriz, Randómico, En Pila) → regenera coordenadas espaciales `(x, y, rot, scale)` de todas las tarjetas
-│   │   │     [Nueva Tarjeta] → añade `SpatialSlideCard` personalizada de 720×440px y abre editor · [X] Salir (Esc)
+│   │   ├── Top HUD Bar (`h-12`, tokens `--sp-*` claro/oscuro/sepia) — badge `rounded-full` estilo Clásica, conmutador [Editor Espacial] ↔ [Presentar (F5)] ·
+│   │   │     [Acomodar:] 5 botones de algoritmo (Espiral, Constelación, Matriz, Randómico, En Pila, en `xl`) → regenera coordenadas espaciales `(x, y, rot, scale)`
+│   │   │     [Nueva Tarjeta] · [Exportar] (ODF/PPTX/Video fiel con vuelo continuo) · contador `X / Y` · [FullscreenButton] · [X] Salir (Esc)
 │   │   ├── Lienzo Espacial Infinito — cámara cinemática Prezi con matriz inversa `translate3d + scale + rotate` (vuelo suave de 750ms `cubic-bezier(0.25, 1, 0.5, 1)`):
 │   │   │     - Trayectoria de vuelo continua en arco SVG degradado púrpura/azul/rosa con patrón discontinuo
 │   │   │     - Tarjetas espaciales 720×440px con spotlight (opacidad 1 en activa, 0.2 en inactivas)
 │   │   │     - En modo Editor: manilla de rotación superior (`w-8 h-8` a `-top-10`), cápsula mover (`-bottom-4`) y 4 tiradores de redimensionamiento de esquinas
-│   │   ├── Controles Flotantes (`bottom-20 left-4`) — [ZoomIn], [ZoomOut] y [Vista Panorámica (Compass / Tecla O)] (centra todo el tablero)
-│   │   ├── Filmstrip & HUD Inferior — línea de progreso superior de 4px, tira horizontal de tarjetas con miniaturas y badge `#order`, y barra `h-12` con botones de vuelo cinemático
-│   │   └── Modal de Detalle (`SlideDetailModal`, 768px) — doble clic en cualquier tarjeta abre diseñador completo con campos de título, subtítulo, notas Markdown, imagen y sliders de escala/rotación
+│   │   ├── Controles Flotantes (`bottom-20 left-4`, tokens `--sp-*`) — [ZoomIn], [ZoomOut] y [Vista Panorámica (Compass / Tecla O)] (centra todo el tablero)
+│   │   ├── Filmstrip & HUD Inferior (`h-12`, tokens `--sp-*`) — línea de progreso superior de 4px, tira horizontal de tarjetas con miniaturas y badge `#order`, y controles de vuelo cinemático
+│   │   └── Modal de Detalle (`SlideDetailModal`, tokens `--sp-*` + miniatura de imagen) — doble clic en cualquier tarjeta abre diseñador con título, cuerpo, notas Markdown adaptativas, imagen y sliders de escala/rotación
 │   │
 │   ├── 🎬 Presentación Dinámica (`CanvasPresentationHUD` + `CanvasDrawingOverlay`)
-│   │   ├── Top Presentation Bar (`h-14`) — conmutador [Editor de Marcos] ↔ [Presentar (F5)], historial [Deshacer]/[Rehacer] de marcos, botón [Empezar de Cero] y [Auto-generar] marcos por jerarquía
-│   │   ├── Píldora Flotante de Herramientas (`top-16`, 510×34px) —
+│   │   ├── Top Presentation Bar (`h-12`, tokens `--sp-*` claro/oscuro/sepia) — badge `rounded-full` estilo Clásica, conmutador [Editor de Marcos] ↔ [Presentar (F5)], historial [Deshacer]/[Rehacer], [Empezar de Cero], [Auto-generar], [Exportar] (ODF/PPTX/Video fiel con marcos reales), contador `X / Y`, [FullscreenButton] y [X] Salir (Esc)
+│   │   ├── Píldora Flotante de Herramientas (`top-14`, tokens `--sp-*`) —
 │   │   │     ├── [1. Seleccionar Nodos] → activa `editorTool = 'pick_nodes'`: clic en nodo lo añade a selección múltiple `stagedNodeIds`; botón [Crear Marco] agrupa los nodos seleccionados en un `SlideFrame`
 │   │   │     ├── [2. Dibujar Recuadro] → activa `editorTool = 'draw_frame'`: arrastrar sobre el lienzo genera recuadro con dimensiones en tiempo real
 │   │   │     └── [Navegar / Mover] → interacción normal de paneo del mapa
 │   │   ├── Capa de Marcos (`SlideFrame` en lienzo real) — marcos rectangulares con bordes redondeados y badges superiores interactivos (clic enfoca la cámara sobre ese marco con zoom automático)
 │   │   ├── Cajón de Notas del Orador (Drawer en `top-20 right-6`) — botón [FileText / Tecla N] despliega panel con render Markdown de la nota del nodo enfocado
-│   │   └── HUD Inferior (`h-12`) — barra de progreso de 4px, tira filmstrip de marcos con botón de borrado en hover, contador y controles de foco cinemático (Anterior, Overview Tecla O, Siguiente)
+│   │   └── HUD Inferior (`h-12`, tokens `--sp-*`) — barra de progreso de 4px, tira filmstrip de marcos con botón de borrado en hover, contador y controles de foco cinemático (Anterior, Overview Tecla O, Siguiente)
 │
 │
 └── ⌨️ Capa global de atajos (inactivos mientras escribes o con modal abierto; lista canónica en INTERFACE_SPEC §3.6)

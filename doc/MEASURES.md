@@ -914,13 +914,13 @@ Solo se monta si `showMiniMap && layoutMap.size > 0` (MiniMap:212).
 
 | Elemento | Medida | Origen |
 |----------|--------|--------|
-| **Contenedor superior** | `h-14` (**56px**) · `px-4` · `bg-slate-900/90 backdrop-blur-md border-b border-slate-800` | ElaboratePresentationSystem:384 |
-| **Badge de modo** | `px-3 py-1 rounded-xl shadow-md text-xs font-bold` con gradiente `from-purple-600 to-indigo-600` | ElaboratePresentationSystem:386-389 |
-| **Título del mapa** | `text-sm font-semibold text-slate-300 truncate max-w-xs sm:max-w-md` | ElaboratePresentationSystem:390-392 |
-| **Conmutador de modo (Centro)** | Caja `p-1 rounded-xl border border-slate-700/60 text-xs font-bold`: botón «Editor del Lienzo» (`bg-indigo-600`) y botón «Presentar (F5)» (`bg-emerald-600`) | ElaboratePresentationSystem:396-421 |
-| **Selector de acomodo espacial** | Grupo `bg-slate-800/80 p-1 rounded-xl` con 5 algoritmos cinemáticos: Espiral, Constelación, Matriz, Randómico y En Pila (Mazo) | ElaboratePresentationSystem:428-462 |
-| **Botón «Nueva Tarjeta»** | `px-3 py-1.5 bg-blue-600 rounded-xl text-xs font-bold shadow` · inserta tarjeta de 720×440px | ElaboratePresentationSystem:465-492 |
-| **Botón Cerrar (Salir)** | `p-2 rounded-xl text-slate-400 hover:text-white` · icono X `w-5 h-5` (20px) | ElaboratePresentationSystem:496-502 |
+| **Contenedor superior** | `h-12` (**48px**) · `px-4` · `bg-[var(--sp-pop)] backdrop-blur-md border-b border-[var(--sp-border)]` (adaptable `claro / oscuro / sepia`) | ElaboratePresentationSystem:412 |
+| **Badge de modo** | `px-3 py-1 rounded-full text-xs font-semibold border shadow-2xs` estilo Clásica (*Modo Presentación Elaborada 3D*) | ElaboratePresentationSystem:414-417 |
+| **Título del mapa** | `text-xs font-medium text-[var(--sp-muted)] truncate max-w-[180px] sm:max-w-xs hidden md:inline` | ElaboratePresentationSystem:418-420 |
+| **Conmutador de modo (Centro)** | Caja `p-0.5 rounded-xl bg-[var(--sp-bg2)] border border-[var(--sp-border)] text-xs font-semibold`: «Editor Espacial» (`bg-indigo-600`) y «Presentar (F5)» (`bg-emerald-600`) | ElaboratePresentationSystem:424-447 |
+| **Selector de acomodo espacial** | Grupo `hidden xl:flex bg-[var(--sp-input)] p-0.5 rounded-xl border border-[var(--sp-border)]` con 5 algoritmos: Espiral, Constelación, Matriz, Randómico y En Pila | ElaboratePresentationSystem:454-489 |
+| **Botón «Nueva Tarjeta»** | `px-3 py-1.5 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-xl text-xs font-semibold` · inserta tarjeta de 720×440px | ElaboratePresentationSystem:492-518 |
+| **Bloque derecho (Exportar · Contador · Fullscreen · Cerrar)** | `Exportar` (`px-3 py-1.5 rounded-xl`) · contador `X / Y` (`font-mono px-3 py-1.5 rounded-xl`) · `FullscreenButton` (`p-2 rounded-xl`) · X (`p-2 rounded-xl w-5 h-5`) | ElaboratePresentationSystem:522-545 |
 
 ---
 
@@ -1008,30 +1008,30 @@ Solo se monta si `showMiniMap && layoutMap.size > 0` (MiniMap:212).
 
 ---
 
-### 12.2 Barra de control superior (Top Presentation Bar, alto 56px)
+### 12.2 Barra de control superior (Top Presentation Bar, alto 48px)
 
-`src/components/organisms/canvas/CanvasPresentationHUD.tsx:93-195`
+`src/components/organisms/canvas/CanvasPresentationHUD.tsx:98-216`
 
 | Elemento | Medida | Origen |
 |----------|--------|--------|
-| **Contenedor superior** | `h-14` (**56px**) · `px-4` · `bg-slate-900/90 backdrop-blur-md border-b border-slate-800 pointer-events-auto` | CanvasPresentationHUD:93 |
-| **Badge de modo** | `px-3 py-1 rounded-xl text-xs font-bold bg-blue-600/20 text-blue-400 border border-blue-500/30` | CanvasPresentationHUD:95-98 |
-| **Título del mapa** | `text-sm font-semibold text-slate-300 truncate max-w-[260px] sm:max-w-md` | CanvasPresentationHUD:99-101 |
-| **Conmutador de modo (Centro)** | Caja `p-1 rounded-xl border border-slate-700/60 text-xs font-bold`: botón «Editor de Marcos» (`bg-blue-600`) y botón «Presentar (F5)» (`bg-emerald-600`) | CanvasPresentationHUD:105-126 |
-| **Historial Deshacer/Rehacer** | Grupo `bg-slate-800/80 p-0.5 rounded-lg border border-slate-700/60`: botones Undo / Redo (`w-4 h-4`) | CanvasPresentationHUD:132-151 |
-| **Acciones del editor** | Botón «Empezar de Cero» (Trash2, `bg-red-950/40 text-red-300`) y botón «Auto-generar» (RotateCcw, `bg-slate-800 text-slate-300`) | CanvasPresentationHUD:153-181 |
-| **Botón Salir (Cerrar)** | `p-1.5 rounded-lg text-slate-400 hover:text-white` · icono X `w-5 h-5` (20px) | CanvasPresentationHUD:184-193 |
+| **Contenedor superior** | `h-12` (**48px**) · `px-4` · `bg-[var(--sp-pop)] backdrop-blur-md border-b border-[var(--sp-border)] pointer-events-auto` (adaptable `claro / oscuro / sepia`) | CanvasPresentationHUD:99 |
+| **Badge de modo** | `px-3 py-1 rounded-full text-xs font-semibold border shadow-2xs` estilo Clásica (*Modo Presentación Dinámica*) | CanvasPresentationHUD:101-104 |
+| **Título del mapa** | `text-xs font-medium text-[var(--sp-muted)] truncate max-w-[180px] sm:max-w-xs hidden md:inline` | CanvasPresentationHUD:105-107 |
+| **Conmutador de modo (Centro)** | Caja `p-0.5 rounded-xl bg-[var(--sp-bg2)] border border-[var(--sp-border)] text-xs font-semibold`: «Editor de Marcos» (`bg-blue-600`) y «Presentar (F5)» (`bg-emerald-600`) | CanvasPresentationHUD:111-132 |
+| **Historial Deshacer/Rehacer** | Grupo `bg-[var(--sp-input)] p-0.5 rounded-xl border border-[var(--sp-border)]`: botones Undo / Redo (`w-3.5 h-3.5`) | CanvasPresentationHUD:138-157 |
+| **Acciones del editor** | «Empezar de Cero» (`px-3 py-1.5 rounded-xl`, Trash2) y «Auto-generar» (`px-3 py-1.5 rounded-xl`, RotateCcw) — etiqueta visible en `lg` | CanvasPresentationHUD:159-185 |
+| **Bloque derecho (Exportar · Contador · Fullscreen · Cerrar)** | `Exportar` (`px-3 py-1.5 rounded-xl`) · contador `X / Y` (`font-mono px-3 py-1.5 rounded-xl`) · `FullscreenButton` (`p-2 rounded-xl`) · X (`p-2 rounded-xl w-5 h-5`) | CanvasPresentationHUD:189-214 |
 
 ---
 
 ### 12.3 Píldora flotante de herramientas del Editor
 
-`src/components/organisms/canvas/CanvasPresentationHUD.tsx:198-304`
+`src/components/organisms/canvas/CanvasPresentationHUD.tsx:218-320`
 
 | Propiedad / Herramienta | Medida | Origen |
 |-------------------------|--------|--------|
-| **Posicionamiento** | `absolute top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-auto` | CanvasPresentationHUD:199 |
-| **Contenedor píldora** | `bg-slate-900/95 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-slate-700/80 shadow-2xl flex items-center gap-2 text-xs` | CanvasPresentationHUD:199 |
+| **Posicionamiento** | `absolute top-14 left-1/2 -translate-x-1/2 z-40 pointer-events-auto` | CanvasPresentationHUD:220 |
+| **Contenedor píldora** | `bg-[var(--sp-pop)] backdrop-blur-md px-3 py-1.5 rounded-2xl border border-[var(--sp-border)] shadow-xl flex items-center gap-2 text-xs` | CanvasPresentationHUD:220 |
 | **Herramienta 1: Seleccionar Nodo** | Botón `px-3 py-1 rounded-xl font-bold` (CheckSquare `w-3.5 h-3.5`) · activo `bg-blue-600 text-white` | CanvasPresentationHUD:201-210 |
 | **Herramienta 2: Dibujar Recuadro** | Botón `px-3 py-1 rounded-xl font-bold` (Crop `w-3.5 h-3.5`) · activo `bg-indigo-600 text-white` | CanvasPresentationHUD:212-221 |
 | **Herramienta 3: Navegar / Mover** | Botón `px-3 py-1 rounded-xl font-bold` (MousePointer `w-3.5 h-3.5`) · activo `bg-emerald-600 text-white` | CanvasPresentationHUD:223-232 |

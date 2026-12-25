@@ -340,10 +340,13 @@ Puro, sin DOM: `estimateNodeSize(node)` + `computeMindMapLayout(map, center)` en
 - **HTML autónomo** (`htmlExporter.ts`): `exportToStandaloneHTML(map)` — un solo archivo, JSON inline, sin CDN; réplica layout, clouds/edges/connectors, búsqueda, fold, impresión ("Imprimir / PDF" vía `window.print`), pan/zoom, notas en drawer.
 - **PDF Vectorial y Mosaico Mural** (`pdfExporter.ts` / `PdfExportModal.tsx`): Motor de compilación SVG/HTML con directivas CSS `@page` para impresión técnica en A4, A3, Carta, Oficio o Tabloide. Soporta modo póster de 1 hoja con auto-escalado, paginación en mosaico (2×1, 2×2, 3×2, 3×3) con marcas de corte perimetrales y solapes de 15 mm, y descarga directa de 1 página vectorial mediante `jsPDF` (`downloadDirectPdf`).
 - **Imágenes HD y Portapapeles** (`imageExporter.ts` / `ImageExportModal.tsx`): Rasterización de alta definición desde el SVG del mapa en canvas HTML5 a 1x (Web), 2x (Retina) y 4x (Ultra HD para publicaciones). Exportación a PNG, JPEG con compresión configurable, SVG nativo y copiado directo al portapapeles del sistema operativo (`copyImageToClipboard` con `navigator.clipboard.write`).
-- **Diapositivas y Video Cinemático** (`presentationOdpExporter.ts`, `presentationPptxExporter.ts`, `presentationVideoRecorder.ts` / `PresentationExportModal.tsx`):
-  - *LibreOffice Impress ODF (`.odp`)*: Generación de paquetes comprimidos OpenDocument Presentation 1.3 con arquitectura de diapositivas en cuadrícula 2×3 tarjetas y temas visuales desacoplados (`<draw:rect>` y `<draw:frame>`).
-  - *Microsoft PowerPoint (`.pptx`)*: Formato nativo PPTX mediante `pptxgenjs` con relación panorámica 16:9 Widescreen (`LAYOUT_WIDE`, 13.333" × 7.5"), 6 tarjetas por diapositiva y márgenes simétricos de 0.8".
-  - *Video cinemático (`.webm`)*: Grabador en tiempo real de canvas a 30 FPS en 1080p o 720p sin audio mediante `MediaRecorder` para demostraciones automatizadas.
+- **Diapositivas y Video Cinemático** (`presentationOdpExporter.ts`, `presentationPptxExporter.ts`, `presentationVideoRecorder.ts`, `dynamicFrameRenderer.ts`, `spatialCardRenderer.ts` / `PresentationExportModal.tsx`):
+  - *Adaptador unificado* (`buildExportDeck` + `sliceSlidesByRange`): respeta el modo activo (`classic | dynamic | elaborate`), el rango `Desde / Hasta` en los 3 formatos y el tema real del mapa (`useMapTheme` + contraste WCAG de `contrast.ts`).
+  - *LibreOffice Impress ODF (`.odp`)*: Estándar OASIS OpenDocument 1.3 con `<draw:rect>` y `<draw:frame>` desacoplados, incrustación real de imágenes en `Pictures/` declaradas en `META-INF/manifest.xml` (`xmlns:xlink`) y `<presentation:notes>`.
+  - *Microsoft PowerPoint (`.pptx`)*: Formato nativo PPTX mediante `pptxgenjs` (16:9 o 4:3) con `slide.addImage` y `slide.addNotes`.
+  - *Clásica enriquecida*: `#etiquetas`, progreso `%` e imágenes adjuntas (`PNG/JPEG`) respetando banderas `hideTags`/`hideProgress`/`hideImage`.
+  - *Dinámica y Elaborada 3D fieles*: `dynamicFrameRenderer.ts` captura cada `SlideFrame` desde `generateMindMapVectorSvg`; `spatialCardRenderer.ts` reproduce cada `SpatialSlideCard` (gradientes, patrones SVG, bordes, radio, sub-ítems, `%` y `#tags`).
+  - *Video cinemático (`.webm` / `.mp4`)*: Salida silenciosa a 30 FPS topada a `1080p` / `720p` con `createSafeMediaRecorder` (codec completo + banner de error visible). En Dinámica (`recordDynamicCameraVideo`) y Elaborada 3D (`recordSpatialCameraVideo`) ejecuta vuelo continuo de cámara (`easeInOutCubic`, rotación por ángulo más corto y cross-fade sin sombras fantasma). Duración individual por diapositiva (`slideDurations`, `1–60 s`) con vista previa sincronizada en vivo.
 - **Esquemas Jerárquicos** (`outlineExporter.ts`): Conversor a Markdown estructurado (encabezados `#` o listas indentadas con viñetas) y OPML 2.0 (`.opml`) compatible con OmniOutliner, Workflowy, MindNode y lectores RSS.
 - **Persistencia** (`storage.ts`, solo `localStorage`): `freemind_current_map_v1` (auto-guardado) · `freemind_saved_maps_index_v1` (`{id,title,updatedAt,nodeCount}`) · `freemind_map_{id}`. `loadCurrentMap` valida rootId/nodes, fallback al tutorial.
 - **Path hosted AI Studio** (no local): `metadata.json` (`MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API`) + `.env` (`GEMINI_API_KEY`, `APP_URL` inyectadas en runtime) + deps `express`/`@google/genai` en `package.json`. No montar servidor local: en desarrollo la app es 100% frontend.
@@ -353,7 +356,7 @@ Puro, sin DOM: `estimateNodeSize(node)` + `computeMindMapLayout(map, center)` en
 
 ## 7. Infraestructura de Pruebas y Calidad de Código
 
-Vitest (`vite.config.ts`: `globals:true`, `jsdom`, setup `src/test/setup.ts` con polyfills `matchMedia`+`ResizeObserver`, `include: src/**/*.{test,spec}.{ts,tsx}`). **407 tests / 62 suites de archivos, 100% pasando** (verificado nov-2026 con `--pool=forks`):
+Vitest (`vite.config.ts`: `globals:true`, `jsdom`, setup `src/test/setup.ts` con polyfills `matchMedia`+`ResizeObserver`, `include: src/**/*.{test,spec}.{ts,tsx}`). **64 archivos de prueba en `src/`** (verificado dic-2026 con `--pool=forks`; incluye `dynamicFrameRenderer.test.ts`, `spatialCardRenderer.test.ts` y verificación ZIP/XML real con `JSZip` en `presentationGenerators.test.ts`):
 
 - `atoms/__tests__/Atoms.test.tsx` — Badge, Button (+loading), IconButton, Input onChange, ModalBackdrop cierre exterior.
 - `atoms/__tests__/Switch.test.tsx` — Switch conmutador accesible iOS-style con labels y aria-checked.
@@ -373,6 +376,9 @@ Vitest (`vite.config.ts`: `globals:true`, `jsdom`, setup `src/test/setup.ts` con
 - `utils/__tests__/presentationPptxExporter.test.ts` — Generador PowerPoint Widescreen 16:9 con tarjetas 2×3 y márgenes calibrados.
 - `utils/__tests__/presentationVideoRecorder.test.ts` — Grabación cinemática de lienzo a 30 FPS en WebM silencioso.
 - `utils/__tests__/outlineExporter.test.ts` — Generación de esquemas jerárquicos en Markdown y OPML 2.0.
+- `utils/__tests__/dynamicFrameRenderer.test.ts` — Cálculo de `viewBox` 16:9/4:3 sin recorte, SVG vectorial de marco dinámico e interpolación `easeInOutCubic` de cámara.
+- `utils/__tests__/spatialCardRenderer.test.ts` — SVG fiel de `SpatialSlideCard` (gradientes, patrones, progreso, `#tags`), rotación por ángulo más corto (`lerpAngleDeg`), cámara espacial y `resolveSlideDurationFrames`.
+- `utils/__tests__/presentationGenerators.test.ts` — `buildExportDeck` por modo, `sliceSlidesByRange`, tema real del mapa e inspección XML real con `JSZip` de `.odp` (`Pictures/`, `manifest.xml`, `xmlns:xlink`, notas, `#tags` y `%`).
 - `utils/__tests__/layoutEngine.test.ts` — dimensiones y bifurcado estándar (9 layouts).
 - `utils/__tests__/connectorUtils.test.ts` — Bézier, step, anclajes perimetrales y filtros drop-shadow.
 - `utils/__tests__/bubbleTailUtils.test.ts` — Motor anatómico de colita de burbuja (4 cualidades: longitud, ancho base, cardinalidad, offset, estilos).

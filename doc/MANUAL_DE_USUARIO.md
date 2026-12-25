@@ -522,11 +522,11 @@ Para evitar la sobrecarga de GPU en ordenadores portátiles o mapas con cientos 
 
 ## 7. Nubes de Territorio, Tipos de Aristas y Conectores Libres Transversales
 
-### Tipos de Aristas y Enlaces del Árbol (7 Formas + 4 Perfiles Ribbon)
+### Tipos de Aristas, Estilos de Línea y Conectores (7 Formas + 4 Perfiles + 6 Líneas + 3 Conectores)
 
 Las ramas que unen padres e hijos pueden configurarse **de forma global** (ToolPanel > **Mapa** > *Aristas Globales*) o **por rama individual** (ToolPanel > **Estilos** > *Aristas y Propagación*, [NodeEdgeSection.tsx](../src/components/organisms/toolpanel/format/NodeEdgeSection.tsx)):
 
-![Tipos de Aristas y Enlaces del Árbol](img/manual-aristas-enlaces-tipos.svg)
+![Tipos de Aristas, Estilos de Línea y Conectores Libres](img/manual-aristas-enlaces-tipos.svg)
 
 1. **7 Formas de Conexión:**
    * **`bezier` (Curva Bézier):** curva orgánica suave clásica de mapas mentales.
@@ -699,22 +699,22 @@ Inspirada en entornos de máxima productividad como VS Code y Raycast, la paleta
 
 ## 12. Modos de Presentación Cinematográficos (3 Modos)
 
-Pulsa <kbd>F5</kbd> para transformar tu mapa mental en una experiencia expositiva cinematográfica. FreeMind Map Studio incluye **3 motores de presentación especializados**, todos con botón nativo de **Pantalla Completa** (`FullscreenButton`, o <kbd>F11</kbd>) en su barra superior:
+Pulsa <kbd>F5</kbd> para transformar tu mapa mental en una experiencia expositiva cinematográfica. FreeMind Map Studio incluye **3 motores de presentación especializados** que comparten una **cabecera unificada** (estilo limpio del modo Clásica: badge `rounded-full`, contador `X / Y`, `Exportar`, `FullscreenButton` / <kbd>F11</kbd> y `Salir`) y se adaptan automáticamente al **tema de la interfaz (`claro / oscuro / sepia`)** mediante tokens `--sp-*`:
 
 ![Los 3 Modos de Presentación Cinematográficos](img/manual-presentaciones-3-modos.svg)
 
 ### Modo 1: Presentación Dinámica (Vuelo Cinemático por el Lienzo)
-La cámara viaja con suavidad matemática de nodo en nodo siguiendo el árbol con aceleración GPU y visor de filmstrip con miniaturas inferiores:
+La cámara viaja con suavidad matemática de marco en marco (`SlideFrame[]`) sobre el mapa real, con píldora flotante `Crear marco`, barra inferior filmstrip adaptable al tema UI y cajón de notas del orador:
 
 ![Presentación Dinámica](img/screenshot-14-presentacion-dinamica.png)
 
 ### Modo 2: Presentación Clásica (Diapositivas en Cuadrícula 2×3)
-Tarjetas estructuradas pantalla completa con tipografía de alto impacto y radar minimapa interactivo:
+Tarjetas estructuradas pantalla completa con tipografía de alto impacto, contraste WCAG automático (`contrast.ts`), 8 temas propios de presentación y radar minimapa interactivo:
 
 ![Presentación Clásica](img/screenshot-15-presentacion-clasica.png)
 
 ### Modo 3: Presentación Elaborada (Espacial 3D Estilo Prezi)
-Cosmos tridimensional donde las ideas flotan en tarjetas espaciales con paneo angular, inclinación y profundidad:
+Cosmos tridimensional donde las ideas flotan en tarjetas espaciales (`SpatialSlideCard[]`) con paneo angular, inclinación, zoom y profundidad. Su editor **`SlideDetailModal`** también sigue el tema de interfaz (`claro / oscuro / sepia`) e incluye miniatura de imagen adjunta:
 
 ![Presentación Elaborada 3D](img/screenshot-16-presentacion-elaborada.png)
 
@@ -780,21 +780,28 @@ Accede desde Menú **Archivo** > **Exportar Imagen HD (PNG / JPG)...**:
 
 ### 3. Diapositivas de Presentación y Video Cinemático ([PresentationExportModal.tsx](../src/components/Modals/PresentationExportModal.tsx))
 
-Accede desde Menú **Archivo** > **Exportar Diapositivas (ODF / PPTX / Video)...**:
+Accede desde el botón **Exportar** dentro de cualquiera de los 3 modos (o Menú **Archivo** > **Exportar Diapositivas (ODF / PPTX / Video)...**):
 
-Transforma tu presentación en un archivo descargable **respetando el modo activo (`buildExportDeck`)**: desde **Clásica** exporta la jerarquía paginada en tarjetas 2×3, desde **Dinámica** conserva el orden y notas de tus marcos (`SlideFrame[]`) y desde **Elaborada 3D** genera una diapositiva por cada tarjeta espacial (`SpatialSlideCard[]`). Además permite elegir **Tema del mapa** (colores reales con contraste WCAG), **Oscuro** o **Claro**:
+Exporta **fielmente lo que editaste en el modo activo** mediante `buildExportDeck`:
+- **Clásica:** jerarquía paginada en cuadrícula 2×3 enriquecida con **`#etiquetas`**, **progreso `%`** e **imágenes adjuntas** (`PNG/JPEG`), respetando banderas de ocultación.
+- **Dinámica:** captura visual real de cada `SlideFrame` desde el motor vectorial del mapa (`dynamicFrameRenderer.ts`) en `1920×1080` (`16:9`) o `1600×1200` (`4:3`).
+- **Elaborada 3D:** captura visual fiel de cada `SpatialSlideCard` (`spatialCardRenderer.ts`: fondos sólidos, gradientes, patrones SVG, bordes, radio, alineación, sub-ítems, `%`, `#tags` y notas).
+
+Controles compartidos en los 3 modos:
+- **Rango `Desde / Hasta`** (`sliceSlidesByRange`) para exportar solo un subconjunto en `.odp`, `.pptx` o `.webm`.
+- **Selector de 3 temas** (`Tema del mapa` con contraste WCAG, `Oscuro` o `Claro`).
+- **Duración única por diapositiva (`1–60 s`)** en Video, siempre visible con atajo **Aplicar a todas**, total estimado y **vista previa sincronizada en vivo** al hacer clic o editar cada fila.
 
 * **LibreOffice Impress ODF (`.odp`)** ([presentationOdpExporter.ts](../src/utils/presentationOdpExporter.ts)):
-  * Generado bajo el estándar abierto internacional OASIS OpenDocument Presentation 1.3.
-  * Desacoplamiento de geometría `<draw:rect>` y texto `<draw:frame>` que garantiza que LibreOffice Impress y Apache OpenOffice rendericen todas las tarjetas, textos e insignias con total nitidez.
-  * Soporte de temas visuales: Modo Oscuro (*Deep Navy* `#0b132b`) y Modo Claro.
+  * Estándar abierto OASIS OpenDocument Presentation 1.3 con `<draw:rect>` y `<draw:frame>` desacoplados.
+  * Incrustación real de imágenes en `Pictures/` declaradas en `META-INF/manifest.xml` (`xmlns:xlink`).
+  * Notas del orador editables en `<presentation:notes>`.
 * **Microsoft PowerPoint (`.pptx`)** ([presentationPptxExporter.ts](../src/utils/presentationPptxExporter.ts)):
-  * Presentaciones nativas PPTX en pantalla panorámica **16:9 Widescreen (13.333 × 7.5 pulgadas)**.
-  * Márgenes calibrados de 0.8" que aseguran que ninguna tarjeta quede recortada en proyectores o monitores.
-  * Tarjetas con badges temáticos, subtítulos estilizados y notas de orador integradas.
-* **Video Cinemático WebM (`.webm`)** ([presentationVideoRecorder.ts](../src/utils/presentationVideoRecorder.ts)):
-  * Grabación directa del lienzo en tiempo real a 30 FPS en resoluciones Full HD (1080p) o HD (720p).
-  * Salida de video fluida y silenciosa (`audio: false`), compatible con todos los navegadores y reproductores multimedia modernos.
+  * Presentaciones nativas PPTX en **16:9 Widescreen** (13.333 × 7.5 pulgadas) o **4:3**.
+  * Imágenes de marcos dinámicos, tarjetas espaciales e imágenes adjuntas de nodos con `slide.addImage` y notas con `slide.addNotes`.
+* **Video Cinemático (`.webm` / `.mp4`)** ([presentationVideoRecorder.ts](../src/utils/presentationVideoRecorder.ts)):
+  * Salida sin audio (`audio: false`) topada a **`1080p` (`1920×1080`) o `720p` (`1280×720`)** a 30 FPS con `createSafeMediaRecorder` (conservando el codec completo y banner de error visible si el navegador lo rechaza).
+  * **Dinámica y Elaborada 3D:** vuelo continuo de cámara sin cortes (`easeInOutCubic` — paneo, zoom y rotación en 3D por el camino más corto), sin sombras fantasma de diapositivas vecinas y con cross-fade suave.
 
 ---
 

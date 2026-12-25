@@ -4001,6 +4001,37 @@ Permitir definir un tiempo de permanencia individual (`1–60 s`) para cada diap
   - Lista directa de **tiempo único por cada diapositiva (`1–60 s`)** siempre visible en la pestaña **Video** (sin toggle oculto), cálculo en vivo del tiempo total estimado, atajo compacto **Aplicar a todas** y **sincronización en vivo con la vista previa** al hacer clic/enfocar cada fila (en Clásica, Dinámica y Elaborada 3D).
 - **Pruebas**: Test de `resolveSlideDurationFrames` en `src/utils/__tests__/spatialCardRenderer.test.ts`.
 
+---
+
+## 📌 [Fase 4.32] — 2026-12-25: Actualización Integral de Arquitectura, Árbol de Funciones, Manual y Plantilla
+
+### 🎯 Objetivo y Motivación
+Sincronizar toda la documentación canónica con las Fases 4.19–4.31 (HUD unificado `--sp-*`, `SlideDetailModal`, exportación fiel por modo, rango `Desde / Hasta`, duración individual con vista previa sincronizada, vuelo continuo de cámara ≤ 1080p y Clásica enriquecida).
+
+### 🚀 Archivos Actualizados
+- **`doc/PROJECT_ARCHITECTURE.md`**: Pipeline de exportación fiel (`dynamicFrameRenderer.ts`, `spatialCardRenderer.ts`, `buildExportDeck`, `sliceSlidesByRange`, `createSafeMediaRecorder`, `resolveSlideDurationFrames`), conteo real de archivos de prueba (**64 archivos**) y nuevas suites en § 7.
+- **`doc/FEATURE_TREE.md`**: Cabeceras `h-12` estilo Clásica, tokens `--sp-*` en barras y controles flotantes de Dinámica y Elaborada 3D, y `SlideDetailModal` adaptativo.
+- **`doc/MANUAL_DE_USUARIO.md`**: Actualizadas § 12 (HUD unificado y tema UI) y § 13.3 (exportación fiel, rango, duración por diapositiva, preview sincronizado, vuelo fluido y Clásica enriquecida).
+- **`src/utils/userManualTemplate.ts`**: Actualizados `um-s12-modes` y `um-s13-slides` para mantener paridad con el manual.
+- **`doc/MEASURES.md`**, **`doc/img/medidas-presentation-dynamic.svg`** y **`doc/img/medidas-presentation-elaborate.svg`**: Actualizadas las cotas de las cabeceras (`h-14 / 56px` → `h-12 / 48px`), píldora flotante (`top-16` → `top-14`), tokens `--sp-*` y bloque derecho unificado (`Exportar`, contador `X / Y`, `FullscreenButton`, `X`).
+
+---
+
+## 📌 [Fase 4.33] — 2026-12-25: Diagrama Ampliado de Aristas, 6 Estilos de Línea y 3 Conectores Transversales
+
+### 🚀 Cambios Realizados
+- **`doc/img/manual-aristas-enlaces-tipos.svg`**: Ampliado de `1100×540` a `1100×800` añadiendo ilustraciones reales de los **6 estilos de línea** (*Sólido, Guiones, Puntos ●/■/◆, Doble, Zigzag, Ondulado*) y los **3 tipos de conector libre transversal** (*Sin flecha, Unidireccional A → B, Bidireccional A ↔ B* con etiqueta píldora).
+- **`doc/MANUAL_DE_USUARIO.md`**: Actualizado el encabezado y pie de figura de la Sección 7.
+- **`src/utils/userManualTemplate.ts`**: Hereda automáticamente el nuevo SVG mediante import ES directo (`../../doc/img/manual-aristas-enlaces-tipos.svg`) sin duplicar archivos.
+
+---
+
+## 📌 [Fase 4.34] — 2026-12-25: Icono Fiel para Trama de Triángulos Isométricos en `ThemeTab`
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/toolpanel/ThemeTab.tsx`**: Reemplazado el icono SVG de `Triángulos` (antes un único triángulo bisecado) por una retícula triangular isométrica real (`24×16`) que coincide con la trama dibujada en el lienzo.
+- **Iconos `Líneas` y `Panal` corregidos (90°)**: `Líneas` girado a horizontal (`to bottom`, coincidiendo con la trama del lienzo) y `Panal` actualizado a retícula hexagonal con vértice arriba (*pointy-top*).
+
 
 
 

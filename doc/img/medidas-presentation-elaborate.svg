@@ -35,8 +35,8 @@
     <!-- Contenedor exterior 100vw × 100vh simulado -->
     <rect x="50" y="110" width="880" height="580" rx="14" fill="url(#spaceBg)" stroke="#334155" stroke-width="1.5"/>
 
-    <!-- 1. TOP HUD BAR (h-14 = 56px, y: 110) -->
-    <rect x="50" y="110" width="880" height="56" rx="14" fill="#0f172a" fill-opacity="0.95" stroke="#1e293b"/>
+    <!-- 1. TOP HUD BAR (h-12 = 48px, y: 110, tokens --sp-*) -->
+    <rect x="50" y="110" width="880" height="48" rx="14" fill="#0f172a" fill-opacity="0.95" stroke="#1e293b"/>
     <!-- Izquierda: Badge + Título Mapa -->
     <rect x="66" y="123" width="226" height="30" rx="10" fill="#4f46e5"/>
     <text x="76" y="142" class="badge-txt" fill="#ffffff">✦ Presentación Elaborada (Prezi)</text>
@@ -191,11 +191,11 @@
   <line x1="24" y1="690" x2="36" y2="690" class="cota"/>
   <text x="18" y="405" class="cota-txt" text-anchor="middle" transform="rotate(-90 18 405)">100vh (h-screen)</text>
 
-  <!-- Cota Top HUD h-14 = 56px (x=942) -->
-  <line x1="942" y1="110" x2="942" y2="166" class="cota"/>
+  <!-- Cota Top HUD h-12 = 48px (x=942) -->
+  <line x1="942" y1="110" x2="942" y2="158" class="cota"/>
   <line x1="936" y1="110" x2="948" y2="110" class="cota"/>
-  <line x1="936" y1="166" x2="948" y2="166" class="cota"/>
-  <text x="955" y="142" class="cota-txt">56px (h-14) Top HUD</text>
+  <line x1="936" y1="158" x2="948" y2="158" class="cota"/>
+  <text x="955" y="138" class="cota-txt">48px (h-12) Top HUD</text>
 
   <!-- Cota Canvas Espacial flex-1 (x=942) -->
   <line x1="942" y1="166" x2="942" y2="620" class="cota"/>
@@ -296,8 +296,8 @@
     <!-- Fila 2 -->
     <rect x="16" y="134" width="358" height="66" rx="8" fill="#0f172a"/>
     <text x="26" y="154" font-size="11.5" font-weight="700" fill="#38bdf8">Top HUD Bar</text>
-    <text x="26" y="172" font-size="10.5" fill="#cbd5e1">Alto 56px (h-14) · px-4 · bg-slate-900/90 backdrop-blur</text>
-    <text x="26" y="188" font-size="9.5" fill="#64748b">Switch Editor/Presentar · Botones de Acomodo · Salir (ESC)</text>
+    <text x="26" y="172" font-size="10.5" fill="#cbd5e1">Alto 48px (h-12) · px-4 · tokens --sp-pop / --sp-border</text>
+    <text x="26" y="188" font-size="9.5" fill="#64748b">Editor/Presentar · Acomodar · Exportar · X/Y · Fullscreen · ESC</text>
 
     <!-- Fila 3 -->
     <rect x="16" y="208" width="358" height="98" rx="8" fill="#0f172a"/>
