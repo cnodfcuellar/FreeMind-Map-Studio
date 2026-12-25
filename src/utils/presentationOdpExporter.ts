@@ -38,6 +38,9 @@ export interface SubtopicCardData {
   body?: string;
   icon?: string;
   color?: string;
+  tags?: string[];
+  progress?: number;
+  nodeImageUrl?: string;
 }
 
 export interface StructuredSlideData {
@@ -51,6 +54,9 @@ export interface StructuredSlideData {
   cards?: SubtopicCardData[];
   depth: number;
   color?: string;
+  tags?: string[];
+  progress?: number;
+  nodeImageUrl?: string;
   pageIndex?: number;
   totalPages?: number;
   totalChildrenCount?: number;
@@ -211,6 +217,12 @@ export function extractStructuredSlides(mindMap: MindMap): StructuredSlideData[]
       .filter((c): c is MindNode => Boolean(c));
 
     const bullets = childNodes.map((c) => c.text.trim()).filter(Boolean);
+    const getNodeMeta = (n: MindNode) => ({
+      tags: !n.hideTags && !mindMap.hideAllTags && n.tags && n.tags.length > 0 ? [...n.tags] : undefined,
+      progress: !n.hideProgress && typeof n.progress === 'number' ? Math.max(0, Math.min(100, n.progress)) : undefined,
+      nodeImageUrl: !n.hideImage && !mindMap.hideAllImages && n.imageUrl ? n.imageUrl : undefined,
+    });
+    const nodeMeta = getNodeMeta(node);
 
     // 1. Content Slide (Spotlight on this node's Title & Body)
     slides.push({
@@ -222,6 +234,7 @@ export function extractStructuredSlides(mindMap: MindMap): StructuredSlideData[]
       bullets,
       depth,
       color: node.color,
+      ...nodeMeta,
     });
 
     // 2. Subtopics Exploration Slide (Grid of Cards) if node has children
@@ -248,6 +261,7 @@ export function extractStructuredSlides(mindMap: MindMap): StructuredSlideData[]
             body: c.body?.trim(),
             icon: c.icons && c.icons.length > 0 ? c.icons[0] : undefined,
             color: c.color,
+            ...getNodeMeta(c),
           })),
         });
       }
@@ -508,6 +522,13 @@ export async function generateOdpBlob(
         const colX = 1.8 + col * (7.6 + 0.8);
         const rowY = 3.6 + row * (5.0 + 0.7);
 
+        const cardTagsLine =
+          card.tags && card.tags.length > 0
+            ? card.tags.slice(0, 4).map((t) => (t.startsWith('#') ? t : `#${t}`)).join(' ')
+            : '';
+        const cardProgressLine =
+          typeof card.progress === 'number' ? `Avance: ${card.progress}%` : '';
+
         return `
         <!-- Card ${cIdx + 1} Background Shape -->
         <draw:rect draw:style-name="CardBg" svg:x="${colX.toFixed(2)}cm" svg:y="${rowY.toFixed(2)}cm" svg:width="7.6cm" svg:height="5.0cm"/>
@@ -519,6 +540,8 @@ export async function generateOdpBlob(
               <text:span>${card.icon ? escapeXML(card.icon) + ' ' : '🔵 '}${escapeXML(card.title)}</text:span>
             </text:p>
             ${card.body ? `<text:p text:style-name="CardBody"><text:span>${escapeXML(card.body)}</text:span></text:p>` : ''}
+            ${cardProgressLine ? `<text:p text:style-name="CardMeta"><text:span>${escapeXML(cardProgressLine)}</text:span></text:p>` : ''}
+            ${cardTagsLine ? `<text:p text:style-name="CardMeta"><text:span>${escapeXML(cardTagsLine)}</text:span></text:p>` : ''}
           </draw:text-box>
         </draw:frame>`;
       }).join('\n');
@@ -600,6 +623,46 @@ export async function generateOdpBlob(
       </draw:frame>`;
     }).join('\n');
 
+    // Optional embedded node image (data:image/png or data:image/jpeg)
+    let nodeImageXml = '';
+    if (
+      slide.nodeImageUrl &&
+      (slide.nodeImageUrl.startsWith('data:image/png;base64,') ||
+        slide.nodeImageUrl.startsWith('data:image/jpeg;base64,'))
+    ) {
+      const isJpeg = slide.nodeImageUrl.startsWith('data:image/jpeg;base64,');
+      const ext = isJpeg ? 'jpg' : 'png';
+      const mime = isJpeg ? 'image/jpeg' : 'image/png';
+      const picPath = `Pictures/node_${idx + 1}.${ext}`;
+      const base64Data = slide.nodeImageUrl.slice(slide.nodeImageUrl.indexOf(',') + 1);
+      zip.file(picPath, base64Data, { base64: true });
+      pictureManifestEntries.push(
+        `  <manifest:file-entry manifest:full-path="${picPath}" manifest:media-type="${mime}"/>`
+      );
+      nodeImageXml = `
+      <draw:frame draw:name="Imagen ${slideTitle}" svg:x="${(pageWidthCm - 7.8).toFixed(2)}cm" svg:y="1.1cm" svg:width="6.0cm" svg:height="3.4cm">
+        <draw:image xlink:href="${picPath}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/>
+      </draw:frame>`;
+    }
+
+    const slideTagsLine =
+      slide.tags && slide.tags.length > 0
+        ? slide.tags.slice(0, 6).map((t) => (t.startsWith('#') ? t : `#${t}`)).join('  ')
+        : '';
+    const slideProgressLine =
+      typeof slide.progress === 'number' ? `Avance: ${slide.progress}%` : '';
+    const slideMetaXml =
+      slideTagsLine || slideProgressLine
+        ? `
+      <draw:frame draw:style-name="TransparentFrame" svg:x="1.8cm" svg:y="${(pageHeightCm - 1.35).toFixed(2)}cm" svg:width="${pageWidthCm - 3.6}cm" svg:height="0.8cm">
+        <draw:text-box>
+          <text:p text:style-name="CardMeta">
+            <text:span>${escapeXML([slideProgressLine, slideTagsLine].filter(Boolean).join('   •   '))}</text:span>
+          </text:p>
+        </draw:text-box>
+      </draw:frame>`
+        : '';
+
     pagesXml.push(`
     <draw:page draw:name="${pageName}" draw:master-page-name="Default">
       <!-- Background -->
@@ -607,7 +670,7 @@ export async function generateOdpBlob(
       <draw:rect draw:style-name="AccentStrip" svg:x="0cm" svg:y="0cm" svg:width="${pageWidthCm}cm" svg:height="0.25cm"/>
 
       <!-- Title Box -->
-      <draw:frame presentation:class="title" svg:x="1.8cm" svg:y="1.1cm" svg:width="${pageWidthCm - 3.6}cm" svg:height="2.0cm">
+      <draw:frame presentation:class="title" svg:x="1.8cm" svg:y="1.1cm" svg:width="${nodeImageXml ? pageWidthCm - 10.2 : pageWidthCm - 3.6}cm" svg:height="2.0cm">
         <draw:text-box>
           <text:p text:style-name="SlideHeading">
             <text:span>${slideTitle}</text:span>
@@ -618,9 +681,11 @@ export async function generateOdpBlob(
         </draw:text-box>
       </draw:frame>
 
+      ${nodeImageXml}
       <!-- Content Cards -->
       ${bodyCardXml}
       ${bulletCardsXml}
+      ${slideMetaXml}
 
       ${notesXml}
     </draw:page>`);
@@ -686,6 +751,10 @@ export async function generateOdpBlob(
     <style:style style:name="CardBody" style:family="paragraph">
       <style:paragraph-properties fo:text-align="left" fo:line-height="125%"/>
       <style:text-properties fo:font-size="9.5pt" fo:color="${theme.cardBodyColor}"/>
+    </style:style>
+    <style:style style:name="CardMeta" style:family="paragraph">
+      <style:paragraph-properties fo:text-align="left" fo:margin-top="0.1cm"/>
+      <style:text-properties fo:font-size="8.5pt" fo:font-weight="bold" fo:color="${theme.accentColor}"/>
     </style:style>
     <style:style style:name="BodyParagraph" style:family="paragraph">
       <style:paragraph-properties fo:text-align="left" fo:line-height="130%"/>

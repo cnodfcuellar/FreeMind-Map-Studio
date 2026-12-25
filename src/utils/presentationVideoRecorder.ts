@@ -267,6 +267,33 @@ export function renderSlideToCanvas(
     });
   }
 
+  // Optional progress bar & tags footer on content slide
+  const slideTagsLine =
+    slide.tags && slide.tags.length > 0
+      ? slide.tags.slice(0, 6).map((t) => (t.startsWith('#') ? t : `#${t}`)).join('   ')
+      : '';
+  if (typeof slide.progress === 'number' || slideTagsLine) {
+    const metaY = height - 108;
+    if (typeof slide.progress === 'number') {
+      const pct = Math.max(0, Math.min(100, slide.progress));
+      ctx.fillStyle = theme.cardBorderColor;
+      ctx.beginPath();
+      ctx.roundRect(80, metaY - 14, 240, 12, 6);
+      ctx.fill();
+      ctx.fillStyle = theme.accentColor;
+      ctx.beginPath();
+      ctx.roundRect(80, metaY - 14, Math.round((240 * pct) / 100), 12, 6);
+      ctx.fill();
+      ctx.font = 'bold 20px system-ui, -apple-system, sans-serif';
+      ctx.fillText(`${pct}%`, 334, metaY - 1);
+    }
+    if (slideTagsLine) {
+      ctx.fillStyle = theme.accentColor;
+      ctx.font = 'bold 20px system-ui, -apple-system, sans-serif';
+      ctx.fillText(slideTagsLine, typeof slide.progress === 'number' ? 405 : 80, metaY - 1);
+    }
+  }
+
   // Footer
   ctx.fillStyle = theme.subtitleColor;
   ctx.font = '22px system-ui, -apple-system, sans-serif';
@@ -278,8 +305,43 @@ export function renderSlideToCanvas(
 }
 
 /**
+ * Creates a MediaRecorder using the first mimeType actually accepted by the browser
+ * (keeps the full codec string and falls back cleanly on NotSupportedError).
+ */
+export function createSafeMediaRecorder(
+  stream: MediaStream,
+  videoBitsPerSecond: number
+): { recorder: MediaRecorder; mimeType: string } {
+  const candidates = [
+    'video/webm;codecs=vp9',
+    'video/webm;codecs=vp8',
+    'video/webm',
+    'video/mp4;codecs=avc1',
+    'video/mp4',
+  ];
+
+  for (const candidate of candidates) {
+    if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported?.(candidate)) {
+      try {
+        const recorder = new MediaRecorder(stream, {
+          mimeType: candidate,
+          videoBitsPerSecond,
+        });
+        return { recorder, mimeType: candidate };
+      } catch {
+        // Try next candidate
+      }
+    }
+  }
+
+  // Final browser-default fallback
+  const recorder = new MediaRecorder(stream);
+  return { recorder, mimeType: recorder.mimeType || 'video/webm' };
+}
+
+/**
  * Generates an animated presentation video (strictly visual, NO audio track)
- * Returns a Blob with the recorded .webm video
+ * Returns a Blob with the recorded .webm/.mp4 video
  */
 export async function recordPresentationVideo(
   mindMap: MindMap,
@@ -332,22 +394,10 @@ export async function recordPresentationVideo(
   // Pure video stream (strictly NO audio track)
   const stream = canvas.captureStream(fps);
 
-  let mimeType = 'video/webm;codecs=vp9';
-  if (typeof MediaRecorder !== 'undefined') {
-    if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')) {
-      mimeType = 'video/mp4;codecs=avc1';
-    } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
-      mimeType = 'video/webm;codecs=vp9';
-    } else if (MediaRecorder.isTypeSupported('video/webm')) {
-      mimeType = 'video/webm';
-    }
-  }
+  const { recorder, mimeType } = createSafeMediaRecorder(stream, 4_000_000);
+  const blobType = mimeType.split(';')[0] || 'video/webm';
 
   const recordedChunks: Blob[] = [];
-  const recorder = new MediaRecorder(stream, {
-    mimeType: mimeType.split(';')[0],
-    videoBitsPerSecond: 4_000_000, // 4 Mbps Full HD
-  });
 
   recorder.ondataavailable = (event) => {
     if (event.data && event.data.size > 0) {
@@ -357,13 +407,33 @@ export async function recordPresentationVideo(
 
   return new Promise<Blob>((resolve, reject) => {
     recorder.onstop = () => {
-      const videoBlob = new Blob(recordedChunks, { type: mimeType.split(';')[0] });
-      resolve(videoBlob);
+      if (recordedChunks.length === 0) {
+        reject(new Error('El navegador no generó datos de video. Prueba con 720p o en Chrome/Edge.'));
+        return;
+      }
+      resolve(new Blob(recordedChunks, { type: blobType }));
     };
 
     recorder.onerror = (err) => {
+      clearInterval(interval);
       reject(err);
     };
+
+    // Draw first frame before starting recorder so the stream starts with content
+    try {
+      const firstSlide = slides[0];
+      const firstImg = preloadedImages[firstSlide.id];
+      if (firstImg) {
+        ctx.fillStyle = theme.bgColor;
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(firstImg, 0, 0, width, height);
+      } else {
+        renderSlideToCanvas(ctx, firstSlide, 0, totalSlides, mindMapTitle, theme, width, height);
+      }
+    } catch (drawErr) {
+      reject(drawErr);
+      return;
+    }
 
     recorder.start(100);
 
@@ -373,25 +443,36 @@ export async function recordPresentationVideo(
     let absoluteFrame = 0;
 
     const interval = setInterval(() => {
-      if (currentFrameInSlide === 0) {
-        const currentSlide = slides[currentSlideIdx];
-        const preloaded = preloadedImages[currentSlide.id];
-        if (preloaded) {
-          ctx.fillStyle = theme.bgColor;
-          ctx.fillRect(0, 0, width, height);
-          ctx.drawImage(preloaded, 0, 0, width, height);
-        } else {
-          renderSlideToCanvas(
-            ctx,
-            currentSlide,
-            currentSlideIdx,
-            totalSlides,
-            mindMapTitle,
-            theme,
-            width,
-            height
-          );
+      try {
+        if (currentFrameInSlide === 0 && currentSlideIdx > 0) {
+          const currentSlide = slides[currentSlideIdx];
+          const preloaded = preloadedImages[currentSlide.id];
+          if (preloaded) {
+            ctx.fillStyle = theme.bgColor;
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(preloaded, 0, 0, width, height);
+          } else {
+            renderSlideToCanvas(
+              ctx,
+              currentSlide,
+              currentSlideIdx,
+              totalSlides,
+              mindMapTitle,
+              theme,
+              width,
+              height
+            );
+          }
         }
+      } catch (drawErr) {
+        clearInterval(interval);
+        try {
+          recorder.stop();
+        } catch {
+          // ignore
+        }
+        reject(drawErr);
+        return;
       }
 
       currentFrameInSlide++;
@@ -516,22 +597,13 @@ export async function recordDynamicCameraVideo(
     ordered.length * holdFrames + Math.max(0, ordered.length - 1) * transFrames;
 
   const stream = canvas.captureStream(fps);
-  let mimeType = 'video/webm;codecs=vp9';
-  if (typeof MediaRecorder !== 'undefined') {
-    if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')) {
-      mimeType = 'video/mp4;codecs=avc1';
-    } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
-      mimeType = 'video/webm;codecs=vp9';
-    } else if (MediaRecorder.isTypeSupported('video/webm')) {
-      mimeType = 'video/webm';
-    }
-  }
+  const { recorder, mimeType } = createSafeMediaRecorder(
+    stream,
+    width >= 1920 ? 4_000_000 : 2_500_000
+  );
+  const blobType = mimeType.split(';')[0] || 'video/webm';
 
   const recordedChunks: Blob[] = [];
-  const recorder = new MediaRecorder(stream, {
-    mimeType: mimeType.split(';')[0],
-    videoBitsPerSecond: width >= 1920 ? 4_000_000 : 2_500_000,
-  });
 
   recorder.ondataavailable = (event) => {
     if (event.data && event.data.size > 0) {
@@ -541,9 +613,16 @@ export async function recordDynamicCameraVideo(
 
   return new Promise<Blob>((resolve, reject) => {
     recorder.onstop = () => {
-      resolve(new Blob(recordedChunks, { type: mimeType.split(';')[0] }));
+      if (recordedChunks.length === 0) {
+        reject(new Error('El navegador no generó datos de video. Prueba con 720p o en Chrome/Edge.'));
+        return;
+      }
+      resolve(new Blob(recordedChunks, { type: blobType }));
     };
-    recorder.onerror = (err) => reject(err);
+    recorder.onerror = (err) => {
+      clearInterval(interval);
+      reject(err);
+    };
 
     // Draw initial frame before starting recorder
     drawViewport(viewports[0]);
@@ -709,22 +788,13 @@ export async function recordSpatialCameraVideo(
     ordered.length * holdFrames + Math.max(0, ordered.length - 1) * transFrames;
 
   const stream = canvas.captureStream(fps);
-  let mimeType = 'video/webm;codecs=vp9';
-  if (typeof MediaRecorder !== 'undefined') {
-    if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')) {
-      mimeType = 'video/mp4;codecs=avc1';
-    } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
-      mimeType = 'video/webm;codecs=vp9';
-    } else if (MediaRecorder.isTypeSupported('video/webm')) {
-      mimeType = 'video/webm';
-    }
-  }
+  const { recorder, mimeType } = createSafeMediaRecorder(
+    stream,
+    width >= 1920 ? 4_000_000 : 2_500_000
+  );
+  const blobType = mimeType.split(';')[0] || 'video/webm';
 
   const recordedChunks: Blob[] = [];
-  const recorder = new MediaRecorder(stream, {
-    mimeType: mimeType.split(';')[0],
-    videoBitsPerSecond: width >= 1920 ? 4_000_000 : 2_500_000,
-  });
 
   recorder.ondataavailable = (event) => {
     if (event.data && event.data.size > 0) {
@@ -734,9 +804,16 @@ export async function recordSpatialCameraVideo(
 
   return new Promise<Blob>((resolve, reject) => {
     recorder.onstop = () => {
-      resolve(new Blob(recordedChunks, { type: mimeType.split(';')[0] }));
+      if (recordedChunks.length === 0) {
+        reject(new Error('El navegador no generó datos de video. Prueba con 720p o en Chrome/Edge.'));
+        return;
+      }
+      resolve(new Blob(recordedChunks, { type: blobType }));
     };
-    recorder.onerror = (err) => reject(err);
+    recorder.onerror = (err) => {
+      clearInterval(interval);
+      reject(err);
+    };
 
     drawScene(cameraTargets[0], 0, false);
     recorder.start(100);

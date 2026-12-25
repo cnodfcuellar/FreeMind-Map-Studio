@@ -79,8 +79,9 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
   const [isRecordingVideo, setIsRecordingVideo] = useState(false);
   const [videoProgress, setVideoProgress] = useState<{ current: number; total: number; percent: number } | null>(null);
 
-  // Loading state
+  // Loading & error state
   const [isExporting, setIsExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   // Slide range selector (applies to ALL 3 modes)
   const fullSlides = useMemo(
@@ -207,6 +208,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
 
   const handleExportOffice = async () => {
     try {
+      setExportError(null);
       setIsExporting(true);
       let finalOptions = exportOptions;
       if (isDynamicWithFrames && rangedDynamicSlides.length > 0) {
@@ -223,6 +225,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
       }
     } catch (err) {
       console.error('Error al exportar presentación:', err);
+      setExportError(err instanceof Error ? err.message : 'No se pudo exportar la presentación.');
     } finally {
       setIsExporting(false);
     }
@@ -230,6 +233,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
 
   const handleRecordVideo = async () => {
     try {
+      setExportError(null);
       setIsRecordingVideo(true);
       setVideoProgress({ current: 1, total: slides.length, percent: 0 });
 
@@ -281,9 +285,11 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
       }
 
       const safeTitle = mindMap.title.replace(/[^a-zA-Z0-9_-]/g, '_') || 'presentacion_video';
-      downloadRecordedVideo(videoBlob, `${safeTitle}.webm`);
+      const ext = videoBlob.type.includes('mp4') ? 'mp4' : 'webm';
+      downloadRecordedVideo(videoBlob, `${safeTitle}.${ext}`);
     } catch (err) {
       console.error('Error al grabar video:', err);
+      setExportError(err instanceof Error ? err.message : 'No se pudo grabar el video en este navegador.');
     } finally {
       setIsRecordingVideo(false);
       setVideoProgress(null);
@@ -692,6 +698,13 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                     </button>
                   </div>
                 </div>
+
+                {/* Export Error Banner */}
+                {exportError && (
+                  <div className="p-3 bg-red-50 dark:bg-red-950/40 rounded-xl border border-red-200 dark:border-red-800 text-[11px] text-red-800 dark:text-red-200 font-medium">
+                    {exportError}
+                  </div>
+                )}
 
                 {/* Video Progress Bar if Recording */}
                 {isRecordingVideo && videoProgress && (

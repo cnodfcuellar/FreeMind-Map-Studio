@@ -3934,6 +3934,35 @@ Completar la paridad de los 3 modos de presentación: ahora **Elaborada 3D** tam
 - **Pruebas**: Nuevo `src/utils/__tests__/spatialCardRenderer.test.ts`.
 - **Fix sombra en video (`presentationVideoRecorder.ts`)**: En `recordSpatialCameraVideo`, se eliminó el `globalAlpha: 0.22 / 0.3` sobre tarjetas inactivas; ahora durante la pausa solo se pinta la tarjeta activa al 100% y durante el vuelo se hace cross-fade suave (`easeInOutCubic`) entre saliente y entrante sin sombras fantasma.
 
+---
+
+## 📌 [Fase 4.27] — 2026-12-25: Exportación Enriquecida en Presentación Clásica (`#etiquetas`, Progreso `%` e Imágenes Adjuntas)
+
+### 🎯 Objetivo y Motivación
+Que la exportación del modo **Clásica** (`.odp`, `.pptx`, `.webm`) conserve también las etiquetas `#tags`, el porcentaje de avance y las imágenes adjuntas de los nodos (respetando las banderas `hideTags`/`hideAllTags`, `hideProgress` y `hideImage`/`hideAllImages`).
+
+### 🚀 Cambios Realizados
+- **`src/utils/presentationOdpExporter.ts`**:
+  - Ampliados `SubtopicCardData` y `StructuredSlideData` con `tags`, `progress` y `nodeImageUrl`.
+  - `extractStructuredSlides` copia estos metadatos respetando las banderas de ocultación.
+  - `generateOdpBlob` incrusta imágenes `data:image/png|jpeg` en `Pictures/node_*.ext` (declaradas en `META-INF/manifest.xml`) y muestra `#tags` y `Avance: X%` en tarjetas y diapositivas de contenido.
+- **`src/utils/presentationPptxExporter.ts`**: Renderiza `#tags`, `Avance: X%` e imagen adjunta (`slide.addImage`) en diapositivas de contenido y tarjetas de subtemas.
+- **`src/utils/presentationVideoRecorder.ts`**: Renderiza barra de progreso `%` y `#tags` en el pie de las diapositivas de contenido.
+- **Pruebas**: Test `JSZip` en `presentationGenerators.test.ts` verificando `Pictures/node_1.png`, `manifest.xml`, `Avance: 75%` y `#Estrategia`.
+
+---
+
+## 📌 [Fase 4.28] — 2026-12-25: Fix de `MediaRecorder` y Errores Visibles en Exportación de Video
+
+### 🎯 Objetivo y Motivación
+Corregir el fallo silencioso al grabar video: las 3 funciones recortaban `;codecs=...` con `.split(';')[0]` antes de construir `new MediaRecorder(...)`, lo que en navegadores Chromium lanzaba `NotSupportedError` (p. ej. con `video/mp4`) y el modal ocultaba el error en consola.
+
+### 🚀 Cambios Realizados
+- **`src/utils/presentationVideoRecorder.ts`**:
+  - Nuevo helper **`createSafeMediaRecorder(stream, bitrate)`** que prioriza `video/webm;codecs=vp9` → `vp8` → `webm` → `mp4;codecs=avc1` → `mp4` **conservando el codec completo** y con `try/catch` de respaldo hasta el default del navegador.
+  - Dibuja el primer fotograma antes de `recorder.start(100)`, envuelve `setInterval` en `try/catch` y valida que `recordedChunks.length > 0`.
+- **`src/components/Modals/PresentationExportModal.tsx`**: Banner visible `exportError` cuando falla la grabación o exportación, y extensión real (`.mp4` o `.webm`) según `videoBlob.type`.
+
 
 
 

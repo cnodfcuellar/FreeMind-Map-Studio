@@ -190,6 +190,14 @@ export async function downloadPptxPresentation(
 
         // Card Content
         const cardTitleText = (card.icon ? card.icon + ' ' : '🔵 ') + card.title;
+        const cardTagsText =
+          card.tags && card.tags.length > 0
+            ? card.tags.slice(0, 4).map((t) => (t.startsWith('#') ? t : `#${t}`)).join(' ')
+            : '';
+        const cardProgressText =
+          typeof card.progress === 'number' ? `Avance: ${card.progress}%` : '';
+        const cardMetaText = [cardProgressText, cardTagsText].filter(Boolean).join(' • ');
+
         slide.addText([
           {
             text: cardTitleText + '\n\n',
@@ -199,6 +207,9 @@ export async function downloadPptxPresentation(
             text: card.body || '',
             options: { fontSize: 10, color: theme.cardBodyHex, lineSpacing: 14 },
           },
+          ...(cardMetaText
+            ? [{ text: '\n\n' + cardMetaText, options: { fontSize: 8.5, bold: true, color: theme.accentHex } }]
+            : []),
         ], {
           x: colX + 0.2,
           y: rowY + 0.2,
@@ -218,17 +229,54 @@ export async function downloadPptxPresentation(
     // =========================================================================
     // CONTENT SLIDE (Spotlight on node text & body with modern card styling)
     // =========================================================================
+    // Optional embedded node image (PNG/JPEG data URL)
+    const hasNodeImage = Boolean(
+      s.nodeImageUrl &&
+        (s.nodeImageUrl.startsWith('data:image/png;base64,') ||
+          s.nodeImageUrl.startsWith('data:image/jpeg;base64,'))
+    );
+    if (hasNodeImage && s.nodeImageUrl) {
+      slide.addImage({
+        data: s.nodeImageUrl,
+        x: slideW - marginX - 2.6,
+        y: 0.4,
+        w: 2.6,
+        h: 1.45,
+        sizing: { type: 'contain', w: 2.6, h: 1.45 },
+      });
+    }
+
+    // Content Slide Title
     slide.addText([
       { text: s.title + '\n', options: { fontSize: 24, bold: true, color: theme.accentHex } },
       { text: s.depth === 0 ? 'Tema Central' : `Nivel ${s.depth}`, options: { fontSize: 12, color: theme.subtitleHex } },
     ], {
       x: marginX,
       y: 0.45,
-      w: contentW,
+      w: hasNodeImage ? contentW - 2.9 : contentW,
       h: 0.9,
       valign: 'middle',
       fontFace: 'Arial',
     });
+
+    // Optional progress & tags footer on content slide
+    const slideTagsText =
+      s.tags && s.tags.length > 0
+        ? s.tags.slice(0, 6).map((t) => (t.startsWith('#') ? t : `#${t}`)).join('  ')
+        : '';
+    const slideProgressText = typeof s.progress === 'number' ? `Avance: ${s.progress}%` : '';
+    if (slideTagsText || slideProgressText) {
+      slide.addText([slideProgressText, slideTagsText].filter(Boolean).join('   •   '), {
+        x: marginX,
+        y: slideH - 0.65,
+        w: contentW,
+        h: 0.4,
+        fontSize: 10,
+        bold: true,
+        color: theme.accentHex,
+        fontFace: 'Arial',
+      });
+    }
 
     let currentY = 1.6;
 

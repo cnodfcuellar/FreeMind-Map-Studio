@@ -183,4 +183,29 @@ describe('buildExportDeck y verificación real de paquete .odp', () => {
     });
     expect(sliced.map((s) => s.title)).toEqual(['Dos', 'Tres']);
   });
+
+  it('incrusta #etiquetas, progreso % e imagen adjunta en Clásica (.odp)', async () => {
+    const map = structuredClone(BLANK_MAP);
+    const tinyPng =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+    map.nodes[map.rootId].body = 'Resumen ejecutivo';
+    map.nodes[map.rootId].tags = ['Estrategia', 'Q1'];
+    map.nodes[map.rootId].progress = 75;
+    map.nodes[map.rootId].imageUrl = tinyPng;
+
+    const blob = await generateOdpBlob(map, {
+      sourceMode: 'classic',
+      includeCover: false,
+      includeNotes: false,
+    });
+    const zip = await JSZip.loadAsync(blob);
+    const pic = zip.file('Pictures/node_1.png');
+    expect(pic).not.toBeNull();
+    const manifestXml = await zip.file('META-INF/manifest.xml')!.async('string');
+    expect(manifestXml).toContain('manifest:full-path="Pictures/node_1.png"');
+    const contentXml = await zip.file('content.xml')!.async('string');
+    expect(contentXml).toContain('Avance: 75%');
+    expect(contentXml).toContain('#Estrategia');
+    expect(contentXml).toContain('xlink:href="Pictures/node_1.png"');
+  });
 });
