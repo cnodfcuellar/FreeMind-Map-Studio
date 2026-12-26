@@ -28,6 +28,8 @@ import { computeMindMapLayout } from '../../../utils/layoutEngine';
 import type { CalculatedNodeLayout } from '../../../types/mindmap';
 import { PresentationExportModal } from '../../Modals/PresentationExportModal';
 import { FullscreenButton } from '../../atoms/FullscreenButton';
+import { PresentationThemeGrid } from '../../molecules/PresentationThemeGrid';
+import { PresentationTypographyControls } from '../../molecules/PresentationTypographyControls';
 import { getContrastSafeColor } from '../../../utils/contrast';
 export { getContrastSafeColor };
 
@@ -277,6 +279,9 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
   const [showMiniMap, setShowMiniMap] = useState<boolean>(true);
   const [contentAlign, setContentAlign] = useState<'center' | 'left'>('center');
   const [fontSizeScale, setFontSizeScale] = useState<'normal' | 'large' | 'compact'>('normal');
+  const [titleFontSize, setTitleFontSize] = useState<number>(44);
+  const [bodyFontSize, setBodyFontSize] = useState<number>(20);
+  const [notesFontSize, setNotesFontSize] = useState<number>(16);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   // Compute full layout for radar mini-map in presentation
@@ -727,44 +732,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
                 <Palette className="w-3.5 h-3.5 text-purple-500" />
                 <span>Tema de la Presentación</span>
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {PRESENTATION_THEMES.map((th) => {
-                  const isSelected = themeId === th.id;
-                  return (
-                    <button
-                      key={th.id}
-                      type="button"
-                      onClick={() => setThemeId(th.id)}
-                      className={`p-2.5 rounded-xl border text-left flex flex-col justify-between gap-1.5 transition-all cursor-pointer ${
-                        isSelected
-                          ? 'border-blue-500 ring-2 ring-blue-400/60 font-bold shadow-md bg-blue-50/20'
-                          : isLight
-                          ? 'border-slate-200 bg-slate-50/70 hover:bg-slate-100'
-                          : 'border-slate-800 bg-slate-950/70 hover:bg-slate-800'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <div
-                          className="w-3.5 h-3.5 rounded-full shrink-0 border border-slate-300 shadow-2xs"
-                          style={{ backgroundColor: th.previewColor }}
-                        />
-                        <span className={`text-[11px] truncate font-semibold ${isLight ? 'text-slate-800' : 'text-white'}`}>
-                          {th.name}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-0.5">
-                        {th.branchColors.slice(0, 4).map((c, i) => (
-                          <div
-                            key={i}
-                            className="w-2 h-2 rounded-full shrink-0"
-                            style={{ backgroundColor: c }}
-                          />
-                        ))}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <PresentationThemeGrid value={themeId} onChange={setThemeId} />
             </div>
 
             {/* B. MOSTRAR / OCULTAR NOTAS */}
@@ -958,6 +926,20 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
               </div>
             </div>
 
+            <div className="pt-3 border-t border-[var(--sp-border)]">
+              <PresentationTypographyControls
+                titleSize={titleFontSize}
+                bodySize={bodyFontSize}
+                notesSize={notesFontSize}
+                defaultTitleSize={44}
+                defaultBodySize={20}
+                defaultNotesSize={16}
+                onChangeTitleSize={setTitleFontSize}
+                onChangeBodySize={setBodyFontSize}
+                onChangeNotesSize={setNotesFontSize}
+              />
+            </div>
+
             {/* Footer Buttons */}
             <div className={`flex items-center justify-between pt-3 border-t ${isLight ? 'border-slate-200' : 'border-slate-800'}`}>
               <button
@@ -1037,6 +1019,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
                 <div className={`max-w-2xl flex flex-col justify-center ${contentAlign === 'center' ? 'items-center text-center' : 'items-start text-left'}`}>
                   <h1
                     style={{
+                      fontSize: `${titleFontSize}px`,
                       color: isRoot
                         ? undefined
                         : getContrastSafeColor(currentNode.textColor, isLight, '#0f172a', '#ffffff'),
@@ -1050,6 +1033,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
 
                   <div
                     style={{
+                      fontSize: `${bodyFontSize}px`,
                       color: getContrastSafeColor(currentNode.bodyColor, isLight, '#334155', '#cbd5e1'),
                       fontWeight: currentNode.bodyBold ? 'bold' : 'normal',
                       fontStyle: currentNode.bodyItalic ? 'italic' : 'normal',
@@ -1096,6 +1080,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
                 {/* Main Title Heading */}
                 <h1
                   style={{
+                    fontSize: `${titleFontSize}px`,
                     color: isRoot
                       ? undefined
                       : getContrastSafeColor(currentNode.textColor, isLight, '#0f172a', '#ffffff'),
@@ -1111,6 +1096,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
                 {currentSlide.bodySubset && (
                   <div
                     style={{
+                      fontSize: `${bodyFontSize}px`,
                       color: getContrastSafeColor(currentNode.bodyColor, isLight, '#334155', '#cbd5e1'),
                       fontWeight: currentNode.bodyBold ? 'bold' : 'normal',
                       fontStyle: currentNode.bodyItalic ? 'italic' : 'normal',
@@ -1184,7 +1170,10 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
             <div
               className={`w-full rounded-2xl p-6 sm:p-8 shadow-2xl border ${currentTheme.cardBgClass} ${currentTheme.cardBorderClass}`}
             >
-              <div className="text-sm sm:text-base md:text-lg leading-relaxed">
+              <div
+                style={{ fontSize: `${notesFontSize}px` }}
+                className="text-sm sm:text-base md:text-lg leading-relaxed"
+              >
                 <MarkdownView content={currentSlide.noteSubset || ''} isDark={!isLight} />
               </div>
             </div>

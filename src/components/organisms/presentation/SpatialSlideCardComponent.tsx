@@ -19,6 +19,13 @@ interface SpatialSlideCardComponentProps {
   isPresenterMode: boolean;
   isCurrentActive?: boolean;
   isOverviewActive?: boolean;
+  titleScale?: 'compact' | 'normal' | 'large';
+  titleFontSize?: number;
+  bodyFontSize?: number;
+  notesFontSize?: number;
+  imageSize?: 'sm' | 'md' | 'lg' | 'hidden';
+  showNotes?: boolean;
+  showTags?: boolean;
   onSelect: () => void;
   onDoubleClick: () => void;
   onEditDetail: () => void;
@@ -35,6 +42,13 @@ export const SpatialSlideCardComponent: React.FC<SpatialSlideCardComponentProps>
   isPresenterMode,
   isCurrentActive = false,
   isOverviewActive = false,
+  titleScale = 'normal',
+  titleFontSize,
+  bodyFontSize,
+  notesFontSize,
+  imageSize = 'md',
+  showNotes = true,
+  showTags = true,
   onSelect,
   onDoubleClick,
   onEditDetail,
@@ -190,7 +204,7 @@ export const SpatialSlideCardComponent: React.FC<SpatialSlideCardComponentProps>
           <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white font-extrabold text-xs shadow-md">
             #{card.order}
           </span>
-          {content.tags && content.tags.length > 0 && (
+          {showTags && content.tags && content.tags.length > 0 && (
             <div className="flex items-center gap-1">
               {content.tags.slice(0, 2).map((t, i) => (
                 <span
@@ -250,21 +264,31 @@ export const SpatialSlideCardComponent: React.FC<SpatialSlideCardComponentProps>
               <FileText className="w-3.5 h-3.5" />
               <span>Nota Detallada</span>
             </span>
-            <span className="text-base font-extrabold text-slate-100">{content.titleText}</span>
+            <span
+              style={titleFontSize ? { fontSize: `${Math.max(14, Math.round(titleFontSize * 0.65))}px` } : undefined}
+              className="text-base font-extrabold text-slate-100"
+            >
+              {content.titleText}
+            </span>
           </div>
-          <div className="overflow-y-auto pr-1 text-sm leading-relaxed text-slate-100 max-h-[320px] w-full">
+          <div
+            style={notesFontSize ? { fontSize: `${notesFontSize}px` } : undefined}
+            className="overflow-y-auto pr-1 text-sm leading-relaxed text-slate-100 max-h-[320px] w-full"
+          >
             <MarkdownView content={content.notesMarkdown} isDark={true} />
           </div>
         </div>
       ) : (
         <div className={`flex-1 flex flex-col ${isCenter ? 'items-center text-center' : 'items-start text-left'}`}>
           {/* Optional Image */}
-          {content.imageUrl && (
+          {imageSize !== 'hidden' && content.imageUrl && (
             <div className="mb-4 w-full flex justify-center">
               <img
                 src={content.imageUrl}
                 alt={content.titleText}
-                className="max-h-40 object-contain rounded-xl shadow-md border border-black/5"
+                className={`${
+                  imageSize === 'sm' ? 'max-h-28' : imageSize === 'lg' ? 'max-h-60' : 'max-h-44'
+                } object-contain rounded-xl shadow-md border border-black/5`}
               />
             </div>
           )}
@@ -280,14 +304,22 @@ export const SpatialSlideCardComponent: React.FC<SpatialSlideCardComponentProps>
                 ))}
               </div>
             )}
-            <h2 className="text-2xl font-black tracking-tight leading-tight">
+            <h2
+              style={titleFontSize ? { fontSize: `${titleFontSize}px` } : undefined}
+              className={`${
+                titleScale === 'compact' ? 'text-xl' : titleScale === 'large' ? 'text-4xl' : 'text-2xl'
+              } font-black tracking-tight leading-tight`}
+            >
               {content.titleText}
             </h2>
           </div>
 
           {/* Body Text */}
           {content.bodyText && (
-            <p className="text-sm opacity-85 leading-relaxed mb-4 max-w-xl font-medium">
+            <p
+              style={bodyFontSize ? { fontSize: `${bodyFontSize}px` } : undefined}
+              className="text-sm opacity-85 leading-relaxed mb-4 max-w-xl font-medium"
+            >
               {content.bodyText}
             </p>
           )}
@@ -310,9 +342,12 @@ export const SpatialSlideCardComponent: React.FC<SpatialSlideCardComponentProps>
       )}
 
       {/* 3. Footer with Markdown Notes Preview on standard cards */}
-      {!card.isNoteSlide && content.notesMarkdown && content.notesMarkdown.trim().length > 0 && (
+      {showNotes && !card.isNoteSlide && content.notesMarkdown && content.notesMarkdown.trim().length > 0 && (
         <div className="mt-4 pt-3 border-t border-black/10 dark:border-white/10 w-full">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-amber-500 mb-1">
+          <div
+            style={notesFontSize ? { fontSize: `${notesFontSize}px` } : undefined}
+            className="flex items-center gap-1.5 text-xs font-bold text-amber-500 mb-1"
+          >
             <FileText className="w-3.5 h-3.5" />
             <span>Nota del Orador (Ver diapositiva siguiente)</span>
           </div>

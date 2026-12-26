@@ -6,6 +6,40 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.55] — 2026-12-26: Tamaños Globales de Título, Cuerpo y Notas en Presentaciones
+
+### 🎯 Objetivo y Motivación
+Permitir ajustar con precisión en píxeles el tamaño global del **título**, **cuerpo** y **notas** tanto en el modo **Clásico** como en el modo **Elaborado (Prezi)** usando una única molécula compartida.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/PresentationTypographyControls.tsx`** *(nueva molécula)*: 3 `SliderInput` con botón `Reset` (**Título** `18–68 px`, **Cuerpo** `12–36 px`, **Notas** `11–32 px`).
+- **`src/components/organisms/presentation/SpatialSlideCardComponent.tsx`** y **`ElaboratePresentationSystem.tsx`**: Añadidas props `titleFontSize`, `bodyFontSize`, `notesFontSize` e integrado `<PresentationTypographyControls />` en el modal **Ajustes**.
+- **`src/components/organisms/presentation/PresentationMode.tsx`**: Integrado `<PresentationTypographyControls />` en Configuración Global y conectado `fontSize` directo en título, cuerpo y notas del presentador (`MarkdownView`).
+
+---
+
+## 📌 [Fase 4.54] — 2026-12-26: Menú de Configuración Global en Modo Prezi y Molécula `PresentationThemeGrid`
+
+### 🎯 Objetivo y Motivación
+Dotar al modo **Elaborado (Prezi)** de un panel de **Configuración Global (`Ajustes`)** equivalente al del modo **Clásico**, reutilizando una molécula compartida para el selector de los 8 temas.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/PresentationThemeGrid.tsx`** *(nueva molécula)*: Selector visual de los 8 temas de presentación con tokens `--sp-*`. Reutilizado en `PresentationMode.tsx` y `ElaboratePresentationSystem.tsx`.
+- **`src/components/organisms/presentation/SpatialSlideCardComponent.tsx`**: Añadidas props globales opcionales `titleScale`, `imageSize`, `showNotes` y `showTags`.
+- **`src/components/organisms/presentation/ElaboratePresentationSystem.tsx`**: Añadido botón **`Ajustes`** y modal global con selector de **Tema** (aplicado a todas las tarjetas), **Tamaño de Imágenes**, switches (**Indicador de Notas**, **Etiquetas `#tags`**, **Línea de Trayectoria**), **Alineación del Contenido**, **Escala de Título** y **Velocidad de Vuelo de Cámara**.
+
+---
+
+## 📌 [Fase 4.53] — 2026-12-26: Menú Desplegable Compacto `Acomodar ▾` en Presentación Elaborada
+
+### 🎯 Objetivo y Motivación
+Liberar espacio horizontal en la cabecera de la Presentación Elaborada reemplazando los 5 botones en línea (`Espiral`, `Constelación`, `Matriz`, `Randómico`, `En Pila`) por un menú desplegable compacto visible en cualquier tamaño de pantalla.
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/presentation/ElaboratePresentationSystem.tsx`**: Sustituida la barra horizontal `Acomodar:` por un botón desplegable **`Acomodar ▾`** con iconos representativos (`Orbit`, `Sparkles`, `LayoutGrid`, `Shuffle`, `Layers`), popover con tokens `claro/oscuro/sepia` y cierre automático al hacer clic fuera.
+
+---
+
 ## 📌 [Fase 4.52] — 2026-12-26: Refactorización Integral de Calidad, Limpieza, Tokens y Descomposición
 
 ### 🎯 Objetivo y Motivación

@@ -17,9 +17,25 @@ import {
   Layers,
   Sparkles,
   FileDown,
+  LayoutGrid,
+  ChevronDown,
+  Orbit,
+  Shuffle,
+  Settings,
+  Palette,
+  Image as ImageIcon,
+  FileText,
+  Tag,
+  Route,
+  Gauge,
 } from 'lucide-react';
 import { PresentationExportModal } from '../../Modals/PresentationExportModal';
 import { FullscreenButton } from '../../atoms/FullscreenButton';
+import { ModalBackdrop } from '../../atoms/ModalBackdrop';
+import { Switch } from '../../atoms/Switch';
+import { ModalHeader } from '../../molecules/ModalHeader';
+import { PresentationThemeGrid } from '../../molecules/PresentationThemeGrid';
+import { PresentationTypographyControls } from '../../molecules/PresentationTypographyControls';
 
 interface ElaboratePresentationSystemProps {
   mindMap: MindMap;
@@ -73,6 +89,34 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
     cardH: number;
     cardScale: number;
   } | null>(null);
+
+  // Arrange dropdown state
+  const [isArrangeMenuOpen, setIsArrangeMenuOpen] = useState(false);
+  const arrangeMenuRef = useRef<HTMLDivElement>(null);
+
+  // Global presentation settings (matching Classic mode)
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [globalThemeId, setGlobalThemeId] = useState<string>(mindMap.themeId || 'default');
+  const [globalAlign, setGlobalAlign] = useState<'center' | 'left'>('left');
+  const [globalTitleScale, setGlobalTitleScale] = useState<'compact' | 'normal' | 'large'>('normal');
+  const [globalTitleSize, setGlobalTitleSize] = useState<number>(28);
+  const [globalBodySize, setGlobalBodySize] = useState<number>(15);
+  const [globalNotesSize, setGlobalNotesSize] = useState<number>(14);
+  const [globalImageSize, setGlobalImageSize] = useState<'sm' | 'md' | 'lg' | 'hidden'>('md');
+  const [showTrajectory, setShowTrajectory] = useState<boolean>(true);
+  const [showCardNotes, setShowCardNotes] = useState<boolean>(true);
+  const [showCardTags, setShowCardTags] = useState<boolean>(true);
+  const [cameraSpeedMs, setCameraSpeedMs] = useState<450 | 750 | 1100>(750);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (arrangeMenuRef.current && !arrangeMenuRef.current.contains(e.target as Node)) {
+        setIsArrangeMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   // Theme styling
   const _theme = THEMES[mindMap.themeId] || THEMES.default;
@@ -447,41 +491,51 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
         <div className="flex items-center gap-2 shrink-0">
           {!isPresenterMode && (
             <>
-              {/* Auto-arrangements */}
-              <div className="hidden xl:flex items-center bg-[var(--sp-input)] p-0.5 rounded-xl border border-[var(--sp-border)] text-xs">
-                <span className="text-[11px] text-[var(--sp-muted)] px-2 font-semibold">Acomodar:</span>
+              {/* Auto-arrangements dropdown */}
+              <div className="relative" ref={arrangeMenuRef}>
                 <button
-                  onClick={() => handleReArrange('spiral')}
-                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
+                  type="button"
+                  onClick={() => setIsArrangeMenuOpen((o) => !o)}
+                  title="Acomodar diapositivas en el tablero"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--sp-input)] border border-[var(--sp-border)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)] text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  Espiral
+                  <LayoutGrid className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                  <span>Acomodar</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[var(--sp-muted)] transition-transform duration-150 ${
+                      isArrangeMenuOpen ? 'rotate-180' : ''
+                    }`}
+                  />
                 </button>
-                <button
-                  onClick={() => handleReArrange('constellation')}
-                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
-                >
-                  Constelación
-                </button>
-                <button
-                  onClick={() => handleReArrange('grid')}
-                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
-                >
-                  Matriz
-                </button>
-                <button
-                  onClick={() => handleReArrange('random')}
-                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
-                  title="Acomodar de forma artística/aleatoria"
-                >
-                  Randómico
-                </button>
-                <button
-                  onClick={() => handleReArrange('stacked')}
-                  className="px-2 py-1 rounded-lg hover:bg-[var(--sp-hover)] text-[var(--sp-text)] cursor-pointer font-medium"
-                  title="Acomodar en pila (uno sobre otro con ligera inclinación)"
-                >
-                  En Pila
-                </button>
+
+                {isArrangeMenuOpen && (
+                  <div className="absolute right-0 top-full mt-1.5 w-48 bg-[var(--sp-pop)] backdrop-blur-md border border-[var(--sp-border)] rounded-2xl shadow-2xl p-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-xs">
+                    <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                      Disposición
+                    </div>
+                    {([
+                      { id: 'spiral', label: 'Espiral', title: 'Acomodar en espiral', icon: <Orbit className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" /> },
+                      { id: 'constellation', label: 'Constelación', title: 'Acomodar en constelación', icon: <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" /> },
+                      { id: 'grid', label: 'Matriz', title: 'Acomodar en cuadrícula', icon: <LayoutGrid className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" /> },
+                      { id: 'random', label: 'Randómico', title: 'Acomodar de forma artística/aleatoria', icon: <Shuffle className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" /> },
+                      { id: 'stacked', label: 'En Pila', title: 'Acomodar en pila (uno sobre otro con ligera inclinación)', icon: <Layers className="w-3.5 h-3.5 text-rose-500 shrink-0" /> },
+                    ] as const).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        title={opt.title}
+                        onClick={() => {
+                          handleReArrange(opt.id);
+                          setIsArrangeMenuOpen(false);
+                        }}
+                        className="w-full px-2.5 py-2 rounded-xl text-left text-[var(--sp-text)] hover:bg-[var(--sp-hover)] font-medium transition-colors cursor-pointer flex items-center gap-2"
+                      >
+                        {opt.icon}
+                        <span>{opt.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Add Custom Card */}
@@ -515,6 +569,15 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
               </button>
             </>
           )}
+
+          <button
+            onClick={() => setIsSettingsOpen(true)}
+            title="Configuración global de la presentación Prezi"
+            className="px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-[var(--sp-input)] border border-[var(--sp-border)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]"
+          >
+            <Settings className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+            <span className="hidden sm:inline">Ajustes</span>
+          </button>
 
           <button
             onClick={() => setIsExportModalOpen(true)}
@@ -558,7 +621,7 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
           style={{
             transform: `translate(${camPan.x}px, ${camPan.y}px) scale(${camZoom}) rotate(${camRotation}deg)`,
             transformOrigin: '0 0',
-            transition: !isPanningBoard && !transformingCardId ? 'transform 750ms cubic-bezier(0.25, 1, 0.5, 1)' : 'none',
+            transition: !isPanningBoard && !transformingCardId ? `transform ${cameraSpeedMs}ms cubic-bezier(0.25, 1, 0.5, 1)` : 'none',
             willChange: isCameraFlying ? 'transform' : 'auto',
             WebkitFontSmoothing: 'subpixel-antialiased',
             textRendering: 'optimizeLegibility',
@@ -574,7 +637,7 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
                 <stop offset="100%" stopColor="#ec4899" stopOpacity="0.8" />
               </linearGradient>
             </defs>
-            {trajectorySvgPath && (
+            {showTrajectory && trajectorySvgPath && (
               <path
                 d={trajectorySvgPath}
                 fill="none"
@@ -597,6 +660,13 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
                 isPresenterMode={isPresenterMode}
                 isCurrentActive={idx === currentSlideIndex}
                 isOverviewActive={isOverviewActive}
+                titleScale={globalTitleScale}
+                titleFontSize={globalTitleSize}
+                bodyFontSize={globalBodySize}
+                notesFontSize={globalNotesSize}
+                imageSize={globalImageSize}
+                showNotes={showCardNotes}
+                showTags={showCardTags}
                 onSelect={() => {
                   setSelectedSlideId(card.id);
                   setCurrentSlideIndex(idx);
@@ -831,6 +901,182 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
           }}
         />
       )}
+
+      {/* Global Settings Modal (matching Classic mode) */}
+      <ModalBackdrop isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} maxWidth="lg">
+        <ModalHeader
+          icon={<Settings className="w-5 h-5 text-purple-600 dark:text-purple-400" />}
+          title="Configuración Global (Modo Prezi)"
+          subtitle="Aplica tema, tipografía, visibilidad y cámara a todas las tarjetas"
+          onClose={() => setIsSettingsOpen(false)}
+        />
+        <div className="p-5 space-y-5 overflow-y-auto max-h-[75vh] text-[var(--sp-text)]">
+          {/* 1. Tema global */}
+          <div className="space-y-2">
+            <label className="text-xs font-bold flex items-center gap-1.5 text-[var(--sp-text)]">
+              <Palette className="w-3.5 h-3.5 text-purple-500" />
+              <span>Tema de la Presentación</span>
+            </label>
+            <PresentationThemeGrid
+              value={globalThemeId}
+              onChange={(nextThemeId) => {
+                setGlobalThemeId(nextThemeId);
+                saveSlides(
+                  slides.map((s) => ({
+                    ...s,
+                    style: {
+                      ...s.style,
+                      themeId: nextThemeId,
+                      backgroundColor: undefined,
+                      textColor: undefined,
+                      borderColor: undefined,
+                    },
+                  }))
+                );
+              }}
+            />
+          </div>
+
+          {/* 2. Tamaño de Imágenes */}
+          <div className="space-y-2 pt-3 border-t border-[var(--sp-border)]">
+            <label className="text-xs font-bold flex items-center gap-1.5 text-[var(--sp-text)]">
+              <ImageIcon className="w-3.5 h-3.5 text-emerald-500" />
+              <span>Tamaño de Imágenes Adjuntas</span>
+            </label>
+            <div className="grid grid-cols-4 gap-1.5">
+              {([
+                { id: 'sm', label: 'Pequeña' },
+                { id: 'md', label: 'Mediana' },
+                { id: 'lg', label: 'Grande' },
+                { id: 'hidden', label: 'Ocultar' },
+              ] as const).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setGlobalImageSize(opt.id)}
+                  className={`py-2 px-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                    globalImageSize === opt.id
+                      ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
+                      : 'bg-[var(--sp-input)] border-[var(--sp-border)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 3. Switches de visibilidad global */}
+          <div className="space-y-3 pt-3 border-t border-[var(--sp-border)]">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-start gap-2">
+                <FileText className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                <div>
+                  <span className="text-xs font-bold block">Indicador de Notas en Tarjetas</span>
+                  <span className="text-[11px] text-[var(--sp-muted)] block">Muestra el aviso de nota del orador al pie</span>
+                </div>
+              </div>
+              <Switch checked={showCardNotes} onChange={setShowCardNotes} />
+            </div>
+
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-start gap-2">
+                <Tag className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0" />
+                <div>
+                  <span className="text-xs font-bold block">Etiquetas (#tags)</span>
+                  <span className="text-[11px] text-[var(--sp-muted)] block">Muestra los chips de categoría en cada tarjeta</span>
+                </div>
+              </div>
+              <Switch checked={showCardTags} onChange={setShowCardTags} />
+            </div>
+
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-start gap-2">
+                <Route className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
+                <div>
+                  <span className="text-xs font-bold block">Línea de Trayectoria de Vuelo</span>
+                  <span className="text-[11px] text-[var(--sp-muted)] block">Dibuja la curva punteada que une el recorrido</span>
+                </div>
+              </div>
+              <Switch checked={showTrajectory} onChange={setShowTrajectory} />
+            </div>
+          </div>
+
+          {/* 4. Alineación + Tamaños Tipográficos Globales */}
+          <div className="space-y-4 pt-3 border-t border-[var(--sp-border)]">
+            <div className="space-y-1.5">
+              <span className="text-xs font-bold block">Alineación del Contenido</span>
+              <div className="grid grid-cols-2 gap-1.5">
+                {([
+                  { id: 'center', label: 'Centro' },
+                  { id: 'left', label: 'Izquierda' },
+                ] as const).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setGlobalAlign(opt.id);
+                      saveSlides(
+                        slides.map((s) => ({
+                          ...s,
+                          style: { ...s.style, contentAlign: opt.id },
+                        }))
+                      );
+                    }}
+                    className={`py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                      globalAlign === opt.id
+                        ? 'bg-blue-600 text-white border-blue-600'
+                        : 'bg-[var(--sp-input)] border-[var(--sp-border)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <PresentationTypographyControls
+              titleSize={globalTitleSize}
+              bodySize={globalBodySize}
+              notesSize={globalNotesSize}
+              defaultTitleSize={28}
+              defaultBodySize={15}
+              defaultNotesSize={14}
+              onChangeTitleSize={setGlobalTitleSize}
+              onChangeBodySize={setGlobalBodySize}
+              onChangeNotesSize={setGlobalNotesSize}
+            />
+          </div>
+
+          {/* 5. Velocidad de vuelo de cámara */}
+          <div className="space-y-2 pt-3 border-t border-[var(--sp-border)]">
+            <label className="text-xs font-bold flex items-center gap-1.5 text-[var(--sp-text)]">
+              <Gauge className="w-3.5 h-3.5 text-blue-500" />
+              <span>Velocidad de Vuelo de Cámara</span>
+            </label>
+            <div className="grid grid-cols-3 gap-1.5">
+              {([
+                { ms: 450, label: 'Rápida (0.45s)' },
+                { ms: 750, label: 'Normal (0.75s)' },
+                { ms: 1100, label: 'Cinemática (1.1s)' },
+              ] as const).map((opt) => (
+                <button
+                  key={opt.ms}
+                  type="button"
+                  onClick={() => setCameraSpeedMs(opt.ms)}
+                  className={`py-2 px-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                    cameraSpeedMs === opt.ms
+                      ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
+                      : 'bg-[var(--sp-input)] border-[var(--sp-border)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </ModalBackdrop>
 
       {/* Presentation Export Modal */}
       <PresentationExportModal
