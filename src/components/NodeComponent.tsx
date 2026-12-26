@@ -74,6 +74,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
   const nodeRef = useRef<HTMLDivElement>(null);
   const onMeasuredSizeRef = useRef(onMeasuredSize);
   onMeasuredSizeRef.current = onMeasuredSize;
+  const prevMeasuredH = useRef(0);
   const [measuredSize, setMeasuredSize] = useState<{ width: number; height: number } | null>(null);
 
   // Measure real DOM size so SVG borders/overlays never clip when content (e.g. resized images) stretches the node beyond layout.height
@@ -89,7 +90,11 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
             ? prev
             : { width: w, height: h }
         );
-        onMeasuredSizeRef.current?.(node.id, w, h);
+        // Only notify layout engine when DOM height actually exceeds layout.height meaningfully (never on shadow/border toggles)
+        if (h > layout.height + 8 || (prevMeasuredH.current > 0 && Math.abs(h - prevMeasuredH.current) >= 10)) {
+          prevMeasuredH.current = h;
+          onMeasuredSizeRef.current?.(node.id, w, h);
+        }
       }
     };
     syncSize();

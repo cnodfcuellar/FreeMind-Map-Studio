@@ -4221,6 +4221,17 @@ Asegurar que **`Auto-ordenar`** separe definitivamente cualquier subárbol que i
 
 ---
 
+## 📌 [Fase 4.50] — 2026-12-26: Fix Cambio de Tamaño de Nodos al Alternar Sombra de Contorno
+
+### 🎯 Objetivo y Motivación
+Corregir el bug donde activar/desactivar **Sombra del Contorno** disparaba un barrido global de `offsetHeight` que acumulaba diferencias de redondeo/borde en `measuredHeights`, haciendo crecer los nodos sin motivo.
+
+### 🚀 Cambios Realizados
+- **`src/components/MindMapCanvas.tsx`**: Eliminado el barrido DOM dependiente de `mindMap.updatedAt` (que corría al cambiar cualquier estilo como `nodeShadow`). Ahora `handleNodeMeasuredSize` solo registra alturas cuando el desbordamiento real supera `>= 10px` respecto a la estimación base.
+- **`src/components/NodeComponent.tsx`**: Añadido guard `prevMeasuredH` para reportar cambios solo cuando `h > layout.height + 8` o el delta real es `>= 10px`.
+
+---
+
 ## 📌 [Fase 4.49] — 2026-12-26: Actualización de Todas las Plantillas con las Nuevas Opciones de Nubes, Tramas y Bordes
 
 ### 🎯 Objetivo y Motivación
