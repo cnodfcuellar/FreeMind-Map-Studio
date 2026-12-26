@@ -588,8 +588,8 @@ export const USER_MANUAL_MAP: MindMap = {
     },
     'um-s7-clouds': {
       id: 'um-s7-clouds',
-      text: '8 Formas de Nube',
-      body: 'cloud-scallop, round-rectangle, rectangle, arc, oval, bubble, hexagon y star.',
+      text: '6 Formas de Nube y Paridad con Nodos',
+      body: 'Nube (Caja / Hull + Clásica, Orgánica, Suave), Rectángulo, Burbuja, Óvalo, Hexágono y Estrella. Comparte moléculas de trama y borde.',
       parentId: 'um-s7',
       children: [],
       shape: 'rectangle', rectCornerStyle: 'rounded',
@@ -598,6 +598,7 @@ export const USER_MANUAL_MAP: MindMap = {
       imageUrl: imgShot05,
       imagePosition: 'bottom',
       imageWidth: 240,
+      note: '### Panel de Nubes (`CloudsTab`)\n- **Formas (3×2)**: `Nube` (`box`/`hull`, `classic`/`organic`/`soft`, `↺ Variar`, arco 20–90 px, esponjosidad 10–55 %), `Rectángulo` (esquinas configurables), `Burbuja` (colita recta/curva/pensar), `Óvalo` (rotación/presets), `Hexágono` y `Estrella`.\n- **Relleno compartido**: 5 modos + 8 tramas con teselación matemática exacta (`PatternControls` + `SvgPatternDef`).\n- **Bordes compartidos**: 6 estilos (`BorderStyleControls`), incluyendo **Doble** con colores interior/exterior y **Zigzag / Ondulado** geométricos reales (`pathOutlineUtils`).',
     },
     'um-s7-connectors': {
       id: 'um-s7-connectors',

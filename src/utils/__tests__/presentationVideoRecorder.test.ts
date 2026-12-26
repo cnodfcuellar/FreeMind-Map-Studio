@@ -86,7 +86,7 @@ describe('presentationVideoRecorder', () => {
 
     expect(mockCtx.fillRect).toHaveBeenCalled();
     expect(mockCtx.roundRect).toHaveBeenCalled();
-    expect(mockCtx.fillText).toHaveBeenCalledWith('AI Agentic Architecture 2026', expect.any(Number), expect.any(Number));
+    expect(mockCtx.fillText).toHaveBeenCalledWith('AI Agentic Architecture 2026', expect.any(Number), expect.any(Number), expect.any(Number));
     expect(mockCtx.fillText).toHaveBeenCalledWith(expect.stringContaining('Modelos & Enrutamiento'), expect.any(Number), expect.any(Number));
   });
 

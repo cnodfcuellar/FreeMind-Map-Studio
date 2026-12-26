@@ -230,7 +230,27 @@ Arquitectura modular donde cada objeto posee su propio subpanel e interruptor de
 ## 📊 2. Estado de Calidad Actual
 
 * **TypeScript (`pnpm lint`):** 0 errores (`tsc --noEmit`).
-* **Cobertura de Pruebas (`pnpm test:regression`):** **57 suites pasadas, 379/379 tests exitosos (100%)**.
-* **Compilación de Producción (`pnpm build`):** Exitosa con Vite en 6.76s (0 errores).
+* **Cobertura de Pruebas (`pnpm test:regression`):** **64 suites pasadas, 430/430 tests exitosos (100%)**.
+* **Compilación de Producción (`pnpm build`):** Exitosa con Vite (0 errores).
 * **Servidor Dev:** Operativo en `http://localhost:3000/`.
+
+---
+
+## 📌 3. Mejoras Recientes Adicionales (Fases 4.19–4.43)
+
+### 3.1. 🎬 Suite de Presentaciones Unificada y Exportación Fiel (Completado)
+* Exportación real de `SlideFrame[]` en `.odp`, `.pptx` y `.webm` con rango `Desde / Hasta`.
+* Video fluido **sin cortes** para modos Dinámico y Elaborado (≤1080p, interpolación angular más corta sin sombras fantasma).
+* Duración única configurable **por diapositiva** (`slideDurations`) con sincronización en vista previa.
+* Interfaz unificada de los 3 modos de presentación siguiendo los tokens de tema (`claro`, `oscuro`, `sepia`).
+* `createSafeMediaRecorder` con cadena de fallback de codecs y banner visible de error.
+
+### 3.2. ☁️ Paridad Total Nodos ↔ Nubes con Moléculas Compartidas (Completado)
+Se extrajeron **9 moléculas compartidas** en `src/components/molecules/` para evitar duplicación de controles entre `FormatTab` y `CloudsTab`:
+* **Formas (`CloudsTab`, cuadrícula 3×2):** `Nube` (`CloudQualitiesControl` — Caja / Convex Hull, Clásica / Orgánica / Suave, `↺ Variar`, arco 20–90 px, esponjosidad 10–55 %), `Rectángulo` (`RectangleCornerControl`), `Burbuja` (`BubbleTailControl`), `Óvalo` (`OvalQualitiesControl`), `Hexágono` y `Estrella`.
+* **Relleno y Tramas:** `BackgroundModeSelector`, `GradientControls` (con `radialGradient` real en nubes), `ImageBackgroundControls` (subida local, eliminar, vista previa y render `<image>`/`tile` real en nubes), `PatternControls` y `SvgPatternDef` (teselación matemática exacta de los 8 patrones, incluido **Isométrico ±30°** y **Panal**).
+* **Bordes y Contorno:** `LineStyleSelector`, `BorderStyleControls` (6 estilos con controles contextuales) + `src/utils/pathOutlineUtils.ts` (**Zigzag**, **Ondulado** y **Rombos ◆** geométricos reales sobre cualquier silueta cerrada; **Doble** con separación y colores interior/exterior independientes).
+
+### 3.3. 🧪 Fix de Prueba de Regresión
+* Actualizada aserción `fillText` en `src/utils/__tests__/presentationVideoRecorder.test.ts` para aceptar el 4.º argumento `maxWidth`.
 

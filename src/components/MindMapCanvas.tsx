@@ -20,7 +20,7 @@ import {
   NodeBox,
 } from '../utils/cloudUtils';
 import { computeRectangleSvgPath } from '../utils/rectangleCornerUtils';
-import { generatePathZigzag, generatePathWavy } from '../utils/pathOutlineUtils';
+import { generatePathZigzag, generatePathWavy, generatePathDiamonds } from '../utils/pathOutlineUtils';
 import {
   computeEdgeShadowFilter,
   generateDoubleEdgePaths,
@@ -1302,18 +1302,42 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                 return (
                   <g key={`cloud-group-${node.id}`}>
                     <defs>
-                      {/* Gradient def */}
+                      {/* Gradient def (lineal + radial real) */}
                       {bgType === 'gradient' && (
-                        <linearGradient
-                          id={gradId}
-                          x1={cloud.gradientDirection === 'to-r' ? '0%' : cloud.gradientDirection === 'to-b' ? '0%' : '0%'}
-                          y1={cloud.gradientDirection === 'to-r' ? '0%' : cloud.gradientDirection === 'to-b' ? '0%' : '0%'}
-                          x2={cloud.gradientDirection === 'to-r' ? '100%' : cloud.gradientDirection === 'to-b' ? '0%' : '100%'}
-                          y2={cloud.gradientDirection === 'to-r' ? '0%' : cloud.gradientDirection === 'to-b' ? '100%' : '100%'}
+                        cloud.gradientDirection === 'radial' ? (
+                          <radialGradient id={gradId} cx="50%" cy="50%" r="60%" fx="50%" fy="50%">
+                            <stop offset="0%" stopColor={cloud.gradientColor1 || cloud.color || '#3b82f6'} />
+                            <stop offset="100%" stopColor={cloud.gradientColor2 || '#8b5cf6'} />
+                          </radialGradient>
+                        ) : (
+                          <linearGradient
+                            id={gradId}
+                            x1="0%"
+                            y1="0%"
+                            x2={cloud.gradientDirection === 'to-b' ? '0%' : '100%'}
+                            y2={cloud.gradientDirection === 'to-r' ? '0%' : '100%'}
+                          >
+                            <stop offset="0%" stopColor={cloud.gradientColor1 || cloud.color || '#3b82f6'} />
+                            <stop offset="100%" stopColor={cloud.gradientColor2 || '#8b5cf6'} />
+                          </linearGradient>
+                        )
+                      )}
+
+                      {/* Background image pattern for tile mode */}
+                      {bgType === 'image' && cloud.bgImageUrl && cloud.bgImageMode === 'tile' && (
+                        <pattern
+                          id={`cloud-img-tile-${node.id}`}
+                          width={Math.max(80, Math.round(w * 0.35))}
+                          height={Math.max(80, Math.round(h * 0.35))}
+                          patternUnits="userSpaceOnUse"
                         >
-                          <stop offset="0%" stopColor={cloud.gradientColor1 || cloud.color || '#3b82f6'} />
-                          <stop offset="100%" stopColor={cloud.gradientColor2 || '#8b5cf6'} />
-                        </linearGradient>
+                          <image
+                            href={cloud.bgImageUrl}
+                            width={Math.max(80, Math.round(w * 0.35))}
+                            height={Math.max(80, Math.round(h * 0.35))}
+                            preserveAspectRatio="xMidYMid slice"
+                          />
+                        </pattern>
                       )}
 
                       {/* Pattern def (molécula compartida con nodos — teselación matemática exacta) */}
@@ -1376,6 +1400,33 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                       />
                     )}
 
+                    {/* Image Background Layer when bgType is image */}
+                    {bgType === 'image' && cloud.bgImageUrl && (
+                      cloud.bgImageMode === 'tile' ? (
+                        <path
+                          d={shapePath}
+                          transform={shapeTransform}
+                          fill={`url(#cloud-img-tile-${node.id})`}
+                          fillOpacity={opacity}
+                        />
+                      ) : (
+                        <g clipPath={`url(#${clipId})`} opacity={opacity}>
+                          <image
+                            href={cloud.bgImageUrl}
+                            x={x}
+                            y={y}
+                            width={w}
+                            height={h}
+                            preserveAspectRatio={
+                              cloud.bgImageMode === 'contain' || cloud.bgImageMode === 'fit'
+                                ? 'xMidYMid meet'
+                                : 'xMidYMid slice'
+                            }
+                          />
+                        </g>
+                      )
+                    )}
+
                     {/* Stroke Outline & Dropshadow (with real double-line gap + inner/outer colors) */}
                     {strokeDash === 'double' && strokeWidth > 0 ? (
                       <>
@@ -1411,6 +1462,12 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                           strokeLinecap="round"
                         />
                       </>
+                    ) : strokeDash === 'dotted' && dotShape === 'diamond' && strokeWidth > 0 ? (
+                      <g transform={shapeTransform} fill={strokeColor}>
+                        {generatePathDiamonds(shapePath, Math.max(6, dotSpacing + strokeWidth), Math.max(2.5, strokeWidth * 1.1)).map((pts, dIdx) => (
+                          <polygon key={`cloud-dm-${node.id}-${dIdx}`} points={pts} />
+                        ))}
+                      </g>
                     ) : (
                       <path
                         d={

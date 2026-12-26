@@ -122,3 +122,45 @@ export function generatePathWavy(d: string, height: number = 10, wavelength: num
   outlineCache.set(key, result);
   return result;
 }
+
+const diamondCache = new Map<string, string[]>();
+
+/**
+ * Genera puntos de polígonos rombo (`◆`) distribuidos uniformemente sobre cualquier silueta cerrada `d`.
+ */
+export function generatePathDiamonds(d: string, spacing: number = 9, size: number = 4): string[] {
+  const key = `dm|${spacing}|${size}|${d}`;
+  const cached = diamondCache.get(key);
+  if (cached) return cached;
+
+  const el = getMeasurePath(d);
+  if (!el) return [];
+
+  const total = el.getTotalLength();
+  if (!total || !Number.isFinite(total) || total < 10) return [];
+
+  const safeStep = Math.max(4, spacing);
+  const count = Math.max(6, Math.round(total / safeStep));
+  const step = total / count;
+  const r = Math.max(2, size);
+
+  const polygons: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const s = i * step;
+    const pt = getNormal(el, s, total);
+    const tx = pt.ny;
+    const ty = -pt.nx;
+    const p1 = `${(pt.x + tx * r).toFixed(1)},${(pt.y + ty * r).toFixed(1)}`;
+    const p2 = `${(pt.x + pt.nx * r).toFixed(1)},${(pt.y + pt.ny * r).toFixed(1)}`;
+    const p3 = `${(pt.x - tx * r).toFixed(1)},${(pt.y - ty * r).toFixed(1)}`;
+    const p4 = `${(pt.x - pt.nx * r).toFixed(1)},${(pt.y - pt.ny * r).toFixed(1)}`;
+    polygons.push(`${p1} ${p2} ${p3} ${p4}`);
+  }
+
+  if (diamondCache.size >= MAX_CACHE) {
+    const firstKey = diamondCache.keys().next().value;
+    if (firstKey !== undefined) diamondCache.delete(firstKey);
+  }
+  diamondCache.set(key, polygons);
+  return polygons;
+}

@@ -218,14 +218,14 @@ Vista detallada del editor con contenido real (nodos, aristas, minimapa e inspec
 - `FormatTab.tsx`: forma (**10**: `bubble fork rectangle square oval circle hexagon pill arrow star`) + Ancho/Alto personalizado (0–500 / 0–300, 0 = auto), fondo (**5 `bgType`**: color, gradiente 4 direcciones, **7 tramas**: `dots lines stripes squares triangles hexagons cross`, imagen con modos cover/contain/tile, transparente), bordes (0–8px, sólido/discontinuo/punteado), aristas (**4 botones**: `bezier linear sharp horizontal`; `hidden` solo en el tipo; color de arista + "Aplicar a Hijos/Hermanos"). Perfiles y grosor de arista son de mapa (ThemeTab), no por nodo.
 - `NotesTab.tsx`: editor Markdown (parser propio `markdownRenderer.tsx`) con 3 vistas y toolbar; progreso/enlace viven en ContentTab.
 - `IconsTab.tsx`: 1 sección (tinte `iconColor` + 7 Sugeridos, tamaño 10–36, "Copiar a Hijos/Hermanos" → `icons/iconColor/iconSize/iconPosition`), buscador + categorías + 8 quick tags, grid-cols-6 con **tope de 120 iconos** y acceso a `IconPackModal` (`vectorIconPack`, 520+).
-- `CloudsTab.tsx`: 3 secciones tras switch maestro (apagar borra `cloud`): **8 formas**, márgenes -50–200, color+opacidad decimal, borde 0–6 con `borderDash` def `dashed`. Gotchas: sin control de `shadow`; `bgType` gradient/pattern/image solo en render. Detalle en `doc/DESIGN.md` §8.
+- `CloudsTab.tsx`: 3 secciones tras switch maestro (apagar borra `cloud`) con paridad compartida con Nodos mediante moléculas: **6 formas** en 3×2 (`Nube` con `CloudQualitiesControl` — Caja/Hull, Clásica/Orgánica/Suave, `↺ Variar`, arco y esponjosidad —, `Rectángulo` con `RectangleCornerControl`, `Burbuja` con `BubbleTailControl`, `Óvalo` con `OvalQualitiesControl`, `Hexágono`, `Estrella`), márgenes `-50–200`, relleno (`BackgroundModeSelector` + `PatternControls` + `SvgPatternDef` compartido para los 8 patrones con teselación real) y borde (`BorderStyleControls` con los 6 estilos y controles contextuales + Zigzag/Ondulado reales vía `pathOutlineUtils.ts` y Doble con colores interior/exterior) + sombra Isla 3D envolvente.
 - `ThemeTab.tsx`: **8 temas**, 9 layouts, fondo = color + **6 patrones** de cuadrícula (no "12 presets": ese import está muerto), aristas globales (4 estilos, 4 perfiles, color/Multicolor/Randomizar, grosor 1–8) y espaciado (**cableado 2026-10-17** vía adaptador `onUpdateMapGaps`→`onUpdateMapSpacing`); queda **1 hueco de wiring**: `onApplyEdge*ToAllNodes` no se pasa (solo efecto mapa). Detalle en `doc/DESIGN.md` §8.
 
 #### C. Modales Estandarizados (6)
 `ExportImportModal` (xl), `ShortcutsModal` (lg), `TemplatesModal` (4xl, ~20 plantillas), `SavedMapsModal` (lg, galería `localStorage`), `ConnectorModal` (md), `IconPackModal` (5xl `h-[90vh]`). (`ComingSoonModal` **eliminado** 2026-10-17, ver `doc/DESIGN.md` §8.5.7.) Base común: `ModalBackdrop` (`fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs`) + `ModalHeader` (`px-6 py-4`, icono `w-10 h-10 rounded-xl`, cierre con `Escape`).
 
 ### 2.3. Nivel 2 — Moléculas
-- `ZoomControls` (píldora `shadow-lg`, `%` en mono), `HistoryControls` (`flex gap-0.5` + atajos visibles), `SearchInput` (Input sm + lupa + Badge conteo), `ModalHeader`, `FontFormatToolbar` (2 grupos, activo `bg-blue-100`), `ShapeSelector` (`grid-cols-5`, sel `border-blue-600 bg-blue-50/80`), `TagManager` (chips `bg-blue-50`, X `hover:text-red-500`).
+- **Controles de UI e inspector (19):** `ModalHeader`, `SearchInput`, `HistoryControls`, `ZoomControls`, `FontFormatToolbar`, `CompactTextToolbar`, `CompactTextShadowControl`, `ShapeSelector`, `TagManager`, y las moléculas de estilo **compartidas entre Nodos y Nubes** (`BackgroundModeSelector`, `PatternControls`, `SvgPatternDef`, `LineStyleSelector`, `BorderStyleControls`, `RectangleCornerControl`, `BubbleTailControl`, `OvalQualitiesControl`, `ArrowQualitiesControl`, `CloudQualitiesControl`).
 - `NodeComponent.tsx` = orquestador que delega en 4 sub-moléculas:
 1. `NodeBackgroundRenderer.tsx`: polígonos SVG (hexágono, flecha, estrella 5 puntas), cola de burbuja, detección de luminancia (contraste auto blanco/negro), tramas de fondo.
 2. `NodeHeaderRow.tsx`: imagen (140px top/between/bottom, 100px left/right), iconos, progreso, título editable inline (`F2`/doble clic).
@@ -413,7 +413,7 @@ Comandos: `pnpm lint` (`tsc --noEmit`, 0 errores) · `pnpm test:regression` (eje
 | `MenuBar/ToolBar/FilterBar/StatusBar/OutlineView/MiniMap` | Organismo | Shell: menús, accesos, búsqueda, métricas, esquema, radar |
 | `Modals/*` (11) | Organismo | Sobre `ModalBackdrop`+`ModalHeader` (incluye `HistoryTimelineModal`, `PdfExportModal`, `ImageExportModal`, `PresentationExportModal`, `CommandPaletteModal`, `ConnectorModal`, `ExportImportModal`, `SavedMapsModal`, `TemplatesModal`, `ShortcutsModal`, `IconPackModal`) |
 | `atoms/*` (12) | Átomo | Button, IconButton, Input, Badge, ModalBackdrop, ErrorBoundary, CollapsibleSection, ColorPicker, SliderInput, Switch, ToggleButton(+Group) |
-| `molecules/*` (7) | Molécula | ModalHeader, SearchInput, HistoryControls, ZoomControls, FontFormatToolbar, ShapeSelector, TagManager |
+| `molecules/*` (19) | Molécula | ModalHeader, SearchInput, HistoryControls, ZoomControls, FontFormatToolbar, CompactTextToolbar, CompactTextShadowControl, ShapeSelector, TagManager, BackgroundModeSelector, PatternControls, SvgPatternDef, LineStyleSelector, BorderStyleControls, RectangleCornerControl, BubbleTailControl, OvalQualitiesControl, ArrowQualitiesControl, CloudQualitiesControl |
 | `hooks/useMindMapStore.ts` | Store | CRUD, historial 40, salto no destructivo a cualquier estado, clipboard con IDs nuevos, propagación estilos/iconos/sombras |
 | `hooks/useKeyboardShortcuts.ts` | Hook | Atajos globales (inactivos escribiendo/modal/presentación) |
 | `hooks/useSearchFilter.ts` | Hook | Filtro avanzado acumulativo (texto/nota/cuerpo, multi-tags AND/OR, progreso, presencia de metadatos, fecha, árbol contextual) → `Set<string> \| undefined` |
@@ -429,7 +429,8 @@ Comandos: `pnpm lint` (`tsc --noEmit`, 0 errores) · `pnpm test:regression` (eje
 | `utils/arrowShapeUtils.ts` / `ovalShapeUtils.ts` / `rectangleCornerUtils.ts` | Geometría | Geometría de flechas, óvalos y esquinas configurables de rectángulos |
 | `utils/connectorUtils.ts` | Motor | Conectores flotantes + geometría etiquetas + filtros de sombra |
 | `utils/bubbleTailUtils.ts` | Motor | Geometría anatómica de colita de burbuja (recta, curva, pensamiento) |
-| `utils/cloudUtils.ts` | Motor | Cálculo de siluetas sólidas y sombras para nubes envolventes |
+| `utils/cloudUtils.ts` | Motor | Envolventes de nube (`box` y Convex Hull `hull`), estilos `classic/organic/soft`, seed determinista, siluetas sólidas y sombras |
+| `utils/pathOutlineUtils.ts` | Geometría | Trazados SVG perimetrales reales **Zigzag** y **Ondulado** sobre la normal unitaria de cualquier silueta cerrada (con caché LRU) |
 | `utils/edgeUtils.ts` | Motor | Sistema dual de sombras de aristas (global y local con halo neón) |
 | `utils/presentationGenerator.ts` | Generador | Slides clásicas por defecto |
 | `utils/spatialPresentationGenerator.ts` | Generador | Tarjetas 720×440 (`spiral/constellation/grid`) |

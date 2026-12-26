@@ -4129,6 +4129,33 @@ Corregir la divergencia entre **`Estilos → Bordes y Contorno`** y **`Nubes →
 - **`src/components/MindMapCanvas.tsx`**: Conectados todos los parámetros de borde en el trazo SVG de las nubes, incluido el modo **Doble** con **Separación**, **Color Línea Exterior** y **Color Línea Interior** (recortado estrictamente al interior con `clipPath`).
 - **`src/utils/pathOutlineUtils.ts`** *(nueva utilidad)* + **`MindMapCanvas.tsx`**: Reemplazada la simulación de `zigzag` y `wavy` con `strokeDasharray` por trazados geométricos reales a lo largo de la normal unitaria de cualquier silueta cerrada (`cloud-scallop`, `hull`, `rectangle`, `bubble`, `oval`, `hexagon`, `star`), respetando **`Altura picos` / `Frecuencia`** y **`Altura ondas` / `Ancho onda`**.
 
+---
+
+## 📌 [Fase 4.42] — 2026-12-25: Actualización de Documentación y Manual (Nubes y Moléculas Compartidas)
+
+### 🎯 Objetivo y Motivación
+Sincronizar el manual de usuario, su plantilla interactiva y la documentación de arquitectura con las 19 moléculas reales del proyecto (incluidas las 7 compartidas entre Nodos y Nubes) y las nuevas capacidades del panel de Nubes.
+
+### 🚀 Cambios Realizados
+- **`doc/MANUAL_DE_USUARIO.md`**: Actualizada la sección 7 (*Nubes Envolventes de Territorio*) con la cuadrícula 3×2 de 6 formas, modo **Ceñida a los nodos (Convex Hull)**, estilos *Clásica / Orgánica / Suave*, los 5 modos de relleno/8 tramas reales y los 6 estilos de borde con paridad completa.
+- **`doc/PROJECT_ARCHITECTURE.md`**: Actualizado el inventario real de **19 moléculas** en `src/components/molecules/`, la descripción de `CloudsTab.tsx`, `utils/cloudUtils.ts` y la nueva entrada `utils/pathOutlineUtils.ts`.
+- **`src/utils/userManualTemplate.ts`**: Actualizado el nodo `um-s7-clouds` del mapa manual interactivo con las 6 formas, Hull, tramas y bordes compartidos.
+
+---
+
+## 📌 [Fase 4.43] — 2026-12-25: Paridad 100% Nodos ↔ Nubes (`GradientControls`, `ImageBackgroundControls`, Rombos Reales) y Actualización de `mejoras.md`
+
+### 🎯 Objetivo y Motivación
+Cerrar los últimos 3 huecos entre Nodos y Nubes (degradado radial real, carga/vista previa/render de imagen de fondo y rombos reales en borde `dotted`), actualizar `doc/mejoras.md` con métricas reales y corregir una aserción desactualizada en `presentationVideoRecorder.test.ts`.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/GradientControls.tsx`** *(nueva molécula)*: Extraído el bloque de degradado (color inicial/final + 4 direcciones) y reutilizado en `NodeBackgroundSection.tsx` y `CloudsTab.tsx`.
+- **`src/components/molecules/ImageBackgroundControls.tsx`** *(nueva molécula)*: Extraído el bloque de imagen de fondo (URL, subida local, eliminar, vista previa, modo `cover`/`contain`/`tile`) y reutilizado en `NodeBackgroundSection.tsx` y `CloudsTab.tsx`.
+- **`src/utils/pathOutlineUtils.ts`**: Añadido `generatePathDiamonds` para distribuir polígonos rombo (`◆`) reales sobre cualquier silueta cerrada.
+- **`src/components/MindMapCanvas.tsx`**: Añadido soporte real en nubes para `radialGradient`, `<image>` recortada con `clipPath` (modos `cover`/`contain`/`tile`) y polígonos rombo reales cuando `borderDash === 'dotted'` y `borderDotShape === 'diamond'`.
+- **`src/utils/__tests__/presentationVideoRecorder.test.ts`**: Actualizada aserción `fillText` para incluir el 4.º parámetro `maxWidth`.
+- **`doc/mejoras.md`**: Añadida sección 3 (Fases 4.19–4.43) y actualizadas métricas de calidad (**64 suites · 430/430 tests**).
+
 
 
 

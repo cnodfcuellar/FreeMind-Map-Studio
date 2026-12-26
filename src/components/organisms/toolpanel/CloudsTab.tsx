@@ -1,5 +1,5 @@
 import React from 'react';
-import { MindNode, CloudShape, NodeGradientDirection, NodeBgImageMode } from '../../../types/mindmap';
+import { MindNode, CloudShape } from '../../../types/mindmap';
 import { CollapsibleSection } from '../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../atoms/ColorPicker';
 import { SliderInput } from '../../atoms/SliderInput';
@@ -11,6 +11,8 @@ import { RectangleCornerControl } from '../../molecules/RectangleCornerControl';
 import { BubbleTailControl } from '../../molecules/BubbleTailControl';
 import { OvalQualitiesControl } from '../../molecules/OvalQualitiesControl';
 import { CloudQualitiesControl } from '../../molecules/CloudQualitiesControl';
+import { GradientControls } from '../../molecules/GradientControls';
+import { ImageBackgroundControls } from '../../molecules/ImageBackgroundControls';
 import { PatternControls } from '../../molecules/PatternControls';
 import {
   Cloud,
@@ -334,29 +336,14 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
               )}
 
               {currentCloud.bgType === 'gradient' && (
-                <div className="space-y-2.5">
-                  <ColorPicker
-                    label="Color Inicial"
-                    value={currentCloud.gradientColor1 || currentCloud.color || '#3b82f6'}
-                    onChange={(c) => updateCloudProps({ gradientColor1: c })}
-                  />
-                  <ColorPicker
-                    label="Color Final"
-                    value={currentCloud.gradientColor2 || '#1d4ed8'}
-                    onChange={(c) => updateCloudProps({ gradientColor2: c })}
-                  />
-                  <ToggleButtonGroup<NodeGradientDirection>
-                    size="sm"
-                    value={currentCloud.gradientDirection || 'to-r'}
-                    onChange={(dir) => updateCloudProps({ gradientDirection: dir })}
-                    options={[
-                      { value: 'to-r', label: 'Horiz.' },
-                      { value: 'to-b', label: 'Vert.' },
-                      { value: 'to-br', label: 'Diag.' },
-                      { value: 'radial', label: 'Radial' },
-                    ]}
-                  />
-                </div>
+                <GradientControls
+                  color1={currentCloud.gradientColor1 || currentCloud.color}
+                  color2={currentCloud.gradientColor2}
+                  direction={currentCloud.gradientDirection}
+                  onChangeColor1={(gradientColor1) => updateCloudProps({ gradientColor1 })}
+                  onChangeColor2={(gradientColor2) => updateCloudProps({ gradientColor2 })}
+                  onChangeDirection={(gradientDirection) => updateCloudProps({ gradientDirection })}
+                />
               )}
 
               {currentCloud.bgType === 'pattern' && (
@@ -375,25 +362,14 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
               )}
 
               {currentCloud.bgType === 'image' && (
-                <div className="space-y-2.5">
-                  <input
-                    type="text"
-                    value={currentCloud.bgImageUrl || ''}
-                    onChange={(e) => updateCloudProps({ bgImageUrl: e.target.value })}
-                    placeholder="https://... o data:image/..."
-                    className="w-full px-2.5 py-1.5 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] text-xs outline-none focus:border-blue-500"
-                  />
-                  <ToggleButtonGroup<NodeBgImageMode>
-                    size="sm"
-                    value={currentCloud.bgImageMode || 'cover'}
-                    onChange={(mode) => updateCloudProps({ bgImageMode: mode })}
-                    options={[
-                      { value: 'cover', label: 'Cubrir' },
-                      { value: 'contain', label: 'Contener' },
-                      { value: 'tile', label: 'Mosaico' },
-                    ]}
-                  />
-                </div>
+                <ImageBackgroundControls
+                  imageUrl={currentCloud.bgImageUrl}
+                  imageMode={currentCloud.bgImageMode}
+                  previewAlt="Fondo de la nube"
+                  onChangeUrl={(bgImageUrl) => updateCloudProps({ bgImageUrl })}
+                  onUploadDataUrl={(bgImageUrl) => updateCloudProps({ bgImageUrl, bgType: 'image' })}
+                  onChangeMode={(bgImageMode) => updateCloudProps({ bgImageMode })}
+                />
               )}
 
               {currentCloud.bgType !== 'transparent' && (

@@ -548,12 +548,18 @@ Las ramas que unen padres e hijos pueden configurarse **de forma global** (ToolP
 
 ### Nubes Envolventes de Territorio (Clouds)
 
-Las nubes permiten delimitar visualmente un nodo y toda su descendencia bajo un perímetro unificado:
+Las nubes permiten delimitar visualmente un nodo y toda su descendencia bajo un perímetro unificado, compartiendo las mismas **moléculas de estilo** que los nodos:
 
 ![Pestaña de Nubes de Agrupación](img/screenshot-05-panel-nubes.png)
 
-* **8 Formas Perimetrales:** `cloud-scallop` (festoneada tradicional de Freeplane), `round-rectangle`, `rectangle`, `arc`, `oval`, `circle`, `star` y `hexagon`.
-* **Configuración Continua:** Selector de color de relleno, nivel de opacidad (de 5% a 100%), grosor y patrón de guiones del borde, y sombra Isla 3D envolvente.
+* **6 Formas Perimetrales (cuadrícula 3×2):**
+  * **`Nube` (`cloud-scallop`):** envolvente **Caja rectangular** o **Ceñida a los nodos (Convex Hull)**, 3 estilos (**Clásica / Orgánica / Suave**), botón **`↺ Variar`** determinista, **Tamaño de arco** (`20–90 px`) y **Esponjosidad** (`10–55 %`).
+  * **`Rectángulo`:** esquinas configurables (*Recta / Redonda / Bisel / Cóncava*), presets y asimetría independiente por esquina (`RectangleCornerControl`).
+  * **`Burbuja`:** estilo de bocadillo (*Clásico / Cómic / Pensar*), orientación (*Auto / Abajo / Arriba / Izq / Der*), longitud, ancho y desplazamiento (`BubbleTailControl`).
+  * **`Óvalo`:** presets, proporción y rotación (`OvalQualitiesControl`).
+  * **`Hexágono`** y **`Estrella`**.
+* **Relleno (5 modos compartidos):** *Sólido*, *Gradiente*, *Trama* (8 patrones con teselación matemática exacta: *Puntos, Líneas, Rayas, Cuadros, Isométrico ±30°, Rombos, Panal y Cruces* + Color del Fondo Base, Color del Trazo, Tamaño y Opacidad), *Imagen* y *Transparente* (`BackgroundModeSelector` + `PatternControls` + `SvgPatternDef`).
+* **Borde y Sombra (paridad total con Nodos):** 6 estilos de línea (*Sólido, Guiones, Puntos ●/■/◆, Doble con Separación y colores interior/exterior independientes, Zigzag real y Ondulado real*), grosor `0–10 px` (`BorderStyleControls` + `pathOutlineUtils`) y sombra Isla 3D envolvente.
 
 ### Conectores Libres Transversales (Relaciones Cruzadas)
 
