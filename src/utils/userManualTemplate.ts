@@ -1,32 +1,32 @@
 import { MindMap } from '../types/mindmap';
 import { TEMPLATE_SVGS } from './templateIllustrations';
-import imgTourInterfaz from '../../doc/img/manual-tour-interfaz.svg';
-import imgFlujoTeclado from '../../doc/img/manual-flujo-teclado-nodos.svg';
-import imgFormasBocadillos from '../../doc/img/manual-formas-bocadillos.svg';
-import imgSombras6 from '../../doc/img/manual-sombras-6-objetos.svg';
-import imgLayouts from '../../doc/img/layouts.svg';
-import imgSpotlightFiltros from '../../doc/img/manual-spotlight-filtros.svg';
-import imgPresentaciones3 from '../../doc/img/manual-presentaciones-3-modos.svg';
-import imgSuiteExportacion from '../../doc/img/manual-suite-exportacion.svg';
-import imgPdfMural from '../../doc/img/manual-pdf-mural-mosaico.svg';
-import imgBordesContornos from '../../doc/img/manual-bordes-contornos-nodos.svg';
-import imgAristasTipos from '../../doc/img/manual-aristas-enlaces-tipos.svg';
-import imgShot01 from '../../doc/img/screenshot-01-editor-principal.png';
-import imgShot02 from '../../doc/img/screenshot-02-panel-contenido.png';
-import imgShot03 from '../../doc/img/screenshot-03-panel-notas-markdown.png';
-import imgShot04 from '../../doc/img/screenshot-04-panel-iconoteca.png';
-import imgShot05 from '../../doc/img/screenshot-05-panel-nubes.png';
-import imgShot06 from '../../doc/img/screenshot-06-panel-tema-lienzo.png';
-import imgShot07 from '../../doc/img/screenshot-07-outline-arbol.png';
-import imgShot08 from '../../doc/img/screenshot-08-buscador-spotlight.png';
-import imgShot09 from '../../doc/img/screenshot-09-galeria-plantillas.png';
-import imgShot10 from '../../doc/img/screenshot-10-exportacion-formatos.png';
-import imgShot11 from '../../doc/img/screenshot-11-impresion-pdf-mural.png';
-import imgShot12 from '../../doc/img/screenshot-12-linea-tiempo-historial.png';
-import imgShot13 from '../../doc/img/screenshot-13-paleta-comandos.png';
-import imgShot14 from '../../doc/img/screenshot-14-presentacion-dinamica.png';
-import imgShot15 from '../../doc/img/screenshot-15-presentacion-clasica.png';
-import imgShot18 from '../../doc/img/screenshot-18-tema-sepia.png';
+import imgTourInterfaz from '../../doc/img/manual/manual-tour-interfaz.svg';
+import imgFlujoTeclado from '../../doc/img/manual/manual-flujo-teclado-nodos.svg';
+import imgFormasBocadillos from '../../doc/img/manual/manual-formas-bocadillos.svg';
+import imgSombras6 from '../../doc/img/manual/manual-sombras-6-objetos.svg';
+import imgLayouts from '../../doc/img/diagramas/layouts.svg';
+import imgSpotlightFiltros from '../../doc/img/manual/manual-spotlight-filtros.svg';
+import imgPresentaciones3 from '../../doc/img/manual/manual-presentaciones-3-modos.svg';
+import imgSuiteExportacion from '../../doc/img/manual/manual-suite-exportacion.svg';
+import imgPdfMural from '../../doc/img/manual/manual-pdf-mural-mosaico.svg';
+import imgBordesContornos from '../../doc/img/manual/manual-bordes-contornos-nodos.svg';
+import imgAristasTipos from '../../doc/img/manual/manual-aristas-enlaces-tipos.svg';
+import imgShot01 from '../../doc/img/screenshots/screenshot-01-editor-principal.png';
+import imgShot02 from '../../doc/img/screenshots/screenshot-02-panel-contenido.png';
+import imgShot03 from '../../doc/img/screenshots/screenshot-03-panel-notas-markdown.png';
+import imgShot04 from '../../doc/img/screenshots/screenshot-04-panel-iconoteca.png';
+import imgShot05 from '../../doc/img/screenshots/screenshot-05-panel-nubes.png';
+import imgShot06 from '../../doc/img/screenshots/screenshot-06-panel-tema-lienzo.png';
+import imgShot07 from '../../doc/img/screenshots/screenshot-07-outline-arbol.png';
+import imgShot08 from '../../doc/img/screenshots/screenshot-08-buscador-spotlight.png';
+import imgShot09 from '../../doc/img/screenshots/screenshot-09-galeria-plantillas.png';
+import imgShot10 from '../../doc/img/screenshots/screenshot-10-exportacion-formatos.png';
+import imgShot11 from '../../doc/img/screenshots/screenshot-11-impresion-pdf-mural.png';
+import imgShot12 from '../../doc/img/screenshots/screenshot-12-linea-tiempo-historial.png';
+import imgShot13 from '../../doc/img/screenshots/screenshot-13-paleta-comandos.png';
+import imgShot14 from '../../doc/img/screenshots/screenshot-14-presentacion-dinamica.png';
+import imgShot15 from '../../doc/img/screenshots/screenshot-15-presentacion-clasica.png';
+import imgShot18 from '../../doc/img/screenshots/screenshot-18-tema-sepia.png';
 
 /**
  * Plantilla Completa tipo Manual de Usuario de FreeMind Map Studio.
@@ -310,7 +310,7 @@ export const USER_MANUAL_MAP: MindMap = {
       imageUrl: imgShot18,
       imagePosition: 'bottom',
       imageWidth: 240,
-      note: '### Temas de Interfaz (`src/utils/uiTheme.ts`)\n- **Claro (`claro`)**: barras luminosas y contraste neutro (`doc/img/screenshot-17-tema-claro.png`).\n- **Oscuro (`oscuro`)**: superficies `#0f172a` / `#1e293b` con tokens `--sp-*`.\n- **Sepia (`sepia`)**: crema y marrón cálido `#f7efdc` / `#3b2d1f`.\n- **WCAG (`src/utils/contrast.ts`)**: `OutlineView` y Presentación Clásica protegen el contraste de colores personalizados.',
+      note: '### Temas de Interfaz (`src/utils/uiTheme.ts`)\n- **Claro (`claro`)**: barras luminosas y contraste neutro (`doc/img/screenshots/screenshot-17-tema-claro.png`).\n- **Oscuro (`oscuro`)**: superficies `#0f172a` / `#1e293b` con tokens `--sp-*`.\n- **Sepia (`sepia`)**: crema y marrón cálido `#f7efdc` / `#3b2d1f`.\n- **WCAG (`src/utils/contrast.ts`)**: `OutlineView` y Presentación Clásica protegen el contraste de colores personalizados.',
     },
 
     // 3. GESTIÓN DE NODOS

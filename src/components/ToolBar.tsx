@@ -57,6 +57,7 @@ interface ToolBarProps {
   onStartPresentation: (mode?: 'classic' | 'dynamic' | 'elaborate') => void;
   onToggleFilterBar: () => void;
   onOpenCommandPalette?: () => void;
+  onAutoArrange?: (mode: 'balanced' | 'compact' | 'spacious' | 'fit') => void;
   onToggleToolPanel: () => void;
   onOpenConnectorModal: () => void;
   onToggleCloud: () => void;
@@ -89,6 +90,7 @@ export const ToolBar: React.FC<ToolBarProps> = ({
   onStartPresentation,
   onToggleFilterBar,
   onOpenCommandPalette,
+  onAutoArrange,
   onToggleToolPanel,
   onOpenConnectorModal,
   onToggleCloud,
@@ -98,9 +100,11 @@ export const ToolBar: React.FC<ToolBarProps> = ({
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const [isPresentationMenuOpen, setIsPresentationMenuOpen] = useState(false);
   const [isVisibilityMenuOpen, setIsVisibilityMenuOpen] = useState(false);
+  const [isAutoArrangeMenuOpen, setIsAutoArrangeMenuOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const presentationMenuRef = useRef<HTMLDivElement>(null);
   const visibilityMenuRef = useRef<HTMLDivElement>(null);
+  const autoArrangeMenuRef = useRef<HTMLDivElement>(null);
 
   const hasAnyHiddenGlobal = Boolean(
     mindMap?.hideAllBodies ||
@@ -121,6 +125,9 @@ export const ToolBar: React.FC<ToolBarProps> = ({
       }
       if (visibilityMenuRef.current && !visibilityMenuRef.current.contains(e.target as Node)) {
         setIsVisibilityMenuOpen(false);
+      }
+      if (autoArrangeMenuRef.current && !autoArrangeMenuRef.current.contains(e.target as Node)) {
+        setIsAutoArrangeMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -252,30 +259,6 @@ export const ToolBar: React.FC<ToolBarProps> = ({
         </div>
 
         <div className="hidden md:block w-px h-5 bg-[var(--sp-border)] mx-1 shrink-0" />
-
-        {/* Connector (Desktop & Tablets) */}
-        <button
-          title="Crear Conector / Relación entre 2 nodos"
-          disabled={!selectedNode}
-          onClick={onOpenConnectorModal}
-          className="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-lg text-[var(--sp-text)] hover:bg-[var(--sp-hover)] font-medium text-xs disabled:opacity-35 shrink-0"
-        >
-          <Link className="w-3.5 h-3.5 text-cyan-600" />
-          <span className="hidden lg:inline">Conector</span>
-        </button>
-
-        {/* Cloud (Desktop & Tablets) */}
-        <button
-          title="Alternar Nube de Rama"
-          disabled={!selectedNode}
-          onClick={onToggleCloud}
-          className={`hidden md:flex items-center gap-1 px-2 py-1.5 rounded-lg font-medium text-xs transition-colors ${
-            selectedNode?.cloud?.enabled ? 'bg-amber-100 text-amber-800' : 'text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
-          } disabled:opacity-35 shrink-0`}
-        >
-          <Cloud className="w-3.5 h-3.5 text-amber-500" />
-          <span className="hidden lg:inline">Nube</span>
-        </button>
 
         {/* 500+ Vector Icons Pack Trigger */}
         {onOpenIconPackModal && (
@@ -420,6 +403,75 @@ export const ToolBar: React.FC<ToolBarProps> = ({
         >
           <Search className="w-4 h-4" />
         </button>
+
+        {/* Auto-ordenar Split Button (Anti-colisión + Densidad) */}
+        {onAutoArrange && (
+          <div className="relative shrink-0" ref={autoArrangeMenuRef}>
+            <div className="flex items-center rounded-lg overflow-hidden border border-blue-200/80 dark:border-blue-800/80 bg-blue-50/70 dark:bg-blue-950/40">
+              <button
+                type="button"
+                title="Auto-ordenar mapa (evita colisiones y solapamientos)"
+                onClick={() => {
+                  onAutoArrange('balanced');
+                  setIsAutoArrangeMenuOpen(false);
+                }}
+                className="flex items-center gap-1 px-2 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 transition-colors cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span className="hidden lg:inline">Auto-ordenar</span>
+              </button>
+              <button
+                type="button"
+                title="Opciones de densidad de auto-ordenamiento"
+                onClick={() => setIsAutoArrangeMenuOpen((o) => !o)}
+                className="px-1 py-1.5 border-l border-blue-200/80 dark:border-blue-800/80 text-blue-700 dark:text-blue-300 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 transition-colors cursor-pointer"
+              >
+                <ChevronDown className={`w-3 h-3 transition-transform duration-150 ${isAutoArrangeMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+
+            {isAutoArrangeMenuOpen && (
+              <div className="absolute right-0 top-full mt-1.5 w-64 bg-[var(--sp-pop)] backdrop-blur-md rounded-2xl border border-[var(--sp-border)] shadow-2xl p-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 select-none text-xs">
+                <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                  Auto-ordenar (Anti-colisión)
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { onAutoArrange('balanced'); setIsAutoArrangeMenuOpen(false); }}
+                  className="w-full px-2.5 py-2 rounded-xl text-left hover:bg-[var(--sp-hover)] flex items-center justify-between transition-colors cursor-pointer text-[var(--sp-text)]"
+                >
+                  <span className="font-semibold">✦ Equilibrado</span>
+                  <span className="text-[10px] text-[var(--sp-muted)]">Recomendado</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { onAutoArrange('compact'); setIsAutoArrangeMenuOpen(false); }}
+                  className="w-full px-2.5 py-2 rounded-xl text-left hover:bg-[var(--sp-hover)] flex items-center justify-between transition-colors cursor-pointer text-[var(--sp-text)]"
+                >
+                  <span>Compacto</span>
+                  <span className="text-[10px] text-[var(--sp-muted)]">Más denso</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { onAutoArrange('spacious'); setIsAutoArrangeMenuOpen(false); }}
+                  className="w-full px-2.5 py-2 rounded-xl text-left hover:bg-[var(--sp-hover)] flex items-center justify-between transition-colors cursor-pointer text-[var(--sp-text)]"
+                >
+                  <span>Amplio</span>
+                  <span className="text-[10px] text-[var(--sp-muted)]">Más aire</span>
+                </button>
+                <div className="my-1 border-t border-[var(--sp-border)]" />
+                <button
+                  type="button"
+                  onClick={() => { onAutoArrange('fit'); setIsAutoArrangeMenuOpen(false); }}
+                  className="w-full px-2.5 py-2 rounded-xl text-left hover:bg-[var(--sp-hover)] flex items-center gap-2 transition-colors cursor-pointer text-blue-700 dark:text-blue-300 font-semibold"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Solo separar y centrar vista</span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Global Focus / Element Visibility (Eye Dropdown) */}
         <div className="relative shrink-0" ref={visibilityMenuRef}>

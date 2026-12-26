@@ -199,10 +199,73 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
     height: 800,
   });
 
-  // Compute Layout of all nodes
+  // Real DOM-measured node heights (batched per animation frame) to prevent overlaps with wrapped text / resized images
+  const [measuredHeights, setMeasuredHeights] = useState<Map<string, number>>(() => new Map());
+  const pendingHeightsRef = useRef<Map<string, number>>(new Map());
+  const heightsRafRef = useRef<number | null>(null);
+
+  const handleNodeMeasuredSize = useCallback((id: string, _w: number, h: number) => {
+    const rounded = Math.ceil(h);
+    if (rounded <= 0) return;
+    pendingHeightsRef.current.set(id, rounded);
+    if (heightsRafRef.current !== null) return;
+    heightsRafRef.current = requestAnimationFrame(() => {
+      heightsRafRef.current = null;
+      const batch = pendingHeightsRef.current;
+      if (batch.size === 0) return;
+      pendingHeightsRef.current = new Map();
+      setMeasuredHeights((prev) => {
+        let changed = false;
+        const next = new Map(prev);
+        batch.forEach((height, nodeId) => {
+          const oldH = prev.get(nodeId);
+          if (oldH === undefined || Math.abs(height - oldH) >= 4) {
+            next.set(nodeId, height);
+            changed = true;
+          }
+        });
+        return changed ? next : prev;
+      });
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (heightsRafRef.current !== null) {
+        cancelAnimationFrame(heightsRafRef.current);
+      }
+    };
+  }, []);
+
+  // Direct DOM sweep on mount and whenever mindMap updates (captures real offsetHeight for Auto-ordenar even after zoom/resize)
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const raf = requestAnimationFrame(() => {
+      const next = new Map<string, number>();
+      let changed = false;
+      Object.keys(mindMap.nodes).forEach((id) => {
+        const el = document.getElementById(`node-${id}`);
+        if (!el) return;
+        const h = Math.ceil(el.offsetHeight);
+        if (h > 0) {
+          next.set(id, h);
+          const prevH = measuredHeights.get(id);
+          if (prevH === undefined || Math.abs(h - prevH) >= 4) {
+            changed = true;
+          }
+        }
+      });
+      if (changed && next.size > 0) {
+        setMeasuredHeights(next);
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [mindMap.updatedAt, mindMap.layout, mindMap.horizontalGap, mindMap.verticalGap]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Compute Layout of all nodes (incorporating real DOM-measured heights)
   const layoutMap = React.useMemo(() => {
-    return computeMindMapLayout(mindMap, { x: 0, y: 0 });
-  }, [mindMap]);
+    return computeMindMapLayout(mindMap, { x: 0, y: 0 }, measuredHeights);
+  }, [mindMap, measuredHeights]);
 
   // Slides state (from mindMap or generated default)
   const slides = React.useMemo(() => {
@@ -1778,6 +1841,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   isMatch={isMatch}
                   isPresentationMode={isPresentationMode}
                   isStaged={isStaged}
+                  onMeasuredSize={handleNodeMeasuredSize}
                   globalVisibility={{
                     hideAllBodies: mindMap.hideAllBodies,
                     hideAllImages: mindMap.hideAllImages,

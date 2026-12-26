@@ -1358,7 +1358,7 @@ El usuario pidió crear un documento de medidas donde se documenta cada medida d
 
 ---
 
-## 📚 [Docs] — 2026-10-17: SVG de medidas de las áreas grandes (`img/medidas-areas.svg`)
+## 📚 [Docs] — 2026-10-17: SVG de medidas de las áreas grandes (`img/medidas/medidas-areas.svg`)
 
 ### 🎯 Motivo
 El usuario pidió crear un SVG con las medidas de las áreas segun `doc/MEASURES.md`.
@@ -1366,7 +1366,7 @@ El usuario pidió crear un SVG con las medidas de las áreas segun `doc/MEASURES
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-areas.svg` | **Nuevo**. Wireframe a escala 1:1 (1px = 1px) del MainEditorLayout con cotas en ámbar: alturas apiladas MenuBar 40 + ToolBar 44 + FilterBar 40 + zona de trabajo (flex-1) + StatusBar 24 = 100vh; anchos horizontales Outline 320 (352 en md) + Canvas flex-1 + ToolPanel 336 = 100vw; grid de 6 pestañas de 56px del ToolPanel; MiniMap/ZoomControls flotantes con tamaños S/M/L. Nota lateral aclarando que el Canvas es relativo al viewport. |
+| `doc/img/medidas/medidas-areas.svg` | **Nuevo**. Wireframe a escala 1:1 (1px = 1px) del MainEditorLayout con cotas en ámbar: alturas apiladas MenuBar 40 + ToolBar 44 + FilterBar 40 + zona de trabajo (flex-1) + StatusBar 24 = 100vh; anchos horizontales Outline 320 (352 en md) + Canvas flex-1 + ToolPanel 336 = 100vw; grid de 6 pestañas de 56px del ToolPanel; MiniMap/ZoomControls flotantes con tamaños S/M/L. Nota lateral aclarando que el Canvas es relativo al viewport. |
 | `doc/MEASURES.md` | Insertada la imagen del diagrama bajo la introducción (antes de §1). |
 
 ### 🔍 Verificación
@@ -1384,7 +1384,7 @@ El usuario dio comienzo a la fase 2 de la hoja de medidas (controles internos), 
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-menubar.svg` | **Nuevo**. SVG a escala 1:1 del MenuBar con cotas: barra h-10 (40px), padding px-3 (12px), gap-2 (8px), botones de menú (px-2.5/py-1 → 10px/4px) con su ancho real por label (Archivo 56, Editar 52, Insertar 58, Formato 58, Ver 42, Ayuda 50), los 6 dropdowns (Archivo/Insertar/Formato/Ver/Ayuda w-56 = 224px, Editar w-52 = 208px) con sus ítems, título central (max-w-sm 384px), badge offline y botón de tema. Nota responsive. |
+| `doc/img/medidas/medidas-menubar.svg` | **Nuevo**. SVG a escala 1:1 del MenuBar con cotas: barra h-10 (40px), padding px-3 (12px), gap-2 (8px), botones de menú (px-2.5/py-1 → 10px/4px) con su ancho real por label (Archivo 56, Editar 52, Insertar 58, Formato 58, Ver 42, Ayuda 50), los 6 dropdowns (Archivo/Insertar/Formato/Ver/Ayuda w-56 = 224px, Editar w-52 = 208px) con sus ítems, título central (max-w-sm 384px), badge offline y botón de tema. Nota responsive. |
 | `doc/MEASURES.md` | §3 ampliada a "MenuBar — detallada": 3.1 contenedor raíz, 3.2 marca + botones de menú con ancho por label, 3.3 dropdowns (anchos, ítems, medidas base de ítem/encabezado/badge), 3.4 título editable, 3.5 badge offline + tema UI. Insertada la imagen del SVG bajo el encabezado. |
 
 ### 🔍 Verificación
@@ -1402,7 +1402,7 @@ Segunda área de la fase 2 (controles internos por área), tras el MenuBar: deta
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-toolbar.svg` | **Nuevo**. SVG a escala 1:1 del ToolBar con cotas: barra h-11 (44px), px-2/px-3, gap-1/gap-2, botones de icono 30x30 (p-1.5, icono 16px), botones con texto ~26px, select Forma (tope 105px), separadores w-px h-5, popover Vista (w-64=256px), popover Presentar (w-72=288px), menú movil Más (w-52=208px), grupo derecho (Buscar/Vista/Esquema/Presentar/Exportar/Panel). Nota responsive. |
+| `doc/img/medidas/medidas-toolbar.svg` | **Nuevo**. SVG a escala 1:1 del ToolBar con cotas: barra h-11 (44px), px-2/px-3, gap-1/gap-2, botones de icono 30x30 (p-1.5, icono 16px), botones con texto ~26px, select Forma (tope 105px), separadores w-px h-5, popover Vista (w-64=256px), popover Presentar (w-72=288px), menú movil Más (w-52=208px), grupo derecho (Buscar/Vista/Esquema/Presentar/Exportar/Panel). Nota responsive. |
 | `doc/MEASURES.md` | §4 ampliada a "ToolBar — detallada": 4.1 raíz, 4.2 botones de icono (30x30, icono 16/14px), 4.3 botones con texto, 4.4 separadores, 4.5 select Forma, 4.6 popovers (Visibilidad 256px, Presentación 288px), 4.7 menú movil Más, 4.8 visibilidad responsive. Insertada la imagen bajo el encabezado. |
 
 ### 🔍 Verificación
@@ -1420,9 +1420,9 @@ El usuario reporto "no puedo ver el svg". Causa: los SVG usaban comentarios deco
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-toolbar.svg` | 12 comentarios decorativos reescritos sin guiones dobles (BARRA, GRUPO IZQUIERDO/DERECHO, COTA ALTURA, DESGLOSE icono/select, POPOVER Visibilidad/Presentar, MENÚ MÓVIL, DERECHA, NOTA RESPONSIVE). |
-| `doc/img/medidas-menubar.svg` | 7 comentarios decorativos reescritos (BARRA, COTA ALTURA, DESGLOSE boton/dropdown/centro, COTA ANCHO TOTAL, NOTA RESPONSIVE). |
-| `doc/img/medidas-areas.svg` | 6 bloques multilínea con ==== reescritos a comentarios de una línea (ZONA DEL WIREFRAME, ZONA DE TRABAJO, COTAS VERTICALES, COTA TOTAL VERTICAL, COTAS HORIZONTALES, COTA TOTAL HORIZONTAL). |
+| `doc/img/medidas/medidas-toolbar.svg` | 12 comentarios decorativos reescritos sin guiones dobles (BARRA, GRUPO IZQUIERDO/DERECHO, COTA ALTURA, DESGLOSE icono/select, POPOVER Visibilidad/Presentar, MENÚ MÓVIL, DERECHA, NOTA RESPONSIVE). |
+| `doc/img/medidas/medidas-menubar.svg` | 7 comentarios decorativos reescritos (BARRA, COTA ALTURA, DESGLOSE boton/dropdown/centro, COTA ANCHO TOTAL, NOTA RESPONSIVE). |
+| `doc/img/medidas/medidas-areas.svg` | 6 bloques multilínea con ==== reescritos a comentarios de una línea (ZONA DEL WIREFRAME, ZONA DE TRABAJO, COTAS VERTICALES, COTA TOTAL VERTICAL, COTAS HORIZONTALES, COTA TOTAL HORIZONTAL). |
 
 ### 🔍 Verificación
 - [x] Validación XML con .NET XmlDocument: los 3 ficheros dan "OK" (well-formed).
@@ -1439,7 +1439,7 @@ El usuario senalo que su captura real del ToolBar mostraba un grupo derecho dist
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-toolbar.svg` | En la barra ilustrativa superior se completo el grupo derecho con el orden real de la app (Buscar, Vista, Esquema, Presentar, Exportar, Panel); antes "Presentar" era un rect de ancho 0 y faltaban Exportar y Panel. Se ensancho el lienzo (viewBox y fondo a 1460) para que quepa el grupo completo. La seccion detallada inferior ya era correcta y no cambio. |
+| `doc/img/medidas/medidas-toolbar.svg` | En la barra ilustrativa superior se completo el grupo derecho con el orden real de la app (Buscar, Vista, Esquema, Presentar, Exportar, Panel); antes "Presentar" era un rect de ancho 0 y faltaban Exportar y Panel. Se ensancho el lienzo (viewBox y fondo a 1460) para que quepa el grupo completo. La seccion detallada inferior ya era correcta y no cambio. |
 
 ### 🔍 Verificación
 - [x] Orden del grupo derecho confirmado contra el codigo (ToolBar.tsx: Esquema :506, Presentar :509-523, Exportar :619, Panel :629-637).
@@ -1456,7 +1456,7 @@ Tercera area de la fase 2 (controles internos por area), tras MenuBar y ToolBar:
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-filterbar.svg` | **Nuevo**. SVG a escala 1:1 del FilterBar con cotas: barra h-10 (40px), px-4 (16px), gap-3 (12px), input query (flex-1, tope max-w-xs 320px, alto 28px), select etiquetas y select progreso (px-2 py-1, alto 28px), badge contador (px-2 py-0.5, text-[11px]), grupo derecho (gap-2 8px, link Limpiar + botón cerrar p-1 icono 16px). Nota de comportamiento (sin media queries, return null si isOpen=false). |
+| `doc/img/medidas/medidas-filterbar.svg` | **Nuevo**. SVG a escala 1:1 del FilterBar con cotas: barra h-10 (40px), px-4 (16px), gap-3 (12px), input query (flex-1, tope max-w-xs 320px, alto 28px), select etiquetas y select progreso (px-2 py-1, alto 28px), badge contador (px-2 py-0.5, text-[11px]), grupo derecho (gap-2 8px, link Limpiar + botón cerrar p-1 icono 16px). Nota de comportamiento (sin media queries, return null si isOpen=false). |
 | `doc/MEASURES.md` | §7 ampliada a "FilterBar — detallada": 7.1 raíz, 7.2 grupo izquierdo (input, selects, badge), 7.3 grupo derecho, 7.4 comportamiento. Insertada la imagen bajo el encabezado. |
 
 ### 🔍 Verificación
@@ -1474,7 +1474,7 @@ Cuarta area de la fase 2 (controles internos por area), tras MenuBar, ToolBar y 
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-statusbar.svg` | **Nuevo**. SVG a escala 1:1 del StatusBar con cotas: barra h-6 (24px), px-3 (12px), gap-4 (16px), 5 segmentos (Nodos totales y Seleccionado siempre visibles; Zoom/Posición/Modo con hidden sm:block) separados por w-px h-3 (1x12px), tipografía y color, bloques de estructura y responsive. |
+| `doc/img/medidas/medidas-statusbar.svg` | **Nuevo**. SVG a escala 1:1 del StatusBar con cotas: barra h-6 (24px), px-3 (12px), gap-4 (16px), 5 segmentos (Nodos totales y Seleccionado siempre visibles; Zoom/Posición/Modo con hidden sm:block) separados por w-px h-3 (1x12px), tipografía y color, bloques de estructura y responsive. |
 | `doc/MEASURES.md` | §8 ampliada a "StatusBar — detallada": 8.1 raíz (24px, borde superior, z-30), 8.2 tabla de los 5 segmentos con visibilidad y límites (Seleccionado max-w 200px → 448px), 8.3 tipografía/color. Insertada la imagen bajo el encabezado. |
 
 ### 🔍 Verificación
@@ -1492,7 +1492,7 @@ Quinta area de la fase 2: detallar el OutlineView (Panel de Esquema) con sus sub
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-outline.svg` | **Nuevo**. SVG con el panel real a escala 1:1 (320x560: cabecera ~50px, buscador ~40px, lista flex-1, footer ~30px) + cotas verticales y de ancho; detalles ampliados: cabecera (icono 24px, 5 botones de accion p-1.5), fila de nodo (indentacion depth*18+10, chevron 14, bullet 8, badge progreso 9px, tags 9px, hover 12px) con sus 3 estados, buscador y footer; notas de arbol/recursion/edicion/estados. |
+| `doc/img/medidas/medidas-outline.svg` | **Nuevo**. SVG con el panel real a escala 1:1 (320x560: cabecera ~50px, buscador ~40px, lista flex-1, footer ~30px) + cotas verticales y de ancho; detalles ampliados: cabecera (icono 24px, 5 botones de accion p-1.5), fila de nodo (indentacion depth*18+10, chevron 14, bullet 8, badge progreso 9px, tags 9px, hover 12px) con sus 3 estados, buscador y footer; notas de arbol/recursion/edicion/estados. |
 | `doc/MEASURES.md` | §5 ampliada a "OutlineView — detallada": 5.1 aside (w-80/88, fullscreen flex-1 z-30, return null), 5.2 cabecera (~50px, 5 botones), 5.3 buscador condicional (~40px), 5.4 lista (indentacion, fila completa con 11 elementos medidos + 3 estados), 5.5 footer (~30px). Insertada la imagen bajo el encabezado. |
 
 ### 🔍 Verificación
@@ -1510,7 +1510,7 @@ Sexta y ultima area de la fase 2: detallar los controles flotantes del lienzo (t
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-minimap.svg` | **Nuevo**. SVG con las 3 tarjetas S/M/L a escala 1:1 (176/224/288px de ancho, altos 132/164/212) con cotas, el HUD ZoomControls a 1:1 (256x36) y paneles de detalle: cabecera (Compass 14px, selector SML text-[9px], boton plegar), interior del SVG (minimos de nodos 50x30/36x20/24x16, rx 8/6/4, bordes, punto de plegado r=4, rect de viewport sky punteado), desglose de ZoomControls (IconButton sm 28x28, alto total 36px, separadores 1x16) e interaccion/estados. |
+| `doc/img/medidas/medidas-minimap.svg` | **Nuevo**. SVG con las 3 tarjetas S/M/L a escala 1:1 (176/224/288px de ancho, altos 132/164/212) con cotas, el HUD ZoomControls a 1:1 (256x36) y paneles de detalle: cabecera (Compass 14px, selector SML text-[9px], boton plegar), interior del SVG (minimos de nodos 50x30/36x20/24x16, rx 8/6/4, bordes, punto de plegado r=4, rect de viewport sky punteado), desglose de ZoomControls (IconButton sm 28x28, alto total 36px, separadores 1x16) e interaccion/estados. |
 | `doc/MEASURES.md` | §9 ampliada a "Controles flotantes del lienzo (MiniMap + ZoomControls) — detallada": 9.1 contenedor raiz (bottom-2 right-5, gap-1.5, z-40), 9.2 tabla de tamaños con alto total, 9.3 cabecera y estilo (glassmorphism, localStorage), 9.4 interior del SVG (viewBox, minimos, strokes, aristas, viewport), 9.5 interaccion, 9.6 ZoomControls. Insertada la imagen bajo el encabezado. |
 
 ### 🔍 Verificación
@@ -1529,7 +1529,7 @@ El ToolPanel son 7 ficheros (~2.600 lineas): el usuario senalo que detallarlo de
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-toolpanel.svg` | **Nuevo**. SVG con el panel real a escala 1:1 (336x560: cabecera ~44px, barra de 6 pestañas ~46px, contenido flex-1 con estado vacio) + cotas; detalles: cabecera (Sliders 16px, X 16px p-1), barra grid-cols-6 (celdas 56px, activa border-b-2, iconos 14px), area de contenido (p-4, space-y-5, py-12 en vacio) y panel de estados/cableado (sin media queries, ThemeTab sin nodo, adaptador onUpdateMapGaps). |
+| `doc/img/medidas/medidas-toolpanel.svg` | **Nuevo**. SVG con el panel real a escala 1:1 (336x560: cabecera ~44px, barra de 6 pestañas ~46px, contenido flex-1 con estado vacio) + cotas; detalles: cabecera (Sliders 16px, X 16px p-1), barra grid-cols-6 (celdas 56px, activa border-b-2, iconos 14px), area de contenido (p-4, space-y-5, py-12 en vacio) y panel de estados/cableado (sin media queries, ThemeTab sin nodo, adaptador onUpdateMapGaps). |
 | `doc/MEASURES.md` | §6 ampliada a "ToolPanel — detallada" con §6.0.1 (aside + cabecera), §6.0.2 (barra de pestañas) y §6.0.3 (contenido y estados), imagen enlazada y nota del plan de sub-areas §6.1-§6.6 (Contenido, Formato, Notas, Iconos, Nubes, Mapa). |
 
 ### 🔍 Verificación
@@ -1547,7 +1547,7 @@ Primera pestana del ToolPanel documentada tras el acuerdo de dividirlo en 7 sub-
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-notes-tab.svg` | **Nuevo**. SVG con la pila real a escala 1:1 (304px utiles: cabecera ~30px, toolbar ~28px, textarea split ~141px, preview 120px, gaps 12px) + cotas; detalles: cabecera (toggle amber ON/gris OFF px-2 py-1, segmentado 3 botones p-1.5), toolbar Markdown (10 botones p-1 icono 14px + 3 separadores, handleInsertMarkdown), editor/preview (rows 12/6, p-3 font-mono, min-h 120 max-h 350) y modos de vista. |
+| `doc/img/medidas/medidas-notes-tab.svg` | **Nuevo**. SVG con la pila real a escala 1:1 (304px utiles: cabecera ~30px, toolbar ~28px, textarea split ~141px, preview 120px, gaps 12px) + cotas; detalles: cabecera (toggle amber ON/gris OFF px-2 py-1, segmentado 3 botones p-1.5), toolbar Markdown (10 botones p-1 icono 14px + 3 separadores, handleInsertMarkdown), editor/preview (rows 12/6, p-3 font-mono, min-h 120 max-h 350) y modos de vista. |
 | `doc/MEASURES.md` | §6.3 anadida tras §6.0: 6.3.1 cabecera (~30px, toggle showNoteInline, segmentado Edit3/Columns/Eye), 6.3.2 toolbar Markdown (solo edit/split, 10 botones, grupos), 6.3.3 editor y vista previa (textarea rows 12/6, preview min-h 120/max-h 350, MarkdownView), 6.3.4 modos de vista (viewMode default preview). Imagen enlazada. |
 
 ### 🔍 Verificación
@@ -1565,7 +1565,7 @@ Segunda pestana del ToolPanel documentada (de menor a mayor): CloudsTab (288 lin
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-clouds-tab.svg` | **Nuevo**. SVG con la pila real a escala 1:1 (304px: interruptor maestro ~54px, barra plegar, seccion Forma abierta con grid 4x2 de 8 formas ~64x48 y 2 sliders, Relleno y Borde cerradas) + cotas; detalles del interruptor (toggle 36x20 knob 16), CollapsibleSection (header px-3.5 py-3, icono 24, chevron 16), atomos SliderInput/ColorPicker (range 6px, presets grid-cols-8) y contenido de las 3 secciones (rangos, defaults). |
+| `doc/img/medidas/medidas-clouds-tab.svg` | **Nuevo**. SVG con la pila real a escala 1:1 (304px: interruptor maestro ~54px, barra plegar, seccion Forma abierta con grid 4x2 de 8 formas ~64x48 y 2 sliders, Relleno y Borde cerradas) + cotas; detalles del interruptor (toggle 36x20 knob 16), CollapsibleSection (header px-3.5 py-3, icono 24, chevron 16), atomos SliderInput/ColorPicker (range 6px, presets grid-cols-8) y contenido de las 3 secciones (rangos, defaults). |
 | `doc/MEASURES.md` | §6.5 anadida tras §6.3: 6.5.1 interruptor maestro (toggle h-5 w-9, defaults cloud), 6.5.2 barra y secciones (estado inicial solo Forma, grids y rangos), 6.5.3 atomos de control (SliderInput/ColorPicker medidos para reutilizar). Imagen enlazada. |
 
 ### 🔍 Verificación
@@ -1584,7 +1584,7 @@ El usuario senalo que el SVG de la pestana Nubes estaba incompleto: solo dibujab
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-clouds-tab.svg` | Reescrito. Ahora las 3 secciones estan EXPANDIDAS a escala 1:1: Relleno (Color de Nube con valor RGBA(168,255,247,0.08), 16 presets en 2 filas de 8 ~31px, Opacidad 8%) y Borde (Color #38B2F6, Grosor 1.5px, Estilo de Linea con 3 botones ~88x48 y muestra w-8 border-t-2). viewBox ampliado a 1400x1060, cotas por seccion (281/201/275). |
+| `doc/img/medidas/medidas-clouds-tab.svg` | Reescrito. Ahora las 3 secciones estan EXPANDIDAS a escala 1:1: Relleno (Color de Nube con valor RGBA(168,255,247,0.08), 16 presets en 2 filas de 8 ~31px, Opacidad 8%) y Borde (Color #38B2F6, Grosor 1.5px, Estilo de Linea con 3 botones ~88x48 y muestra w-8 border-t-2). viewBox ampliado a 1400x1060, cotas por seccion (281/201/275). |
 | `doc/MEASURES.md` | §6.5.3 corregida: el ColorPicker muestra el color COMPLETO del nodo (hex o rgba con alfa), no solo hex. Anadida nota con los valores reales de la captura del usuario y la observacion de que bgType no tiene selector en la pestana. |
 
 ### 🔍 Verificación
@@ -1602,7 +1602,7 @@ Tercera pestana del ToolPanel documentada: IconsTab (314 lineas), la que integra
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-icons-tab.svg` | **Nuevo**. SVG a escala 1:1 (304px): seccion Estilo desplegada ~303px (ColorPicker Tinte con Reset, paleta rapida de 7 circulos 18px, slider Tamaño 10..36 badge "14px (Estandard)", Propagacion Copiar a Hijos/Hermanos grid-cols-2) + card Iconos Asignados ~62px con chips, buscador ~36px, 13 chips de categoria, 8 quick tags, grid 6 columnas celda ~44px con 24 iconos (uno seleccionado) y boton Galleria; cotas por bloque. |
+| `doc/img/medidas/medidas-icons-tab.svg` | **Nuevo**. SVG a escala 1:1 (304px): seccion Estilo desplegada ~303px (ColorPicker Tinte con Reset, paleta rapida de 7 circulos 18px, slider Tamaño 10..36 badge "14px (Estandard)", Propagacion Copiar a Hijos/Hermanos grid-cols-2) + card Iconos Asignados ~62px con chips, buscador ~36px, 13 chips de categoria, 8 quick tags, grid 6 columnas celda ~44px con 24 iconos (uno seleccionado) y boton Galleria; cotas por bloque. |
 | `doc/MEASURES.md` | §6.4 insertada entre §6.3 y §6.5: 6.4.1 seccion Estilo (badge de color, paleta 7 colores, slider con badge especial, propagacion condicional), 6.4.2 Iconos Asignados (chips 14px + X 12px), 6.4.3 buscador/categorias/tags (13 + 8 chips), 6.4.4 grid (celda 44px, slice 0..120, estados) y estado del nodo. Imagen enlazada. |
 
 ### 🔍 Verificación
@@ -1620,7 +1620,7 @@ Cuarta pestana del ToolPanel documentada: ContentTab (455 lineas), la pestana pr
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-content-tab.svg` | **Nuevo**. SVG a escala 1:1 (304px): barra «SECCIONES DE CONTENIDO» ~16px + seccion Titulo del Nodo desplegada ~303px (textarea rows-2, FontFormatToolbar con grupos Negrita/Cursiva e Izquierda/Centro/Derecha ~28px, ColorPicker Color del Texto con 16 presets, slider Tamano de Fuente 10..36px badge 14px) + 3 secciones cerradas ~53px c/u (Cuerpo con badge Activo, Imagen con badge Activa, Metadatos); cotas por bloque. viewBox 1400x1052. |
+| `doc/img/medidas/medidas-content-tab.svg` | **Nuevo**. SVG a escala 1:1 (304px): barra «SECCIONES DE CONTENIDO» ~16px + seccion Titulo del Nodo desplegada ~303px (textarea rows-2, FontFormatToolbar con grupos Negrita/Cursiva e Izquierda/Centro/Derecha ~28px, ColorPicker Color del Texto con 16 presets, slider Tamano de Fuente 10..36px badge 14px) + 3 secciones cerradas ~53px c/u (Cuerpo con badge Activo, Imagen con badge Activa, Metadatos); cotas por bloque. viewBox 1400x1052. |
 | `doc/MEASURES.md` | §6.1 insertada entre §6.0.3 y §6.3: 6.1.1 Titulo del Nodo (badge fontSize, textarea rows-2, molecules FontFormatToolbar y ColorPicker), 6.1.2 Cuerpo (action/badge condicionales a body, textarea rows-3, slider 9..24), 6.1.3 Imagen (URL + Upload FileReader dataURL + Trash2, grid-cols-3 de 6 posiciones, slider Ancho 60..500 sin onReset), 6.1.4 Metadatos (TagManager, Enlace, Progreso badge «Sin asignar», Iconos (n), Galeria). Imagen enlazada. |
 | `D:\Temp\opencode\validate-svg.ps1` | Validador ampliado con el nuevo SVG (lista de 12). |
 
@@ -1639,7 +1639,7 @@ El usuario pidio que la pestana Contenido se documentara con TODOS los paneles d
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-content-tab.svg` | Reescrito (viewBox 1400x1570): las 4 secciones EXPANDIDAS a 1:1 con los valores reales de las capturas — Titulo ~301px (badge 18px, «FreeMind Map Studio», #FFFFFF, toolbar B activo, slider 18px + Reset) · Cuerpo ~311px (badge Activo, textarea rows-3 de 3 lineas, #8BEAFE, 12px + Reset, toolbar B inactivo) · Imagen ~279px (dataURL, Upload blue 36x36 + Trash red 36x36, grid de 6 posiciones con «Arriba» seleccionado, Ancho 64px sin Reset) · Metadatos ~419px (TagManager con 3 tags en 2 filas, Enlace sin toggle por link indefinido, Progreso «Sin asignar» + Reset, Iconos (2) Visibles, boton «Abrir Galleria de Iconos»). Cota por seccion + 6 cajas de medidas en la columna derecha; nota final corregida tras recorte en el primer render. |
+| `doc/img/medidas/medidas-content-tab.svg` | Reescrito (viewBox 1400x1570): las 4 secciones EXPANDIDAS a 1:1 con los valores reales de las capturas — Titulo ~301px (badge 18px, «FreeMind Map Studio», #FFFFFF, toolbar B activo, slider 18px + Reset) · Cuerpo ~311px (badge Activo, textarea rows-3 de 3 lineas, #8BEAFE, 12px + Reset, toolbar B inactivo) · Imagen ~279px (dataURL, Upload blue 36x36 + Trash red 36x36, grid de 6 posiciones con «Arriba» seleccionado, Ancho 64px sin Reset) · Metadatos ~419px (TagManager con 3 tags en 2 filas, Enlace sin toggle por link indefinido, Progreso «Sin asignar» + Reset, Iconos (2) Visibles, boton «Abrir Galleria de Iconos»). Cota por seccion + 6 cajas de medidas en la columna derecha; nota final corregida tras recorte en el primer render. |
 | `doc/MEASURES.md` | §6.1: anadida nota con el criterio del SVG (4 desplegadas por peticion del usuario, default real = solo Titulo) y los valores reales de las capturas + altos expandidos. |
 
 ### 🔍 Verificación
@@ -1658,7 +1658,7 @@ Continuar la fase 2 de `doc/MEASURES.md` (detalle de cada área con SVG propio a
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-format-tab.svg` | Nuevo (viewBox 1400x1800, XML 13/13): pila de la pestaña Formato a 1:1 (304px) con las 4 secciones EXPANDIDAS y valores reales — Barra «FORMATO VISUAL DEL NODO» (~16px) · S1 Forma y Geometría ~299px (badge «Bubble», ShapeSelector 2x5 con «Burbuja» seleccionado, sliders Ancho `0..500`/Alto `0..300` con badge «Automático» + Reset + description) · S2 Fondo y Relleno ~226px con `bgType='color'` (grid de 5 tipos con «Sólido» seleccionado, ColorPicker #3B82F6 + 16 presets) · S3 Bordes y Contorno ~290px (CP del borde, Grosor «1px», 3 botones de estilo con «Sólido» seleccionado) · S4 Aristas y Propagación ~324px (4 formas de conexión con «Curva», Color de la Arista «Auto», «Aplicar a Hijos/Hermanos»). 6 cajas de medidas en la columna derecha (barra/estado, una por sección, notas) + cotas por sección. |
+| `doc/img/medidas/medidas-format-tab.svg` | Nuevo (viewBox 1400x1800, XML 13/13): pila de la pestaña Formato a 1:1 (304px) con las 4 secciones EXPANDIDAS y valores reales — Barra «FORMATO VISUAL DEL NODO» (~16px) · S1 Forma y Geometría ~299px (badge «Bubble», ShapeSelector 2x5 con «Burbuja» seleccionado, sliders Ancho `0..500`/Alto `0..300` con badge «Automático» + Reset + description) · S2 Fondo y Relleno ~226px con `bgType='color'` (grid de 5 tipos con «Sólido» seleccionado, ColorPicker #3B82F6 + 16 presets) · S3 Bordes y Contorno ~290px (CP del borde, Grosor «1px», 3 botones de estilo con «Sólido» seleccionado) · S4 Aristas y Propagación ~324px (4 formas de conexión con «Curva», Color de la Arista «Auto», «Aplicar a Hijos/Hermanos»). 6 cajas de medidas en la columna derecha (barra/estado, una por sección, notas) + cotas por sección. |
 | `doc/MEASURES.md` | Nueva sección **§6.2 Pestaña Formato** (6.2.1-6.2.4) insertada entre §6.1 y §6.3: estado local, barra, nota del SVG (criterio «todo desplegado», variante `bgType='color'` dibujada por ser default; gradient/pattern/image documentados en 6.2.2), tabla de Forma, variantes de Fondo, tablas de Bordes y Aristas, y aviso de imports sin uso (`ToggleButtonGroup`, `RotateCcw`, `SlidersHorizontal`, `ChevronDown`, `ImageIcon`). |
 | `D:\Temp\opencode\validate-svg.ps1` | Añadido `medidas-format-tab.svg` a la lista (13 ficheros). |
 
@@ -1677,7 +1677,7 @@ El usuario aporto una captura real de la pestaña Formato con el tipo de fondo �
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-format-tab.svg` | Ampliado a viewBox 1400x2200: nuevo bloque inferior izquierdo «Variante Trama (bgType='pattern') — estado real» con la seccion «Fondo y Relleno» EXPANDIDA a 1:1 (559px, cota propia) — selector de tipo con «Trama» activo · «Estilo de Trama» con las 7 opciones en 2 filas (4.ª celda vacia, ninguna activa) · Color del Fondo Base #1D4ED8 + Reset · Color del Trazo #475569 + Reset CON anillo en el preset de la fila 2 · Tamaño del patrón 16px (knob 25%, sin Reset) · Opacidad del trazo 40% (knob 33%, sin Reset) · width-cota + nota inferior. Labels de tipo corregidos en AMBAS rejillas a como renderiza la app («Degra…», «Ima…», «Tran…» por `truncate`). Caja nueva en la columna derecha («Sección 2 variante Trama», 14 lineas de medidas: altos, variantes de knob, diferencia vs variante color, radios excluyentes). |
+| `doc/img/medidas/medidas-format-tab.svg` | Ampliado a viewBox 1400x2200: nuevo bloque inferior izquierdo «Variante Trama (bgType='pattern') — estado real» con la seccion «Fondo y Relleno» EXPANDIDA a 1:1 (559px, cota propia) — selector de tipo con «Trama» activo · «Estilo de Trama» con las 7 opciones en 2 filas (4.ª celda vacia, ninguna activa) · Color del Fondo Base #1D4ED8 + Reset · Color del Trazo #475569 + Reset CON anillo en el preset de la fila 2 · Tamaño del patrón 16px (knob 25%, sin Reset) · Opacidad del trazo 40% (knob 33%, sin Reset) · width-cota + nota inferior. Labels de tipo corregidos en AMBAS rejillas a como renderiza la app («Degra…», «Ima…», «Tran…» por `truncate`). Caja nueva en la columna derecha («Sección 2 variante Trama», 14 lineas de medidas: altos, variantes de knob, diferencia vs variante color, radios excluyentes). |
 | `doc/MEASURES.md` | §6.2.2: anotado el truncado real de los labels del selector de tipo + blockquote nuevo que describe el estado dibujado de la variante Trama (valores reales, cota 559px, caja de referencia). |
 
 ### 🔍 Verificación
@@ -1693,12 +1693,12 @@ El usuario aporto una captura real de la pestaña Formato con el tipo de fondo �
 ## 📏 [Docs] — 2026-10-17: §6.6 Pestaña Mapa — SVG 1:1 rehecho contra el código real (ThemeTab)
 
 ### 🎯 Motivo
-Completar §6.6 de doc/MEASURES.md. El SVG previo doc/img/medidas-theme-tab.svg era INVÁLIDO: dibujaba secciones fantasma («Fondos preestablecidos», «Conectores Personalizados») que no existen, fruto de lecturas corruptas de ThemeTab.tsx (el usuario lo detecto con capturas reales). Se rehizo entero contra el código real releído y se midio la barra en la app viva.
+Completar §6.6 de doc/MEASURES.md. El SVG previo doc/img/medidas/medidas-theme-tab.svg era INVÁLIDO: dibujaba secciones fantasma («Fondos preestablecidos», «Conectores Personalizados») que no existen, fruto de lecturas corruptas de ThemeTab.tsx (el usuario lo detecto con capturas reales). Se rehizo entero contra el código real releído y se midio la barra en la app viva.
 
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| doc/img/medidas-theme-tab.svg | Reescrito de 0 (viewBox 1400x2300, XML 14/14): pila real de la pestaña Mapa a 1:1 (304px) con barra + las 5 secciones REALES desplegadas — Barra «CONFIGURACIÓN GLOBAL DEL MAPA» 30px (medido en la app: titulo envuelto a 2 lineas, no 17px) · S1 Temas del Mapa 328px (8 tarjetas 134x58 con nombre+Check+dots, badge «Clásico Azul», «Plano Técnico Blu…» truncado) · S2 Diseño del Árbol 237px (9 layouts 88x51 con iconos lucide, «Estándar» activo) · S3 Fondo del Lienzo 505px (CP+Reset #F8FAFC, 6 patrones 88x55 con «Puntos» activo, CP trazo #94A3B8 sin Reset, sliders 24px/40%) · S4 Aristas Globales 540px (Curva+Cónica+Sólido activos, Multicolor/Randomizar, CP «AUTO», 8 dots Sugeridos, grosor 3.5px) · S5 Espaciado 140px (58px/14px). Pila total 1850px con cotas. 6 cajas de medidas (15+9+16+16+6+10 lineas) incluyendo nota ámbar de «props muertas» de conectores e imports sin uso. |
+| doc/img/medidas/medidas-theme-tab.svg | Reescrito de 0 (viewBox 1400x2300, XML 14/14): pila real de la pestaña Mapa a 1:1 (304px) con barra + las 5 secciones REALES desplegadas — Barra «CONFIGURACIÓN GLOBAL DEL MAPA» 30px (medido en la app: titulo envuelto a 2 lineas, no 17px) · S1 Temas del Mapa 328px (8 tarjetas 134x58 con nombre+Check+dots, badge «Clásico Azul», «Plano Técnico Blu…» truncado) · S2 Diseño del Árbol 237px (9 layouts 88x51 con iconos lucide, «Estándar» activo) · S3 Fondo del Lienzo 505px (CP+Reset #F8FAFC, 6 patrones 88x55 con «Puntos» activo, CP trazo #94A3B8 sin Reset, sliders 24px/40%) · S4 Aristas Globales 540px (Curva+Cónica+Sólido activos, Multicolor/Randomizar, CP «AUTO», 8 dots Sugeridos, grosor 3.5px) · S5 Espaciado 140px (58px/14px). Pila total 1850px con cotas. 6 cajas de medidas (15+9+16+16+6+10 lineas) incluyendo nota ámbar de «props muertas» de conectores e imports sin uso. |
 | doc/MEASURES.md | Nueva sección **§6.6 Pestaña Mapa (ThemeTab)** (6.6.1-6.6.4) insertada entre §6.5 y §7: barra global (30px reales), estado por defecto (solo Temas abierto), tabla de las 5 secciones con alturas y contenido, tabla de estado dibujado con la procedencia de cada valor, y aviso del SVG previo inválido + imports lucide sin uso (Link, ToggleButtonGroup). |
 | D:\Temp\opencode\validate-svg.ps1 | Ya incluia medidas-theme-tab.svg (lista de 14 ficheros); sin cambios. |
 
@@ -1719,7 +1719,7 @@ Documentar exhaustivamente las dimensiones, disposición y anatomía del Modo Pr
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-presentation-classic.svg` | Nuevo (viewBox 1380×960, XML validado): wireframe a escala 1:1 de pantalla completa (100vw × 100vh) mostrando Header h-10 (40px) con badges y controles · Radar MiniMapa superior translúcido (w-52..w-80 × h-14..h-18) con resalte pulsante del nodo activo · Canvas central max-w-6xl (1152px) · Footer h-12 (48px) con paginador de dots y navegación de temas · Fila inferior con el detalle de las 3 Fases Automáticas de cada nodo (Fase 1 Spotlight con imagen fija, Fase 2 Notas Markdown paginadas, Fase 3 Subtemas y conectores) · Columna derecha con resumen exhaustivo de cotas, modal de configuración (Tecla E) y tabla de atajos de teclado. |
+| `doc/img/medidas/medidas-presentation-classic.svg` | Nuevo (viewBox 1380×960, XML validado): wireframe a escala 1:1 de pantalla completa (100vw × 100vh) mostrando Header h-10 (40px) con badges y controles · Radar MiniMapa superior translúcido (w-52..w-80 × h-14..h-18) con resalte pulsante del nodo activo · Canvas central max-w-6xl (1152px) · Footer h-12 (48px) con paginador de dots y navegación de temas · Fila inferior con el detalle de las 3 Fases Automáticas de cada nodo (Fase 1 Spotlight con imagen fija, Fase 2 Notas Markdown paginadas, Fase 3 Subtemas y conectores) · Columna derecha con resumen exhaustivo de cotas, modal de configuración (Tecla E) y tabla de atajos de teclado. |
 | `doc/MEASURES.md` | Nueva sección **§10. Modo Presentación Clásica (`PresentationMode`)** insertada antes del resumen general: §10.1 Contenedor raíz y overlay de pantalla completa · §10.2 Header superior · §10.3 Radar MiniMapa superior · §10.4 Zona central de diapositiva y desglose de las 3 Fases automáticas sin scrollbars · §10.5 Footer de navegación · §10.6 Modal de configuración (Tecla E) · §10.7 Atajos de teclado soportados. |
 
 ### 🔍 Verificación
@@ -1736,7 +1736,7 @@ Documentar exhaustivamente las dimensiones, disposición espacial y anatomía de
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-presentation-elaborate.svg` | Nuevo (viewBox 1380×960, XML validado): wireframe a escala 1:1 de pantalla completa mostrando Top HUD Bar h-14 (56px) con selector de modo Editor/Presentar y acomodo · Lienzo infinito 2.5D con trayectoria Prezi en gradiente púrpura/azul/rosa · Tarjetas Espaciales base 720×440px con manillas interactivas (rotación superior -top-10 con tirador 32×32, botón mover inferior -bottom-4, y tiradores de esquina 20×20) · Controles flotantes de navegación rápida (zoom y vista panorámica) · Filmstrip inferior con barra de progreso h-1, tira de miniaturas con badges y footer h-12 con botones de vuelo cinemático · Fila inferior con el desglose de los 5 patrones de acomodo espacial (Espiral, Constelación, Matriz, Randómico y Mazo de cartas) · Columna derecha con resumen exhaustivo de cotas, modal de diseño de diapositiva (`SlideDetailModal`, 768px) y tabla de atajos de teclado. |
+| `doc/img/medidas/medidas-presentation-elaborate.svg` | Nuevo (viewBox 1380×960, XML validado): wireframe a escala 1:1 de pantalla completa mostrando Top HUD Bar h-14 (56px) con selector de modo Editor/Presentar y acomodo · Lienzo infinito 2.5D con trayectoria Prezi en gradiente púrpura/azul/rosa · Tarjetas Espaciales base 720×440px con manillas interactivas (rotación superior -top-10 con tirador 32×32, botón mover inferior -bottom-4, y tiradores de esquina 20×20) · Controles flotantes de navegación rápida (zoom y vista panorámica) · Filmstrip inferior con barra de progreso h-1, tira de miniaturas con badges y footer h-12 con botones de vuelo cinemático · Fila inferior con el desglose de los 5 patrones de acomodo espacial (Espiral, Constelación, Matriz, Randómico y Mazo de cartas) · Columna derecha con resumen exhaustivo de cotas, modal de diseño de diapositiva (`SlideDetailModal`, 768px) y tabla de atajos de teclado. |
 | `doc/MEASURES.md` | Nueva sección **§11. Modo Presentación Elaborada (Prezi Espacial)** insertada antes del resumen general: §11.1 Contenedor raíz y lienzo infinito 2.5D · §11.2 Top HUD bar (56px) · §11.3 Tarjetas espaciales (720×440px) y manillas de transformación · §11.4 Controles flotantes y Tira de miniaturas (Filmstrip HUD) · §11.5 Modal de edición de diapositiva (`SlideDetailModal`) · §11.6 Atajos de teclado soportados. |
 
 ### 🔍 Verificación
@@ -1753,7 +1753,7 @@ Completar la trilogía de modos de presentación en `doc/MEASURES.md`. Documenta
 ### ✏️ Cambios
 | Fichero | Qué cambió |
 |---------|-----------|
-| `doc/img/medidas-presentation-dynamic.svg` | Nuevo (viewBox 1380×960, XML validado): wireframe a escala 1:1 de pantalla completa mostrando Top Presentation Bar h-14 (56px) con conmutador Editor de Marcos / Presentar (F5), historial Undo/Redo y auto-generador · Píldora flotante de herramientas del editor (top-16, 510×34px) con botones de selección de nodos, recuadro y navegación · Lienzo mental real con atenuación dinámica (opacity 0.25) · Marcos de diapositiva (`SlideFrame`) con badges interactivos flotantes (-top-3.5) · Cajón flotante de notas del orador (`w-84..w-96`, top-20 right-6, borde ámbar) · Barra inferior de navegación h-12 con línea de progreso h-1 y filmstrip de miniaturas · Fila inferior con el desglose de los 2 modos (Play cinemático vs Editor de marcos) y el drawer de notas Markdown · Columna derecha con resumen exhaustivo de cotas y tabla de atajos de teclado. |
+| `doc/img/medidas/medidas-presentation-dynamic.svg` | Nuevo (viewBox 1380×960, XML validado): wireframe a escala 1:1 de pantalla completa mostrando Top Presentation Bar h-14 (56px) con conmutador Editor de Marcos / Presentar (F5), historial Undo/Redo y auto-generador · Píldora flotante de herramientas del editor (top-16, 510×34px) con botones de selección de nodos, recuadro y navegación · Lienzo mental real con atenuación dinámica (opacity 0.25) · Marcos de diapositiva (`SlideFrame`) con badges interactivos flotantes (-top-3.5) · Cajón flotante de notas del orador (`w-84..w-96`, top-20 right-6, borde ámbar) · Barra inferior de navegación h-12 con línea de progreso h-1 y filmstrip de miniaturas · Fila inferior con el desglose de los 2 modos (Play cinemático vs Editor de marcos) y el drawer de notas Markdown · Columna derecha con resumen exhaustivo de cotas y tabla de atajos de teclado. |
 | `doc/MEASURES.md` | Nueva sección **§12. Modo Presentación Dinámica (Canvas HUD & SlideFrames)** insertada antes del resumen general: §12.1 Contenedor raíz y visualización sobre el lienzo real · §12.2 Top Presentation Bar (56px) · §12.3 Píldora flotante de herramientas · §12.4 Capa de marcos de diapositiva (`SlideFrame`) · §12.5 Cajón flotante de notas del orador · §12.6 Barra inferior y Filmstrip (HUD) · §12.7 Atajos de teclado soportados. |
 
 ### 🔍 Verificación
@@ -1788,9 +1788,9 @@ En mapas grandes, al realizar la presentación dinámica estilo Mindomo o la pre
 |---------|-----------|
 | `src/components/MindMapCanvas.tsx` | - Eliminada la clase CSS estática `will-change-transform` del contenedor `#canvas-viewport`.<br>- Agregado estado dinámico `isCameraFlying` que solo activa `willChange: 'transform'` durante los 750ms del vuelo de cámara y lo conmuta a `'auto'` al aterrizar (`onTransitionEnd` / timeout de 780ms), forzando a Chromium a descartar la textura intermedia y re-dibujar las fuentes y nodos vectoriales con nitidez nativa 1:1.<br>- Migrado `translate3d(${pan.x}px, ${pan.y}px, 0)` a `translate(${pan.x}px, ${pan.y}px)` 2D para conservar el antialiasing de fuentes en el sistema operativo.<br>- Añadido `WebkitFontSmoothing: 'subpixel-antialiased'`, `textRendering: 'optimizeLegibility'` y en `#svg-edges-layer` `shapeRendering: 'geometricPrecision'`. |
 | `src/components/Presentation/ElaboratePresentationSystem.tsx` | - Implementado el mismo patrón de `isCameraFlying` dinámico en el viewport espacial.<br>- Eliminada la clase fija `will-change-transform` y migrado a `translate(x, y)` 2D con subpixel antialiasing al aterrizar en cada tarjeta de diapositiva. |
-| `doc/img/mockup-sistema-sombras.svg` | Mockup SVG interactivo y validado (viewBox 1360×880) ilustrando la propuesta del sistema multi-sombra: Nodo raíz con elevación profunda 3D, nodos hijos con formas poligonales (`drop-shadow`), nodos con imagen, modo Glow Neón para temas oscuros, nubes con sombra difusa envolvente, aristas con `shadow-stroke` de alto rendimiento y el selector de presets en el ToolPanel. |
-| `doc/img/ejemplos-paneles-switch-sombras.svg` | Nuevo mockup SVG (viewBox 1380×940) con los 4 ejemplos de subpaneles y botones switch (ON/OFF) dedicados debajo de cada objeto: Panel de Nodo (Estilos), Panel de Nube (Isla), Panel de Aristas del Árbol (con comparativa Plana vs Sombra Difusa vs Glow) y Panel de Conectores (Relaciones flotantes). |
-| `doc/img/mockup-sombra-texto.svg` | Mockup SVG especializado (viewBox 1280×840) enfocado exclusivamente en la Sombra de Texto: subpanel en ContentTab (Título del Nodo) con Switch ON/OFF, selector de presets (Suave, Media, Fuerte, Glow), slider de desenfoque, selector de color y la comparativa visual en vivo en el lienzo. |
+| `doc/img/diagramas/mockup-sistema-sombras.svg` | Mockup SVG interactivo y validado (viewBox 1360×880) ilustrando la propuesta del sistema multi-sombra: Nodo raíz con elevación profunda 3D, nodos hijos con formas poligonales (`drop-shadow`), nodos con imagen, modo Glow Neón para temas oscuros, nubes con sombra difusa envolvente, aristas con `shadow-stroke` de alto rendimiento y el selector de presets en el ToolPanel. |
+| `doc/img/diagramas/ejemplos-paneles-switch-sombras.svg` | Nuevo mockup SVG (viewBox 1380×940) con los 4 ejemplos de subpaneles y botones switch (ON/OFF) dedicados debajo de cada objeto: Panel de Nodo (Estilos), Panel de Nube (Isla), Panel de Aristas del Árbol (con comparativa Plana vs Sombra Difusa vs Glow) y Panel de Conectores (Relaciones flotantes). |
+| `doc/img/diagramas/mockup-sombra-texto.svg` | Mockup SVG especializado (viewBox 1280×840) enfocado exclusivamente en la Sombra de Texto: subpanel en ContentTab (Título del Nodo) con Switch ON/OFF, selector de presets (Suave, Media, Fuerte, Glow), slider de desenfoque, selector de color y la comparativa visual en vivo en el lienzo. |
 
 ### 🔍 Verificación
 - [x] `pnpm lint` (`tsc --noEmit`): 0 errores de tipado.
@@ -1838,7 +1838,7 @@ Permitir a los usuarios activar y personalizar de forma independiente sombras y 
 | `src/components/molecules/node/__tests__/NodeHeaderRow.test.ts` | Ampliada la suite con 6 nuevas pruebas unitarias para `computeNodeImageShadow` (12 tests en total). |
 | `src/components/organisms/toolpanel/ContentTab.tsx` | Añadido subpanel dedicado dentro de "Imagen Adjunta" debajo de "Ancho de imagen": Switch interactivo ON/OFF, selector de 4 presets rápidos (`Suave`, `Media`, `3D`, `Glow`), slider de desenfoque (2-24px) y ColorPicker. |
 | `doc/mejoras.md` | Nuevo documento de control y hoja de ruta (Roadmap) detallando las mejoras anti-desenfoque en presentaciones, el sistema modular de sombras con switches ON/OFF (Objetos #1 y #2 completados), la planificación de los Objetos #3 a #6 y propuestas futuras de producto. |
-| `doc/img/propuesta-anatomia-colita-burbuja.svg` | Diagrama de diseño y especificación anatómica (viewBox 960×820) para la forma de nodo Burbuja (`bubble`), detallando las 4 dimensiones de configuración: Tamaño (largo/ancho), Orientación cardinal (arriba, abajo, izquierda, derecha), Posición en el borde (desplazamiento 20-80%) y Estilos anatómicos (Recta, Curva y Pensamiento con burbujitas). |
+| `doc/img/propuestas/propuesta-anatomia-colita-burbuja.svg` | Diagrama de diseño y especificación anatómica (viewBox 960×820) para la forma de nodo Burbuja (`bubble`), detallando las 4 dimensiones de configuración: Tamaño (largo/ancho), Orientación cardinal (arriba, abajo, izquierda, derecha), Posición en el borde (desplazamiento 20-80%) y Estilos anatómicos (Recta, Curva y Pensamiento con burbujitas). |
 
 ### 🔍 Verificación
 - [x] `pnpm lint` (`tsc --noEmit`): 0 errores de tipado.
@@ -1964,7 +1964,7 @@ Resolver la limitación por la cual no era posible editar conectores ya creados 
 ## 💬 [Burbuja / Geometría] — 2026-11-05: Anatomía Configurable de la Colita de Bocadillo (`NodeBubbleTail`)
 
 ### 🎯 Motivo
-Implementar las 4 cualidades anatómicas del bocadillo según la especificación técnica y diagrama vectorial en `doc/img/propuesta-anatomia-colita-burbuja.svg`:
+Implementar las 4 cualidades anatómicas del bocadillo según la especificación técnica y diagrama vectorial en `doc/img/propuestas/propuesta-anatomia-colita-burbuja.svg`:
 1. **Tamaño de la colita**: Longitud (`tailLength`) de 0 a 32px (0 = sin colita; presets: Corta 6px, Media 12px estándar, Larga 20px) y ancho de base (`tailWidth`).
 2. **Lado de salida (orientación cardinal)**: `tailSide` (`auto` apunta al padre, `bottom` ↓, `top` ↑, `left` ←, `right` →).
 3. **Posición en el borde**: Desplazamiento porcentual `tailOffset` (15% a 85%; presets: Inicio 20%, Centro 50%, Fin 80%).
@@ -2003,7 +2003,7 @@ Actualización exhaustiva de todos los documentos y guías del proyecto para ref
 | `doc/INTERFACE_SPEC.md` | Sincronización de §5.1 (sombras de texto e imagen), §5.2 (sombra de nodo y anatomía de colita con sliders de longitud/ancho/lado/desplazamiento/estilo), §5.5 (sombra de nube y silueta sólida), §5.6 (sombra global de aristas y Sección 6 "Conexiones Libres"), §7 (ciclo de vida de conectores y nubes), y §11-12 (arquitectura de componentes y archivos). |
 | `doc/FEATURE_TREE.md` | Incorporación de los 6 objetos de sombra, anatomía de colitas de bocadillos, controles detallados en §1 funcional y §2 por interfaz (incluyendo el modal dual `ConnectorModal` y la Sección 6 en `ThemeTab`). |
 | `doc/DESIGN.md` | Ajustes en §1 (sombras de nubes, aristas y conectores con presets exactos) y reglas de diseño. |
-| `doc/img/ejemplos-paneles-switch-sombras.svg` | **Actualizado e Ilustrado** (viewBox 1380×940): Diagrama SVG completo con los 4 paneles de sombras interactivos con componentes `<Switch>` (Contorno de Nodo #3, Nube #4, Aristas del Árbol #5 y Conectores #6), sus controles de sliders/presets y una sección inferior de renderizado en vivo en el lienzo. |
+| `doc/img/diagramas/ejemplos-paneles-switch-sombras.svg` | **Actualizado e Ilustrado** (viewBox 1380×940): Diagrama SVG completo con los 4 paneles de sombras interactivos con componentes `<Switch>` (Contorno de Nodo #3, Nube #4, Aristas del Árbol #5 y Conectores #6), sus controles de sliders/presets y una sección inferior de renderizado en vivo en el lienzo. |
 | `doc/MEASURES.md` | Nuevas especificaciones en §13 para el átomo `Switch.tsx`, modal de conectores dual `ConnectorModal.tsx` y tarjetas de la sección "Conexiones Libres" de `ThemeTab.tsx`. |
 | `doc/GUIA-ESTUDIO.md` | Actualización del recuento de pruebas (34 archivos, 175 tests), resumen de nuevas utilidades (`Switch`, `bubbleTailUtils`, `cloudUtils`, `edgeUtils`, `connectorUtils`) y explicaciones pedagógicas. |
 
@@ -2200,12 +2200,12 @@ Atender la solicitud del usuario para enriquecer el Manual de Usuario con ejempl
 ### 🖼️ Ilustraciones Vectoriales SVG Creadas en `doc/img/`
 | Archivo | Propósito e Ilustración |
 |---------|-------------------------|
-| `doc/img/manual-arbol-ejemplo-real.svg` | Mapa mental real completo: *"Plan de Lanzamiento SaaS Q4"*, ilustrando el nodo raíz con badge, ramas funcionales con barras de progreso (0-100%), etiquetas semánticas (`#urgente`, `#marketing`), notas Markdown, enlaces web, nube envolvente festoneada y conector libre transversal con etiqueta y flecha. |
-| `doc/img/manual-formas-bocadillos.svg` | Catálogo visual de las 10 formas geométricas de nodo admitidas y diagrama anatómico de la colita de bocadillo (`NodeBubbleTail`): sliders de longitud/ancho, presets, 4 puntos cardinales + modo `Auto` inteligente, y los 3 estilos anatómicos (recta, curva y pensamiento). |
-| `doc/img/manual-sombras-6-objetos.svg` | Desglose visual de los 6 objetos de sombra con interruptores `<Switch />`: sombra de texto Glow, sombra en silueta de imagen transparente PNG/SVG (`filter: drop-shadow`), sombra de elevación 3D en tarjeta, sombra Isla 3D en nubes, resplandor neón adaptativo en aristas y sombra perimetral de conectores. |
-| `doc/img/manual-spotlight-filtros.svg` | Componente real `FilterBar` con panel drawer de metadatos expandido y demostración del efecto visual **Spotlight**: nodos coincidentes iluminados al 100% con halo ámbar brillante y ramas secundarias atenuadas al 22% de opacidad, preservando el árbol contextual del padre. |
-| `doc/img/manual-timeline-versiones.svg` | Modal de Línea de Tiempo (`Ctrl+Shift+H`) mostrando la secuencia cronológica de hasta 40 snapshots, el analizador de diferencias semánticas con desglose de mutaciones y la restauración no-destructiva con pila de rehacer. |
-| `doc/img/manual-pdf-mural-mosaico.svg` | Esquema del motor de exportación e impresión PDF en mosaico multipágina 2×2: división en 4 hojas A4/Carta, líneas guía de solapamiento de 15 mm, marcas de corte en escuadra (L) y guía paso a paso para ensamblar un mural gigante de 1 metro. |
+| `doc/img/manual/manual-arbol-ejemplo-real.svg` | Mapa mental real completo: *"Plan de Lanzamiento SaaS Q4"*, ilustrando el nodo raíz con badge, ramas funcionales con barras de progreso (0-100%), etiquetas semánticas (`#urgente`, `#marketing`), notas Markdown, enlaces web, nube envolvente festoneada y conector libre transversal con etiqueta y flecha. |
+| `doc/img/manual/manual-formas-bocadillos.svg` | Catálogo visual de las 10 formas geométricas de nodo admitidas y diagrama anatómico de la colita de bocadillo (`NodeBubbleTail`): sliders de longitud/ancho, presets, 4 puntos cardinales + modo `Auto` inteligente, y los 3 estilos anatómicos (recta, curva y pensamiento). |
+| `doc/img/manual/manual-sombras-6-objetos.svg` | Desglose visual de los 6 objetos de sombra con interruptores `<Switch />`: sombra de texto Glow, sombra en silueta de imagen transparente PNG/SVG (`filter: drop-shadow`), sombra de elevación 3D en tarjeta, sombra Isla 3D en nubes, resplandor neón adaptativo en aristas y sombra perimetral de conectores. |
+| `doc/img/manual/manual-spotlight-filtros.svg` | Componente real `FilterBar` con panel drawer de metadatos expandido y demostración del efecto visual **Spotlight**: nodos coincidentes iluminados al 100% con halo ámbar brillante y ramas secundarias atenuadas al 22% de opacidad, preservando el árbol contextual del padre. |
+| `doc/img/manual/manual-timeline-versiones.svg` | Modal de Línea de Tiempo (`Ctrl+Shift+H`) mostrando la secuencia cronológica de hasta 40 snapshots, el analizador de diferencias semánticas con desglose de mutaciones y la restauración no-destructiva con pila de rehacer. |
+| `doc/img/manual/manual-pdf-mural-mosaico.svg` | Esquema del motor de exportación e impresión PDF en mosaico multipágina 2×2: división en 4 hojas A4/Carta, líneas guía de solapamiento de 15 mm, marcas de corte en escuadra (L) y guía paso a paso para ensamblar un mural gigante de 1 metro. |
 
 ### 🌟 Casos Prácticos Reales Incorporados en `doc/MANUAL_DE_USUARIO.md`
 1. **Caso Práctico 1:** Construcción de un mapa mental de lanzamiento en 3 minutos únicamente con el teclado (`Tab`, `Enter`, `F2`, `Espacio`).
@@ -2260,7 +2260,7 @@ Atender la solicitud del usuario ("no me gusta que se puede hacer" tras enviar c
 |---------|-----------|
 | `src/components/molecules/ShapeSelector.tsx` | Eliminado el texto truncado de los 10 botones del grid; ahora presentan iconos centrados de 40px con tooltip nativo (`title` y `aria-label`). Se incorporó una cabecera con badge elegante que muestra el nombre completo sin cortes (`Forma activa: Burbuja`). |
 | `src/components/organisms/toolpanel/FormatTab.tsx` | Rediseñado el bloque de dimensiones personalizadas en una sola fila compacta W/H con reset automático. Sustituido el bloque saturado de colita por 4 presets de 1 clic, selector segmentado de orientación y acordeón plegable para ajustes milimétricos (`showAdvancedTail`). |
-| `doc/img/propuesta-redisenio-panel-formas.svg` | Gráfico vectorial comparativo del estado anterior frente a las 3 alternativas de solución (A: Moderno Compacto, B: 2 Columnas, C: Dropdown Minimalista). |
+| `doc/img/propuestas/propuesta-redisenio-panel-formas.svg` | Gráfico vectorial comparativo del estado anterior frente a las 3 alternativas de solución (A: Moderno Compacto, B: 2 Columnas, C: Dropdown Minimalista). |
 
 ### 🔍 Verificación
 - [x] `pnpm lint` (`tsc --noEmit`): **0 errores** de tipado TypeScript.
@@ -2286,7 +2286,7 @@ Atender la solicitud del usuario ("que te parece , muestrame svg de alternativas
 | `src/components/NodeComponent.tsx` | Molécula | Integrado `<NodeForkHooks ... />` en el nodo. |
 | `src/components/organisms/toolpanel/FormatTab.tsx` | Organismo | Añadida la sección "Anatomía de Horquilla" (Alternativa A) cuando `selectedNode.shape === 'fork'`: 3 presets rápidos en 1 fila, selector segmentado de ganchos y acordeón plegable para ajustes milimétricos (`showAdvancedFork`). |
 | `src/components/molecules/node/__tests__/NodeForkHooks.test.tsx` | Tests | Suite de 6 pruebas unitarias verificando ganchos both/parent/children/none, esquinas sharp/rounded/bevel y orientación cardinal izquierda/derecha. |
-| `doc/img/propuesta-redisenio-anatomia-horquilla.svg` | Docs / Gráficos | Infografía vectorial SVG comparando el diseño de referencia (~340px) frente a las 3 alternativas (A: Presets 1 Clic recomendada, B: Inspector 2 filas, C: Previsualización en vivo). |
+| `doc/img/propuestas/propuesta-redisenio-anatomia-horquilla.svg` | Docs / Gráficos | Infografía vectorial SVG comparando el diseño de referencia (~340px) frente a las 3 alternativas (A: Presets 1 Clic recomendada, B: Inspector 2 filas, C: Previsualización en vivo). |
 | `doc/DESIGN.md` | Docs | Actualizada la especificación de diseño visual de la forma `fork` con sus cualidades anatómicas. |
 
 ### 🔍 Verificación
@@ -2316,7 +2316,7 @@ Atender la solicitud del usuario ("es para solo cuadrado, rectangulo que te pare
 | `src/components/NodeComponent.tsx` | Molécula | Incluidas esquinas biseladas y cóncavas en la condición `isSvgShape`. |
 | `src/components/organisms/toolpanel/FormatTab.tsx` | Organismo | Integrado `<RectangleCornerControl ... />` condicionado a `shape === 'rectangle' \|\| shape === 'square'`. |
 | `src/components/molecules/node/__tests__/NodeBackgroundRenderer.test.ts` | Tests | Añadidos casos de prueba verificando esquinas sharp, rounded, asimetría, bevel y concave. |
-| `doc/img/propuesta-redisenio-cualidades-rectangulo.svg` | Docs / Gráficos | Infografía vectorial SVG comparando la captura original (~280px) con las alternativas A, B y C. |
+| `doc/img/propuestas/propuesta-redisenio-cualidades-rectangulo.svg` | Docs / Gráficos | Infografía vectorial SVG comparando la captura original (~280px) con las alternativas A, B y C. |
 | `doc/DESIGN.md` | Docs | Actualizada la especificación visual de nodos rectangulares y cuadrados con sus cualidades anatómicas. |
 
 ### 🔍 Verificación
@@ -2367,7 +2367,7 @@ Atender la solicitud del usuario ("que te parece esta propuesta para ovalos, mue
 | `src/components/NodeComponent.tsx` | Molécula | Incluido `isOvalSvgShape(node)` en la condición `isSvgShape`. |
 | `src/components/organisms/toolpanel/FormatTab.tsx` | Organismo | Integrado `<OvalQualitiesControl ... />` cuando `selectedNode.shape === 'oval'`. |
 | `src/components/molecules/node/__tests__/NodeBackgroundRenderer.test.ts` | Tests | Añadidos casos de prueba verificando óvalos normales, rotados en SVG con texto horizontal, cajas inclinadas y proporciones esbelto/cápsula. |
-| `doc/img/propuesta-redisenio-cualidades-ovalo.svg` | Docs / Gráficos | Infografía vectorial SVG comparando la captura original frente a las alternativas A, B y C. |
+| `doc/img/propuestas/propuesta-redisenio-cualidades-ovalo.svg` | Docs / Gráficos | Infografía vectorial SVG comparando la captura original frente a las alternativas A, B y C. |
 | `doc/DESIGN.md` | Docs | Actualizada la especificación de diseño visual para la forma `oval`. |
 
 ### 🔍 Verificación
@@ -2398,7 +2398,7 @@ Atender la solicitud del usuario ("quiero añadir opciones de direccion de la fl
 | `src/components/organisms/toolpanel/FormatTab.tsx` | Organismo | Integrado `<ArrowQualitiesControl ... />` cuando `selectedNode.shape === 'arrow'`. |
 | `src/utils/layoutEngine.ts` | Utilidad | Añadido soporte para dimensionamiento adaptativo de flechas verticales (`up` / `down`) en el motor de layout. |
 | `src/utils/htmlExporter.ts` | Utilidad | Añadido soporte para dimensionamiento de flechas verticales en el exportador HTML autocontenido. |
-| `doc/img/propuesta-redisenio-cualidades-flecha.svg` | Docs / Gráficos | Diagrama comparativo vectorial SVG del estado anterior frente a las 3 alternativas. |
+| `doc/img/propuestas/propuesta-redisenio-cualidades-flecha.svg` | Docs / Gráficos | Diagrama comparativo vectorial SVG del estado anterior frente a las 3 alternativas. |
 | `doc/DESIGN.md` | Docs | Actualizada la especificación de diseño visual para la forma `arrow`. |
 
 ### 🔍 Verificación
@@ -2432,7 +2432,7 @@ Atender la solicitud del usuario ("que te parece rotar el cuadrado 45 grados", "
 | `src/utils/layoutEngine.ts` | Utilidad | Implementado cálculo de rombo cuadrado 1:1 compacto con factor suave ~1.18x en `estimateNodeSize` y `estimateNodeSizeInner`. |
 | `src/utils/__tests__/layoutEngine.test.ts` | Tests | Añadida prueba unitaria validando que el rombo a 45° mantiene un tamaño compacto y controlado (~1.18x) sin desproporciones. |
 | `src/utils/htmlExporter.ts` | Utilidad | Dimensionamiento compacto de rombos a 45° en exportador HTML autocontenido. |
-| `doc/img/propuesta-cuadrado-45-sin-previa.svg` | Docs / Gráficos | Infografía vectorial SVG mostrando el inspector sin vista previa y el resultado en el lienzo. |
+| `doc/img/propuestas/propuesta-cuadrado-45-sin-previa.svg` | Docs / Gráficos | Infografía vectorial SVG mostrando el inspector sin vista previa y el resultado en el lienzo. |
 | `doc/DESIGN.md` | Docs | Actualizada especificación de diseño para el cuadrado rotado a 45° en formato compacto 1:1. |
 
 ### 🔍 Verificación
@@ -2462,7 +2462,7 @@ Responder al mandato del usuario ("el texto debe quedar dentro ajustado centrado
 | `src/utils/layoutEngine.ts` | Utilidad | Dimensionamiento adaptativo horizontal de rombos (~1.55:1) en `estimateNodeSize` y `estimateNodeSizeInner`, respetando la ley de inclusión y evitando doble multiplicación. |
 | `src/utils/__tests__/layoutEngine.test.ts` | Tests | Actualizada prueba unitaria validando que el rombo es apaisado (aspect ratio ~1.55:1), encierra el texto y es más eficiente que el cuadrado. |
 | `src/utils/htmlExporter.ts` | Utilidad | Sincronizado el cálculo de dimensiones de rombos apaisados adaptativos en el exportador HTML. |
-| `doc/img/validacion-rombo-adaptativo.svg` | Docs / Gráficos | Infografía SVG con validación geométrica de 3 casos: nodo simple, título raíz y texto multilínea completo. |
+| `doc/img/diagramas/validacion-rombo-adaptativo.svg` | Docs / Gráficos | Infografía SVG con validación geométrica de 3 casos: nodo simple, título raíz y texto multilínea completo. |
 | `doc/DESIGN.md` | Docs | Actualizada la especificación de diseño visual para el Rombo Apaisado Adaptativo. |
 
 ### 🔍 Verificación
@@ -2759,7 +2759,7 @@ Realizar una evaluación estática y dinámica exhaustiva de todo el proyecto pa
 | Archivo | Tipo | Propósito |
 |---------|------|-----------|
 | `.py/generate_svg_evaluacion.py` | Script Python | Generador del diagrama vectorial SVG de evaluación y scorecard técnico. |
-| `doc/img/evaluacion_arquitectura_codigo_interfaz.svg` | SVG | Infografía técnica vectorial (1600x1100 px) con scorecard, auditoría de capas, 4 hotspots y roadmap de 5 fases. |
+| `doc/img/diagramas/evaluacion_arquitectura_codigo_interfaz.svg` | SVG | Infografía técnica vectorial (1600x1100 px) con scorecard, auditoría de capas, 4 hotspots y roadmap de 5 fases. |
 | `visor_evaluacion.html` | Artefacto HTML | Visor interactivo con zoom suave y paneo para inspección visual detallada en el navegador. |
 
 ---
@@ -2773,7 +2773,7 @@ Diseñar una hoja de ruta técnica rigurosa y viable para modernizar la arquitec
 | Archivo | Tipo | Propósito |
 |---------|------|-----------|
 | `.py/generate_svg_plan_solucion.py` | Script Python | Script que renderiza y genera el diagrama SVG del Plan de Solución. |
-| `doc/img/plan_solucion_integral.svg` | SVG | Diagrama vectorial técnico (1600x1150 px) con comparativa de arquitectura, pipeline de 6 fases y definición de terminado (DoD). |
+| `doc/img/diagramas/plan_solucion_integral.svg` | SVG | Diagrama vectorial técnico (1600x1150 px) con comparativa de arquitectura, pipeline de 6 fases y definición de terminado (DoD). |
 | `dashboard_plan_solucion.html` | Artefacto HTML | Tablero interactivo Generative UI con controles de zoom, arrastre y ajuste embebido directamente en la aplicación. |
 
 ---
@@ -3606,26 +3606,26 @@ Añadir al catálogo de plantillas profesionales un mapa especializado que explo
 Resolver la falta de riqueza visual y el tono excesivamente árido de la documentación de usuario: la versión anterior de `doc/MANUAL_DE_USUARIO.md` incluía esquemas técnicos de cotas en píxeles (`medidas-*.svg`) diseñados para desarrollo interno (`MEASURES.md`), pero carecía de infografías didácticas para el usuario final sobre la interfaz, los atajos de teclado, las presentaciones y las opciones de exportación.
 
 ### 🎨 Infografías Vectoriales SVG Creadas (`doc/img/`)
-1. **`doc/img/manual-tour-interfaz.svg` (1280×720)**:
+1. **`doc/img/manual/manual-tour-interfaz.svg` (1280×720)**:
    - Maqueta completa y detallada de la interfaz en modo oscuro/neón con 6 insignias numeradas (① MenuBar, ② ToolBar, ③ FilterBar, ④ MindMapCanvas, ⑤ ToolPanel, ⑥ StatusBar) con descripciones claras.
-2. **`doc/img/manual-flujo-teclado-nodos.svg` (1100×420)**:
+2. **`doc/img/manual/manual-flujo-teclado-nodos.svg` (1100×420)**:
    - Diagrama ergonómico del flujo de mapeo rápido con el teclado: <kbd>Tab</kbd> (nodo hijo y balanceo), <kbd>Enter</kbd> (nodo hermano), <kbd>F2</kbd> (edición rápida), <kbd>Espacio</kbd> (plegar/desplegar con badge), flechas de navegación y atajos de portapapeles.
-3. **`doc/img/manual-presentaciones-3-modos.svg` (1100×460)**:
+3. **`doc/img/manual/manual-presentaciones-3-modos.svg` (1100×460)**:
    - Tarjetas comparativas de los 3 motores de presentación: Modo Dinámico (vuelo cinemático por el lienzo), Modo Clásico (diapositivas en cuadrícula 2×3) y Modo Elaborado (cosmos espacial 3D estilo Prezi).
-4. **`doc/img/manual-suite-exportacion.svg` (1100×460)**:
+4. **`doc/img/manual/manual-suite-exportacion.svg` (1100×460)**:
    - Visión global de los 4 pilares de exportación profesional: Impresión PDF Vectorial/Mural, Imágenes HD y portapapeles directo, Diapositivas Office (LibreOffice ODF y PowerPoint PPTX) y Esquemas Jerárquicos (Markdown y OPML).
-5. **`doc/img/manual-galeria-plantillas.svg` (1100×460)**:
+5. **`doc/img/manual/manual-galeria-plantillas.svg` (1100×460)**:
    - Exhibición gráfica de las plantillas más destacadas del catálogo (Cronograma de Lanzamiento con Flechas, AI Roadmap, Matriz FODA, OKRs, Customer Journey y Design System).
 
 ### 📄 Archivos Modificados
 | Archivo | Nivel | Qué cambió |
 |---------|-------|-----------|
 | `doc/MANUAL_DE_USUARIO.md` | Documentación | Rediseño integral: reemplazo de diagramas de ingeniería por 5 nuevas infografías pedagógicas, adición de bloques de alerta (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`), estandarización con etiquetas `<kbd>` para atajos, y referencia a `MEASURES.md` para especificaciones de píxeles. |
-| `doc/img/manual-tour-interfaz.svg` | Gráfico | Nueva infografía del tour de la interfaz de usuario. |
-| `doc/img/manual-flujo-teclado-nodos.svg` | Gráfico | Nueva infografía del flujo de creación de nodos por teclado. |
-| `doc/img/manual-presentaciones-3-modos.svg` | Gráfico | Nueva infografía comparativa de los 3 modos de presentación. |
-| `doc/img/manual-suite-exportacion.svg` | Gráfico | Nueva infografía de los 4 pilares de la suite de exportación. |
-| `doc/img/manual-galeria-plantillas.svg` | Gráfico | Nueva infografía de la galería visual de plantillas. |
+| `doc/img/manual/manual-tour-interfaz.svg` | Gráfico | Nueva infografía del tour de la interfaz de usuario. |
+| `doc/img/manual/manual-flujo-teclado-nodos.svg` | Gráfico | Nueva infografía del flujo de creación de nodos por teclado. |
+| `doc/img/manual/manual-presentaciones-3-modos.svg` | Gráfico | Nueva infografía comparativa de los 3 modos de presentación. |
+| `doc/img/manual/manual-suite-exportacion.svg` | Gráfico | Nueva infografía de los 4 pilares de la suite de exportación. |
+| `doc/img/manual/manual-galeria-plantillas.svg` | Gráfico | Nueva infografía de la galería visual de plantillas. |
 | `doc/CHANGELOG.md` | Documentación | Registro de cambios para la Fase 4.10. |
 
 ### 🔍 Verificación
@@ -3686,7 +3686,7 @@ Atender la solicitud del usuario ("sigue igual de simple no veo imagenes de como
 ## 📌 [Fase 4.12] — 2026-12-23: Contraste WCAG y Alineación Equilibrada en Presentación Clásica
 
 ### 🎯 Objetivo y Motivación
-Al inspeccionar `doc/img/screenshot-15-presentacion-clasica.png`, se detectó que el subtítulo del nodo raíz (`#dbeafe` / azul pastel claro diseñado para tarjetas oscuras en el lienzo) se renderizaba casi invisible sobre el fondo blanco de la Presentación Clásica, porque `getContrastSafeColor` solo verificaba 6 valores hex fijos. Además, la cuadrícula `md:grid-cols-12` (`5/7`) dejaba la imagen del nodo raíz separada del título con espacio vacío innecesario.
+Al inspeccionar `doc/img/screenshots/screenshot-15-presentacion-clasica.png`, se detectó que el subtítulo del nodo raíz (`#dbeafe` / azul pastel claro diseñado para tarjetas oscuras en el lienzo) se renderizaba casi invisible sobre el fondo blanco de la Presentación Clásica, porque `getContrastSafeColor` solo verificaba 6 valores hex fijos. Además, la cuadrícula `md:grid-cols-12` (`5/7`) dejaba la imagen del nodo raíz separada del título con espacio vacío innecesario.
 
 ### 🚀 Cambios Realizados
 - **`src/components/organisms/presentation/PresentationMode.tsx`**:
@@ -3832,8 +3832,8 @@ Los 3 modos de presentación solo se dibujaban como overlays `fixed inset-0` y o
 Completar dos vacíos detectados por el usuario en `doc/MANUAL_DE_USUARIO.md` y en la plantilla `USER_MANUAL_MAP`: faltaba la documentación y las ilustraciones de los **6 estilos de borde/contorno de nodos** (`NodeBorderSection`) y de las **7 formas de aristas + 4 perfiles de grosor (Ribbon)** (`NodeEdgeSection` / `ThemeTab`).
 
 ### 🚀 Cambios Realizados
-- **`doc/img/manual-bordes-contornos-nodos.svg`** *(nuevo)*: Infografía con los 6 estilos de contorno (`solid`, `dashed`, `dotted ●/■/◆`, `double` bicromático, `zigzag`, `wavy`) y sus controles.
-- **`doc/img/manual-aristas-enlaces-tipos.svg`** *(nuevo)*: Infografía con las 7 formas de conexión (`bezier`, `linear`, `sharp`, `horizontal`, `bracket-bevel-45`, `bracket-square`, `bracket`) y los 4 perfiles de grosor (`uniform`, `tapered`, `spindle`, `hourglass`).
+- **`doc/img/manual/manual-bordes-contornos-nodos.svg`** *(nuevo)*: Infografía con los 6 estilos de contorno (`solid`, `dashed`, `dotted ●/■/◆`, `double` bicromático, `zigzag`, `wavy`) y sus controles.
+- **`doc/img/manual/manual-aristas-enlaces-tipos.svg`** *(nuevo)*: Infografía con las 7 formas de conexión (`bezier`, `linear`, `sharp`, `horizontal`, `bracket-bevel-45`, `bracket-square`, `bracket`) y los 4 perfiles de grosor (`uniform`, `tapered`, `spindle`, `hourglass`).
 - **`doc/MANUAL_DE_USUARIO.md`**: Añadidas subsecciones ilustradas en **§ 5** (*Bordes y Contornos de Nodos*) y **§ 7** (*Tipos de Aristas y Enlaces del Árbol*).
 - **`src/utils/userManualTemplate.ts`**: Añadidos nodos `um-s5-borders` (con borde doble real como ejemplo en vivo) y `um-s7-edges`, con imports ES directos desde `../../doc/img/...` (cero duplicación).
 
@@ -4013,16 +4013,16 @@ Sincronizar toda la documentación canónica con las Fases 4.19–4.31 (HUD unif
 - **`doc/FEATURE_TREE.md`**: Cabeceras `h-12` estilo Clásica, tokens `--sp-*` en barras y controles flotantes de Dinámica y Elaborada 3D, y `SlideDetailModal` adaptativo.
 - **`doc/MANUAL_DE_USUARIO.md`**: Actualizadas § 12 (HUD unificado y tema UI) y § 13.3 (exportación fiel, rango, duración por diapositiva, preview sincronizado, vuelo fluido y Clásica enriquecida).
 - **`src/utils/userManualTemplate.ts`**: Actualizados `um-s12-modes` y `um-s13-slides` para mantener paridad con el manual.
-- **`doc/MEASURES.md`**, **`doc/img/medidas-presentation-dynamic.svg`** y **`doc/img/medidas-presentation-elaborate.svg`**: Actualizadas las cotas de las cabeceras (`h-14 / 56px` → `h-12 / 48px`), píldora flotante (`top-16` → `top-14`), tokens `--sp-*` y bloque derecho unificado (`Exportar`, contador `X / Y`, `FullscreenButton`, `X`).
+- **`doc/MEASURES.md`**, **`doc/img/medidas/medidas-presentation-dynamic.svg`** y **`doc/img/medidas/medidas-presentation-elaborate.svg`**: Actualizadas las cotas de las cabeceras (`h-14 / 56px` → `h-12 / 48px`), píldora flotante (`top-16` → `top-14`), tokens `--sp-*` y bloque derecho unificado (`Exportar`, contador `X / Y`, `FullscreenButton`, `X`).
 
 ---
 
 ## 📌 [Fase 4.33] — 2026-12-25: Diagrama Ampliado de Aristas, 6 Estilos de Línea y 3 Conectores Transversales
 
 ### 🚀 Cambios Realizados
-- **`doc/img/manual-aristas-enlaces-tipos.svg`**: Ampliado de `1100×540` a `1100×800` añadiendo ilustraciones reales de los **6 estilos de línea** (*Sólido, Guiones, Puntos ●/■/◆, Doble, Zigzag, Ondulado*) y los **3 tipos de conector libre transversal** (*Sin flecha, Unidireccional A → B, Bidireccional A ↔ B* con etiqueta píldora).
+- **`doc/img/manual/manual-aristas-enlaces-tipos.svg`**: Ampliado de `1100×540` a `1100×800` añadiendo ilustraciones reales de los **6 estilos de línea** (*Sólido, Guiones, Puntos ●/■/◆, Doble, Zigzag, Ondulado*) y los **3 tipos de conector libre transversal** (*Sin flecha, Unidireccional A → B, Bidireccional A ↔ B* con etiqueta píldora).
 - **`doc/MANUAL_DE_USUARIO.md`**: Actualizado el encabezado y pie de figura de la Sección 7.
-- **`src/utils/userManualTemplate.ts`**: Hereda automáticamente el nuevo SVG mediante import ES directo (`../../doc/img/manual-aristas-enlaces-tipos.svg`) sin duplicar archivos.
+- **`src/utils/userManualTemplate.ts`**: Hereda automáticamente el nuevo SVG mediante import ES directo (`../../doc/img/manual/manual-aristas-enlaces-tipos.svg`) sin duplicar archivos.
 
 ---
 
@@ -4155,6 +4155,82 @@ Cerrar los últimos 3 huecos entre Nodos y Nubes (degradado radial real, carga/v
 - **`src/components/MindMapCanvas.tsx`**: Añadido soporte real en nubes para `radialGradient`, `<image>` recortada con `clipPath` (modos `cover`/`contain`/`tile`) y polígonos rombo reales cuando `borderDash === 'dotted'` y `borderDotShape === 'diamond'`.
 - **`src/utils/__tests__/presentationVideoRecorder.test.ts`**: Actualizada aserción `fillText` para incluir el 4.º parámetro `maxWidth`.
 - **`doc/mejoras.md`**: Añadida sección 3 (Fases 4.19–4.43) y actualizadas métricas de calidad (**64 suites · 430/430 tests**).
+
+---
+
+## 📌 [Fase 4.44] — 2026-12-25: Organización de `doc/img/` en 5 Subcarpetas
+
+### 🎯 Objetivo y Motivación
+Eliminar la acumulación plana de 78 imágenes en `doc/img/` agrupándolas en subcarpetas semánticas y actualizando automáticamente todas las referencias en código y documentación.
+
+### 🚀 Cambios Realizados
+- **`git mv` de 78 archivos** en `doc/img/`:
+  - `doc/img/screenshots/` (19 PNG)
+  - `doc/img/medidas/` (17 SVG)
+  - `doc/img/diagramas/` (16 SVG)
+  - `doc/img/manual/` (13 SVG)
+  - `doc/img/propuestas/` (13 SVG)
+- **156 referencias actualizadas** en `src/utils/userManualTemplate.ts` (28), `doc/CHANGELOG.md` (64), `doc/MANUAL_DE_USUARIO.md` (41), `doc/MEASURES.md` (17), `doc/mejoras.md` (2), `doc/PROJECT_ARCHITECTURE.md` (2) y `README.md` (2).
+- Auditoría de integridad: **0 enlaces rotos reales**.
+
+---
+
+## 📌 [Fase 4.45] — 2026-12-25: Botón Split «Auto-ordenar» (Opción B) y Fix de Altura de Imágenes
+
+### 🎯 Objetivo y Motivación
+Corregir el solapamiento del nodo raíz con imagen cuadrada (`CEO`) sobre su hijo central (`VP de Producto`) en organigramas y ofrecer un botón Split **`✦ Auto-ordenar ▾`** en la barra de herramientas para separar colisiones, ajustar densidad y re-centrar la vista con un clic.
+
+### 🚀 Cambios Realizados
+- **`src/utils/layoutEngine.ts`**: Ajustada la estimación de altura en `estimateNodeSizeInner` para imágenes en `top` / `bottom` / `between` (las imágenes SVG/cuadradas ahora reservan relación `1:1` y las generales `0.85`, evitando subestimar la altura real).
+- **`src/components/ToolBar.tsx`**: Añadido botón Split **`✦ Auto-ordenar ▾`** (Opción B) en el grupo derecho antes de `Vista ▾`, con modos **Equilibrado**, **Compacto**, **Amplio** y **Solo separar y centrar vista**.
+- **`src/App.tsx`**: Conectado `onAutoArrange` guardando historial (`pushHistory`), aplicando gaps y centrando la cámara en la raíz (`focusTarget`).
+- **`src/components/ToolBar.tsx`**: Quitados los botones de escritorio **`Conector`** y **`Nube`** (siguen accesibles en el menú contextual, panel **Nubes**, `Ctrl+K` y menú móvil *Más opciones*) para liberar espacio horizontal y evitar que `Auto-ordenar` empuje otras opciones.
+
+---
+
+## 📌 [Fase 4.46] — 2026-12-25: Borde SVG Sincronizado con Altura Real del DOM (`ResizeObserver`)
+
+### 🎯 Objetivo y Motivación
+Corregir el recorte del borde **`Doble`**, `Zigzag`, `Ondulado` y `Puntos` en nodos cuya imagen se redimensiona o cuyo contenido estira el `div` más allá de la altura estimada `layout.height`.
+
+### 🚀 Cambios Realizados
+- **`src/components/NodeComponent.tsx`**: Añadido `ResizeObserver` sobre el `div` raíz del nodo (`nodeRef`) para medir `{ width, height }` reales y pasar `effectiveLayout`, `effectiveWidth` y `effectiveHeight` a `<NodeSvgPolygonBackground />`, `<NodeBorderOverlay />` y `resolvedBorderRadius`.
+
+---
+
+## 📌 [Fase 4.47] — 2026-12-25: Alturas Reales del DOM en `computeMindMapLayout` (Anti-Solapamiento Real)
+
+### 🎯 Objetivo y Motivación
+Evitar definitivamente que nodos muy altos por imágenes redimensionadas o texto envuelto en múltiples líneas (como el nodo `CEO` sobre `VP de Producto`) se solapen con sus hijos incluso tras pulsar **`Auto-ordenar`**.
+
+### 🚀 Cambios Realizados
+- **`src/utils/layoutEngine.ts`**: Añadido parámetro opcional `measuredHeights?: ReadonlyMap<string, number>` a `computeMindMapLayout` y helper síncrono `withMeasuredHeight` dentro de `estimateNodeSize` (con `try/finally` seguro). Si el DOM reporta una altura mayor que la estimación, **todo el árbol y `resolveLayoutCollisions`** usan automáticamente la altura real.
+- **`src/components/NodeComponent.tsx`**: Añadido callback `onMeasuredSize` invocado desde el `ResizeObserver` existente.
+- **`src/components/MindMapCanvas.tsx`**: Estado `measuredHeights` agrupado con `requestAnimationFrame` (umbral `>= 4px` para evitar bucles de render) y conectado a `computeMindMapLayout` y `<NodeComponent />`.
+
+---
+
+## 📌 [Fase 4.48] — 2026-12-25: Barrido DOM Directo y Colisión contra Nodo Raíz en `resolveLayoutCollisions`
+
+### 🎯 Objetivo y Motivación
+Asegurar que **`Auto-ordenar`** separe definitivamente cualquier subárbol que invada la altura real del **nodo raíz** (`CEO` sobre `VP de Producto`).
+
+### 🚀 Cambios Realizados
+- **`src/utils/layoutEngine.ts`**: Añadido **Pass 0** en `resolveLayoutCollisions` para detectar y empujar hacia afuera cualquier nodo/subárbol que solape la caja del nodo raíz (que antes se excluía con `filter(id => id !== rootId)`), respetando la dirección del layout (`bottom` / `top` / horizontal).
+- **`src/components/MindMapCanvas.tsx`**: Añadido barrido DOM directo (`document.getElementById('node-' + id).offsetHeight`) tras cada actualización (`mindMap.updatedAt`, `layout`, `horizontalGap`, `verticalGap`) para alimentar `measuredHeights` en el instante exacto de pulsar **`Auto-ordenar`**.
+
+---
+
+## 📌 [Fase 4.49] — 2026-12-26: Actualización de Todas las Plantillas con las Nuevas Opciones de Nubes, Tramas y Bordes
+
+### 🎯 Objetivo y Motivación
+Actualizar las 22 plantillas (`sampleMaps.ts` y `additionalTemplates.ts`) para aprovechar y mostrar las capacidades actuales de FreeMind Map Studio (nubes canónicas de 6 formas, modo **Convex Hull**, estilos *Clásica / Orgánica / Suave*, tramas con teselación exacta, degradados radiales y bordes avanzados *Doble bicolor / Puntos rombo / Zigzag / Ondulado*).
+
+### 🚀 Cambios Realizados
+- **`.py/enrich_templates_modern.py`** *(nuevo script)*: Normalizó los 25 bloques `cloud: { ... }` (19 en `sampleMaps.ts` y 6 en `additionalTemplates.ts`), sustituyendo `round-rectangle` / `arc` heredados por `rectangle` + `rectCornerStyle: 'rounded'`.
+- **Cualidades de nube:** Alternancia entre `cloudFit: 'hull' | 'box'`, `cloudStyle: 'organic' | 'soft' | 'classic'`, `cloudArcSize`, `cloudPuffiness` y `cloudSeed` determinista.
+- **Rellenos modernos:** `bgType: 'pattern'` (los 8 patrones con teselación real) y `bgType: 'gradient'` (`radial`, `to-br`, `to-r`, `to-b`).
+- **Bordes avanzados:** `double` bicolor con `borderGap`, `dotted` con `diamond / circle / square`, `wavy` y `zigzag` con sus parámetros geométricos, más `shapeOptions` en burbujas/óvalos/rectángulos.
 
 
 

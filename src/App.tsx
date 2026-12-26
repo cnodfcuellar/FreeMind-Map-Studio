@@ -372,6 +372,21 @@ export default function App() {
           onToggleToolPanel={() => setIsToolPanelOpen((t) => !t)}
           onToggleFilterBar={() => setIsFilterBarOpen((f) => !f)}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+          onAutoArrange={(mode) => {
+            pushHistory(mindMap);
+            setMindMap((m) => {
+              const gaps =
+                mode === 'compact'
+                  ? { horizontalGap: 28, verticalGap: 14 }
+                  : mode === 'spacious'
+                  ? { horizontalGap: 80, verticalGap: 42 }
+                  : mode === 'balanced'
+                  ? { horizontalGap: 48, verticalGap: 26 }
+                  : {};
+              return { ...m, ...gaps, updatedAt: Date.now() };
+            });
+            setFocusTarget({ nodeId: mindMap.rootId, timestamp: Date.now() });
+          }}
           onToggleGlobalVisibility={(key: 'hideAllBodies' | 'hideAllImages' | 'hideAllTags' | 'hideAllIcons' | 'hideAllLinks') => {
             pushHistory(mindMap);
             setMindMap((m) => ({ ...m, [key]: !m[key], updatedAt: Date.now() }));

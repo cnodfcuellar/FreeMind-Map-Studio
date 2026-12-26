@@ -6,8 +6,36 @@ const HORIZONTAL_GAP = 54;
 const VERTICAL_GAP = 14;
 const ROOT_HORIZONTAL_GAP = 68;
 
+// Optional synchronous DOM-measured heights active only during a computeMindMapLayout pass
+let activeMeasuredHeights: ReadonlyMap<string, number> | null = null;
+
+function withMeasuredHeight(
+  nodeId: string,
+  size: { width: number; height: number }
+): { width: number; height: number } {
+  const realH = activeMeasuredHeights?.get(nodeId);
+  if (realH && Number.isFinite(realH) && realH > size.height) {
+    return { width: size.width, height: Math.ceil(realH) };
+  }
+  return size;
+}
+
 // Estimation of node size based on text and components
 export function estimateNodeSize(
+  node: MindNode,
+  mapOptions?: {
+    hideAllBodies?: boolean;
+    hideAllImages?: boolean;
+    hideAllTags?: boolean;
+    hideAllIcons?: boolean;
+    hideAllLinks?: boolean;
+    showAllNotesInline?: boolean;
+  }
+): { width: number; height: number } {
+  return withMeasuredHeight(node.id, estimateNodeSizeBase(node, mapOptions));
+}
+
+function estimateNodeSizeBase(
   node: MindNode,
   mapOptions?: {
     hideAllBodies?: boolean;
@@ -159,8 +187,11 @@ function estimateNodeSizeInner(
     } else {
       // 'top', 'bottom', 'between'
       const imgW = Math.min(node.imageWidth || 140, hexImgCap);
-      const imgH = node.imageHeight || Math.round(imgW * 0.65);
-      imageExtraHeight = imgH + 12;
+      const isSvgOrSquare =
+        node.imageUrl.startsWith('data:image/svg') ||
+        /\.svg(\?|$)/i.test(node.imageUrl);
+      const imgH = node.imageHeight || Math.round(imgW * (isSvgOrSquare ? 1.0 : 0.85));
+      imageExtraHeight = imgH + 18;
       imageMinWidth = imgW + 16;
     }
   }
@@ -495,8 +526,12 @@ function calculateSubTreeVerticalMetrics(
 // ----------------------------------------------------
 export function computeMindMapLayout(
   mindMap: MindMap,
-  canvasCenter: { x: number; y: number } = { x: 0, y: 0 }
+  canvasCenter: { x: number; y: number } = { x: 0, y: 0 },
+  measuredHeights?: ReadonlyMap<string, number>
 ): Map<string, CalculatedNodeLayout> {
+  const prevMeasured = activeMeasuredHeights;
+  activeMeasuredHeights = measuredHeights && measuredHeights.size > 0 ? measuredHeights : null;
+  try {
   const layoutMap = new Map<string, CalculatedNodeLayout>();
   const rootNode = mindMap.nodes[mindMap.rootId];
   
@@ -652,6 +687,9 @@ export function computeMindMapLayout(
   resolveLayoutCollisions(layoutMap, mindMap, canvasCenter, layoutType, hGap, vGap);
 
   return layoutMap;
+  } finally {
+    activeMeasuredHeights = prevMeasured;
+  }
 }
 
 // ----------------------------------------------------
@@ -1419,6 +1457,51 @@ function resolveLayoutCollisions(
   const MAX_PASSES = 32;
   for (let pass = 0; pass < MAX_PASSES; pass++) {
     let hasCollision = false;
+
+    // Pass 0: Ensure no node overlaps the root node (root stays anchored; push overlapping child subtrees away)
+    const rootLayoutObj = layoutMap.get(rootId);
+    if (rootLayoutObj) {
+      const rCx = rootLayoutObj.x + rootLayoutObj.width / 2;
+      const rCy = rootLayoutObj.y + rootLayoutObj.height / 2;
+      for (const nId of nodeIds) {
+        const n = layoutMap.get(nId);
+        if (!n) continue;
+        const nCx = n.x + n.width / 2;
+        const nCy = n.y + n.height / 2;
+        const overlapX = (rootLayoutObj.width / 2 + n.width / 2 + minGapX) - Math.abs(rCx - nCx);
+        const overlapY = (rootLayoutObj.height / 2 + n.height / 2 + minGapY) - Math.abs(rCy - nCy);
+        if (overlapX > 0 && overlapY > 0) {
+          hasCollision = true;
+          let dx = 0;
+          let dy = 0;
+          if (layoutType === 'bottom' || layoutType === 'tree-down') {
+            dy = overlapY;
+          } else if (layoutType === 'top') {
+            dy = -overlapY;
+          } else if (Math.abs(nCy - rCy) >= Math.abs(nCx - rCx)) {
+            dy = nCy >= rCy ? overlapY : -overlapY;
+          } else {
+            dx = nCx >= rCx ? overlapX : -overlapX;
+          }
+          n.x += dx;
+          n.y += dy;
+          n.bounds.minX += dx;
+          n.bounds.maxX += dx;
+          n.bounds.minY += dy;
+          n.bounds.maxY += dy;
+          for (const dId of getDescendantIds(nId)) {
+            const d = layoutMap.get(dId);
+            if (!d) continue;
+            d.x += dx;
+            d.y += dy;
+            d.bounds.minX += dx;
+            d.bounds.maxX += dx;
+            d.bounds.minY += dy;
+            d.bounds.maxY += dy;
+          }
+        }
+      }
+    }
 
     // Pass A: Node vs Node collisions
     for (let i = 0; i < nodeIds.length; i++) {

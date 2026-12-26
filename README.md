@@ -65,11 +65,11 @@ Inspirado en [Freeplane](https://www.freeplane.org/) y [Mindomo](https://www.min
 
 > El diagrama anterior resume la disposición. Estas son las zonas exactas del `MainEditorLayout` (cada slot con su título):
 >
-> ![Áreas de la interfaz](doc/img/wireframe-areas.svg)
+> ![Áreas de la interfaz](doc/img/diagramas/wireframe-areas.svg)
 >
 > Y así se ve el editor con contenido real — barras, nodos, minimapa e inspector con la sección de color:
 >
-> ![Wireframe detallado de la interfaz](doc/img/wireframe-interfaz.svg)
+> ![Wireframe detallado de la interfaz](doc/img/diagramas/wireframe-interfaz.svg)
 
 ---
 

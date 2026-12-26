@@ -10,7 +10,7 @@
 
 > 🖼 **Diagrama de las áreas grandes** (escala 1:1 con cotas en px):
 
-![Medidas de las áreas grandes](img/medidas-areas.svg)
+![Medidas de las áreas grandes](img/medidas/medidas-areas.svg)
 
 ---
 
@@ -45,7 +45,7 @@ El canvas no tiene ancho fijo: **se adapta al espacio que dejan** el Outline y e
 
 `src/components/MenuBar.tsx:137-556`
 
-![Medidas del MenuBar](img/medidas-menubar.svg)
+![Medidas del MenuBar](img/medidas/medidas-menubar.svg)
 
 ### 3.1 Contenedor raíz
 
@@ -119,7 +119,7 @@ Encabezados de sección (Formato): `px-3 py-1 text-[10px] font-bold uppercase tr
 
 `src/components/ToolBar.tsx:124-640`
 
-![Medidas del ToolBar](img/medidas-toolbar.svg)
+![Medidas del ToolBar](img/medidas/medidas-toolbar.svg)
 
 ### 4.1 Contenedor raíz
 
@@ -190,7 +190,7 @@ Layout `flex items-center justify-between` con 2 grupos: **izquierda** (historia
 
 `src/components/OutlineView.tsx:344-461`
 
-![Medidas del OutlineView](img/medidas-outline.svg)
+![Medidas del OutlineView](img/medidas/medidas-outline.svg)
 
 ### 5.1 Contenedor (aside)
 
@@ -257,7 +257,7 @@ Estados de fila: **seleccionada** `bg-blue-50/90 border-blue-600` · **match de 
 
 > 📌 El ToolPanel son **7 ficheros (~2.600 líneas)**. Esta §6.0 documenta el **contenedor**; cada pestaña se detalla en su propia subsección: §6.1 Contenido · §6.2 Formato · §6.3 Notas · §6.4 Iconos · §6.5 Nubes · §6.6 Mapa/Tema.
 
-![Medidas del ToolPanel (contenedor)](img/medidas-toolpanel.svg)
+![Medidas del ToolPanel (contenedor)](img/medidas/medidas-toolpanel.svg)
 
 ### 6.0.1 Contenedor (aside) y cabecera
 
@@ -298,7 +298,7 @@ Estado: `activeTab` (`TabType`), valor por defecto `'content'`; sin persistencia
 
 `src/components/organisms/toolpanel/ContentTab.tsx:36-476`
 
-![Medidas de la pestaña Contenido](img/medidas-content-tab.svg)
+![Medidas de la pestaña Contenido](img/medidas/medidas-content-tab.svg)
 
 Raíz `space-y-3.5` (14px) · ancho útil 304px. Barra superior `pb-0.5`: label «SECCIONES DE CONTENIDO» `text-[10.5px] font-bold uppercase tracking-wider` + «Desplegar todo» (`blue-600` semibold) / «Plegar todo» (`slate-500`) `text-[10.5px]` (ContentTab:64-85).
 
@@ -350,7 +350,7 @@ Bloques separados por `pt-2 border-t border-slate-200/80`:
 
 `src/components/organisms/toolpanel/FormatTab.tsx:43-540`
 
-![Medidas de la pestaña Formato](img/medidas-format-tab.svg)
+![Medidas de la pestaña Formato](img/medidas/medidas-format-tab.svg)
 
 Raíz `space-y-3.5` (14px) · ancho útil 304px. Barra superior `pb-0.5`: label «Formato Visual del Nodo» `text-[10.5px] font-bold uppercase tracking-wider` + «Desplegar todo» (`blue-600` semibold) / «Plegar todo» (`slate-500`) `text-[10.5px]` (FormatTab:74-95).
 
@@ -404,7 +404,7 @@ Estado local (FormatTab:49-54): `{shape: true, background: false, border: false,
 
 `src/components/organisms/toolpanel/NotesTab.tsx:26-224`
 
-![Medidas de la pestaña Notas](img/medidas-notes-tab.svg)
+![Medidas de la pestaña Notas](img/medidas/medidas-notes-tab.svg)
 
 Sin padding propio: vive dentro del `p-4` del ToolPanel → **ancho útil 304px**. Raíz `space-y-3` (12px) entre bloques.
 
@@ -456,7 +456,7 @@ El toggle «Debajo del Cuerpo» (`showNoteInline`) es **independiente del modo**
 
 `src/components/organisms/toolpanel/IconsTab.tsx:51-314`
 
-![Medidas de la pestaña Iconos](img/medidas-icons-tab.svg)
+![Medidas de la pestaña Iconos](img/medidas/medidas-icons-tab.svg)
 
 Raíz `space-y-3.5` (14px) · ancho útil 304px · estado local: `searchQuery` · `category` (`'all'`) · `isStyleSectionOpen` (**`true`** — la sección de estilo arranca desplegada).
 
@@ -503,7 +503,7 @@ Estado del nodo: `icons: string[]` · `iconColor` · `iconSize` (10..36px, defau
 
 `src/components/organisms/toolpanel/CloudsTab.tsx:35-288`
 
-![Medidas de la pestaña Nubes](img/medidas-clouds-tab.svg)
+![Medidas de la pestaña Nubes](img/medidas/medidas-clouds-tab.svg)
 
 Raíz `space-y-3.5` (14px) · ancho útil 304px. Usa los átomos `CollapsibleSection`, `SliderInput` y `ColorPicker` (medidos en 6.5.5).
 
@@ -549,7 +549,7 @@ Todos los cambios pasan por `updateCloudProps` → `onUpdateNode(cloud)` con `en
 
 `src/components/organisms/toolpanel/ThemeTab.tsx:23-623` (623 líneas)
 
-![Medidas de la pestaña Mapa](img/medidas-theme-tab.svg)
+![Medidas de la pestaña Mapa](img/medidas/medidas-theme-tab.svg)
 
 Raíz `space-y-3.5` (14px) · ancho útil 304px. **5 secciones colapsables** (Temas · Layout · Fondo · Aristas · Espaciado) + barra global. La pestaña **no tiene sección de conectores**: las props `onOpenConnectorModal`/`onDeleteConnector`/`onUpdateConnector` y el type `Connector` están declarados y sin uso; el import de `BACKGROUND_PRESET_THEMES`/`BackgroundPresetTheme` (línea 11) es código muerto — no existe ninguna UI de «Fondos preestablecidos» ni «Conectores Personalizados».
 
@@ -601,7 +601,7 @@ Botones de color: **Multicolor** = gradiente `from-blue-500 via-purple-500 to-pi
 
 `src/components/FilterBar.tsx:33-117`
 
-![Medidas del FilterBar](img/medidas-filterbar.svg)
+![Medidas del FilterBar](img/medidas/medidas-filterbar.svg)
 
 ### 7.1 Contenedor raíz
 
@@ -648,7 +648,7 @@ Botones de color: **Multicolor** = gradiente `from-blue-500 via-purple-500 to-pi
 
 `src/components/StatusBar.tsx:23-49`
 
-![Medidas del StatusBar](img/medidas-statusbar.svg)
+![Medidas del StatusBar](img/medidas/medidas-statusbar.svg)
 
 ### 8.1 Contenedor raíz
 
@@ -688,7 +688,7 @@ Los 3 separadores de la parte derecha también son `hidden sm:block` → **en <6
 
 `src/components/MiniMap.tsx:206-463` · `src/components/molecules/ZoomControls.tsx:29-78`
 
-![Medidas del MiniMap y ZoomControls](img/medidas-minimap.svg)
+![Medidas del MiniMap y ZoomControls](img/medidas/medidas-minimap.svg)
 
 ### 9.1 Contenedor raíz compartido (MiniMap:207-210)
 
@@ -762,7 +762,7 @@ Solo se monta si `showMiniMap && layoutMap.size > 0` (MiniMap:212).
 
 `src/components/PresentationMode.tsx:604-1606`
 
-![Medidas del Modo Presentación Clásica](img/medidas-presentation-classic.svg)
+![Medidas del Modo Presentación Clásica](img/medidas/medidas-presentation-classic.svg)
 
 ### 10.1 Contenedor raíz y visualización (Overlay de pantalla completa)
 
@@ -895,7 +895,7 @@ Solo se monta si `showMiniMap && layoutMap.size > 0` (MiniMap:212).
 
 `src/components/Presentation/ElaboratePresentationSystem.tsx:382-785`
 
-![Medidas del Modo Presentación Elaborada](img/medidas-presentation-elaborate.svg)
+![Medidas del Modo Presentación Elaborada](img/medidas/medidas-presentation-elaborate.svg)
 
 ### 11.1 Contenedor raíz y lienzo infinito 2.5D
 
@@ -995,7 +995,7 @@ Solo se monta si `showMiniMap && layoutMap.size > 0` (MiniMap:212).
 `src/components/organisms/canvas/CanvasDrawingOverlay.tsx:15-94`  
 `src/components/MindMapCanvas.tsx:288-400, 1493-1540`
 
-![Medidas del Modo Presentación Dinámica](img/medidas-presentation-dynamic.svg)
+![Medidas del Modo Presentación Dinámica](img/medidas/medidas-presentation-dynamic.svg)
 
 ### 12.1 Contenedor raíz y visualización sobre el lienzo real
 

@@ -71,10 +71,10 @@ Este manual ofrece una descripción didáctica, visual y completa de cada funcio
 La interfaz de usuario ha sido concebida siguiendo una arquitectura modular de **6 superficies de interacción principales**:
 
 ### Vista Real del Editor en Funcionamiento
-![Pantalla Principal Real del Editor](img/screenshot-01-editor-principal.png)
+![Pantalla Principal Real del Editor](img/screenshots/screenshot-01-editor-principal.png)
 
 ### Mapa de Zonas e Identificación
-![Tour Visual de la Interfaz con Áreas Numeradas](img/manual-tour-interfaz.svg)
+![Tour Visual de la Interfaz con Áreas Numeradas](img/manual/manual-tour-interfaz.svg)
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -168,7 +168,7 @@ Ubicada en la franja superior debajo del menú, la [ToolBar.tsx](../src/componen
 
 Invocada con <kbd>Ctrl</kbd> + <kbd>F</kbd>, la [FilterBar.tsx](../src/components/FilterBar.tsx) incorpora un sistema de filtrado multicampo en vivo con atenuación Spotlight:
 
-![Barra de Filtros y Búsqueda en la Interfaz Real](img/screenshot-08-buscador-spotlight.png)
+![Barra de Filtros y Búsqueda en la Interfaz Real](img/screenshots/screenshot-08-buscador-spotlight.png)
 
 * **Buscador de Texto:** Indexa en tiempo real títulos, subtítulos (`body`), notas Markdown y etiquetas.
 * **Filtro de Etiquetas (`#tags`):** Desplegable multi-selección con modos lógicos `AND` y `OR`.
@@ -200,27 +200,27 @@ Deslizable desde el costado derecho con <kbd>Alt</kbd> + <kbd>P</kbd>, el [ToolP
 
 #### 1. 📝 Pestaña Contenido
 Configura el texto del nodo, tamaño de fuente, alineación, color, cuerpo/subtexto, fotos y metadatos:
-![Pestaña de Contenido](img/screenshot-02-panel-contenido.png)
+![Pestaña de Contenido](img/screenshots/screenshot-02-panel-contenido.png)
 
 #### 2. 🎨 Pestaña Estilos y Formas
 Elige entre las 10 geometrías poligonales, modela la colita del bocadillo cómic, bordes, degradados y sombras:
-![Pestaña de Estilos](img/screenshot-01-editor-principal.png)
+![Pestaña de Estilos](img/screenshots/screenshot-01-editor-principal.png)
 
 #### 3. 📋 Pestaña Notas Markdown
 Editor de texto enriquecido con soporte de sintaxis Markdown completa, listas de tareas y visualización en tarjeta o tooltip:
-![Pestaña de Notas Markdown](img/screenshot-03-panel-notas-markdown.png)
+![Pestaña de Notas Markdown](img/screenshots/screenshot-03-panel-notas-markdown.png)
 
 #### 4. 😀 Pestaña Iconoteca Vectorial
 Catálogo de más de 520 glifos vectoriales clasificados en 12 categorías con selector de tinte individual:
-![Pestaña de Iconoteca](img/screenshot-04-panel-iconoteca.png)
+![Pestaña de Iconoteca](img/screenshots/screenshot-04-panel-iconoteca.png)
 
 #### 5. ☁️ Pestaña Nubes de Territorio
 Envolventes para agrupar visualmente subárboles con 8 geometrías (incluyendo la festoneada tradicional de Freeplane), opacidad y sombras 3D:
-![Pestaña de Nubes](img/screenshot-05-panel-nubes.png)
+![Pestaña de Nubes](img/screenshots/screenshot-05-panel-nubes.png)
 
 #### 6. 🎭 Pestaña Tema y Distribución Espacial
 Conmuta entre los 9 algoritmos de distribución espacial (layouts), 8 temas cromáticos y 12 tramas matemáticas de fondo:
-![Pestaña de Tema y Lienzo](img/screenshot-06-panel-tema-lienzo.png)
+![Pestaña de Tema y Lienzo](img/screenshots/screenshot-06-panel-tema-lienzo.png)
 
 ---
 
@@ -228,7 +228,7 @@ Conmuta entre los 9 algoritmos de distribución espacial (layouts), 8 temas crom
 
 Invocada con <kbd>Alt</kbd> + <kbd>O</kbd>, la [OutlineView.tsx](../src/components/OutlineView.tsx) ofrece una representación textual estructurada del mapa mental junto al lienzo:
 
-![Panel de Esquema Jerárquico](img/screenshot-07-outline-arbol.png)
+![Panel de Esquema Jerárquico](img/screenshots/screenshot-07-outline-arbol.png)
 
 * Permite revisar la jerarquía completa del árbol como una lista anidada sangrada.
 * Haz clic sobre cualquier ítem del esquema para que la cámara del lienzo vuele de inmediato hacia ese nodo y lo seleccione.
@@ -272,10 +272,10 @@ Desde el botón circular al extremo derecho de la **MenuBar** (Sol / Luna / Caf�
 > **Contraste Automático WCAG ([contrast.ts](../src/utils/contrast.ts)):** Tanto el **Panel de Esquema (`OutlineView`)** como el **Modo Presentación Clásica** calculan la luminancia relativa de los colores personalizados del nodo para garantizar que los textos oscuros nunca desaparezcan sobre fondos oscuros ni los tonos pastel se laven sobre fondos blancos.
 
 #### Vista en Tema Claro
-![Interfaz en Tema Claro](img/screenshot-17-tema-claro.png)
+![Interfaz en Tema Claro](img/screenshots/screenshot-17-tema-claro.png)
 
 #### Vista en Tema Sepia
-![Interfaz en Tema Sepia](img/screenshot-18-tema-sepia.png)
+![Interfaz en Tema Sepia](img/screenshots/screenshot-18-tema-sepia.png)
 
 ---
 
@@ -283,9 +283,9 @@ Desde el botón circular al extremo derecho de la **MenuBar** (Sol / Luna / Caf�
 
 El árbol mental de FreeMind Map Studio se rige por un motor estructural de grafo acíclico dirigido optimizado para máxima agilidad por teclado. Puedes construir mapas completos a la velocidad del pensamiento sin levantar las manos del teclado:
 
-![Flujo Rápido de Creación de Nodos con Teclado](img/manual-flujo-teclado-nodos.svg)
+![Flujo Rápido de Creación de Nodos con Teclado](img/manual/manual-flujo-teclado-nodos.svg)
 
-![Ejemplo Práctico Real de Mapa Mental](img/manual-arbol-ejemplo-real.svg)
+![Ejemplo Práctico Real de Mapa Mental](img/manual/manual-arbol-ejemplo-real.svg)
 
 ### Inserción Rápida por Teclado
 
@@ -336,9 +336,9 @@ Supón que debes preparar el plan de lanzamiento de una solución SaaS antes de 
 
 A través del panel de propiedades (**ToolPanel**), cada nodo puede convertirse en una base de conocimiento técnica profunda:
 
-![Editor de Contenido y Metadatos](img/screenshot-02-panel-contenido.png)
+![Editor de Contenido y Metadatos](img/screenshots/screenshot-02-panel-contenido.png)
 
-![Editor de Notas Markdown Integrado](img/screenshot-03-panel-notas-markdown.png)
+![Editor de Notas Markdown Integrado](img/screenshots/screenshot-03-panel-notas-markdown.png)
 
 ### 1. Subtexto o Cuerpo Descriptivo (`body`)
 * Texto secundario renderizado debajo del título principal del nodo.
@@ -381,7 +381,7 @@ A través del panel de propiedades (**ToolPanel**), cada nodo puede convertirse 
   * *Acciones, Negocios, Educación, Desarrollo, Emociones, Flechas, Estado, Clima, Multimedia, Seguridad, etc.*
 * Permite tintar individualmente cada icono y asignar múltiples iconos por nodo:
 
-![Pestaña de Iconoteca](img/screenshot-04-panel-iconoteca.png)
+![Pestaña de Iconoteca](img/screenshots/screenshot-04-panel-iconoteca.png)
 
 ---
 
@@ -413,7 +413,7 @@ Tomemos el nodo `Pasarela de Pagos Stripe` para dotarlo de especificaciones de i
 
 Personaliza la apariencia estética de cada nodo en la pestaña **Estilos** (`FormatTab.tsx`):
 
-![Guía Visual de Formas Geométricas y Bocadillos](img/manual-formas-bocadillos.svg)
+![Guía Visual de Formas Geométricas y Bocadillos](img/manual/manual-formas-bocadillos.svg)
 
 ### Las 10 Formas Geométricas de Nodo
 
@@ -436,7 +436,7 @@ Personaliza la apariencia estética de cada nodo en la pestaña **Estilos** (`Fo
 
 Al elegir la forma `bubble`, el sistema habilita el subpanel de control anatómico:
 
-![Anatomía de la Colita de Bocadillo](img/propuesta-anatomia-colita-burbuja.svg)
+![Anatomía de la Colita de Bocadillo](img/propuestas/propuesta-anatomia-colita-burbuja.svg)
 
 1. **Longitud de la Colita (`tailLength`):**
    * Rango continuo de `0px` a `32px`. Al deslizarlo a `0px`, la colita se suprime convirtiendo el bocadillo en una tarjeta redondeada limpia sin saliente.
@@ -469,7 +469,7 @@ Al elegir la forma `bubble`, el sistema habilita el subpanel de control anatómi
 
 Además de la forma geométrica, en **ToolPanel > Estilos > Bordes y Contorno** ([NodeBorderSection.tsx](../src/components/organisms/toolpanel/format/NodeBorderSection.tsx)) puedes personalizar el perímetro de cada nodo con **6 estilos de línea** y controles milimétricos contextuales:
 
-![Bordes y Contornos de Nodos — 6 Estilos de Línea](img/manual-bordes-contornos-nodos.svg)
+![Bordes y Contornos de Nodos — 6 Estilos de Línea](img/manual/manual-bordes-contornos-nodos.svg)
 
 | Estilo | Uso recomendado | Controles adicionales |
 |---|---|---|
@@ -489,9 +489,9 @@ Además de la forma geométrica, en **ToolPanel > Estilos > Bordes y Contorno** 
 
 Para evitar la sobrecarga de GPU en ordenadores portátiles o mapas con cientos de nodos, FreeMind Map Studio implementa un **sistema de iluminación modular gobernado por interruptores dedicados `<Switch />`** (apagados por defecto, 0% costo de GPU):
 
-![Sistema Modular de Sombras](img/manual-sombras-6-objetos.svg)
+![Sistema Modular de Sombras](img/manual/manual-sombras-6-objetos.svg)
 
-![Mockup del Sistema de Sombras](img/mockup-sistema-sombras.svg)
+![Mockup del Sistema de Sombras](img/diagramas/mockup-sistema-sombras.svg)
 
 | Objeto de Sombra | Ubicación en Inspector | Técnica de Renderizado | Presets Disponibles |
 |---|---|---|---|
@@ -526,7 +526,7 @@ Para evitar la sobrecarga de GPU en ordenadores portátiles o mapas con cientos 
 
 Las ramas que unen padres e hijos pueden configurarse **de forma global** (ToolPanel > **Mapa** > *Aristas Globales*) o **por rama individual** (ToolPanel > **Estilos** > *Aristas y Propagación*, [NodeEdgeSection.tsx](../src/components/organisms/toolpanel/format/NodeEdgeSection.tsx)):
 
-![Tipos de Aristas, Estilos de Línea y Conectores Libres](img/manual-aristas-enlaces-tipos.svg)
+![Tipos de Aristas, Estilos de Línea y Conectores Libres](img/manual/manual-aristas-enlaces-tipos.svg)
 
 1. **7 Formas de Conexión:**
    * **`bezier` (Curva Bézier):** curva orgánica suave clásica de mapas mentales.
@@ -550,7 +550,7 @@ Las ramas que unen padres e hijos pueden configurarse **de forma global** (ToolP
 
 Las nubes permiten delimitar visualmente un nodo y toda su descendencia bajo un perímetro unificado, compartiendo las mismas **moléculas de estilo** que los nodos:
 
-![Pestaña de Nubes de Agrupación](img/screenshot-05-panel-nubes.png)
+![Pestaña de Nubes de Agrupación](img/screenshots/screenshot-05-panel-nubes.png)
 
 * **6 Formas Perimetrales (cuadrícula 3×2):**
   * **`Nube` (`cloud-scallop`):** envolvente **Caja rectangular** o **Ceñida a los nodos (Convex Hull)**, 3 estilos (**Clásica / Orgánica / Suave**), botón **`↺ Variar`** determinista, **Tamaño de arco** (`20–90 px`) y **Esponjosidad** (`10–55 %`).
@@ -592,9 +592,9 @@ Permiten conectar dos ideas que pertenecen a distintas ramas o hemisferios del m
 
 El motor matemático en [layoutEngine.ts](../src/utils/layoutEngine.ts) calcula las coordenadas $(x, y)$ de cada tarjeta de forma determinista:
 
-![Panel de Selección de Layout y Fondo](img/screenshot-06-panel-tema-lienzo.png)
+![Panel de Selección de Layout y Fondo](img/screenshots/screenshot-06-panel-tema-lienzo.png)
 
-![Catálogo Visual de Layouts](img/layouts.svg)
+![Catálogo Visual de Layouts](img/diagramas/layouts.svg)
 
 ### Los 9 Algoritmos de Layout
 
@@ -625,9 +625,9 @@ El motor matemático en [layoutEngine.ts](../src/utils/layoutEngine.ts) calcula 
 
 Presiona <kbd>Ctrl</kbd> + <kbd>F</kbd> para desplegar la barra de filtros avanzada:
 
-![Barra de Filtros y Efecto Spotlight en la Interfaz Real](img/screenshot-08-buscador-spotlight.png)
+![Barra de Filtros y Efecto Spotlight en la Interfaz Real](img/screenshots/screenshot-08-buscador-spotlight.png)
 
-![Búsqueda Avanzada y Efecto Spotlight](img/manual-spotlight-filtros.svg)
+![Búsqueda Avanzada y Efecto Spotlight](img/manual/manual-spotlight-filtros.svg)
 
 ```
 [🔍 Buscar por texto en nodos, notas, #tags... ] [Todas las Etiquetas ▼] [Cualquier Progreso ▼] [+ Metadatos] [✨ 2 coincidencias] [Limpiar filtros] [✕]
@@ -662,9 +662,9 @@ Pregunta del líder de proyecto: *"¿Qué tareas urgentes de desarrollo están a
 
 Presiona <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> para abrir el modal cronológico [HistoryTimelineModal.tsx](../src/components/Modals/HistoryTimelineModal.tsx):
 
-![Modal de la Línea de Tiempo del Historial](img/screenshot-12-linea-tiempo-historial.png)
+![Modal de la Línea de Tiempo del Historial](img/screenshots/screenshot-12-linea-tiempo-historial.png)
 
-![Línea de Tiempo del Historial de Versiones](img/manual-timeline-versiones.svg)
+![Línea de Tiempo del Historial de Versiones](img/manual/manual-timeline-versiones.svg)
 
 ### Motor de Auditoría Semántica ([historyDiff.ts](../src/utils/historyDiff.ts))
 
@@ -692,7 +692,7 @@ Presiona <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> para abrir el modal c
 
 Inspirada en entornos de máxima productividad como VS Code y Raycast, la paleta [CommandPaletteModal.tsx](../src/components/Modals/CommandPaletteModal.tsx) permite operar el 100% de la aplicación sin tocar el ratón:
 
-![Paleta de Comandos Universal](img/screenshot-13-paleta-comandos.png)
+![Paleta de Comandos Universal](img/screenshots/screenshot-13-paleta-comandos.png)
 
 * **Invocación:** Pulsa <kbd>Ctrl</kbd> + <kbd>K</kbd> (Windows/Linux) o <kbd>Cmd</kbd> + <kbd>K</kbd> (macOS), o pulsa el botón `⌘K` en la ToolBar.
 * **Búsqueda Universal con Vuelo Cinemático:** Escribe el nombre de cualquier tarea o concepto. Al pulsar <kbd>Enter</kbd>, la cámara del lienzo **vuela suavemente hacia el nodo objetivo (`focusTarget`) y lo enfoca en pantalla**.
@@ -707,22 +707,22 @@ Inspirada en entornos de máxima productividad como VS Code y Raycast, la paleta
 
 Pulsa <kbd>F5</kbd> para transformar tu mapa mental en una experiencia expositiva cinematográfica. FreeMind Map Studio incluye **3 motores de presentación especializados** que comparten una **cabecera unificada** (estilo limpio del modo Clásica: badge `rounded-full`, contador `X / Y`, `Exportar`, `FullscreenButton` / <kbd>F11</kbd> y `Salir`) y se adaptan automáticamente al **tema de la interfaz (`claro / oscuro / sepia`)** mediante tokens `--sp-*`:
 
-![Los 3 Modos de Presentación Cinematográficos](img/manual-presentaciones-3-modos.svg)
+![Los 3 Modos de Presentación Cinematográficos](img/manual/manual-presentaciones-3-modos.svg)
 
 ### Modo 1: Presentación Dinámica (Vuelo Cinemático por el Lienzo)
 La cámara viaja con suavidad matemática de marco en marco (`SlideFrame[]`) sobre el mapa real, con píldora flotante `Crear marco`, barra inferior filmstrip adaptable al tema UI y cajón de notas del orador:
 
-![Presentación Dinámica](img/screenshot-14-presentacion-dinamica.png)
+![Presentación Dinámica](img/screenshots/screenshot-14-presentacion-dinamica.png)
 
 ### Modo 2: Presentación Clásica (Diapositivas en Cuadrícula 2×3)
 Tarjetas estructuradas pantalla completa con tipografía de alto impacto, contraste WCAG automático (`contrast.ts`), 8 temas propios de presentación y radar minimapa interactivo:
 
-![Presentación Clásica](img/screenshot-15-presentacion-clasica.png)
+![Presentación Clásica](img/screenshots/screenshot-15-presentacion-clasica.png)
 
 ### Modo 3: Presentación Elaborada (Espacial 3D Estilo Prezi)
 Cosmos tridimensional donde las ideas flotan en tarjetas espaciales (`SpatialSlideCard[]`) con paneo angular, inclinación, zoom y profundidad. Su editor **`SlideDetailModal`** también sigue el tema de interfaz (`claro / oscuro / sepia`) e incluye miniatura de imagen adjunta:
 
-![Presentación Elaborada 3D](img/screenshot-16-presentacion-elaborada.png)
+![Presentación Elaborada 3D](img/screenshots/screenshot-16-presentacion-elaborada.png)
 
 ---
 
@@ -730,9 +730,9 @@ Cosmos tridimensional donde las ideas flotan en tarjetas espaciales (`SpatialSli
 
 Pulsa en el Menú *"Archivo"* para acceder a la **Suite de Exportación Profesional** con 4 pilares fundamentales de salida:
 
-![Modal Universal de Exportación](img/screenshot-10-exportacion-formatos.png)
+![Modal Universal de Exportación](img/screenshots/screenshot-10-exportacion-formatos.png)
 
-![Suite de Exportación Profesional](img/manual-suite-exportacion.svg)
+![Suite de Exportación Profesional](img/manual/manual-suite-exportacion.svg)
 
 ---
 
@@ -740,9 +740,9 @@ Pulsa en el Menú *"Archivo"* para acceder a la **Suite de Exportación Profesio
 
 Genera documentos PDF de calidad vectorial sin pixelación:
 
-![Modal de Exportación a PDF Vectorial](img/screenshot-11-impresion-pdf-mural.png)
+![Modal de Exportación a PDF Vectorial](img/screenshots/screenshot-11-impresion-pdf-mural.png)
 
-![Motor de Impresión en Mosaico](img/manual-pdf-mural-mosaico.svg)
+![Motor de Impresión en Mosaico](img/manual/manual-pdf-mural-mosaico.svg)
 
 * **Formatos Físicos Soportados:** A4, A3, A2, Carta (Letter), Oficio (Legal), Tabloide y Póster Continuo.
 * **Orientación:** Horizontal (*Landscape*), Vertical (*Portrait*) o Detección Automática.
@@ -847,9 +847,9 @@ Descarga y restaura el estado completo del mapa en formato JSON sin ninguna pér
 
 Inicia proyectos al instante con más de 20 estructuras preconfiguradas seleccionables visualmente:
 
-![Galería de Plantillas en la Aplicación Real](img/screenshot-09-galeria-plantillas.png)
+![Galería de Plantillas en la Aplicación Real](img/screenshots/screenshot-09-galeria-plantillas.png)
 
-![Galería Visual de Plantillas](img/manual-galeria-plantillas.svg)
+![Galería Visual de Plantillas](img/manual/manual-galeria-plantillas.svg)
 
 * **Cronograma de Lanzamiento con Flechas Ágiles (Product Release Timeline):** Plantilla que utiliza la forma geométrica `arrow` (chevrons direccionales, colas con muesca `notch`, flechas bidireccionales de sincronización y bucles de feedback ágil).
 * **Estrategia y Negocios:** Modelo Canvas, Matriz FODA/DAFO, Plan de Lanzamiento SaaS, Organigrama Empresarial, Matriz de Decisión.

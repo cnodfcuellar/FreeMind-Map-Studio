@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Check } from 'lucide-react';
 import { MindNode, CalculatedNodeLayout, MindMapTheme } from '../types/mindmap';
 import {
@@ -44,6 +44,7 @@ export interface NodeComponentProps {
   onOpenNote: (id: string) => void;
   onDragStart: (id: string, e: React.MouseEvent) => void;
   onDropOnNode: (draggedId: string, targetId: string) => void;
+  onMeasuredSize?: (id: string, width: number, height: number) => void;
 }
 
 export const NodeComponent: React.FC<NodeComponentProps> = ({
@@ -66,9 +67,43 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
   onOpenNote,
   onDragStart,
   onDropOnNode,
+  onMeasuredSize,
 }) => {
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [editText, setEditText] = useState<string>(node.text);
+  const nodeRef = useRef<HTMLDivElement>(null);
+  const onMeasuredSizeRef = useRef(onMeasuredSize);
+  onMeasuredSizeRef.current = onMeasuredSize;
+  const [measuredSize, setMeasuredSize] = useState<{ width: number; height: number } | null>(null);
+
+  // Measure real DOM size so SVG borders/overlays never clip when content (e.g. resized images) stretches the node beyond layout.height
+  useEffect(() => {
+    const el = nodeRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const syncSize = () => {
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      if (w > 0 && h > 0) {
+        setMeasuredSize((prev) =>
+          prev && Math.abs(prev.width - w) < 0.5 && Math.abs(prev.height - h) < 0.5
+            ? prev
+            : { width: w, height: h }
+        );
+        onMeasuredSizeRef.current?.(node.id, w, h);
+      }
+    };
+    syncSize();
+    const ro = new ResizeObserver(syncSize);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [node.id, layout.width, layout.height, node.imageUrl, node.imageWidth, node.imageHeight, node.text, node.body, node.tags]);
+
+  const effectiveWidth = Math.max(layout.width, measuredSize?.width || 0);
+  const effectiveHeight = Math.max(layout.height, measuredSize?.height || 0);
+  const effectiveLayout: CalculatedNodeLayout =
+    effectiveWidth !== layout.width || effectiveHeight !== layout.height
+      ? { ...layout, width: effectiveWidth, height: effectiveHeight }
+      : layout;
 
   // Resync editText when entering edit mode: node.text may have changed since mount
   // (outline edits, undo/redo, templates, paste) and nodes are keyed by id (no remount).
@@ -122,6 +157,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
 
   return (
     <div
+      ref={nodeRef}
       id={`node-${node.id}`}
       style={{
         left: `${layout.x}px`,
@@ -170,7 +206,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
       {/* 1. SVG Polygon Background (Hexagon, Arrow, Star) */}
       <NodeSvgPolygonBackground
         node={node}
-        layout={layout}
+        layout={effectiveLayout}
         theme={theme}
         branchColor={branchColor}
         isRoot={isRoot}
@@ -183,7 +219,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         if (shape === 'bubble') {
           resolvedBorderRadius = isRoot ? 24 : 16;
         } else if (shape === 'pill' || shape === 'circle') {
-          resolvedBorderRadius = Math.min(layout.width, layout.height) / 2;
+          resolvedBorderRadius = Math.min(effectiveWidth, effectiveHeight) / 2;
         } else if (shape === 'rectangle' || shape === 'square') {
           const rectConfig = resolveRectangleCorners(node);
           resolvedBorderRadius = rectConfig.style === 'sharp' ? 0 : rectConfig.radius;
@@ -194,8 +230,8 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         return (
           <NodeBorderOverlay
             node={node}
-            width={layout.width}
-            height={layout.height}
+            width={effectiveWidth}
+            height={effectiveHeight}
             borderRadius={resolvedBorderRadius}
             borderColor={node.borderColor || branchColor || theme.nodeBorder || '#3b82f6'}
             isRoot={isRoot}

@@ -197,13 +197,13 @@ Orquesta la disposición espacial en slots declarativos:
 
 Así se reparten las zonas en pantalla (una por slot, cada una con su título):
 
-![Áreas de la interfaz](img/wireframe-areas.svg)
+![Áreas de la interfaz](img/diagramas/wireframe-areas.svg)
 
 ### 2.2. Nivel 3 — Organismos
 
 Vista detallada del editor con contenido real (nodos, aristas, minimapa e inspector con la sección de color activa):
 
-![Wireframe detallado de la interfaz](img/wireframe-interfaz.svg)
+![Wireframe detallado de la interfaz](img/diagramas/wireframe-interfaz.svg)
 
 #### A. Lienzo (`MindMapCanvas.tsx`)
 1. `CanvasBackgroundLayer.tsx`: los **12 fondos** del lienzo (ver §5/temas: puntos, milimetrado, blueprint, panal, triángulos, rayas, oscuros, menta) con patrones SVG nativos y `translate3d`.
