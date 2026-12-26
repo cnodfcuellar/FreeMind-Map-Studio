@@ -1,10 +1,9 @@
 import React from 'react';
-import { MindNode } from '../../../types/mindmap';
+import type { MindNode } from '../../../types/mindmap';
 import { CollapsibleSection } from '../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../atoms/ColorPicker';
 import { SliderInput } from '../../atoms/SliderInput';
 import { Switch } from '../../atoms/Switch';
-import { ToggleButtonGroup } from '../../atoms/ToggleButtonGroup';
 import { CompactTextToolbar } from '../../molecules/CompactTextToolbar';
 import { CompactTextShadowControl } from '../../molecules/CompactTextShadowControl';
 import { TagManager } from '../../molecules/TagManager';
@@ -17,8 +16,6 @@ import {
   EyeOff,
   Link as LinkIcon,
   Smile,
-  Minus,
-  Plus,
   Trash2,
   Upload,
   ArrowUp,
@@ -377,12 +374,12 @@ export const ContentTab: React.FC<ContentTabProps> = ({
                           Preset de Sombra
                         </span>
                         <div className="grid grid-cols-4 gap-1">
-                          {[
+                          {([
                             { id: 'soft', label: 'Suave' },
                             { id: 'medium', label: 'Media' },
                             { id: 'deep', label: '3D' },
                             { id: 'glow', label: 'Glow' },
-                          ].map((p) => {
+                          ] as const).map((p) => {
                             const active = (selectedNode.imageShadowPreset || 'soft') === p.id;
                             return (
                               <button
@@ -390,7 +387,7 @@ export const ContentTab: React.FC<ContentTabProps> = ({
                                 type="button"
                                 onClick={() =>
                                   onUpdateNode(selectedNode.id, {
-                                    imageShadowPreset: p.id as any,
+                                    imageShadowPreset: p.id,
                                   })
                                 }
                                 className={`px-1.5 py-1 text-[10.5px] rounded-lg font-medium transition-all cursor-pointer ${

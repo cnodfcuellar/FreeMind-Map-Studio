@@ -1,18 +1,11 @@
-import React, { useMemo, useState, useEffect } from 'react';
-import {
-  MindNode,
+import { useMemo, useState, useEffect } from 'react';
+import type {
   NodeShape,
-  EdgeStyle,
-  EdgeBorderStyle,
-  EdgeProfile,
-  LayoutType,
   Connector,
-  BackgroundPatternStyle,
 } from './types/mindmap';
 import { THEMES } from './utils/themes';
 import { BLANK_MAP } from './utils/sampleMaps';
 import { saveCurrentMap } from './utils/storage';
-import { applyThemeRestyle, applyBackgroundUpdate } from './utils/mapTheme';
 import { loadUiTheme, applyUiTheme, getNextTheme, UiTheme } from './utils/uiTheme';
 import { ListTree, Sliders } from 'lucide-react';
 
@@ -92,8 +85,6 @@ export default function App() {
     setFocusTarget,
     handleApplyStyleToChildren,
     handleApplyStyleToSiblings,
-    handleApplyIconsToChildren,
-    handleApplyIconsToSiblings,
     handleRandomizeEdgeColors,
   } = store;
 

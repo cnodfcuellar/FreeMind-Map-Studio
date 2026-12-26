@@ -317,7 +317,7 @@ export function renderMarkdownToHTML(markdown: string): string {
     .replace(/>/g, '&gt;');
 
   // Code blocks (```lang ... ```)
-  html = html.replace(/```([\s\S]*?)```/g, (match, code) => {
+  html = html.replace(/```([\s\S]*?)```/g, (_match, code) => {
     return `<pre style="background:#0f172a; color:#38bdf8; padding:8px 10px; border-radius:8px; font-family:monospace; font-size:11px; overflow-x:auto; margin:6px 0;"><code>${code.trim()}</code></pre>`;
   });
 

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MindNode, NodeShape, MindMap, LayoutType, EdgeStyle, EdgeProfile } from '../types/mindmap';
+import type { MindNode, NodeShape, MindMap } from '../types/mindmap';
 
 import {
   Command,

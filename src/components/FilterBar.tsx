@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { FilterOptions, ProgressFilterMode, DateFilterMode, TagsMatchMode } from '../types/mindmap';
+import type { FilterOptions, ProgressFilterMode, DateFilterMode } from '../types/mindmap';
 import { isFilterActive } from '../hooks/useSearchFilter';
 import {
   Search,
   X,
-  Tag,
   Sparkles,
   FileText,
   Link,

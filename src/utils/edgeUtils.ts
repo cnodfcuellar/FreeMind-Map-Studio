@@ -1,11 +1,9 @@
-import { MindNode, MindMap, EdgeBorderStyle, EdgeDotShape } from '../types/mindmap';
+import type { MindNode, MindMap } from '../types/mindmap';
 
 export type EdgeShadowPreset = 'soft' | 'deep' | 'glow';
 
-export interface Point2D {
-  x: number;
-  y: number;
-}
+import type { Point2D } from '../types/mindmap';
+export type { Point2D };
 
 export function dist(p1: Point2D, p2: Point2D): number {
   return Math.hypot(p2.x - p1.x, p2.y - p1.y);

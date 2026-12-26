@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MindMap } from '../../types/mindmap';
+import type { MindMap } from '../../types/mindmap';
 import {
   exportToFreeplaneXML,
   importFromFreeplaneXML,
@@ -114,8 +114,9 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
         const imported = importFromFreeplaneXML(text);
         onImportMap(imported);
         onClose();
-      } catch (err: any) {
-        setImportError(err.message || 'Error al procesar el archivo. Asegúrate de que sea un archivo .mm o .json válido.');
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : '';
+        setImportError(message || 'Error al procesar el archivo. Asegúrate de que sea un archivo .mm o .json válido.');
       }
     };
     reader.readAsText(file);

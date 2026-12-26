@@ -1,5 +1,5 @@
 import React from 'react';
-import { MindNode } from '../../../types/mindmap';
+import type { MindNode } from '../../../types/mindmap';
 import { NodeShapeSection } from './format/NodeShapeSection';
 import { NodeBackgroundSection, PATTERN_OPTIONS } from './format/NodeBackgroundSection';
 import { NodeBorderSection } from './format/NodeBorderSection';

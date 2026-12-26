@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Square, Sliders, ChevronDown, Check } from 'lucide-react';
-import { MindNode, RectangleCornerStyle, RectanglePreset } from '../../types/mindmap';
+import type { MindNode, RectangleCornerStyle, RectanglePreset } from '../../types/mindmap';
 import { resolveRectangleCorners } from '../../utils/rectangleCornerUtils';
 
 export interface RectangleCornerControlProps {
@@ -126,7 +126,7 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
     <div className="pt-2.5 border-t border-slate-200/80 space-y-2.5">
       {/* Cabecera */}
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+        <span className="text-[11px] font-bold text-[var(--sp-text)] flex items-center gap-1.5">
           <Square className="w-3.5 h-3.5 text-blue-600" />
           Cualidades del {shapeName}
         </span>
@@ -145,14 +145,14 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
             className={`py-1.5 px-2 rounded-xl border text-left flex items-center gap-2 transition-all cursor-pointer ${
               !isRotated45
                 ? 'border-blue-600 bg-blue-50/90 dark:bg-blue-950/60 dark:border-blue-500 shadow-xs ring-2 ring-blue-500/20'
-                : 'border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
+                : 'border-[var(--sp-border)] bg-[var(--sp-bg)] dark:bg-slate-800 dark:border-slate-700 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
             }`}
           >
-            <span className="text-sm font-bold text-slate-700 dark:text-slate-300">▢</span>
+            <span className="text-sm font-bold text-[var(--sp-text)] dark:text-slate-300">▢</span>
             <div>
               <div
                 className={`text-[10.5px] font-bold ${
-                  !isRotated45 ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300'
+                  !isRotated45 ? 'text-blue-700 dark:text-blue-300' : 'text-[var(--sp-text)] dark:text-slate-300'
                 }`}
               >
                 Cuadrado
@@ -174,14 +174,14 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
             className={`py-1.5 px-2 rounded-xl border text-left flex items-center gap-2 transition-all cursor-pointer ${
               isRotated45
                 ? 'border-blue-600 bg-blue-50/90 dark:bg-blue-950/60 dark:border-blue-500 shadow-xs ring-2 ring-blue-500/20'
-                : 'border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
+                : 'border-[var(--sp-border)] bg-[var(--sp-bg)] dark:bg-slate-800 dark:border-slate-700 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
             }`}
           >
             <span className="text-sm font-bold text-blue-600 dark:text-blue-400">◇</span>
             <div>
               <div
                 className={`text-[10.5px] font-bold ${
-                  isRotated45 ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300'
+                  isRotated45 ? 'text-blue-700 dark:text-blue-300' : 'text-[var(--sp-text)] dark:text-slate-300'
                 }`}
               >
                 Rombo
@@ -209,12 +209,12 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
             className={`py-1.5 px-1 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
               opt.isActive
                 ? 'border-blue-600 bg-blue-50/90 dark:bg-blue-950/60 dark:border-blue-500 shadow-xs ring-2 ring-blue-500/20'
-                : 'border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                : 'border-[var(--sp-border)] bg-[var(--sp-bg)] dark:bg-slate-800 dark:border-slate-700 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
             }`}
           >
             <div
               className={`text-[10px] font-bold flex items-center gap-0.5 ${
-                opt.isActive ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300'
+                opt.isActive ? 'text-blue-700 dark:text-blue-300' : 'text-[var(--sp-text)] dark:text-slate-300'
               }`}
             >
               <span className="text-[11px] leading-none">{opt.icon}</span>
@@ -237,9 +237,9 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
           type="button"
           data-testid="toggle-advanced-calibration"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="w-full flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 transition-colors text-left cursor-pointer"
+          className="w-full flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[var(--sp-bg2)] hover:bg-slate-100/80 border border-slate-200/80 transition-colors text-left cursor-pointer"
         >
-          <span className="text-[10.5px] font-semibold text-slate-700 flex items-center gap-1.5">
+          <span className="text-[10.5px] font-semibold text-[var(--sp-text)] flex items-center gap-1.5">
             <Sliders className="w-3.5 h-3.5 text-slate-500" />
             Calibración de radio y asimetría
           </span>
@@ -282,7 +282,7 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
                   data-testid="radius-decrement"
                   aria-label="Reducir radio (-2px)"
                   onClick={() => handleRadiusChange(config.radius - 2)}
-                  className="w-6 h-6 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-xs flex items-center justify-center cursor-pointer shadow-2xs"
+                  className="w-6 h-6 rounded-md bg-[var(--sp-bg)] dark:bg-slate-800 border border-[var(--sp-border)] dark:border-slate-700 text-[var(--sp-text)] dark:text-slate-200 hover:bg-[var(--sp-input)] dark:hover:bg-slate-700 font-bold text-xs flex items-center justify-center cursor-pointer shadow-2xs"
                   title="Reducir radio (-2px)"
                 >
                   −
@@ -303,7 +303,7 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
                   data-testid="radius-increment"
                   aria-label="Aumentar radio (+2px)"
                   onClick={() => handleRadiusChange(config.radius + 2)}
-                  className="w-6 h-6 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-xs flex items-center justify-center cursor-pointer shadow-2xs"
+                  className="w-6 h-6 rounded-md bg-[var(--sp-bg)] dark:bg-slate-800 border border-[var(--sp-border)] dark:border-slate-700 text-[var(--sp-text)] dark:text-slate-200 hover:bg-[var(--sp-input)] dark:hover:bg-slate-700 font-bold text-xs flex items-center justify-center cursor-pointer shadow-2xs"
                   title="Aumentar radio (+2px)"
                 >
                   +
@@ -330,7 +330,7 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
               </div>
 
               {/* Matriz 2x2 que refleja físicamente la orientación de las esquinas */}
-              <div className="grid grid-cols-2 gap-1.5 bg-white dark:bg-slate-800/80 p-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700">
+              <div className="grid grid-cols-2 gap-1.5 bg-[var(--sp-bg)] dark:bg-slate-800/80 p-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700">
                 {/* Superior Izquierda */}
                 <button
                   type="button"
@@ -341,7 +341,7 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
                   className={`py-1.5 px-2 rounded-md border text-center transition-all cursor-pointer flex items-center justify-between text-[10px] font-medium ${
                     config.topLeft
                       ? 'border-blue-500 bg-blue-50/80 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 shadow-2xs'
-                      : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:border-slate-300 dark:hover:border-slate-600'
+                      : 'border-[var(--sp-border)] dark:border-slate-700 bg-[var(--sp-bg2)] dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
                   <span className="font-bold text-xs">⌜ Sup-Izq</span>
@@ -362,7 +362,7 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
                   className={`py-1.5 px-2 rounded-md border text-center transition-all cursor-pointer flex items-center justify-between text-[10px] font-medium ${
                     config.topRight
                       ? 'border-blue-500 bg-blue-50/80 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 shadow-2xs'
-                      : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:border-slate-300 dark:hover:border-slate-600'
+                      : 'border-[var(--sp-border)] dark:border-slate-700 bg-[var(--sp-bg2)] dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
                   <span className="font-bold text-xs">⌝ Sup-Der</span>
@@ -383,7 +383,7 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
                   className={`py-1.5 px-2 rounded-md border text-center transition-all cursor-pointer flex items-center justify-between text-[10px] font-medium ${
                     config.bottomLeft
                       ? 'border-blue-500 bg-blue-50/80 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 shadow-2xs'
-                      : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:border-slate-300 dark:hover:border-slate-600'
+                      : 'border-[var(--sp-border)] dark:border-slate-700 bg-[var(--sp-bg2)] dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
                   <span className="font-bold text-xs">⌞ Inf-Izq</span>
@@ -404,7 +404,7 @@ export const RectangleCornerControl: React.FC<RectangleCornerControlProps> = ({
                   className={`py-1.5 px-2 rounded-md border text-center transition-all cursor-pointer flex items-center justify-between text-[10px] font-medium ${
                     config.bottomRight
                       ? 'border-blue-500 bg-blue-50/80 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 shadow-2xs'
-                      : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:border-slate-300 dark:hover:border-slate-600'
+                      : 'border-[var(--sp-border)] dark:border-slate-700 bg-[var(--sp-bg2)] dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
                   <span className="font-bold text-xs">⌟ Inf-Der</span>

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { MindMap, MindNode, FilterOptions } from '../types/mindmap';
+import type { MindMap, MindNode, FilterOptions } from '../types/mindmap';
 
 /**
  * Determina si hay algún filtro activo aplicado en FilterOptions.

@@ -1,9 +1,8 @@
 import React from 'react';
-import { MindNode, CloudShape } from '../../../types/mindmap';
+import type { MindNode, CloudShape } from '../../../types/mindmap';
 import { CollapsibleSection } from '../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../atoms/ColorPicker';
 import { SliderInput } from '../../atoms/SliderInput';
-import { ToggleButtonGroup } from '../../atoms/ToggleButtonGroup';
 import { Switch } from '../../atoms/Switch';
 import { BorderStyleControls } from '../../molecules/BorderStyleControls';
 import { BackgroundModeSelector } from '../../molecules/BackgroundModeSelector';
@@ -16,11 +15,9 @@ import { ImageBackgroundControls } from '../../molecules/ImageBackgroundControls
 import { PatternControls } from '../../molecules/PatternControls';
 import {
   Cloud,
-  Layers,
   Sparkles,
   Paintbrush,
   Square,
-  Circle,
   Hexagon,
   Star,
   MessageSquare,

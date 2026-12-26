@@ -1,15 +1,13 @@
 import React, { useState, useMemo } from 'react';
-import { MindMap, CalculatedNodeLayout } from '../../types/mindmap';
+import type { MindMap, MindNode, CalculatedNodeLayout } from '../../types/mindmap';
 import { ALL_TEMPLATES, BLANK_MAP } from '../../utils/sampleMaps';
 import { computeMindMapLayout, generateEdgePath } from '../../utils/layoutEngine';
 import { THEMES } from '../../utils/themes';
 import { TEMPLATE_SVGS } from '../../utils/templateIllustrations';
 import { computeArrowPolygonPoints } from '../../utils/arrowShapeUtils';
 import {
-  X,
   Sparkles,
   Search,
-  Plus,
   ArrowRight,
   Sliders,
   Palette,
@@ -268,7 +266,8 @@ const TemplateMapPreview: React.FC<{ map: MindMap; height?: number }> = ({ map, 
             }
 
             if (shape === 'arrow') {
-              const points = computeArrowPolygonPoints(l.width, l.height, node || ({} as any), strokeW);
+              const fallbackNode: MindNode = node || { id: l.id, text: '', parentId: null, children: [] };
+              const points = computeArrowPolygonPoints(l.width, l.height, fallbackNode, strokeW);
               return (
                 <g key={`preview-node-${l.id}`} transform={`translate(${l.x}, ${l.y})`} filter={filterAttr}>
                   <polygon

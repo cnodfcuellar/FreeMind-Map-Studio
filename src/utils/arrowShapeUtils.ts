@@ -1,4 +1,4 @@
-import { MindNode, ArrowDirection, ArrowTailStyle } from '../types/mindmap';
+import type { MindNode, ArrowDirection, ArrowTailStyle } from '../types/mindmap';
 
 export interface ArrowConfig {
   direction: ArrowDirection;

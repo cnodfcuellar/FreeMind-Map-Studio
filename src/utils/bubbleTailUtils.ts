@@ -1,4 +1,4 @@
-import { MindNode, NodeSide, BubbleTailSide, BubbleTailStyle } from '../types/mindmap';
+import type { MindNode, NodeSide, BubbleTailSide, BubbleTailStyle } from '../types/mindmap';
 
 export interface BubbleTailGeometry {
   resolvedSide: 'left' | 'right' | 'top' | 'bottom';

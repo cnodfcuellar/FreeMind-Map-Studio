@@ -1,5 +1,5 @@
 import React from 'react';
-import { BackgroundPatternStyle } from '../../../types/mindmap';
+import type { BackgroundPatternStyle } from '../../../types/mindmap';
 
 export interface CanvasBackgroundLayerProps {
   pattern?: BackgroundPatternStyle;

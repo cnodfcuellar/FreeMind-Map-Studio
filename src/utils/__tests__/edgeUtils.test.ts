@@ -7,7 +7,7 @@ import {
   generateWavyEdgePath,
   generateDiamondPoints,
 } from '../edgeUtils';
-import { MindNode, MindMap } from '../../types/mindmap';
+import type { MindNode, MindMap } from '../../types/mindmap';
 
 const createNode = (overrides: Partial<MindNode> = {}): MindNode => ({
   id: 'node-1',

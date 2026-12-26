@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { RectangleCornerControl } from '../RectangleCornerControl';
-import { MindNode } from '../../../types/mindmap';
+import type { MindNode } from '../../../types/mindmap';
 
 const createNode = (overrides?: Partial<MindNode>): MindNode => ({
   id: 'node-1',

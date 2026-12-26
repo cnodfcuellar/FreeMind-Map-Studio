@@ -1,5 +1,5 @@
 import React from 'react';
-import { MindNode, BubbleTailSide } from '../../types/mindmap';
+import type { MindNode, BubbleTailSide } from '../../types/mindmap';
 import { SliderInput } from '../atoms/SliderInput';
 import { MessageSquare, SlidersHorizontal, ChevronDown } from 'lucide-react';
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import {
+import type {
   MindMap,
   NodeShape,
   LayoutType,
@@ -50,7 +50,6 @@ import {
   Hexagon,
   ArrowRight,
   Star,
-  Check,
   Image as ImageIcon,
 } from 'lucide-react';
 

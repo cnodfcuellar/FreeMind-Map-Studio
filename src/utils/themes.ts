@@ -1,4 +1,4 @@
-import { MindMapTheme, BackgroundPatternStyle, MapBackgroundConfig } from '../types/mindmap';
+import type { MindMapTheme, BackgroundPatternStyle } from '../types/mindmap';
 
 export interface BackgroundPresetTheme {
   id: string;

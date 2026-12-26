@@ -1,22 +1,18 @@
 import React from 'react';
-import { MindNode, CalculatedNodeLayout, MindMapTheme } from '../../../types/mindmap';
+import type { MindNode, CalculatedNodeLayout, MindMapTheme } from '../../../types/mindmap';
 import { computeBubbleTailGeometry } from '../../../utils/bubbleTailUtils';
 import {
   isRectangleSvgShape,
   isSquareRotated,
   resolveRectangleCorners,
   computeRectangleSvgPath,
-  computeRhombusSvgPath,
-  computeRectangleBorderRadius,
 } from '../../../utils/rectangleCornerUtils';
 import {
   isOvalSvgShape,
-  computeOvalPadding,
   computeOvalSvgTransform,
 } from '../../../utils/ovalShapeUtils';
 import {
   computeArrowPolygonPoints,
-  computeArrowContentPadding,
 } from '../../../utils/arrowShapeUtils';
 import {
   generatePolygonZigzag,

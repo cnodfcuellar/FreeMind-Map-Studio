@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { useSearchFilter } from '../useSearchFilter';
 import { BLANK_MAP } from '../../utils/sampleMaps';
-import { FilterOptions } from '../../types/mindmap';
+import type { FilterOptions } from '../../types/mindmap';
 
 const base: FilterOptions = { query: '', showAncestors: true, showDescendants: true };
 

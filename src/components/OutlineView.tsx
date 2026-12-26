@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { MindMap, MindNode } from '../types/mindmap';
+import type { MindMap, MindNode } from '../types/mindmap';
 import { renderNodeIcon } from '../utils/iconMap';
 import { getContrastSafeColor } from '../utils/contrast';
 import { useIsDarkUi } from '../utils/uiTheme';
@@ -16,10 +16,8 @@ import {
   Minimize2,
   FolderOpen,
   FolderClosed,
-  ChevronsDownUp,
   ChevronsUpDown,
   PanelLeftClose,
-  Tag,
 } from 'lucide-react';
 
 // Utility removed: now uses shared WCAG getContrastSafeColor from '../utils/contrast'

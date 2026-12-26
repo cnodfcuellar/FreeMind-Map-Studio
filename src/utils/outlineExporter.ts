@@ -1,4 +1,4 @@
-import { MindMap, MindNode } from '../types/mindmap';
+import type { MindMap } from '../types/mindmap';
 
 export type MarkdownMode = 'headers' | 'bullets' | 'tasks';
 
@@ -184,7 +184,7 @@ export function exportToMarkdown(
 
 /**
  * Exports a mindmap to standard OPML 2.0 (Outline Processor Markup Language)
- * Interoperable with OmniOutliner, Workflowy, MindNode, Scrivener, Dynalist, etc.
+ * Interoperable with OmniOutliner, Workflowy, Scrivener, Dynalist, etc.
  */
 export function exportToOPML(mindMap: MindMap): string {
   const rootNode = mindMap.nodes[mindMap.rootId];

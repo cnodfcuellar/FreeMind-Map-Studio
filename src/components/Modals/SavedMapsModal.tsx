@@ -1,6 +1,6 @@
 import React from 'react';
 import { SavedMapMeta, getSavedMapsIndex, loadMapById, deleteMapById } from '../../utils/storage';
-import { MindMap } from '../../types/mindmap';
+import type { MindMap } from '../../types/mindmap';
 import { FolderOpen, Trash2, Clock, Plus, Map } from 'lucide-react';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';

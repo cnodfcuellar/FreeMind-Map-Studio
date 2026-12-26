@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { MindMap, SlideFrame, SpatialSlideCard } from '../../types/mindmap';
+import type { MindMap, SlideFrame, SpatialSlideCard } from '../../types/mindmap';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
 import { Button } from '../atoms/Button';
@@ -18,7 +18,6 @@ import {
   recordDynamicCameraVideo,
   recordSpatialCameraVideo,
   downloadRecordedVideo,
-  isVideoExportSupported,
 } from '../../utils/presentationVideoRecorder';
 import {
   generateDynamicFrameSvg,
@@ -32,12 +31,10 @@ import {
   Tv,
   FileSpreadsheet,
   Video,
-  FileText,
   Sparkles,
   Check,
   FileDown,
   Clock,
-  Layers,
   Monitor,
   Eye,
   VolumeX,
@@ -315,14 +312,14 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
       />
 
       {/* Tabs Switcher */}
-      <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 px-6 pt-2">
+      <div className="flex border-b border-[var(--sp-border)] dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 px-6 pt-2">
         <button
           type="button"
           onClick={() => setActiveTab('office')}
           className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'office'
               ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-              : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'
+              : 'border-transparent text-slate-500 hover:text-[var(--sp-text)] dark:text-slate-400'
           }`}
         >
           <FileSpreadsheet className="w-4 h-4" />
@@ -338,7 +335,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
           className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
             activeTab === 'video'
               ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-              : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'
+              : 'border-transparent text-slate-500 hover:text-[var(--sp-text)] dark:text-slate-400'
           }`}
         >
           <Video className="w-4 h-4" />
@@ -356,9 +353,9 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
           <div className="lg:col-span-5 space-y-4 text-xs">
             {/* Shared Slide Range Selector (applies to ALL 3 modes & all formats) */}
             {totalAvailable > 1 && (
-              <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 space-y-2">
+              <div className="p-3 rounded-xl border border-[var(--sp-border)] dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="text-[11px] font-semibold text-[var(--sp-text)] dark:text-slate-300">
                     Rango de Diapositivas
                   </label>
                   <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400">
@@ -378,7 +375,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                         const v = Math.max(1, Math.min(effectiveEnd, Number(e.target.value) || 1));
                         setRangeStart(v);
                       }}
-                      className="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-mono text-xs"
+                      className="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-[var(--sp-text)] dark:text-slate-100 font-mono text-xs"
                     />
                   </label>
                   <label className="flex items-center gap-1.5 text-[10.5px] text-slate-600 dark:text-slate-400">
@@ -393,7 +390,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                         const v = Math.max(effectiveStart, Math.min(totalAvailable, Number(e.target.value) || totalAvailable));
                         setRangeEnd(v);
                       }}
-                      className="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-mono text-xs"
+                      className="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-[var(--sp-text)] dark:text-slate-100 font-mono text-xs"
                     />
                   </label>
                 </div>
@@ -411,7 +408,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
               <>
                 {/* Format Selector: ODF vs PPTX */}
                 <div>
-                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5">
+                  <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5">
                     Formato de Diapositivas
                   </label>
                   <div className="space-y-2">
@@ -422,7 +419,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`w-full p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
                         officeFormat === 'odp'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-950 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold shadow-2xs'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-[var(--sp-text)] dark:text-slate-300 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800/60'
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -451,7 +448,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`w-full p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
                         officeFormat === 'pptx'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-950 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold shadow-2xs'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-[var(--sp-text)] dark:text-slate-300 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800/60'
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -474,7 +471,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
 
                 {/* Visual Theme Selector (Map Theme / Dark / Light) */}
                 <div>
-                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
+                  <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>Estilo Visual de Diapositiva</span>
                   </label>
@@ -485,7 +482,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                         visualThemeMode === 'map'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold shadow-xs'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 text-[11px] font-bold">
@@ -503,7 +500,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                         visualThemeMode === 'dark'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold shadow-xs'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 text-[11px] font-bold">
@@ -521,11 +518,11 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                         visualThemeMode === 'light'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold shadow-xs'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 text-[11px] font-bold">
-                        <span className="w-2.5 h-2.5 rounded-full bg-slate-100 border border-slate-300 shrink-0" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[var(--sp-input)] border border-slate-300 shrink-0" />
                         <span>Claro</span>
                       </div>
                       <p className="text-[9px] text-slate-400 mt-0.5">
@@ -536,8 +533,8 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                 </div>
 
                 {/* Options Checkboxes */}
-                <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
-                  <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
+                <div className="p-3 bg-[var(--sp-bg2)] dark:bg-slate-900/60 rounded-xl border border-[var(--sp-border)] dark:border-slate-800 space-y-2.5">
+                  <label className="flex items-center gap-2 cursor-pointer text-[var(--sp-text)] dark:text-slate-300">
                     <input
                       type="checkbox"
                       checked={includeNotes}
@@ -547,7 +544,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                     <span>Inyectar notas del orador en el panel de diapositiva</span>
                   </label>
 
-                  <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
+                  <label className="flex items-center gap-2 cursor-pointer text-[var(--sp-text)] dark:text-slate-300">
                     <input
                       type="checkbox"
                       checked={includeCover}
@@ -560,7 +557,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
 
                 {/* Aspect Ratio */}
                 <div>
-                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5">
+                  <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5">
                     Proporción de Pantalla
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -570,7 +567,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-center font-medium transition-all cursor-pointer ${
                         aspectRatio === '16:9'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       16:9 Panorámica (Estándar)
@@ -581,7 +578,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-center font-medium transition-all cursor-pointer ${
                         aspectRatio === '4:3'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       4:3 Clásica
@@ -605,7 +602,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
 
                 {/* Visual Theme Selector for Video */}
                 <div>
-                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
+                  <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>Estilo Visual de Video</span>
                   </label>
@@ -616,7 +613,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                         visualThemeMode === 'map'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       <div className="text-[11px] font-bold">Tema mapa</div>
@@ -628,7 +625,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                         visualThemeMode === 'dark'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       <div className="text-[11px] font-bold">Oscuro</div>
@@ -640,7 +637,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                         visualThemeMode === 'light'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       <div className="text-[11px] font-bold">Claro</div>
@@ -652,7 +649,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                 {/* Unique duration per slide (always visible across ALL 3 modes) */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <label className="text-slate-700 dark:text-slate-300 font-semibold flex items-center gap-1.5">
+                    <label className="text-[var(--sp-text)] dark:text-slate-300 font-semibold flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-indigo-600" />
                       <span>Duración por Diapositiva</span>
                     </label>
@@ -739,7 +736,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
 
                 {/* Video Resolution */}
                 <div>
-                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
+                  <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
                     <Monitor className="w-3.5 h-3.5 text-indigo-600" />
                     <span>Resolución de Video</span>
                   </label>
@@ -750,7 +747,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-center transition-all cursor-pointer font-medium ${
                         videoResolution === '1080p'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       1080p Full HD (1920×1080)
@@ -761,7 +758,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                       className={`p-2 rounded-xl border text-center transition-all cursor-pointer font-medium ${
                         videoResolution === '720p'
                           ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 font-semibold'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       720p HD (1280×720)
@@ -796,13 +793,13 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
           </div>
 
           {/* Right Column: Live Slide Simulation Preview (7 cols) */}
-          <div className="lg:col-span-7 flex flex-col items-center justify-center bg-slate-100/70 dark:bg-slate-950/50 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 min-h-[360px]">
+          <div className="lg:col-span-7 flex flex-col items-center justify-center bg-slate-100/70 dark:bg-slate-950/50 rounded-2xl border border-[var(--sp-border)] dark:border-slate-800 p-6 min-h-[360px]">
             <div className="w-full flex items-center justify-between text-xs mb-3 text-slate-500 dark:text-slate-400">
               <span className="font-semibold flex items-center gap-1.5">
                 <Eye className="w-3.5 h-3.5 text-indigo-600" />
                 <span>Simulación de Diapositiva Generada</span>
               </span>
-              <span className="text-[10px] font-mono font-bold bg-white dark:bg-slate-800 px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
+              <span className="text-[10px] font-mono font-bold bg-[var(--sp-bg)] dark:bg-slate-800 px-2 py-0.5 rounded-full border border-[var(--sp-border)] dark:border-slate-700">
                 {slides.length} Diapositivas detectadas • 16:9
               </span>
             </div>
@@ -946,7 +943,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
       </div>
 
       {/* Modal Actions Footer */}
-      <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between">
+      <div className="px-6 py-4 border-t border-[var(--sp-border)] dark:border-slate-800 bg-[var(--sp-bg2)] dark:bg-slate-900 flex items-center justify-between">
         <div className="text-xs text-slate-500 dark:text-slate-400">
           {activeTab === 'office' ? (
             <span>Formato: <strong className="text-indigo-600">{officeFormat.toUpperCase()}</strong> ({officeFormat === 'odp' ? 'LibreOffice Impress' : 'Microsoft PowerPoint'})</span>

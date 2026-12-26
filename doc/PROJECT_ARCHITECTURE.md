@@ -207,6 +207,7 @@ Vista detallada del editor con contenido real (nodos, aristas, minimapa e inspec
 
 #### A. Lienzo (`MindMapCanvas.tsx`)
 1. `CanvasBackgroundLayer.tsx`: los **12 fondos** del lienzo (ver §5/temas: puntos, milimetrado, blueprint, panal, triángulos, rayas, oscuros, menta) con patrones SVG nativos y `translate3d`.
+2. `CanvasCloudsLayer.tsx`: renderizado SVG desacoplado de las nubes envolventes (6 formas canónicas, Convex Hull, 5 modos de relleno con teselación real `SvgPatternDef`, 6 estilos de borde con Zigzag/Ondulado/Rombos reales vía `pathOutlineUtils`).
 2. `CanvasDrawingOverlay.tsx`: recuadro punteado azul en vivo con dimensiones (`Ancho × Alto`), etiquetas de diapositivas, `pointer-events-none` para no bloquear clics a nodos.
 3. `CanvasPresentationHUD.tsx`: barras flotantes de Presentación Dinámica (Editor de Marcos / Presentar, `1. Seleccionar Nodo`, `2. Dibujar Recuadro`, Empezar de Cero, Filmstrip).
 4. `CanvasContextMenu.tsx`: clic derecho sobre nodo (11 acciones en 5 grupos: hijo/hermano/editar, copiar/cortar/pegar, conector/nube, aplicar estilo a hijos/hermanos, eliminar — oculto en raíz) o fondo del lienzo (item único "Agregar Rama Principal"). Contrato: `doc/DESIGN.md` §9.
@@ -225,7 +226,7 @@ Vista detallada del editor con contenido real (nodos, aristas, minimapa e inspec
 `ExportImportModal` (xl), `ShortcutsModal` (lg), `TemplatesModal` (4xl, ~20 plantillas), `SavedMapsModal` (lg, galería `localStorage`), `ConnectorModal` (md), `IconPackModal` (5xl `h-[90vh]`). (`ComingSoonModal` **eliminado** 2026-10-17, ver `doc/DESIGN.md` §8.5.7.) Base común: `ModalBackdrop` (`fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs`) + `ModalHeader` (`px-6 py-4`, icono `w-10 h-10 rounded-xl`, cierre con `Escape`).
 
 ### 2.3. Nivel 2 — Moléculas
-- **Controles de UI e inspector (19):** `ModalHeader`, `SearchInput`, `HistoryControls`, `ZoomControls`, `FontFormatToolbar`, `CompactTextToolbar`, `CompactTextShadowControl`, `ShapeSelector`, `TagManager`, y las moléculas de estilo **compartidas entre Nodos y Nubes** (`BackgroundModeSelector`, `PatternControls`, `SvgPatternDef`, `LineStyleSelector`, `BorderStyleControls`, `RectangleCornerControl`, `BubbleTailControl`, `OvalQualitiesControl`, `ArrowQualitiesControl`, `CloudQualitiesControl`).
+- **Controles de UI e inspector (18):** `ModalHeader`, `ZoomControls`, `CompactTextToolbar`, `CompactTextShadowControl`, `ShapeSelector`, `TagManager`, y las moléculas de estilo **compartidas entre Nodos y Nubes** (`BackgroundModeSelector`, `GradientControls`, `ImageBackgroundControls`, `PatternControls`, `SvgPatternDef`, `LineStyleSelector`, `BorderStyleControls`, `RectangleCornerControl`, `BubbleTailControl`, `OvalQualitiesControl`, `ArrowQualitiesControl`, `CloudQualitiesControl`).
 - `NodeComponent.tsx` = orquestador que delega en 4 sub-moléculas:
 1. `NodeBackgroundRenderer.tsx`: polígonos SVG (hexágono, flecha, estrella 5 puntas), cola de burbuja, detección de luminancia (contraste auto blanco/negro), tramas de fondo.
 2. `NodeHeaderRow.tsx`: imagen (140px top/between/bottom, 100px left/right), iconos, progreso, título editable inline (`F2`/doble clic).
@@ -413,7 +414,7 @@ Comandos: `pnpm lint` (`tsc --noEmit`, 0 errores) · `pnpm test:regression` (eje
 | `MenuBar/ToolBar/FilterBar/StatusBar/OutlineView/MiniMap` | Organismo | Shell: menús, accesos, búsqueda, métricas, esquema, radar |
 | `Modals/*` (11) | Organismo | Sobre `ModalBackdrop`+`ModalHeader` (incluye `HistoryTimelineModal`, `PdfExportModal`, `ImageExportModal`, `PresentationExportModal`, `CommandPaletteModal`, `ConnectorModal`, `ExportImportModal`, `SavedMapsModal`, `TemplatesModal`, `ShortcutsModal`, `IconPackModal`) |
 | `atoms/*` (12) | Átomo | Button, IconButton, Input, Badge, ModalBackdrop, ErrorBoundary, CollapsibleSection, ColorPicker, SliderInput, Switch, ToggleButton(+Group) |
-| `molecules/*` (19) | Molécula | ModalHeader, SearchInput, HistoryControls, ZoomControls, FontFormatToolbar, CompactTextToolbar, CompactTextShadowControl, ShapeSelector, TagManager, BackgroundModeSelector, PatternControls, SvgPatternDef, LineStyleSelector, BorderStyleControls, RectangleCornerControl, BubbleTailControl, OvalQualitiesControl, ArrowQualitiesControl, CloudQualitiesControl |
+| `molecules/*` (18) | Molécula | ModalHeader, ZoomControls, CompactTextToolbar, CompactTextShadowControl, ShapeSelector, TagManager, BackgroundModeSelector, GradientControls, ImageBackgroundControls, PatternControls, SvgPatternDef, LineStyleSelector, BorderStyleControls, RectangleCornerControl, BubbleTailControl, OvalQualitiesControl, ArrowQualitiesControl, CloudQualitiesControl |
 | `hooks/useMindMapStore.ts` | Store | CRUD, historial 40, salto no destructivo a cualquier estado, clipboard con IDs nuevos, propagación estilos/iconos/sombras |
 | `hooks/useKeyboardShortcuts.ts` | Hook | Atajos globales (inactivos escribiendo/modal/presentación) |
 | `hooks/useSearchFilter.ts` | Hook | Filtro avanzado acumulativo (texto/nota/cuerpo, multi-tags AND/OR, progreso, presencia de metadatos, fecha, árbol contextual) → `Set<string> \| undefined` |

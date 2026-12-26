@@ -1,11 +1,6 @@
 import React from 'react';
-import { NodeShape } from '../../types/mindmap';
+import type { NodeShape } from '../../types/mindmap';
 import {
-  MessageSquare,
-  GitFork,
-  Square,
-  Circle,
-  Pill,
   Hexagon,
   ArrowRight,
   Star,

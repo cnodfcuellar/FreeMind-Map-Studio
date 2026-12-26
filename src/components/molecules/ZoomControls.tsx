@@ -1,5 +1,5 @@
 import React from 'react';
-import { ZoomIn, ZoomOut, Maximize2, RotateCcw, Compass } from 'lucide-react';
+import { ZoomIn, ZoomOut, Maximize2, Compass } from 'lucide-react';
 import { IconButton } from '../atoms/IconButton';
 
 export interface ZoomControlsProps {

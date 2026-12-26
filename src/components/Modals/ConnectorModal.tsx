@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MindMap, Connector, MindNode } from '../../types/mindmap';
+import type { MindMap, Connector, MindNode } from '../../types/mindmap';
 import { Link, Trash2 } from 'lucide-react';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
@@ -153,14 +153,14 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
         <div className="grid grid-cols-2 gap-3">
           {/* Nodo Origen */}
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[var(--sp-text)] dark:text-slate-300 mb-1">
               Nodo Origen
             </label>
             {isEditing ? (
               <select
                 value={resolvedFromId}
                 onChange={(e) => setFromId(e.target.value)}
-                className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+                className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-[var(--sp-text)] dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
               >
                 {allNodes.map((n) => (
                   <option key={n.id} value={n.id}>
@@ -169,7 +169,7 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
                 ))}
               </select>
             ) : (
-              <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-medium text-slate-800 dark:text-slate-200 truncate border border-slate-200 dark:border-slate-700">
+              <div className="p-2.5 rounded-lg bg-[var(--sp-input)] dark:bg-slate-800 font-medium text-[var(--sp-text)] dark:text-slate-200 truncate border border-[var(--sp-border)] dark:border-slate-700">
                 {fromNode?.text || 'Nodo seleccionado'}
               </div>
             )}
@@ -177,13 +177,13 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
 
           {/* Nodo Destino */}
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[var(--sp-text)] dark:text-slate-300 mb-1">
               Nodo Destino
             </label>
             <select
               value={toNodeId}
               onChange={(e) => setToNodeId(e.target.value)}
-              className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+              className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-[var(--sp-text)] dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
               required
             >
               <option value="" disabled>
@@ -200,7 +200,7 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
 
         {/* Etiqueta / Texto */}
         <div>
-          <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+          <label className="block font-semibold text-[var(--sp-text)] dark:text-slate-300 mb-1">
             Etiqueta del Conector (Opcional)
           </label>
           <input
@@ -208,20 +208,20 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
             placeholder="ej. Depende de, Relacionado con..."
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+            className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-[var(--sp-text)] dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
           />
         </div>
 
         {/* Forma de la Línea y Dirección de Flechas */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[var(--sp-text)] dark:text-slate-300 mb-1">
               Forma de Curvatura
             </label>
             <select
               value={shape}
-              onChange={(e) => setShape(e.target.value as any)}
-              className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+              onChange={(e) => setShape(e.target.value as NonNullable<Connector['shape']>)}
+              className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-[var(--sp-text)] dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
             >
               <option value="curved">Curva Bézier Natural</option>
               <option value="straight">Línea Recta</option>
@@ -230,13 +230,13 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[var(--sp-text)] dark:text-slate-300 mb-1">
               Dirección de Flechas
             </label>
             <select
               value={arrow}
-              onChange={(e) => setArrow(e.target.value as any)}
-              className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+              onChange={(e) => setArrow(e.target.value as NonNullable<Connector['arrow']>)}
+              className="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-[var(--sp-text)] dark:text-slate-200 outline-none focus:ring-2 focus:ring-blue-500 font-medium"
             >
               <option value="end">Hacia el Destino (➔)</option>
               <option value="both">Bidireccional (◄➔)</option>
@@ -249,23 +249,23 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
         {/* Estilo de Línea y Capa */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[var(--sp-text)] dark:text-slate-300 mb-1">
               Estilo de Trazo
             </label>
             <div className="grid grid-cols-3 gap-1.5">
-              {[
+              {([
                 { id: 'solid', label: 'Sólido' },
                 { id: 'dashed', label: 'Discontinuo' },
                 { id: 'dotted', label: 'Puntos' },
-              ].map((item) => (
+              ] as const).map((item) => (
                 <button
                   type="button"
                   key={item.id}
-                  onClick={() => setStyle(item.id as any)}
+                  onClick={() => setStyle(item.id)}
                   className={`py-2 px-1 rounded-lg border text-center transition-all font-medium text-[11px] cursor-pointer ${
                     style === item.id
                       ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-bold'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      : 'border-[var(--sp-border)] dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800'
                   }`}
                 >
                   {item.label}
@@ -275,22 +275,22 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[var(--sp-text)] dark:text-slate-300 mb-1">
               Capa de Profundidad
             </label>
             <div className="grid grid-cols-2 gap-1.5">
-              {[
+              {([
                 { id: 'above', label: 'Frente' },
                 { id: 'below', label: 'Detrás' },
-              ].map((item) => (
+              ] as const).map((item) => (
                 <button
                   type="button"
                   key={item.id}
-                  onClick={() => setLayer(item.id as any)}
+                  onClick={() => setLayer(item.id)}
                   className={`py-2 px-1 rounded-lg border text-center transition-all font-medium text-[11px] cursor-pointer ${
                     layer === item.id
                       ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-bold'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      : 'border-[var(--sp-border)] dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800'
                   }`}
                 >
                   {item.label}
@@ -332,7 +332,7 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
         )}
 
         {/* 6. Sombra Flotante (Objeto #6) */}
-        <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 space-y-3">
+        <div className="p-3 rounded-xl border border-[var(--sp-border)] dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 space-y-3">
           <Switch
             checked={shadow}
             onChange={(val) => {
@@ -382,7 +382,7 @@ export const ConnectorModal: React.FC<ConnectorModalProps> = ({
                         className={`py-1 px-1.5 rounded-lg text-[10px] font-semibold border transition-all cursor-pointer ${
                           isCur
                             ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 shadow-2xs'
-                            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'
+                            : 'border-[var(--sp-border)] dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-700'
                         }`}
                       >
                         {preset.label}

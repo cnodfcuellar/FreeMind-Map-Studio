@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
-import { MindMap, SpatialSlideCard } from '../../../types/mindmap';
+import type { MindMap, SpatialSlideCard } from '../../../types/mindmap';
 import { THEMES } from '../../../utils/themes';
 import { generateDefaultSpatialSlides, SpatialArrangementType } from '../../../utils/spatialPresentationGenerator';
 import { SpatialSlideCardComponent } from './SpatialSlideCardComponent';
@@ -11,16 +11,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
-  RotateCcw,
   Plus,
-  Trash2,
-  Maximize2,
   ZoomIn,
   ZoomOut,
   Layers,
   Sparkles,
-  Palette,
-  FileText,
   FileDown,
 } from 'lucide-react';
 import { PresentationExportModal } from '../../Modals/PresentationExportModal';
@@ -80,7 +75,7 @@ export const ElaboratePresentationSystem: React.FC<ElaboratePresentationSystemPr
   } | null>(null);
 
   // Theme styling
-  const theme = THEMES[mindMap.themeId] || THEMES.default;
+  const _theme = THEMES[mindMap.themeId] || THEMES.default;
 
   // Active slide
   const activeSlide = slides[currentSlideIndex] || slides[0];

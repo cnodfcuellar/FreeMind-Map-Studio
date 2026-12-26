@@ -1,5 +1,5 @@
 import React from 'react';
-import { MindNode } from '../../../types/mindmap';
+import type { MindNode } from '../../../types/mindmap';
 import { Plus, Minus, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface NodeActionButtonsProps {

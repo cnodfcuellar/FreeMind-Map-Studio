@@ -1,4 +1,4 @@
-import { MindMap } from '../types/mindmap';
+import type { MindMap } from '../types/mindmap';
 import { THEMES } from './themes';
 import { computeMapBoundingBox, generateMindMapVectorSvg } from './pdfExporter';
 
@@ -39,14 +39,6 @@ export function exportMindMapToSvg(
   options: ImageExportOptions = {}
 ): string {
   const { background = 'theme' } = options;
-  const theme = THEMES[mindMap.themeId] || THEMES.default;
-
-  let bgCss = 'background-color: transparent;';
-  if (background === 'theme') {
-    bgCss = `background-color: ${theme.background || '#ffffff'};`;
-  } else if (background === 'white') {
-    bgCss = 'background-color: #ffffff;';
-  }
 
   // Generamos el SVG base
   let svg = generateMindMapVectorSvg(mindMap, undefined, {

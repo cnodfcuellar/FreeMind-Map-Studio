@@ -6,7 +6,7 @@ import {
   resolvePresentationTheme,
 } from '../presentationOdpExporter';
 import { BLANK_MAP } from '../sampleMaps';
-import { MindMap } from '../../types/mindmap';
+import type { MindMap } from '../../types/mindmap';
 import JSZip from 'jszip';
 
 describe('presentationOdpExporter', () => {

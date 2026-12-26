@@ -1,5 +1,5 @@
 import React from 'react';
-import { MindNode } from '../../../../types/mindmap';
+import type { MindNode } from '../../../../types/mindmap';
 import { CollapsibleSection } from '../../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../../atoms/ColorPicker';
 import { SliderInput } from '../../../atoms/SliderInput';

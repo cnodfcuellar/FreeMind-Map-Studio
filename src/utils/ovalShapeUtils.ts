@@ -1,4 +1,4 @@
-import { MindNode, OvalPreset, OvalRatio } from '../types/mindmap';
+import type { MindNode, OvalPreset, OvalRatio } from '../types/mindmap';
 
 export interface OvalConfig {
   rotation: number;

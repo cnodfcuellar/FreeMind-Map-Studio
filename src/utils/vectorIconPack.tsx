@@ -48,7 +48,8 @@ export const VECTOR_ICON_CATEGORIES: CategoryInfo[] = [
 
 // Helper to safely extract component or create fallback
 const getIcon = (name: keyof typeof LucideIcons): React.ComponentType<{ className?: string; style?: React.CSSProperties }> => {
-  const IconComp = (LucideIcons as any)[name];
+  const registry = LucideIcons as unknown as Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }> | undefined>;
+  const IconComp = registry[name];
   if (IconComp) return IconComp;
   return LucideIcons.HelpCircle;
 };

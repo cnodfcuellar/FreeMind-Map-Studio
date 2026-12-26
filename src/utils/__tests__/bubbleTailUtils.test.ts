@@ -3,7 +3,7 @@ import {
   resolveBubbleTailSide,
   computeBubbleTailGeometry,
 } from '../bubbleTailUtils';
-import { MindNode } from '../../types/mindmap';
+import type { MindNode } from '../../types/mindmap';
 
 const createNode = (overrides: Partial<MindNode> = {}): MindNode => ({
   id: overrides.id || 'test-node',

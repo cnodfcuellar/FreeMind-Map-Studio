@@ -1,4 +1,4 @@
-import { Connector } from '../types/mindmap';
+import type { Connector } from '../types/mindmap';
 
 export interface ConnectorGeometry {
   pathD: string;

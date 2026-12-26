@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { MindNode } from '../../../types/mindmap';
+import type { MindNode } from '../../../types/mindmap';
 import {
-  VECTOR_ICON_PACK,
   VECTOR_ICON_CATEGORIES,
   VectorIconCategory,
   searchVectorIcons,

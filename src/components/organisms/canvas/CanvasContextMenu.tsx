@@ -12,14 +12,8 @@ import {
   MoveHorizontal,
   Trash2,
 } from 'lucide-react';
-import { MindMap } from '../../../types/mindmap';
-
-export interface ContextMenuState {
-  visible: boolean;
-  x: number;
-  y: number;
-  nodeId: string | null;
-}
+import type { MindMap, ContextMenuState } from '../../../types/mindmap';
+export type { ContextMenuState };
 
 export interface CanvasContextMenuProps {
   contextMenu: ContextMenuState;

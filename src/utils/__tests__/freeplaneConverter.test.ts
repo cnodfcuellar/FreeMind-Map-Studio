@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { exportToFreeplaneXML, importFromFreeplaneXML } from '../freeplaneConverter';
-import { MindMap } from '../../types/mindmap';
+import type { MindMap } from '../../types/mindmap';
 
 describe('freeplaneConverter', () => {
   const sampleMap: MindMap = {

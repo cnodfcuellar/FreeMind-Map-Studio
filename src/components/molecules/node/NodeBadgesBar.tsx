@@ -1,5 +1,5 @@
 import React from 'react';
-import { MindNode } from '../../../types/mindmap';
+import type { MindNode } from '../../../types/mindmap';
 import { MarkdownView } from '../../../utils/markdownRenderer';
 import { FileText, ExternalLink } from 'lucide-react';
 import { computeNodeImageShadow } from './NodeHeaderRow';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { MindNode, MindMapTheme } from '../types/mindmap';
+import type { MindNode, MindMapTheme } from '../types/mindmap';
 import {
   isRectangleSvgShape,
   isSquareRotated,

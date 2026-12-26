@@ -1,4 +1,4 @@
-import { MindMap, SlideFrame } from '../types/mindmap';
+import type { MindMap, SlideFrame } from '../types/mindmap';
 import { computeMapBoundingBox, generateMindMapVectorSvg } from './pdfExporter';
 
 /**

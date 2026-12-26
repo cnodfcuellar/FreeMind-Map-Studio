@@ -1,4 +1,4 @@
-import { MindMap, MindNode } from '../types/mindmap';
+import type { MindMap, MindNode } from '../types/mindmap';
 
 /**
  * Restilo total al cambiar de tema: limpia los overrides de color por nodo

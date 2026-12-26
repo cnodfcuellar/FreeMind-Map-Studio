@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { CommandPaletteModal } from '../CommandPaletteModal';
 import { BLANK_MAP } from '../../../utils/sampleMaps';
-import { MindMap } from '../../../types/mindmap';
+import type { MindMap } from '../../../types/mindmap';
 
 describe('CommandPaletteModal', () => {
   const defaultMap: MindMap = {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computeNodeTextShadow, computeNodeImageShadow } from '../NodeHeaderRow';
-import { MindNode } from '../../../../types/mindmap';
+import type { MindNode } from '../../../../types/mindmap';
 
 const baseNode: MindNode = {
   id: 'node-1',

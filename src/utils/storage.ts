@@ -1,8 +1,25 @@
-import { MindMap, MindNode } from '../types/mindmap';
+import type { MindMap, MindNode, NodePatternStyle, NodeBgImageMode, NodeCloud } from '../types/mindmap';
 import { TUTORIAL_MAP } from './sampleMaps';
 
 const CURRENT_MAP_KEY = 'freemind_current_map_v1';
 const SAVED_MAPS_INDEX_KEY = 'freemind_saved_maps_index_v1';
+
+const LEGACY_PATTERN_MAP: Partial<Record<NodePatternStyle, NodePatternStyle>> = {
+  squares: 'grid',
+  triangles: 'isometric',
+  hexagons: 'honeycomb',
+  cross: 'crosses',
+};
+
+function normalizePattern(pattern?: NodePatternStyle): NodePatternStyle | undefined {
+  if (!pattern) return undefined;
+  return LEGACY_PATTERN_MAP[pattern] ?? pattern;
+}
+
+function normalizeBgImageMode(mode?: NodeBgImageMode): NodeBgImageMode | undefined {
+  if (!mode) return undefined;
+  return mode === 'fit' ? 'contain' : mode;
+}
 
 export interface SavedMapMeta {
   id: string;
@@ -12,15 +29,37 @@ export interface SavedMapMeta {
 }
 
 /**
- * Normaliza un nodo asegurando que sus campos estructurales existan y sean válidos.
+ * Normaliza un nodo asegurando que sus campos estructurales existan y sean válidos,
+ * y unifica aliases heredados (borderStyle/borderDash, tramas, bgImageMode y cloud.shape).
  */
-export function normalizeNode(raw: Partial<MindNode> | Record<string, any>): MindNode {
+export function normalizeNode(raw: Partial<MindNode> | Record<string, unknown>): MindNode {
+  const rec = raw as Partial<MindNode>;
+  const unifiedBorder = rec.borderStyle ?? rec.borderDash;
+  let normalizedCloud: NodeCloud | undefined = rec.cloud;
+  if (rec.cloud) {
+    const legacyShape = rec.cloud.shape;
+    const isLegacyRect = legacyShape === 'round-rectangle' || legacyShape === 'arc';
+    normalizedCloud = {
+      ...rec.cloud,
+      shape: isLegacyRect ? 'rectangle' : rec.cloud.shape,
+      ...(isLegacyRect && !rec.cloud.rectCornerStyle
+        ? { rectCornerStyle: 'rounded' as const, rectRadius: rec.cloud.rectRadius ?? (legacyShape === 'arc' ? 28 : 18) }
+        : {}),
+      ...(rec.cloud.cloudPattern ? { cloudPattern: normalizePattern(rec.cloud.cloudPattern) } : {}),
+      ...(rec.cloud.bgImageMode ? { bgImageMode: normalizeBgImageMode(rec.cloud.bgImageMode) } : {}),
+    };
+  }
+
   return {
-    ...raw,
-    id: typeof raw?.id === 'string' && raw.id.trim() ? raw.id : `node-${Date.now()}`,
-    text: typeof raw?.text === 'string' ? raw.text : '',
-    parentId: raw?.parentId ?? null,
-    children: Array.isArray(raw?.children) ? raw.children : [],
+    ...rec,
+    id: typeof rec?.id === 'string' && rec.id.trim() ? rec.id : `node-${Date.now()}`,
+    text: typeof rec?.text === 'string' ? rec.text : '',
+    parentId: rec?.parentId ?? null,
+    children: Array.isArray(rec?.children) ? rec.children : [],
+    ...(unifiedBorder ? { borderStyle: unifiedBorder, borderDash: unifiedBorder } : {}),
+    ...(rec.nodePattern ? { nodePattern: normalizePattern(rec.nodePattern) } : {}),
+    ...(rec.bgImageMode ? { bgImageMode: normalizeBgImageMode(rec.bgImageMode) } : {}),
+    ...(normalizedCloud ? { cloud: normalizedCloud } : {}),
   };
 }
 
@@ -28,20 +67,24 @@ export function normalizeNode(raw: Partial<MindNode> | Record<string, any>): Min
  * Normaliza un mapa mental asegurando que todos sus nodos posean estructura válida
  * y la colección de conectores sea un arreglo.
  */
-export function normalizeMindMap(raw: any): MindMap {
-  if (!raw || !raw.rootId || !raw.nodes || typeof raw.nodes !== 'object') {
+export function normalizeMindMap(raw: unknown): MindMap {
+  if (!raw || typeof raw !== 'object') {
+    return TUTORIAL_MAP;
+  }
+  const obj = raw as Record<string, unknown>;
+  if (!obj.rootId || !obj.nodes || typeof obj.nodes !== 'object') {
     return TUTORIAL_MAP;
   }
   const normalizedNodes: Record<string, MindNode> = {};
-  for (const [key, node] of Object.entries(raw.nodes)) {
+  for (const [key, node] of Object.entries(obj.nodes as Record<string, unknown>)) {
     if (node && typeof node === 'object') {
-      normalizedNodes[key] = normalizeNode(node as Record<string, any>);
+      normalizedNodes[key] = normalizeNode(node as Record<string, unknown>);
     }
   }
   return {
-    ...raw,
+    ...(obj as unknown as MindMap),
     nodes: normalizedNodes,
-    connectors: Array.isArray(raw.connectors) ? raw.connectors : [],
+    connectors: Array.isArray(obj.connectors) ? (obj.connectors as MindMap['connectors']) : [],
   };
 }
 
@@ -71,12 +114,13 @@ export function safeLocalStorageSetItem(key: string, value: string): boolean {
   try {
     localStorage.setItem(key, value);
     return true;
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const errObj = err && typeof err === 'object' ? (err as { name?: string; code?: number }) : null;
     const isQuota =
-      err?.name === 'QuotaExceededError' ||
-      err?.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
-      err?.code === 22 ||
-      err?.code === 1014;
+      errObj?.name === 'QuotaExceededError' ||
+      errObj?.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+      errObj?.code === 22 ||
+      errObj?.code === 1014;
 
     if (isQuota) {
       console.warn(`[storage] LocalStorage quota alcanzada al escribir "${key}". Intentando recuperación...`);

@@ -1,5 +1,5 @@
 import React from 'react';
-import { SlideFrame } from '../../../types/mindmap';
+import type { SlideFrame } from '../../../types/mindmap';
 import { Crop } from 'lucide-react';
 
 export interface CanvasDrawingOverlayProps {

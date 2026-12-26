@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SpatialSlideCard } from '../../../types/mindmap';
+import type { SpatialSlideCard } from '../../../types/mindmap';
 import { THEMES } from '../../../utils/themes';
 import { MarkdownView } from '../../../utils/markdownRenderer';
 import { useIsDarkUi } from '../../../utils/uiTheme';

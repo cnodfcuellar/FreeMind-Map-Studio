@@ -8,14 +8,10 @@ import {
   TOTAL_VECTOR_ICONS_COUNT,
 } from '../../utils/vectorIconPack';
 import {
-  X,
   Search,
   Check,
   Copy,
   Sparkles,
-  Plus,
-  Trash2,
-  Download,
   Info,
   LayoutGrid,
 } from 'lucide-react';

@@ -1,5 +1,5 @@
 import JSZip from 'jszip';
-import { MindMap, MindNode, SlideFrame, SpatialSlideCard } from '../types/mindmap';
+import type { MindMap, MindNode, SlideFrame, SpatialSlideCard } from '../types/mindmap';
 import { THEMES } from './themes';
 import { getRelativeLuminance } from './contrast';
 

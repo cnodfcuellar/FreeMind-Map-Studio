@@ -1,4 +1,4 @@
-import { MindMap } from '../types/mindmap';
+import type { MindMap } from '../types/mindmap';
 import { THEMES } from './themes';
 
 function escapeXML(str: string): string {

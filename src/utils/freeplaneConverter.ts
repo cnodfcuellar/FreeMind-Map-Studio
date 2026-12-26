@@ -1,4 +1,4 @@
-import { MindMap, MindNode, NodeShape } from '../types/mindmap';
+import type { MindMap, MindNode, NodeShape } from '../types/mindmap';
 
 // Export to Freeplane / FreeMind .mm XML format
 export function exportToFreeplaneXML(mindMap: MindMap): string {
@@ -114,7 +114,11 @@ export function importFromFreeplaneXML(xmlString: string): MindMap {
     const bodyItalic = element.getAttribute('BODY_ITALIC') === 'true';
     const bodyFontSize = element.getAttribute('BODY_SIZE') ? parseInt(element.getAttribute('BODY_SIZE')!, 10) : undefined;
     const bodyColor = element.getAttribute('BODY_COLOR') || undefined;
-    const bodyAlign = (element.getAttribute('BODY_ALIGN') as any) || undefined;
+    const rawBodyAlign = element.getAttribute('BODY_ALIGN');
+    const bodyAlign: 'left' | 'center' | 'right' | undefined =
+      rawBodyAlign === 'left' || rawBodyAlign === 'center' || rawBodyAlign === 'right'
+        ? rawBodyAlign
+        : undefined;
 
     const position = element.getAttribute('POSITION') || element.getAttribute('position') || sideHint;
     const bgColor = element.getAttribute('BACKGROUND_COLOR') || element.getAttribute('background_color');
@@ -139,10 +143,13 @@ export function importFromFreeplaneXML(xmlString: string): MindMap {
 
     // Parse cloud
     const cloudEl = element.querySelector(':scope > cloud');
+    const rawCloudShape = cloudEl?.getAttribute('SHAPE') || 'rectangle';
+    const validCloudShapes = new Set(['cloud-scallop', 'rectangle', 'bubble', 'oval', 'hexagon', 'star', 'arc', 'round-rectangle']);
+    const cloudShape = (validCloudShapes.has(rawCloudShape) ? rawCloudShape : 'rectangle') as MindNode['cloud'] extends { shape: infer S } | undefined ? S : never;
     const cloud = cloudEl ? {
       enabled: true,
       color: cloudEl.getAttribute('COLOR') || 'rgba(59, 130, 246, 0.1)',
-      shape: (cloudEl.getAttribute('SHAPE') || 'round-rectangle') as any,
+      shape: cloudShape,
     } : undefined;
 
     // Parse note

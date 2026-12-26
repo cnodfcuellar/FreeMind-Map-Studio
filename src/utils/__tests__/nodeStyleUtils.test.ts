@@ -5,7 +5,7 @@ import {
   getNodeShapeStyles,
   computeNodeShadowStyle,
 } from '../nodeStyleUtils';
-import { MindNode, MindMapTheme } from '../../types/mindmap';
+import type { MindNode, MindMapTheme } from '../../types/mindmap';
 
 const mockTheme: MindMapTheme = {
   id: 'classic_blue',

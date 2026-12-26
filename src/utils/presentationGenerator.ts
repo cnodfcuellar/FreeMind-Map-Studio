@@ -1,4 +1,4 @@
-import { MindMap, CalculatedNodeLayout, SlideFrame } from '../types/mindmap';
+import type { MindMap, CalculatedNodeLayout, SlideFrame } from '../types/mindmap';
 
 /**
  * Automatically computes an intelligent presentation storyboard for a given MindMap and its layout.

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { downloadPptxPresentation } from '../presentationPptxExporter';
 import { BLANK_MAP } from '../sampleMaps';
-import { MindMap } from '../../types/mindmap';
+import type { MindMap } from '../../types/mindmap';
 import PptxGenJS from 'pptxgenjs';
 
 describe('presentationPptxExporter', () => {

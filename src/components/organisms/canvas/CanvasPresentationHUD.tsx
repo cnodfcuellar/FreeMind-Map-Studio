@@ -20,7 +20,7 @@ import {
   FileDown,
 } from 'lucide-react';
 
-import { MindMap, MindNode, SlideFrame, CalculatedNodeLayout } from '../../../types/mindmap';
+import type { MindMap, MindNode, SlideFrame, CalculatedNodeLayout } from '../../../types/mindmap';
 import { MarkdownView } from '../../../utils/markdownRenderer';
 import { PresentationExportModal } from '../../Modals/PresentationExportModal';
 import { FullscreenButton } from '../../atoms/FullscreenButton';

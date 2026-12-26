@@ -1,4 +1,4 @@
-import { MindMap, MindNode, HistoryActionCategory, HistoryTimelineEntry } from '../types/mindmap';
+import type { MindMap, HistoryActionCategory, HistoryTimelineEntry } from '../types/mindmap';
 
 export interface MapDiffResult {
   summary: string;

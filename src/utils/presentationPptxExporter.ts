@@ -1,5 +1,5 @@
 import PptxGenJS from 'pptxgenjs';
-import { MindMap } from '../types/mindmap';
+import type { MindMap } from '../types/mindmap';
 import {
   buildExportDeck,
   PresentationExportOptions,

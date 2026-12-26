@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { MindMap, MindNode } from '../../../types/mindmap';
+import type { MindMap, MindNode } from '../../../types/mindmap';
 import { renderNodeIcon } from '../../../utils/iconMap';
 import { MarkdownView } from '../../../utils/markdownRenderer';
 import {
@@ -18,18 +18,14 @@ import {
   Network,
   BookOpen,
   CornerUpLeft,
-  ArrowUpRight,
   ChevronsRight,
   CornerLeftUp,
   Compass,
-  MapPin,
-  Eye,
-  EyeOff,
   FileDown,
 } from 'lucide-react';
 import { THEMES } from '../../../utils/themes';
 import { computeMindMapLayout } from '../../../utils/layoutEngine';
-import { CalculatedNodeLayout } from '../../../types/mindmap';
+import type { CalculatedNodeLayout } from '../../../types/mindmap';
 import { PresentationExportModal } from '../../Modals/PresentationExportModal';
 import { FullscreenButton } from '../../atoms/FullscreenButton';
 import { getContrastSafeColor } from '../../../utils/contrast';

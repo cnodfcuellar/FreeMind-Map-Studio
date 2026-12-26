@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MindMap, NodeShape } from '../types/mindmap';
+import type { MindMap, NodeShape } from '../types/mindmap';
 import { UiTheme } from '../utils/uiTheme';
 import {
   Command,
@@ -22,15 +22,11 @@ import {
   LayoutTemplate,
   Cloud,
   Link,
-  ChevronDown,
-  Check,
-  Palette,
   Circle,
   Square,
   Star,
   ArrowRight,
   Hexagon,
-  Type,
   Eraser,
   Map,
   Zap,

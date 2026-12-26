@@ -1,11 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { MindMap } from '../../types/mindmap';
+import type { MindMap } from '../../types/mindmap';
 import {
   PdfPaperSize,
   PdfOrientation,
   PdfPaginationMode,
   PdfExportOptions,
-  PAPER_SIZES_MM,
   calculatePaginationGrid,
   generateMindMapVectorSvg,
   triggerBrowserPdfPrint,
@@ -22,10 +21,8 @@ import {
   Maximize2,
   FileText,
   Sparkles,
-  Check,
   Grid,
   Crop,
-  Layers,
 } from 'lucide-react';
 
 export interface PdfExportModalProps {
@@ -158,7 +155,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
         <div className="lg:col-span-5 space-y-4 text-xs">
           {/* 1. Paper Size */}
           <div>
-            <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
+            <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
               <FileText className="w-3.5 h-3.5 text-blue-600" />
               <span>Tamaño de Papel</span>
             </label>
@@ -171,7 +168,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
                   className={`p-2 rounded-xl text-left border transition-all cursor-pointer ${
                     paperSize === p.id
                       ? 'border-blue-600 bg-blue-50/70 text-blue-900 dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-500 font-semibold shadow-2xs'
-                      : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      : 'border-[var(--sp-border)] dark:border-slate-800 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800 text-[var(--sp-text)] dark:text-slate-300'
                   }`}
                 >
                   <div className="text-[11px] truncate">{p.name}</div>
@@ -183,7 +180,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
 
           {/* 2. Orientation */}
           <div>
-            <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5 flex items-center justify-between">
+            <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <Layout className="w-3.5 h-3.5 text-indigo-600" />
                 <span>Orientación de Hoja</span>
@@ -199,7 +196,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
                 className={`py-2 px-2 rounded-xl border text-center font-medium transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
                   orientation === 'auto'
                     ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-500 font-semibold shadow-2xs'
-                    : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800'
                 }`}
               >
                 <div className="flex items-center gap-1">
@@ -216,7 +213,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
                 className={`py-2 px-2 rounded-xl border text-center font-medium transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
                   orientation === 'landscape'
                     ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-500 font-semibold shadow-2xs'
-                    : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800'
                 }`}
               >
                 <div className="w-4 h-3 border border-current rounded-xs shrink-0" />
@@ -228,7 +225,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
                 className={`py-2 px-2 rounded-xl border text-center font-medium transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
                   orientation === 'portrait'
                     ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-500 font-semibold shadow-2xs'
-                    : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800'
                 }`}
               >
                 <div className="w-3 h-4 border border-current rounded-xs shrink-0" />
@@ -239,7 +236,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
 
           {/* 3. Margin Selector */}
           <div>
-            <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5 flex items-center justify-between">
+            <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <Maximize2 className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Márgenes de Hoja</span>
@@ -257,7 +254,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
                   className={`p-2 rounded-xl text-left border transition-all cursor-pointer ${
                     marginMm === m.id
                       ? 'border-emerald-600 bg-emerald-50/70 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200 dark:border-emerald-500 font-semibold shadow-2xs'
-                      : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      : 'border-[var(--sp-border)] dark:border-slate-800 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800 text-[var(--sp-text)] dark:text-slate-300'
                   }`}
                 >
                   <div className="text-[11px] truncate font-medium">{m.name}</div>
@@ -269,7 +266,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
 
           {/* 4. Pagination Mode */}
           <div>
-            <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
+            <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
               <Grid className="w-3.5 h-3.5 text-purple-600" />
               <span>Modo de Paginación / Mosaico Mural</span>
             </label>
@@ -282,7 +279,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
                   className={`w-full p-2.5 px-3 rounded-xl text-left border transition-all cursor-pointer flex items-center justify-between ${
                     paginationMode === mode.id
                       ? 'border-purple-600 bg-purple-50/70 text-purple-900 dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-500 font-semibold shadow-2xs'
-                      : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      : 'border-[var(--sp-border)] dark:border-slate-800 hover:bg-[var(--sp-bg2)] dark:hover:bg-slate-800 text-[var(--sp-text)] dark:text-slate-300'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -303,7 +300,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
                       </div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0 ml-2">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--sp-input)] dark:bg-slate-800 text-slate-500 shrink-0 ml-2">
                     {mode.pages}
                   </span>
                 </button>
@@ -312,8 +309,8 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
           </div>
 
           {/* 4. Fine Tune Checkboxes */}
-          <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
-            <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
+          <div className="p-3 bg-[var(--sp-bg2)] dark:bg-slate-900/60 rounded-xl border border-[var(--sp-border)] dark:border-slate-800 space-y-2">
+            <label className="flex items-center gap-2 cursor-pointer text-[var(--sp-text)] dark:text-slate-300">
               <input
                 type="checkbox"
                 checked={includeBackground}
@@ -323,7 +320,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
               <span>Incluir fondo y trama del mapa (desmarcar para fondo blanco)</span>
             </label>
 
-            <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
+            <label className="flex items-center gap-2 cursor-pointer text-[var(--sp-text)] dark:text-slate-300">
               <input
                 type="checkbox"
                 checked={includeHeaderFooter}
@@ -334,7 +331,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
             </label>
 
             {gridInfo.totalPages > 1 && (
-              <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
+              <label className="flex items-center gap-2 cursor-pointer text-[var(--sp-text)] dark:text-slate-300">
                 <input
                   type="checkbox"
                   checked={includeCropMarks}
@@ -350,13 +347,13 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
         </div>
 
         {/* Right Column: Live Sheet Preview (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col items-center justify-center bg-slate-100/70 dark:bg-slate-950/50 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 min-h-[380px]">
+        <div className="lg:col-span-7 flex flex-col items-center justify-center bg-slate-100/70 dark:bg-slate-950/50 rounded-2xl border border-[var(--sp-border)] dark:border-slate-800 p-6 min-h-[380px]">
           <div className="w-full flex items-center justify-between text-xs mb-3 text-slate-500 dark:text-slate-400">
             <span className="font-semibold flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>Simulación de Hoja de Impresión</span>
             </span>
-            <span className="text-[10px] font-mono font-bold bg-white dark:bg-slate-800 px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
+            <span className="text-[10px] font-mono font-bold bg-[var(--sp-bg)] dark:bg-slate-800 px-2 py-0.5 rounded-full border border-[var(--sp-border)] dark:border-slate-700">
               {gridInfo.paperWidthMm} × {gridInfo.paperHeightMm} mm • {gridInfo.totalPages === 1 ? '1 Hoja única' : `${gridInfo.totalPages} Páginas`} ({gridInfo.effectiveOrientation === 'landscape' ? 'Horizontal' : 'Vertical'})
             </span>
           </div>
@@ -364,7 +361,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
           {/* Virtual Paper Sheet Container */}
           <div className="w-full flex-1 flex items-center justify-center p-2">
             <div
-              className="relative bg-white shadow-2xl rounded-sm border border-slate-300 overflow-hidden transition-all duration-200"
+              className="relative bg-[var(--sp-bg)] shadow-2xl rounded-sm border border-slate-300 overflow-hidden transition-all duration-200"
               style={{
                 width: sheetAspectRatio >= 1 ? '100%' : `${Math.round(sheetAspectRatio * 100)}%`,
                 aspectRatio: `${gridInfo.paperWidthMm} / ${gridInfo.paperHeightMm}`,
@@ -416,7 +413,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
       </div>
 
       {/* Footer Actions */}
-      <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-6 py-4 border-t border-[var(--sp-border)] dark:border-slate-800 bg-[var(--sp-bg2)] dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
         <Button variant="secondary" size="sm" onClick={handleDownloadSvg}>
           <FileDown className="w-3.5 h-3.5 mr-1 text-purple-600" />
           <span>Descargar SVG Vectorial (.svg)</span>

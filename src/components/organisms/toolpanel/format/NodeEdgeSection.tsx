@@ -1,9 +1,8 @@
 import React from 'react';
-import {
+import type {
   MindNode,
   EdgeStyle,
   EdgeBorderStyle,
-  EdgeDotShape,
   EdgeProfile,
 } from '../../../../types/mindmap';
 import { CollapsibleSection } from '../../../atoms/CollapsibleSection';

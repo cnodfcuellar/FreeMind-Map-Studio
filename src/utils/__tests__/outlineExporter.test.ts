@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { exportToMarkdown, exportToOPML } from '../outlineExporter';
-import { MindMap } from '../../types/mindmap';
+import type { MindMap } from '../../types/mindmap';
 import { BLANK_MAP } from '../sampleMaps';
 
 describe('outlineExporter', () => {

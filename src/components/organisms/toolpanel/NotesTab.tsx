@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MindNode } from '../../../types/mindmap';
+import type { MindNode } from '../../../types/mindmap';
 import { MarkdownView } from '../../../utils/markdownRenderer';
 import {
   Bold,
@@ -15,7 +15,6 @@ import {
   Eye,
   Edit3,
   LayoutList,
-  MessageSquareOff,
 } from 'lucide-react';
 
 interface NotesTabProps {

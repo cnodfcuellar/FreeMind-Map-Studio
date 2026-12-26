@@ -5,7 +5,7 @@ import {
   computeArrowContentPadding,
   DEFAULT_ARROW_TIP_RATIO,
 } from '../arrowShapeUtils';
-import { MindNode } from '../../types/mindmap';
+import type { MindNode } from '../../types/mindmap';
 
 const createNode = (overrides?: Partial<MindNode>): MindNode => ({
   id: 'node-arrow-1',

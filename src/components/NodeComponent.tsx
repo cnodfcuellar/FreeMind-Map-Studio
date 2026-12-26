@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Check } from 'lucide-react';
-import { MindNode, CalculatedNodeLayout, MindMapTheme } from '../types/mindmap';
+import type { MindNode, CalculatedNodeLayout, MindMapTheme } from '../types/mindmap';
 import {
   getNodeShapeStyles,
   isDarkNodeBackground,

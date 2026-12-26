@@ -5,7 +5,7 @@ import {
   computeOvalPadding,
   computeOvalSvgTransform,
 } from '../ovalShapeUtils';
-import { MindNode } from '../../types/mindmap';
+import type { MindNode } from '../../types/mindmap';
 
 const createNode = (overrides?: Partial<MindNode>): MindNode => ({
   id: 'node-1',

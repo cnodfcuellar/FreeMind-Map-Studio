@@ -1,4 +1,4 @@
-import { MindMap, CalculatedNodeLayout, NodeShape } from '../types/mindmap';
+import type { MindMap, CalculatedNodeLayout } from '../types/mindmap';
 import { THEMES } from './themes';
 import { jsPDF } from 'jspdf';
 import { computeMindMapLayout, generateEdgePath, generateRibbonEdgePath } from './layoutEngine';

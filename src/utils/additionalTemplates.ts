@@ -1,4 +1,4 @@
-import { MindMap } from '../types/mindmap';
+import type { MindMap } from '../types/mindmap';
 import { TEMPLATE_SVGS } from './templateIllustrations';
 
 // ============================================================================

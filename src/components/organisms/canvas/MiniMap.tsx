@@ -1,10 +1,7 @@
-import React, { useRef, useState, useCallback, useMemo, useEffect } from 'react';
-import { MindMap, CalculatedNodeLayout, MindMapTheme } from '../../../types/mindmap';
+import React, { useRef, useState, useCallback, useMemo } from 'react';
+import type { MindMap, CalculatedNodeLayout, MindMapTheme } from '../../../types/mindmap';
 import { ZoomControls } from '../../molecules/ZoomControls';
 import {
-  ZoomIn,
-  ZoomOut,
-  Maximize2,
   Compass,
   ChevronDown,
 } from 'lucide-react';

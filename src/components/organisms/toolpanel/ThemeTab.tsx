@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {
+import type {
   MindMap,
   MindMapTheme,
   LayoutType,
@@ -9,11 +9,10 @@ import {
   BackgroundPatternStyle,
   Connector,
 } from '../../../types/mindmap';
-import { THEMES, BACKGROUND_PRESET_THEMES, BackgroundPresetTheme } from '../../../utils/themes';
+import { THEMES } from '../../../utils/themes';
 import { CollapsibleSection } from '../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../atoms/ColorPicker';
 import { SliderInput } from '../../atoms/SliderInput';
-import { ToggleButtonGroup } from '../../atoms/ToggleButtonGroup';
 import { Switch } from '../../atoms/Switch';
 import {
   Layers,

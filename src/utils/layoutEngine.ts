@@ -1,10 +1,9 @@
-import { MindMap, MindNode, CalculatedNodeLayout, NodeSide, EdgeProfile } from '../types/mindmap';
+import type { MindMap, MindNode, CalculatedNodeLayout, EdgeProfile } from '../types/mindmap';
 import { isSquareRotated } from './rectangleCornerUtils';
 import { parseEdgePathPoints, dist, Point2D } from './edgeUtils';
 
 const HORIZONTAL_GAP = 54;
 const VERTICAL_GAP = 14;
-const ROOT_HORIZONTAL_GAP = 68;
 
 // Optional synchronous DOM-measured heights active only during a computeMindMapLayout pass
 let activeMeasuredHeights: ReadonlyMap<string, number> | null = null;
@@ -1718,7 +1717,7 @@ export function generateEdgePath(
 
     if (edgeStyle === 'sharp') {
       const midX = (start.x + end.x) / 2;
-      const midY = (start.y + end.y) / 2;
+      const _midY = (start.y + end.y) / 2;
       return `M ${start.x} ${start.y} L ${midX} ${start.y} L ${midX} ${end.y} L ${end.x} ${end.y}`;
     }
 

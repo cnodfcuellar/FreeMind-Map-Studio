@@ -1,5 +1,5 @@
 import React from 'react';
-import { MindNode, MindMapTheme, NodeSide } from '../../../types/mindmap';
+import type { MindNode, MindMapTheme, NodeSide } from '../../../types/mindmap';
 
 interface NodeForkHooksProps {
   node: MindNode;

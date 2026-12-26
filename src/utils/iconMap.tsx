@@ -1,5 +1,5 @@
 import React from 'react';
-import { getVectorIconItem, VECTOR_ICON_PACK } from './vectorIconPack';
+import { getVectorIconItem } from './vectorIconPack';
 import {
   Check,
   Star,
@@ -11,10 +11,7 @@ import {
   Calendar,
   Clock,
   Flame,
-  Bookmark,
   Sparkles,
-  Smile,
-  Frown,
   ThumbsUp,
   Tag,
   FileText,

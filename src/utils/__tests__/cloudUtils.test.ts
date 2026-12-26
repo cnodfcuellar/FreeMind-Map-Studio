@@ -6,7 +6,7 @@ import {
   generateCloudScallopPath,
   generateCloudHullPath,
 } from '../cloudUtils';
-import { NodeCloud } from '../../types/mindmap';
+import type { NodeCloud } from '../../types/mindmap';
 
 const createCloud = (overrides: Partial<NodeCloud> = {}): NodeCloud => ({
   enabled: true,

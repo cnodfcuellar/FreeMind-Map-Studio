@@ -1,4 +1,4 @@
-import { MindMap } from '../types/mindmap';
+import type { MindMap } from '../types/mindmap';
 import { TEMPLATE_SVGS } from './templateIllustrations';
 import imgTourInterfaz from '../../doc/img/manual/manual-tour-interfaz.svg';
 import imgFlujoTeclado from '../../doc/img/manual/manual-flujo-teclado-nodos.svg';

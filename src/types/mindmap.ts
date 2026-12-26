@@ -628,3 +628,15 @@ export interface HistoryTimelineEntry {
   connectorCount: number;
   cloudCount: number;
 }
+
+export interface Point2D {
+  x: number;
+  y: number;
+}
+
+export interface ContextMenuState {
+  visible: boolean;
+  x: number;
+  y: number;
+  nodeId: string | null;
+}

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import { NodeForkHooks } from '../NodeForkHooks';
-import { MindNode, MindMapTheme } from '../../../../types/mindmap';
+import type { MindNode, MindMapTheme } from '../../../../types/mindmap';
 
 describe('NodeForkHooks', () => {
   const mockTheme: MindMapTheme = {

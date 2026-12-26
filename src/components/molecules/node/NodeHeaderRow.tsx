@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { MindNode, MindMapTheme } from '../../../types/mindmap';
+import type { MindNode, MindMapTheme } from '../../../types/mindmap';
 import { renderNodeIcon } from '../../../utils/iconMap';
 import { GripVertical } from 'lucide-react';
 

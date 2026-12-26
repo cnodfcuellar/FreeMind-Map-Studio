@@ -1,4 +1,4 @@
-import { MindNode, RectangleCornerStyle, RectanglePreset } from '../types/mindmap';
+import type { MindNode, RectangleCornerStyle, RectanglePreset } from '../types/mindmap';
 
 export interface RectangleCornerConfig {
   style: RectangleCornerStyle;

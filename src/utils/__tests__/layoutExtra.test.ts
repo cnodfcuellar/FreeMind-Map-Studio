@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { computeMindMapLayout, estimateNodeSize } from '../layoutEngine';
 import { BLANK_MAP } from '../sampleMaps';
-import { LayoutType, MindNode } from '../../types/mindmap';
+import type { LayoutType, MindNode } from '../../types/mindmap';
 
 const LAYOUTS: LayoutType[] = [
   'standard', 'balanced-horizontal', 'left', 'right', 'top', 'bottom', 'tree-down', 'radial', 'circular',

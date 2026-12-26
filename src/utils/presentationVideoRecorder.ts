@@ -1,10 +1,9 @@
-import { MindMap, SlideFrame, SpatialSlideCard } from '../types/mindmap';
+import type { MindMap, SlideFrame, SpatialSlideCard } from '../types/mindmap';
 import {
   buildExportDeck,
   StructuredSlideData,
   resolvePresentationTheme,
   ResolvedPresentationTheme,
-  PresentationExportOptions,
 } from './presentationOdpExporter';
 import {
   ViewportRect,

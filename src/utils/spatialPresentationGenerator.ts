@@ -1,4 +1,4 @@
-import { MindMap, SpatialSlideCard } from '../types/mindmap';
+import type { MindMap, SpatialSlideCard } from '../types/mindmap';
 
 export type SpatialArrangementType = 'spiral' | 'constellation' | 'grid' | 'random' | 'stacked';
 

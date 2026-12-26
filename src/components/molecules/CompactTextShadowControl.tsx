@@ -58,12 +58,12 @@ export const CompactTextShadowControl: React.FC<CompactTextShadowControlProps> =
 
         {/* Segmented Control [ Off | Suave | Media | Glow ] */}
         <div className="flex items-center bg-slate-200/80 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
-          {[
+          {([
             { id: 'off', label: 'Off' },
             { id: 'soft', label: 'Suave' },
             { id: 'medium', label: 'Media' },
             { id: 'glow', label: 'Glow' },
-          ].map((item) => {
+          ] as const).map((item) => {
             const isActive = item.id === 'off' ? !enabled : enabled && preset === item.id;
             return (
               <button
@@ -75,7 +75,7 @@ export const CompactTextShadowControl: React.FC<CompactTextShadowControlProps> =
                   } else {
                     onUpdate({
                       textShadow: true,
-                      textShadowPreset: item.id as any,
+                      textShadowPreset: item.id,
                     });
                   }
                 }}

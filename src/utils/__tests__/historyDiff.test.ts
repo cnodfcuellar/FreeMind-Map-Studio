@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { describeMapDiff, buildHistoryTimeline, formatHistoryTimestamp } from '../historyDiff';
 import { BLANK_MAP } from '../sampleMaps';
-import { MindMap, MindNode } from '../../types/mindmap';
+import type { MindMap, MindNode } from '../../types/mindmap';
 
 describe('historyDiff utility', () => {
   const baseMap: MindMap = {

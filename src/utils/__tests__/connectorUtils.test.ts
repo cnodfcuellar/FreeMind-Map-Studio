@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateConnectorGeometry, computeConnectorShadowFilter } from '../connectorUtils';
-import { Connector } from '../../types/mindmap';
+import type { Connector } from '../../types/mindmap';
 
 describe('connectorUtils', () => {
   const baseConnector: Connector = {

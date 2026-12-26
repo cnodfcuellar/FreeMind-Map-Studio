@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import {
+import type {
   MindMap,
   MindNode,
   Connector,
@@ -10,7 +10,6 @@ import {
   BackgroundPatternStyle,
   FilterOptions,
 } from '../types/mindmap';
-import { BLANK_MAP, TUTORIAL_MAP } from '../utils/sampleMaps';
 import { loadCurrentMap, saveCurrentMap } from '../utils/storage';
 import { applyThemeRestyle, applyBackgroundUpdate } from '../utils/mapTheme';
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Cloud, RotateCcw } from 'lucide-react';
-import { NodeCloud } from '../../types/mindmap';
+import type { NodeCloud } from '../../types/mindmap';
 import { SliderInput } from '../atoms/SliderInput';
 
 export interface CloudQualitiesControlProps {

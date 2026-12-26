@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { ArrowQualitiesControl } from '../ArrowQualitiesControl';
-import { MindNode } from '../../../types/mindmap';
+import type { MindNode } from '../../../types/mindmap';
 import { DEFAULT_ARROW_TIP_RATIO } from '../../../utils/arrowShapeUtils';
 
 const createNode = (overrides?: Partial<MindNode>): MindNode => ({

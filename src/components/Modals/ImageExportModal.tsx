@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { MindMap } from '../../types/mindmap';
+import type { MindMap } from '../../types/mindmap';
 import {
   ImageFormat,
   ImageBackgroundMode,
@@ -15,7 +15,6 @@ import {
 } from '../../utils/outlineExporter';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
-import { Button } from '../atoms/Button';
 import {
   Image,
   FileText,
@@ -23,12 +22,6 @@ import {
   Download,
   Check,
   Sparkles,
-  Layers,
-  Code,
-  CheckSquare,
-  List,
-  Heading,
-  Maximize2,
 } from 'lucide-react';
 
 export interface ImageExportModalProps {
@@ -178,14 +171,14 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
       />
 
       {/* Selector de Pestañas Superiores */}
-      <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 px-6 pt-2">
+      <div className="flex border-b border-[var(--sp-border)] dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 px-6 pt-2">
         <button
           type="button"
           onClick={() => setActiveTab('image')}
           className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
             activeTab === 'image'
               ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-              : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+              : 'border-transparent text-slate-500 hover:text-[var(--sp-text)] dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >
           <Image className="w-4 h-4" />
@@ -197,7 +190,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
           className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
             activeTab === 'outline'
               ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-              : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+              : 'border-transparent text-slate-500 hover:text-[var(--sp-text)] dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -213,7 +206,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
             <div className="lg:col-span-5 space-y-4">
               {/* 1. Formato */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="text-xs font-bold text-[var(--sp-text)] dark:text-slate-300 block">
                   Formato de Imagen
                 </label>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -229,7 +222,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
                       className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
                         format === item.id
                           ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-bold shadow-2xs'
-                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
+                          : 'border-[var(--sp-border)] dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)]'
                       }`}
                     >
                       <span className="block text-xs uppercase">{item.label}</span>
@@ -243,7 +236,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
               {format !== 'svg' && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                    <label className="text-xs font-bold text-[var(--sp-text)] dark:text-slate-300">
                       Resolución / Nitidez
                     </label>
                     <span className="text-[10px] font-mono text-blue-600 dark:text-blue-400 font-semibold">
@@ -263,7 +256,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
                         className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
                           scale === item.s
                             ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-bold shadow-2xs'
-                            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
+                            : 'border-[var(--sp-border)] dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)]'
                         }`}
                       >
                         <span className="block text-xs font-bold">{item.label}</span>
@@ -276,7 +269,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
 
               {/* 3. Fondo */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="text-xs font-bold text-[var(--sp-text)] dark:text-slate-300 block">
                   Fondo de la Imagen
                 </label>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -292,10 +285,10 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
                       onClick={() => setBgMode(item.id)}
                       className={`p-2 rounded-xl border text-center transition-all ${
                         item.disabled
-                          ? 'opacity-40 cursor-not-allowed border-slate-200 dark:border-slate-800'
+                          ? 'opacity-40 cursor-not-allowed border-[var(--sp-border)] dark:border-slate-800'
                           : bgMode === item.id
                           ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-bold shadow-2xs cursor-pointer'
-                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 cursor-pointer'
+                          : 'border-[var(--sp-border)] dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)] cursor-pointer'
                       }`}
                     >
                       <span className="block text-[11px]">{item.label}</span>
@@ -310,7 +303,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
               </div>
 
               {/* Acciones principales */}
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="pt-3 border-t border-[var(--sp-border)] dark:border-slate-800 space-y-2">
                 <button
                   type="button"
                   disabled={isExporting}
@@ -328,7 +321,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
                     type="button"
                     disabled={isExporting}
                     onClick={handleCopyImage}
-                    className="w-full py-2 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                    className="w-full py-2 px-4 bg-[var(--sp-input)] hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[var(--sp-text)] dark:text-slate-200 font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                   >
                     {copiedImage ? (
                       <>
@@ -358,7 +351,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
               </div>
 
               <div
-                className="w-full h-80 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden relative flex items-center justify-center shadow-inner"
+                className="w-full h-80 rounded-2xl border border-[var(--sp-border)] dark:border-slate-800 overflow-hidden relative flex items-center justify-center shadow-inner"
                 style={{
                   background:
                     bgMode === 'transparent'
@@ -384,7 +377,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
             {/* Columna Izquierda: Opciones de Esquema */}
             <div className="lg:col-span-5 space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="text-xs font-bold text-[var(--sp-text)] dark:text-slate-300 block">
                   Estilo de Esquema
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -401,7 +394,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                         outlineFormat === item.id
                           ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-bold shadow-2xs'
-                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
+                          : 'border-[var(--sp-border)] dark:border-slate-700 bg-[var(--sp-bg)] dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-bg2)]'
                       }`}
                     >
                       <span className="block text-xs">{item.label}</span>
@@ -412,8 +405,8 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
               </div>
 
               {/* Opciones booleanas de inclusión */}
-              <div className="space-y-2 pt-1 border-t border-slate-200 dark:border-slate-800">
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+              <div className="space-y-2 pt-1 border-t border-[var(--sp-border)] dark:border-slate-800">
+                <span className="text-xs font-bold text-[var(--sp-text)] dark:text-slate-300 block">
                   Contenido a Incluir
                 </span>
 
@@ -439,7 +432,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
               </div>
 
               {/* Acciones principales */}
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="pt-3 border-t border-[var(--sp-border)] dark:border-slate-800 space-y-2">
                 <button
                   type="button"
                   onClick={handleDownloadOutline}
@@ -454,7 +447,7 @@ export const ImageExportModal: React.FC<ImageExportModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyText}
-                  className="w-full py-2 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                  className="w-full py-2 px-4 bg-[var(--sp-input)] hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[var(--sp-text)] dark:text-slate-200 font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                 >
                   {copiedText ? (
                     <>

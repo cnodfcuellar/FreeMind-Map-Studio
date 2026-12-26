@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { ExportImportModal } from '../ExportImportModal';
 import { BLANK_MAP } from '../../../utils/sampleMaps';
-import { MindMap } from '../../../types/mindmap';
+import type { MindMap } from '../../../types/mindmap';
 
 describe('ExportImportModal', () => {
   const sampleMap: MindMap = {

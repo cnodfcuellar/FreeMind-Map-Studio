@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { estimateNodeSize, computeMindMapLayout, generateEdgePath, generateRibbonEdgePath } from '../layoutEngine';
-import { MindMap, MindNode, CalculatedNodeLayout } from '../../types/mindmap';
+import type { MindMap, MindNode, CalculatedNodeLayout } from '../../types/mindmap';
 
 describe('layoutEngine', () => {
   it('estimates node size appropriately based on text and padding', () => {

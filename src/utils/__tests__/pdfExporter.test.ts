@@ -10,7 +10,7 @@ import {
   PdfExportOptions,
 } from '../pdfExporter';
 import { BLANK_MAP } from '../sampleMaps';
-import { MindMap } from '../../types/mindmap';
+import type { MindMap } from '../../types/mindmap';
 
 describe('pdfExporter', () => {
   const sampleMap: MindMap = {

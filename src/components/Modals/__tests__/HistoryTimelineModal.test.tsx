@@ -2,7 +2,7 @@ import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { HistoryTimelineModal } from '../HistoryTimelineModal';
-import { MindMap } from '../../../types/mindmap';
+import type { MindMap } from '../../../types/mindmap';
 import { BLANK_MAP } from '../../../utils/sampleMaps';
 
 describe('HistoryTimelineModal component', () => {
