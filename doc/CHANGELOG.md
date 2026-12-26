@@ -4032,6 +4032,103 @@ Sincronizar toda la documentación canónica con las Fases 4.19–4.31 (HUD unif
 - **`src/components/organisms/toolpanel/ThemeTab.tsx`**: Reemplazado el icono SVG de `Triángulos` (antes un único triángulo bisecado) por una retícula triangular isométrica real (`24×16`) que coincide con la trama dibujada en el lienzo.
 - **Iconos `Líneas` y `Panal` corregidos (90°)**: `Líneas` girado a horizontal (`to bottom`, coincidiendo con la trama del lienzo) y `Panal` actualizado a retícula hexagonal con vértice arriba (*pointy-top*).
 
+---
+
+## 📌 [Fase 4.35] — 2026-12-25: Iconos SVG Precisos y Tokens `--sp-*` en `CloudsTab` (Sin Unificar Módulos)
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/toolpanel/CloudsTab.tsx`**:
+  - Mantenido independiente respecto a `ShapeSelector` / `NodeShapeSection`.
+  - Corregidos los iconos SVG de **`Arco`** (arcos festoneados reales), **`Redondeado`** (`<rect rx="4">`), **`Rectángulo`** (`<rect rx="0">`) y **`Óvalo`** (`<ellipse>`).
+  - Etiquetas ajustadas (`Redond.`, `Rectáng.`, `Hexág.`) con `title` completo para evitar truncados.
+  - Estado activo suavizado con `bg-blue-500/12 dark:bg-blue-500/20` y etiquetas/divisores migrados a `--sp-muted` / `--sp-border` para integrarse en `sepia`, `claro` y `oscuro`.
+
+---
+
+## 📌 [Fase 4.36] — 2026-12-25: Moléculas Compartidas (`LineStyleSelector` y `BackgroundModeSelector`) — Paridad de Opciones entre Nodos y Nubes
+
+### 🎯 Objetivo y Motivación
+Cumplir **Atomic Design** eliminando controles duplicados entre **Nodos** (`NodeBorderSection`, `NodeBackgroundSection`) y **Nubes** (`CloudsTab`), logrando paridad real de **5 modos de fondo** y **6 estilos de línea de borde** con renderizado estable en el lienzo.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/LineStyleSelector.tsx`** *(nuevo)*: Molécula única para los 6 estilos de línea (`solid`, `dashed`, `dotted`, `double`, `zigzag`, `wavy`) con iconos SVG reales.
+- **`src/components/molecules/BackgroundModeSelector.tsx`** *(nuevo)*: Molécula única para los 5 modos de fondo (`color`, `gradient`, `pattern`, `image`, `transparent`) con etiquetas sin truncar.
+- **`src/types/mindmap.ts`**: `NodeCloud.bgType` ampliado a `NodeBackgroundType` y `NodeCloud.borderDash` a `NodeBorderStyle`.
+- **`src/components/organisms/toolpanel/format/NodeBorderSection.tsx`** y **`NodeBackgroundSection.tsx`**: Migrados a `<LineStyleSelector />` y `<BackgroundModeSelector />` (cero JSX duplicado).
+- **`src/components/organisms/toolpanel/CloudsTab.tsx`**: Reutiliza ambas moléculas y `PATTERN_OPTIONS`; ahora incluye **Sólido, Degradado, Trama, Imagen y Transparente** + **6 estilos de línea de borde**.
+- **`src/components/MindMapCanvas.tsx`**: Soporte real para `bgType === 'transparent'`, `borderDash === 'double'` (doble trazo concéntrico) y patrones de trazo `zigzag`/`wavy` en nubes.
+
+---
+
+## 📌 [Fase 4.37] — 2026-12-25: Grid 3×2 de 6 Formas de Nube y Esquinas Reutilizadas de Nodos (`rectangleCornerUtils`)
+
+### 🎯 Objetivo y Motivación
+Eliminar botones redundantes (`Redondeado` y `Arco`) en **Nubes**: dejar exactamente **6 formas limpias** (`Nube`, `Rectángulo`, `Burbuja`, `Óvalo`, `Hexágono`, `Estrella`) en rejilla `3×2`, y mover las esquinas (`Recta`, `Redonda`, `Bisel`, `Cóncava` + radio) como opción interna de **`Rectángulo`**, reutilizando `RectangleCornerStyle` y `computeRectangleSvgPath` de Nodos.
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`**: Añadidos `rectCornerStyle?: RectangleCornerStyle` y `rectRadius?: number` a `NodeCloud`.
+- **`src/components/organisms/toolpanel/CloudsTab.tsx`**: Grid `3×2` de 6 formas + selector de esquinas y slider de radio (`0–48 px`) cuando `Rectángulo` está activo (mapas antiguos con `round-rectangle` o `arc` mapean automáticamente a `Rectángulo` redondeado).
+- **`src/components/MindMapCanvas.tsx`**: Renderizado real de esquinas `sharp`, `rounded`, `bevel` y `concave` reutilizando `computeRectangleSvgPath`.
+
+---
+
+## 📌 [Fase 4.38] — 2026-12-25: Reutilización Real de Moléculas de Cualidades en Nubes (`BubbleTailControl`, `RectangleCornerControl`, `OvalQualitiesControl`)
+
+### 🎯 Objetivo y Motivación
+Completar la paridad Atomic Design entre **Nodos** y **Nubes**: extraer `BubbleTailControl` de `NodeShapeSection` y reutilizar **directamente** las 3 moléculas (`RectangleCornerControl`, `BubbleTailControl`, `OvalQualitiesControl`) dentro de `CloudsTab`, sin duplicar lógica ni JSX.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/BubbleTailControl.tsx`** *(nueva molécula)*: Extraído el bloque completo *Estilo de Bocadillo* (`Clásico / Cómic / Pensar`, orientación `Auto / Abajo / Arriba / Izq / Der` y ajustes milimétricos).
+- **`src/components/organisms/toolpanel/format/NodeShapeSection.tsx`**: Reutiliza `<BubbleTailControl />` (eliminadas ~145 líneas duplicadas).
+- **`src/types/mindmap.ts`**: Añadido `shapeOptions?: Partial<Pick<MindNode, ...>>` a `NodeCloud`.
+- **`src/components/organisms/toolpanel/CloudsTab.tsx`**: Reutiliza `<RectangleCornerControl />` (Rectángulo con asimetría de 4 esquinas y radio), `<BubbleTailControl />` (Burbuja con colita configurable) y `<OvalQualitiesControl />` (Óvalo con rotación y presets).
+- **`src/components/MindMapCanvas.tsx`**: Renderizado real en SVG de las 4 esquinas asimétricas, orientación/longitud/ancho/offset de la colita de Burbuja y rotación de Óvalo en nubes.
+- **Fix esquinas `redonda` y `cóncava` en nubes**: Sustituida la traslación por regex (que rompía los comandos `A` de arco en `cóncava`) por `transform="translate(x y)"` aplicado de forma consistente a relleno, patrón, sombra, máscara, `clipPath` y borde; además escalado visualmente el radio (`×2.5`, mínimo `16px`) en nubes grandes para que `Redonda`/`Bisel`/`Cóncava` se distingan con claridad.
+
+---
+
+## 📌 [Fase 4.39] — 2026-12-25: Nubes Orgánicas, Ceñidas a los Nodos (Convex Hull) y Molécula `CloudQualitiesControl`
+
+### 🎯 Objetivo y Motivación
+Implementar la propuesta aprobada `propuesta_panel_nubes_completo.svg`: que la forma **`Nube`** deje de ser homogénea y cuadrada, ofreciendo envolvente **Caja rectangular** vs **Ceñida a los nodos (Hull)**, 3 estilos (**Clásica / Orgánica / Suave**), sliders (**Tamaño de arco 20–90 px**, **Esponjosidad 10–55 %**) y botón **`↺ Variar`** determinista.
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`**: Añadidos `cloudFit`, `cloudStyle`, `cloudArcSize`, `cloudPuffiness` y `cloudSeed` en `NodeCloud`.
+- **`src/utils/cloudUtils.ts`**: Añadidos `hashStringSeed`, `seededRandom`, `computeConvexHull`, `generateCloudScallopPath` y `generateCloudHullPath`.
+- **`src/components/molecules/CloudQualitiesControl.tsx`** *(nueva molécula)*: Controles de envolvente, estilo, `↺ Variar` y sliders.
+- **`src/components/organisms/toolpanel/CloudsTab.tsx`** y **`src/components/MindMapCanvas.tsx`**: Integración completa con recolección del subárbol visible desde `layoutMap` para el modo `hull`.
+- **Pruebas**: Nuevos tests en `src/utils/__tests__/cloudUtils.test.ts`.
+- **Fix colita de Burbuja en Nubes (`straight`, `curved`, `thought`)**: Escalado proporcional real (`tailLength × 3.5` mín. `36px`, `tailWidth × 3.0` mín. `36px`), añadida curva Bézier cómic (`Q`) para **`Cómic / Curva`** y 3 círculos flotantes decrecientes (`<circle>`) para **`Pensar / Nube`** respetando orientación, color, opacidad, borde y separación proporcional a **`Longitud de punta`**.
+
+---
+
+## 📌 [Fase 4.40] — 2026-12-25: Molécula Compartida `PatternControls` (Paridad Total de Tramas en Nodos y Nubes)
+
+### 🎯 Objetivo y Motivación
+Corregir la divergencia entre **`Estilos → Fondo y Relleno → Trama`** y **`Nubes → Relleno de la Nube → Trama`** (faltaban **`Color del Fondo Base`** y **`Opacidad del trazo`**, además de botones `Reset` en los colores y falta de soporte en el SVG de nubes para los IDs canónicos `grid`, `isometric`, `diamonds`, `honeycomb`, `crosses`). Siguiendo Atomic Design, se extrajo una única molécula compartida para que ambos paneles no vuelvan a divergir.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/PatternControls.tsx`** *(nueva molécula)*: Extraídos `PATTERN_OPTIONS` y `<PatternControls />` con los 8 estilos de trama, **`Color del Fondo Base`**, **`Color del Trazo de Trama`** (ambos con `Reset`), **`Tamaño del patrón`** (8–40 px) y **`Opacidad del trazo`** (10–100 %).
+- **`src/components/organisms/toolpanel/format/NodeBackgroundSection.tsx`**: Reutiliza `<PatternControls />` y reexporta `PATTERN_OPTIONS` por compatibilidad (eliminadas ~150 líneas duplicadas).
+- **`src/components/organisms/toolpanel/CloudsTab.tsx`**: Reutiliza `<PatternControls />` directamente para `bgType === 'pattern'`.
+- **`src/components/MindMapCanvas.tsx`**: Unificado el renderizado `<pattern>` de nubes para soportar tanto IDs canónicos (`grid`, `isometric`, `diamonds`, `honeycomb`, `crosses`) como alias heredados (`squares`, `triangles`, `hexagons`, `cross`), con `cloudPatternOpacity ?? 0.4` por defecto y rayas diagonales sin cortes (`stripes`).
+- **`src/components/molecules/SvgPatternDef.tsx`** *(nueva molécula)*: Extraída la definición SVG `<pattern>` con teselación matemática exacta desde `NodeBackgroundRenderer.tsx` y reutilizada también en `MindMapCanvas.tsx` (corrige el patrón **Isométrico** en nubes que mostraba triángulos planos en vez de la malla real de verticales + diagonales a ±30°, así como **Panal**, **Puntos**, **Rombos** y **Cruces**). Eliminadas ~180 líneas duplicadas.
+
+---
+
+## 📌 [Fase 4.41] — 2026-12-25: Molécula Compartida `BorderStyleControls` (Paridad Total de Bordes en Nodos y Nubes)
+
+### 🎯 Objetivo y Motivación
+Corregir la divergencia entre **`Estilos → Bordes y Contorno`** y **`Nubes → Borde y Sombra`**: en Nubes faltaban todos los controles contextuales por estilo de línea (`Largo guión`, `Espacio`, forma/separación de puntos, **`Separación` + `Color Línea Interior` + `Color Línea Exterior`** en **Doble**, `Altura picos` / `Frecuencia` en **Zigzag**, `Altura ondas` / `Ancho onda` en **Ondulado**).
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`**: Añadidas propiedades opcionales de detalle de borde a `NodeCloud` (`borderDashLength`, `borderDashSpace`, `borderDotShape`, `borderDotSpacing`, `borderGap`, `borderColorInner`, `borderColorOuter`, `borderZigzagHeight`, `borderZigzagFreq`, `borderWaveHeight`, `borderWaveWidth`).
+- **`src/components/molecules/BorderStyleControls.tsx`** *(nueva molécula)*: Extraído el bloque completo de estilo de línea + controles contextuales + color y grosor del borde.
+- **`src/components/organisms/toolpanel/format/NodeBorderSection.tsx`**: Reutiliza `<BorderStyleControls />` (~175 líneas duplicadas eliminadas).
+- **`src/components/organisms/toolpanel/CloudsTab.tsx`**: Reutiliza exactamente el mismo `<BorderStyleControls />` en *Borde y Sombra*.
+- **`src/components/MindMapCanvas.tsx`**: Conectados todos los parámetros de borde en el trazo SVG de las nubes, incluido el modo **Doble** con **Separación**, **Color Línea Exterior** y **Color Línea Interior** (recortado estrictamente al interior con `clipPath`).
+- **`src/utils/pathOutlineUtils.ts`** *(nueva utilidad)* + **`MindMapCanvas.tsx`**: Reemplazada la simulación de `zigzag` y `wavy` con `strokeDasharray` por trazados geométricos reales a lo largo de la normal unitaria de cualquier silueta cerrada (`cloud-scallop`, `hull`, `rectangle`, `bubble`, `oval`, `hexagon`, `star`), respetando **`Altura picos` / `Frecuencia`** y **`Altura ondas` / `Ancho onda`**.
+
 
 
 

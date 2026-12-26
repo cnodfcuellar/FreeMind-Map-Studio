@@ -28,6 +28,7 @@ import {
   Point2D,
 } from '../../../utils/borderPathUtils';
 import { NodeBorderOverlay } from './NodeBorderOverlay';
+import { SvgPatternDef } from '../SvgPatternDef';
 export { NodeBorderOverlay };
 
 export interface NodeBackgroundProps {
@@ -166,24 +167,6 @@ export const NodeSvgPolygonBackground: React.FC<NodeBackgroundProps> = ({
   const patOpacity = node.nodePatternOpacity ?? 0.4;
   const patStyle = node.nodePattern || 'dots';
 
-  // Dimensiones matemáticas exactas de teselación por familia (§6.3)
-  let patW = patSize;
-  let patH = patSize;
-  if (patStyle === 'lines') {
-    patW = patSize;
-    patH = Math.max(6, Math.round(patSize * 0.75));
-  } else if (patStyle === 'triangles' || patStyle === 'isometric') {
-    patW = Math.round(patSize * Math.sqrt(3) * 10) / 10;
-    patH = patSize;
-  } else if (patStyle === 'diamonds') {
-    patW = patSize;
-    patH = Math.round(patSize * Math.sqrt(3) * 10) / 10;
-  } else if (patStyle === 'hexagons' || patStyle === 'honeycomb') {
-    const sHex = Math.max(6, Math.round(patSize * 0.5));
-    patW = 3 * sHex;
-    patH = Number((sHex * Math.sqrt(3)).toFixed(2));
-  }
-
   return (
     <svg
       className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
@@ -242,176 +225,14 @@ export const NodeSvgPolygonBackground: React.FC<NodeBackgroundProps> = ({
           )
         )}
         {bgType === 'pattern' && (
-          <pattern
+          <SvgPatternDef
             id={patternId}
-            width={patW}
-            height={patH}
-            patternUnits="userSpaceOnUse"
-          >
-            <rect width="100%" height="100%" fill={baseColor} />
-            {patStyle === 'dots' && (
-              <>
-                <circle
-                  cx={patW * 0.25}
-                  cy={patH * 0.25}
-                  r={Math.max(1, Math.round(patSize * 0.08 * 10) / 10)}
-                  fill={patColor}
-                  opacity={patOpacity}
-                />
-                <circle
-                  cx={patW * 0.75}
-                  cy={patH * 0.75}
-                  r={Math.max(1, Math.round(patSize * 0.08 * 10) / 10)}
-                  fill={patColor}
-                  opacity={patOpacity}
-                />
-              </>
-            )}
-            {patStyle === 'lines' && (
-              <line
-                x1="0"
-                y1={patH * 0.5}
-                x2={patW}
-                y2={patH * 0.5}
-                stroke={patColor}
-                strokeWidth="1.5"
-                strokeOpacity={patOpacity}
-              />
-            )}
-            {patStyle === 'stripes' && (
-              <>
-                <line
-                  x1="0"
-                  y1={patSize}
-                  x2={patSize}
-                  y2="0"
-                  stroke={patColor}
-                  strokeWidth="1.5"
-                  strokeOpacity={patOpacity}
-                />
-                <line
-                  x1={-patSize * 0.5}
-                  y1={patSize * 0.5}
-                  x2={patSize * 0.5}
-                  y2={-patSize * 0.5}
-                  stroke={patColor}
-                  strokeWidth="1.5"
-                  strokeOpacity={patOpacity}
-                />
-                <line
-                  x1={patSize * 0.5}
-                  y1={patSize * 1.5}
-                  x2={patSize * 1.5}
-                  y2={patSize * 0.5}
-                  stroke={patColor}
-                  strokeWidth="1.5"
-                  strokeOpacity={patOpacity}
-                />
-              </>
-            )}
-            {(patStyle === 'squares' || patStyle === 'grid') && (
-              <path
-                d={`M ${patW} 0 L 0 0 L 0 ${patH}`}
-                fill="none"
-                stroke={patColor}
-                strokeWidth="1.2"
-                strokeOpacity={patOpacity}
-              />
-            )}
-            {(patStyle === 'triangles' || patStyle === 'isometric') && (
-              <>
-                {/* 1. Vertical en x = 0 */}
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2={patH}
-                  stroke={patColor}
-                  strokeWidth="1.2"
-                  strokeOpacity={patOpacity}
-                />
-                {/* 2. Vertical en x = patW / 2 */}
-                <line
-                  x1={patW / 2}
-                  y1="0"
-                  x2={patW / 2}
-                  y2={patH}
-                  stroke={patColor}
-                  strokeWidth="1.2"
-                  strokeOpacity={patOpacity}
-                />
-                {/* 3. Diagonal descendente de (0,0) a (patW, patH) a +30° */}
-                <line
-                  x1="0"
-                  y1="0"
-                  x2={patW}
-                  y2={patH}
-                  stroke={patColor}
-                  strokeWidth="1.2"
-                  strokeOpacity={patOpacity}
-                />
-                {/* 4. Diagonal ascendente de (0,patH) a (patW, 0) a -30° */}
-                <line
-                  x1="0"
-                  y1={patH}
-                  x2={patW}
-                  y2="0"
-                  stroke={patColor}
-                  strokeWidth="1.2"
-                  strokeOpacity={patOpacity}
-                />
-              </>
-            )}
-            {patStyle === 'diamonds' && (
-              <polygon
-                points={`${patW / 2},0 ${patW},${patH / 2} ${patW / 2},${patH} 0,${patH / 2}`}
-                fill="none"
-                stroke={patColor}
-                strokeWidth="1.2"
-                strokeOpacity={patOpacity}
-              />
-            )}
-            {(patStyle === 'hexagons' || patStyle === 'honeycomb') && (() => {
-              const sHex = Math.max(6, Math.round(patSize * 0.5));
-              const hHalf = Number((patH / 2).toFixed(2));
-              const s05 = Number((sHex * 0.5).toFixed(2));
-              const s15 = Number((sHex * 1.5).toFixed(2));
-              const s2 = 2 * sHex;
-              return (
-                <path
-                  d={`M ${s05},${patH} L 0,${hHalf} L ${s05},0 L ${s15},0 L ${s2},${hHalf} L ${patW},${hHalf} M ${s15},${patH} L ${s2},${hHalf}`}
-                  fill="none"
-                  stroke={patColor}
-                  strokeWidth="1.2"
-                  strokeOpacity={patOpacity}
-                />
-              );
-            })()}
-            {(patStyle === 'cross' || patStyle === 'crosses') && (
-              <>
-                <line
-                  x1={patW / 2 - Math.max(2.5, Math.round(patSize * 0.28 * 10) / 10)}
-                  y1={patH / 2}
-                  x2={patW / 2 + Math.max(2.5, Math.round(patSize * 0.28 * 10) / 10)}
-                  y2={patH / 2}
-                  stroke={patColor}
-                  strokeWidth="1.4"
-                  strokeOpacity={patOpacity}
-                  strokeLinecap="round"
-                />
-                <line
-                  x1={patW / 2}
-                  y1={patH / 2 - Math.max(2.5, Math.round(patSize * 0.28 * 10) / 10)}
-                  x2={patW / 2}
-                  y2={patH / 2 + Math.max(2.5, Math.round(patSize * 0.28 * 10) / 10)}
-                  stroke={patColor}
-                  strokeWidth="1.4"
-                  strokeOpacity={patOpacity}
-                  strokeLinecap="round"
-                />
-              </>
-            )}
-          </pattern>
+            pattern={patStyle}
+            baseColor={baseColor}
+            color={patColor}
+            size={patSize}
+            opacity={patOpacity}
+          />
         )}
       </defs>
 

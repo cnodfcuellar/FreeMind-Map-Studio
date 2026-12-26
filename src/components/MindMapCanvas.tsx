@@ -13,7 +13,14 @@ import {
   generateRibbonEdgePath,
   computeCloudBounds,
 } from '../utils/layoutEngine';
-import { getCloudShadowConfig } from '../utils/cloudUtils';
+import {
+  getCloudShadowConfig,
+  generateCloudScallopPath,
+  generateCloudHullPath,
+  NodeBox,
+} from '../utils/cloudUtils';
+import { computeRectangleSvgPath } from '../utils/rectangleCornerUtils';
+import { generatePathZigzag, generatePathWavy } from '../utils/pathOutlineUtils';
 import {
   computeEdgeShadowFilter,
   generateDoubleEdgePaths,
@@ -24,6 +31,7 @@ import {
 import { generateDefaultPresentationSlides } from '../utils/presentationGenerator';
 import { MarkdownView } from '../utils/markdownRenderer';
 import { NodeComponent } from './NodeComponent';
+import { SvgPatternDef } from './molecules/SvgPatternDef';
 import { MiniMap } from './organisms/canvas/MiniMap';
 import { CanvasBackgroundLayer } from './organisms/canvas/CanvasBackgroundLayer';
 import { CanvasDrawingOverlay } from './organisms/canvas/CanvasDrawingOverlay';
@@ -1051,15 +1059,28 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                 const strokeColor = cloud.borderColor || rawColor || '#3b82f6';
                 const strokeWidth = cloud.borderWidth !== undefined ? cloud.borderWidth : 1.5;
                 const strokeDash = cloud.borderDash || 'dashed';
+                const dashLen = cloud.borderDashLength !== undefined ? cloud.borderDashLength : 10;
+                const dashSpace = cloud.borderDashSpace !== undefined ? cloud.borderDashSpace : 11;
+                const dotShape = cloud.borderDotShape || 'circle';
+                const dotSpacing = cloud.borderDotSpacing !== undefined ? cloud.borderDotSpacing : 9;
+                const doubleGap = cloud.borderGap !== undefined ? cloud.borderGap : 4;
+                const doubleInnerColor = cloud.borderColorInner || strokeColor;
+                const doubleOuterColor = cloud.borderColorOuter || strokeColor;
+                const zigzagH = cloud.borderZigzagHeight !== undefined ? cloud.borderZigzagHeight : 9.5;
+                const zigzagF = cloud.borderZigzagFreq !== undefined ? cloud.borderZigzagFreq : 19;
+                const waveH = cloud.borderWaveHeight !== undefined ? cloud.borderWaveHeight : 10;
+                const waveW = cloud.borderWaveWidth !== undefined ? cloud.borderWaveWidth : 36;
+                const strokeLinecap: 'round' | 'butt' | 'square' =
+                  strokeDash === 'dotted' && dotShape === 'square' ? 'butt' : 'round';
                 const strokeDasharray =
                   strokeDash === 'dashed'
-                    ? '8 5'
+                    ? `${dashLen} ${dashSpace}`
                     : strokeDash === 'dotted'
-                    ? '2 4'
+                    ? `${dotShape === 'circle' ? 0.1 : Math.max(2, strokeWidth * 1.4)} ${dotSpacing}`
                     : undefined;
 
                 // Fill color or SVG definitions
-                let fillVal = rawColor;
+                let fillVal = bgType === 'transparent' ? 'none' : rawColor;
                 const gradId = `cloud-grad-${node.id}`;
                 const patternId = `cloud-pat-${node.id}`;
                 const clipId = `cloud-clip-${node.id}`;
@@ -1078,43 +1099,153 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                 const cx = x + w / 2;
                 const cy = y + h / 2;
 
+                const shapeOpts = cloud.shapeOptions || {};
                 let shapePath = '';
-                if (shape === 'rectangle') {
-                  shapePath = `M ${x} ${y} h ${w} v ${h} h ${-w} Z`;
-                } else if (shape === 'round-rectangle') {
-                  const r = Math.min(24, Math.min(w, h) / 4);
-                  shapePath = `M ${x + r} ${y} h ${w - 2 * r} a ${r} ${r} 0 0 1 ${r} ${r} v ${h - 2 * r} a ${r} ${r} 0 0 1 ${-r} ${r} h ${-(w - 2 * r)} a ${r} ${r} 0 0 1 ${-r} ${-r} v ${-(h - 2 * r)} a ${r} ${r} 0 0 1 ${r} ${-r} Z`;
-                } else if (shape === 'arc') {
-                  const r = Math.min(36, Math.min(w, h) / 3);
-                  shapePath = `M ${x + r} ${y} h ${w - 2 * r} a ${r} ${r} 0 0 1 ${r} ${r} v ${h - 2 * r} a ${r} ${r} 0 0 1 ${-r} ${r} h ${-(w - 2 * r)} a ${r} ${r} 0 0 1 ${-r} ${-r} v ${-(h - 2 * r)} a ${r} ${r} 0 0 1 ${r} ${-r} Z`;
+                let shapeTransform: string | undefined;
+                let thoughtCircles: { cx: number; cy: number; r: number }[] = [];
+                if (shape === 'rectangle' || shape === 'round-rectangle' || shape === 'arc') {
+                  const cornerStyle =
+                    shapeOpts.rectCornerStyle ||
+                    cloud.rectCornerStyle ||
+                    (shape === 'round-rectangle' || shape === 'arc' ? 'rounded' : 'sharp');
+                  // Clouds are much larger than single nodes: scale node-sized corner radii up so corners read clearly
+                  const rawCornerRadius =
+                    shapeOpts.rectRadius !== undefined
+                      ? shapeOpts.rectRadius
+                      : cloud.rectRadius !== undefined
+                      ? cloud.rectRadius
+                      : shape === 'arc'
+                      ? 28
+                      : shape === 'round-rectangle'
+                      ? 20
+                      : 0;
+                  const maxCloudR = Math.min(w, h) / 2.2;
+                  const scaledCornerRadius = Math.min(
+                    maxCloudR,
+                    cornerStyle === 'sharp' ? 0 : Math.max(rawCornerRadius * 2.5, 16)
+                  );
+                  if (cornerStyle === 'bevel' || cornerStyle === 'concave') {
+                    // Use exact computeRectangleSvgPath in local (0,0) coords + SVG transform translate(x,y)
+                    // (zero regex rewriting — preserves M, L, A arc commands accurately)
+                    shapePath = computeRectangleSvgPath(
+                      w,
+                      h,
+                      {
+                        ...node,
+                        shape: 'rectangle',
+                        rectCornerStyle: cornerStyle,
+                        rectRadius: scaledCornerRadius,
+                        rectCornerTopLeft: shapeOpts.rectCornerTopLeft,
+                        rectCornerTopRight: shapeOpts.rectCornerTopRight,
+                        rectCornerBottomRight: shapeOpts.rectCornerBottomRight,
+                        rectCornerBottomLeft: shapeOpts.rectCornerBottomLeft,
+                      },
+                      strokeWidth
+                    );
+                    shapeTransform = `translate(${x} ${y})`;
+                  } else if (cornerStyle === 'rounded' && scaledCornerRadius > 0) {
+                    const rBase = scaledCornerRadius;
+                    const rTL = shapeOpts.rectCornerTopLeft === false ? 0 : rBase;
+                    const rTR = shapeOpts.rectCornerTopRight === false ? 0 : rBase;
+                    const rBR = shapeOpts.rectCornerBottomRight === false ? 0 : rBase;
+                    const rBL = shapeOpts.rectCornerBottomLeft === false ? 0 : rBase;
+                    shapePath = `M ${x + rTL} ${y} L ${x + w - rTR} ${y} ${rTR ? `A ${rTR} ${rTR} 0 0 1 ${x + w} ${y + rTR}` : ''} L ${x + w} ${y + h - rBR} ${rBR ? `A ${rBR} ${rBR} 0 0 1 ${x + w - rBR} ${y + h}` : ''} L ${x + rBL} ${y + h} ${rBL ? `A ${rBL} ${rBL} 0 0 1 ${x} ${y + h - rBL}` : ''} L ${x} ${y + rTL} ${rTL ? `A ${rTL} ${rTL} 0 0 1 ${x + rTL} ${y}` : ''} Z`;
+                  } else {
+                    shapePath = `M ${x} ${y} h ${w} v ${h} h ${-w} Z`;
+                  }
                 } else if (shape === 'bubble') {
-                  // Globo de diálogo estilo cómic orgánico ultra-redondeado con cola prominente
+                  // Speech bubble respecting shared BubbleTailControl options (straight, curved, thought + side/length/width/offset)
                   const r = Math.min(w / 2, h / 2, 48);
-                  const tailW = Math.max(32, Math.min(56, w * 0.25));
-                  const tailH = Math.max(28, Math.min(48, h * 0.35));
-                  const tailBaseX = x + Math.max(r, Math.min(w * 0.25, 60));
-                  const tailTipX = tailBaseX - 22;
-                  const tailTipY = y + h + tailH;
+                  const tailStyle = shapeOpts.tailStyle || 'straight';
+                  const rawTailLen = shapeOpts.tailLength !== undefined ? shapeOpts.tailLength : 14;
+                  const rawTailW = shapeOpts.tailWidth !== undefined ? shapeOpts.tailWidth : 16;
+                  // Scale proportionally for large cloud groupings so tails are unmistakably visible
+                  const tailLen = rawTailLen <= 0 ? 0 : Math.max(36, Math.round(rawTailLen * 3.5));
+                  const tailW = Math.max(36, Math.min(Math.max(w, h) * 0.45, Math.round(rawTailW * 3.0)));
+                  const tailOff = (shapeOpts.tailOffset !== undefined ? shapeOpts.tailOffset : 25) / 100;
+                  const side = shapeOpts.tailSide || 'auto';
+                  const roundedBoxPath = `M ${x + r} ${y} h ${w - 2 * r} a ${r} ${r} 0 0 1 ${r} ${r} v ${h - 2 * r} a ${r} ${r} 0 0 1 ${-r} ${r} h ${-(w - 2 * r)} a ${r} ${r} 0 0 1 ${-r} ${-r} v ${-(h - 2 * r)} a ${r} ${r} 0 0 1 ${r} ${-r} Z`;
 
-                  shapePath = `
-                    M ${x + r} ${y}
-                    h ${w - 2 * r}
-                    a ${r} ${r} 0 0 1 ${r} ${r}
-                    v ${h - 2 * r}
-                    a ${r} ${r} 0 0 1 ${-r} ${r}
-                    H ${tailBaseX + tailW}
-                    L ${tailTipX} ${tailTipY}
-                    L ${tailBaseX} ${y + h}
-                    H ${x + r}
-                    a ${r} ${r} 0 0 1 ${-r} ${-r}
-                    v ${-(h - 2 * r)}
-                    a ${r} ${r} 0 0 1 ${r} ${-r}
-                    Z
-                  `.replace(/\s+/g, ' ').trim();
+                  if (tailLen <= 0) {
+                    shapePath = roundedBoxPath;
+                  } else if (tailStyle === 'thought') {
+                    // Closed bubble body + 3 decreasing floating thought circles scaled by tailLen
+                    shapePath = roundedBoxPath;
+                    const c1r = Math.max(12, Math.round(tailW * 0.34));
+                    const c2r = Math.max(8, Math.round(c1r * 0.68));
+                    const c3r = Math.max(5, Math.round(c2r * 0.68));
+                    const gap = Math.max(6, Math.round(tailLen * 0.28));
+                    const d1 = c1r + Math.max(6, Math.round(tailLen * 0.22));
+                    const d2 = d1 + c1r + c2r + gap;
+                    const d3 = d2 + c2r + c3r + gap;
+                    const driftAmt = Math.round(tailLen * 0.22);
+                    if (side === 'top') {
+                      const bx = x + Math.max(r, Math.min(w - r, w * tailOff));
+                      thoughtCircles = [
+                        { cx: bx, cy: y - d1, r: c1r },
+                        { cx: bx - driftAmt * 0.5, cy: y - d2, r: c2r },
+                        { cx: bx - driftAmt, cy: y - d3, r: c3r },
+                      ];
+                    } else if (side === 'left') {
+                      const by = y + Math.max(r, Math.min(h - r, h * tailOff));
+                      thoughtCircles = [
+                        { cx: x - d1, cy: by, r: c1r },
+                        { cx: x - d2, cy: by + driftAmt * 0.5, r: c2r },
+                        { cx: x - d3, cy: by + driftAmt, r: c3r },
+                      ];
+                    } else if (side === 'right') {
+                      const by = y + Math.max(r, Math.min(h - r, h * tailOff));
+                      thoughtCircles = [
+                        { cx: x + w + d1, cy: by, r: c1r },
+                        { cx: x + w + d2, cy: by + driftAmt * 0.5, r: c2r },
+                        { cx: x + w + d3, cy: by + driftAmt, r: c3r },
+                      ];
+                    } else {
+                      const bx = x + Math.max(r, Math.min(w - r, w * tailOff));
+                      const drift = side === 'auto' ? -driftAmt : 0;
+                      thoughtCircles = [
+                        { cx: bx + drift * 0.4, cy: y + h + d1, r: c1r },
+                        { cx: bx + drift * 1.1, cy: y + h + d2, r: c2r },
+                        { cx: bx + drift * 1.9, cy: y + h + d3, r: c3r },
+                      ];
+                    }
+                  } else if (side === 'top') {
+                    const bx = x + Math.max(r, Math.min(w - r - tailW, w * tailOff));
+                    const tailCmd =
+                      tailStyle === 'curved'
+                        ? `Q ${bx + tailW * 0.1} ${y - tailLen * 0.55}, ${bx - tailW * 0.35} ${y - tailLen} Q ${bx + tailW * 0.65} ${y - tailLen * 0.55}, ${bx + tailW} ${y}`
+                        : `L ${bx + tailW / 2} ${y - tailLen} L ${bx + tailW} ${y}`;
+                    shapePath = `M ${x + r} ${y} H ${bx} ${tailCmd} H ${x + w - r} a ${r} ${r} 0 0 1 ${r} ${r} v ${h - 2 * r} a ${r} ${r} 0 0 1 ${-r} ${r} H ${x + r} a ${r} ${r} 0 0 1 ${-r} ${-r} v ${-(h - 2 * r)} a ${r} ${r} 0 0 1 ${r} ${-r} Z`;
+                  } else if (side === 'left') {
+                    const by = y + Math.max(r, Math.min(h - r - tailW, h * tailOff));
+                    const tailCmd =
+                      tailStyle === 'curved'
+                        ? `Q ${x - tailLen * 0.55} ${by + tailW * 0.9}, ${x - tailLen} ${by + tailW * 1.25} Q ${x - tailLen * 0.55} ${by + tailW * 0.35}, ${x} ${by}`
+                        : `L ${x - tailLen} ${by + tailW / 2} L ${x} ${by}`;
+                    shapePath = `M ${x + r} ${y} H ${x + w - r} a ${r} ${r} 0 0 1 ${r} ${r} v ${h - 2 * r} a ${r} ${r} 0 0 1 ${-r} ${r} H ${x + r} a ${r} ${r} 0 0 1 ${-r} ${-r} V ${by + tailW} ${tailCmd} V ${y + r} a ${r} ${r} 0 0 1 ${r} ${-r} Z`;
+                  } else if (side === 'right') {
+                    const by = y + Math.max(r, Math.min(h - r - tailW, h * tailOff));
+                    const tailCmd =
+                      tailStyle === 'curved'
+                        ? `Q ${x + w + tailLen * 0.55} ${by + tailW * 0.1}, ${x + w + tailLen} ${by - tailW * 0.25} Q ${x + w + tailLen * 0.55} ${by + tailW * 0.65}, ${x + w} ${by + tailW}`
+                        : `L ${x + w + tailLen} ${by + tailW / 2} L ${x + w} ${by + tailW}`;
+                    shapePath = `M ${x + r} ${y} H ${x + w - r} a ${r} ${r} 0 0 1 ${r} ${r} V ${by} ${tailCmd} V ${y + h - r} a ${r} ${r} 0 0 1 ${-r} ${r} H ${x + r} a ${r} ${r} 0 0 1 ${-r} ${-r} v ${-(h - 2 * r)} a ${r} ${r} 0 0 1 ${r} ${-r} Z`;
+                  } else {
+                    const bx = x + Math.max(r, Math.min(w - r - tailW, w * tailOff));
+                    const tipX = side === 'auto' ? bx - Math.max(24, tailW * 0.45) : bx + tailW / 2;
+                    const tailCmd =
+                      tailStyle === 'curved'
+                        ? `Q ${bx + tailW * 0.55} ${y + h + tailLen * 0.65}, ${bx - tailW * 0.45} ${y + h + tailLen} Q ${bx + tailW * 0.25} ${y + h + tailLen * 0.45}, ${bx} ${y + h}`
+                        : `L ${tipX} ${y + h + tailLen} L ${bx} ${y + h}`;
+                    shapePath = `M ${x + r} ${y} h ${w - 2 * r} a ${r} ${r} 0 0 1 ${r} ${r} v ${h - 2 * r} a ${r} ${r} 0 0 1 ${-r} ${r} H ${bx + tailW} ${tailCmd} H ${x + r} a ${r} ${r} 0 0 1 ${-r} ${-r} v ${-(h - 2 * r)} a ${r} ${r} 0 0 1 ${r} ${-r} Z`;
+                  }
                 } else if (shape === 'oval') {
                   const rx = w / 2;
                   const ry = h / 2;
                   shapePath = `M ${cx - rx} ${cy} a ${rx} ${ry} 0 1 0 ${rx * 2} 0 a ${rx} ${ry} 0 1 0 ${-rx * 2} 0 Z`;
+                  if (shapeOpts.ovalRotation) {
+                    shapeTransform = `rotate(${shapeOpts.ovalRotation} ${cx} ${cy})`;
+                  }
                 } else if (shape === 'hexagon') {
                   const cut = Math.min(32, w / 5);
                   shapePath = `M ${x + cut} ${y} L ${x + w - cut} ${y} L ${x + w} ${cy} L ${x + w - cut} ${y + h} L ${x + cut} ${y + h} L ${x} ${cy} Z`;
@@ -1133,39 +1264,37 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   }
                   shapePath = `M ${pts.join(' L ')} Z`;
                 } else {
-                  // shape === 'cloud-scallop' (Festoneado de nubes con arcos esponjosos)
-                  const step = Math.max(28, Math.min(44, (w + h) / 16));
-                  const nx = Math.max(2, Math.round(w / step));
-                  const ny = Math.max(2, Math.round(h / step));
-                  const stepX = w / nx;
-                  const stepY = h / ny;
-
-                  const scallops: string[] = [`M ${x} ${y + stepY / 2}`];
-                  // Top edge
-                  for (let i = 0; i < nx; i++) {
-                    const x1 = x + i * stepX;
-                    const x2 = x + (i + 1) * stepX;
-                    scallops.push(`Q ${x1 + stepX / 2} ${y - stepX * 0.28}, ${x2} ${y}`);
+                  // shape === 'cloud-scallop' (Caja o Ceñida a los nodos + Clásica / Orgánica / Suave)
+                  const scallopOpts = {
+                    style: cloud.cloudStyle || 'classic',
+                    arcSize: cloud.cloudArcSize,
+                    puffiness: cloud.cloudPuffiness,
+                    seed: cloud.cloudSeed ?? 0,
+                  };
+                  if (cloud.cloudFit === 'hull') {
+                    const boxes: NodeBox[] = [];
+                    const collectSubtree = (id: string) => {
+                      const n = mindMap.nodes[id];
+                      const lay = layoutMap.get(id);
+                      if (lay) {
+                        boxes.push({ x: lay.x, y: lay.y, width: lay.width, height: lay.height });
+                      }
+                      if (n && !n.folded && n.children) {
+                        n.children.forEach(collectSubtree);
+                      }
+                    };
+                    collectSubtree(node.id);
+                    shapePath =
+                      generateCloudHullPath(
+                        boxes,
+                        22 + (cloud.paddingX ?? 0),
+                        18 + (cloud.paddingY ?? 0),
+                        scallopOpts,
+                        node.id
+                      ) || generateCloudScallopPath(x, y, w, h, scallopOpts, node.id);
+                  } else {
+                    shapePath = generateCloudScallopPath(x, y, w, h, scallopOpts, node.id);
                   }
-                  // Right edge
-                  for (let i = 0; i < ny; i++) {
-                    const y1 = y + i * stepY;
-                    const y2 = y + (i + 1) * stepY;
-                    scallops.push(`Q ${x + w + stepY * 0.28} ${y1 + stepY / 2}, ${x + w} ${y2}`);
-                  }
-                  // Bottom edge
-                  for (let i = 0; i < nx; i++) {
-                    const x1 = x + w - i * stepX;
-                    const x2 = x + w - (i + 1) * stepX;
-                    scallops.push(`Q ${x1 - stepX / 2} ${y + h + stepX * 0.28}, ${x2} ${y + h}`);
-                  }
-                  // Left edge
-                  for (let i = 0; i < ny; i++) {
-                    const y1 = y + h - i * stepY;
-                    const y2 = y + h - (i + 1) * stepY;
-                    scallops.push(`Q ${x - stepY * 0.28} ${y1 - stepY / 2}, ${x} ${y2}`);
-                  }
-                  shapePath = `${scallops.join(' ')} Z`;
                 }
 
                 const cloudShadowConfig = getCloudShadowConfig(cloud);
@@ -1187,100 +1316,27 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                         </linearGradient>
                       )}
 
-                      {/* Pattern def */}
+                      {/* Pattern def (molécula compartida con nodos — teselación matemática exacta) */}
                       {bgType === 'pattern' && (
-                        <pattern
+                        <SvgPatternDef
                           id={patternId}
-                          width={cloud.cloudPatternSize || 16}
-                          height={cloud.cloudPatternSize || 16}
-                          patternUnits="userSpaceOnUse"
-                        >
-                          {(cloud.cloudPattern === 'dots' || !cloud.cloudPattern) && (
-                            <circle
-                              cx={(cloud.cloudPatternSize || 16) / 2}
-                              cy={(cloud.cloudPatternSize || 16) / 2}
-                              r={Math.max(2, (cloud.cloudPatternSize || 16) / 8)}
-                              fill={cloud.cloudPatternColor || cloud.color || '#3b82f6'}
-                              fillOpacity={cloud.cloudPatternOpacity ?? 0.8}
-                            />
-                          )}
-                          {cloud.cloudPattern === 'lines' && (
-                            <line
-                              x1="0"
-                              y1={(cloud.cloudPatternSize || 16) / 2}
-                              x2={cloud.cloudPatternSize || 16}
-                              y2={(cloud.cloudPatternSize || 16) / 2}
-                              stroke={cloud.cloudPatternColor || cloud.color || '#3b82f6'}
-                              strokeWidth="1.5"
-                              strokeOpacity={cloud.cloudPatternOpacity ?? 0.8}
-                            />
-                          )}
-                          {cloud.cloudPattern === 'stripes' && (
-                            <path
-                              d={`M 0 0 L ${cloud.cloudPatternSize || 16} ${cloud.cloudPatternSize || 16} M 0 ${cloud.cloudPatternSize || 16} L ${cloud.cloudPatternSize || 16} 0`}
-                              stroke={cloud.cloudPatternColor || cloud.color || '#3b82f6'}
-                              strokeWidth="1.5"
-                              strokeOpacity={cloud.cloudPatternOpacity ?? 0.8}
-                            />
-                          )}
-                          {cloud.cloudPattern === 'squares' && (
-                            <rect
-                              x="0"
-                              y="0"
-                              width={cloud.cloudPatternSize || 16}
-                              height={cloud.cloudPatternSize || 16}
-                              fill="none"
-                              stroke={cloud.cloudPatternColor || cloud.color || '#3b82f6'}
-                              strokeWidth="1.2"
-                              strokeOpacity={cloud.cloudPatternOpacity ?? 0.8}
-                            />
-                          )}
-                          {cloud.cloudPattern === 'triangles' && (
-                            <polygon
-                              points={`0,${cloud.cloudPatternSize || 16} ${(cloud.cloudPatternSize || 16) / 2},0 ${cloud.cloudPatternSize || 16},${cloud.cloudPatternSize || 16}`}
-                              fill="none"
-                              stroke={cloud.cloudPatternColor || cloud.color || '#3b82f6'}
-                              strokeWidth="1"
-                              strokeOpacity={cloud.cloudPatternOpacity ?? 0.8}
-                            />
-                          )}
-                          {cloud.cloudPattern === 'hexagons' && (
-                            <polygon
-                              points={`
-                                ${(cloud.cloudPatternSize || 16) * 0.25},0 
-                                ${(cloud.cloudPatternSize || 16) * 0.75},0 
-                                ${cloud.cloudPatternSize || 16},${(cloud.cloudPatternSize || 16) * 0.5} 
-                                ${(cloud.cloudPatternSize || 16) * 0.75},${cloud.cloudPatternSize || 16} 
-                                ${(cloud.cloudPatternSize || 16) * 0.25},${cloud.cloudPatternSize || 16} 
-                                0,${(cloud.cloudPatternSize || 16) * 0.5}
-                              `.replace(/\s+/g, ' ').trim()}
-                              fill="none"
-                              stroke={cloud.cloudPatternColor || cloud.color || '#3b82f6'}
-                              strokeWidth="1"
-                              strokeOpacity={cloud.cloudPatternOpacity ?? 0.8}
-                            />
-                          )}
-                          {cloud.cloudPattern === 'cross' && (
-                            <path
-                              d={`M ${(cloud.cloudPatternSize || 16) / 2} 0 v ${cloud.cloudPatternSize || 16} M 0 ${(cloud.cloudPatternSize || 16) / 2} h ${cloud.cloudPatternSize || 16}`}
-                              stroke={cloud.cloudPatternColor || cloud.color || '#3b82f6'}
-                              strokeWidth="1.5"
-                              strokeOpacity={cloud.cloudPatternOpacity ?? 0.8}
-                            />
-                          )}
-                        </pattern>
+                          pattern={cloud.cloudPattern || 'dots'}
+                          color={cloud.cloudPatternColor || cloud.color || '#3b82f6'}
+                          size={cloud.cloudPatternSize || 16}
+                          opacity={cloud.cloudPatternOpacity ?? 0.4}
+                        />
                       )}
 
                       {/* ClipPath for Cloud Image background */}
                       <clipPath id={clipId}>
-                        <path d={shapePath} />
+                        <path d={shapePath} transform={shapeTransform} />
                       </clipPath>
 
                       {/* Mask para sombra exterior de nube (mantiene el interior translúcido 100% limpio) */}
                       {cloudShadowConfig && (
                         <mask id={`cloud-shadow-mask-${node.id}`}>
                           <rect x="-10000" y="-10000" width="20000" height="20000" fill="white" />
-                          <path d={shapePath} fill="black" />
+                          <path d={shapePath} transform={shapeTransform} fill="black" />
                         </mask>
                       )}
                     </defs>
@@ -1289,6 +1345,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                     {cloudShadowConfig && (
                       <path
                         d={shapePath}
+                        transform={shapeTransform}
                         fill={cloudShadowConfig.color}
                         mask={`url(#cloud-shadow-mask-${node.id})`}
                         style={{
@@ -1300,31 +1357,102 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                     )}
 
                     {/* Base Background Tint Layer */}
-                    <path
-                      d={shapePath}
-                      fill={bgType === 'pattern' ? (cloud.color || '#3b82f6') : (bgType === 'image' ? (cloud.color || '#3b82f6') : fillVal)}
-                      fillOpacity={bgType === 'pattern' ? Math.max(0.04, opacity * 0.5) : opacity}
-                    />
+                    {bgType !== 'transparent' && (
+                      <path
+                        d={shapePath}
+                        transform={shapeTransform}
+                        fill={bgType === 'pattern' ? (cloud.color || '#3b82f6') : (bgType === 'image' ? (cloud.color || '#3b82f6') : fillVal)}
+                        fillOpacity={bgType === 'pattern' ? Math.max(0.04, opacity * 0.5) : opacity}
+                      />
+                    )}
 
                     {/* Pattern Overlay Layer when bgType is pattern */}
                     {bgType === 'pattern' && (
                       <path
                         d={shapePath}
+                        transform={shapeTransform}
                         fill={`url(#${patternId})`}
                         fillOpacity={1}
                       />
                     )}
 
-                    {/* Stroke Outline & Dropshadow */}
-                    <path
-                      d={shapePath}
-                      fill="none"
-                      stroke={strokeWidth > 0 ? strokeColor : 'none'}
-                      strokeWidth={strokeWidth}
-                      strokeDasharray={strokeDasharray}
-                      strokeLinejoin="round"
-                      strokeLinecap="round"
-                    />
+                    {/* Stroke Outline & Dropshadow (with real double-line gap + inner/outer colors) */}
+                    {strokeDash === 'double' && strokeWidth > 0 ? (
+                      <>
+                        {/* Outer border */}
+                        <path
+                          d={shapePath}
+                          transform={shapeTransform}
+                          fill="none"
+                          stroke={doubleOuterColor}
+                          strokeWidth={doubleGap + strokeWidth * 2}
+                          strokeLinejoin="round"
+                          strokeLinecap="round"
+                        />
+                        {/* Inner border (clipped strictly inside the shape) */}
+                        <path
+                          d={shapePath}
+                          transform={shapeTransform}
+                          fill="none"
+                          stroke={doubleInnerColor}
+                          strokeWidth={doubleGap + strokeWidth * 2}
+                          clipPath={`url(#${clipId})`}
+                          strokeLinejoin="round"
+                          strokeLinecap="round"
+                        />
+                        {/* Gap separating outer and inner lines */}
+                        <path
+                          d={shapePath}
+                          transform={shapeTransform}
+                          fill="none"
+                          stroke={mindMap.backgroundColor || theme.background || '#ffffff'}
+                          strokeWidth={Math.max(1, doubleGap)}
+                          strokeLinejoin="round"
+                          strokeLinecap="round"
+                        />
+                      </>
+                    ) : (
+                      <path
+                        d={
+                          strokeDash === 'zigzag'
+                            ? generatePathZigzag(shapePath, zigzagH, zigzagF)
+                            : strokeDash === 'wavy'
+                            ? generatePathWavy(shapePath, waveH, waveW)
+                            : shapePath
+                        }
+                        transform={shapeTransform}
+                        fill="none"
+                        stroke={strokeWidth > 0 ? strokeColor : 'none'}
+                        strokeWidth={strokeWidth}
+                        strokeDasharray={strokeDasharray}
+                        strokeLinejoin="round"
+                        strokeLinecap={strokeLinecap}
+                      />
+                    )}
+
+                    {/* Thought bubble floating circles (when tailStyle === 'thought') */}
+                    {thoughtCircles.map((tc, tcIdx) => (
+                      <g key={`tc-${tcIdx}`}>
+                        {bgType !== 'transparent' && (
+                          <circle
+                            cx={tc.cx}
+                            cy={tc.cy}
+                            r={tc.r}
+                            fill={cloud.color || '#3b82f6'}
+                            fillOpacity={opacity}
+                          />
+                        )}
+                        <circle
+                          cx={tc.cx}
+                          cy={tc.cy}
+                          r={tc.r}
+                          fill="none"
+                          stroke={strokeWidth > 0 ? strokeColor : 'none'}
+                          strokeWidth={strokeWidth}
+                          strokeDasharray={strokeDasharray}
+                        />
+                      </g>
+                    ))}
 
                     {/* Image Background clipped to cloud shape */}
                     {bgType === 'image' && cloud.bgImageUrl && (

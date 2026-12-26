@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { computeCloudShadowFilter, getCloudShadowConfig } from '../cloudUtils';
+import {
+  computeCloudShadowFilter,
+  getCloudShadowConfig,
+  computeConvexHull,
+  generateCloudScallopPath,
+  generateCloudHullPath,
+} from '../cloudUtils';
 import { NodeCloud } from '../../types/mindmap';
 
 const createCloud = (overrides: Partial<NodeCloud> = {}): NodeCloud => ({
@@ -66,5 +72,46 @@ describe('cloudUtils - getCloudShadowConfig', () => {
   it('generates fallback filter string correctly in computeCloudShadowFilter', () => {
     const cloud = createCloud({ shadow: true, shadowPreset: 'island', shadowBlur: 20, shadowOffsetY: 8, shadowColor: '#334155' });
     expect(computeCloudShadowFilter(cloud)).toBe('drop-shadow(0 8px 20px #334155)');
+  });
+});
+
+describe('cloudUtils - scalloped & hull paths', () => {
+  it('computes convex hull excluding interior points', () => {
+    const hull = computeConvexHull([
+      { x: 0, y: 0 },
+      { x: 100, y: 0 },
+      { x: 100, y: 100 },
+      { x: 0, y: 100 },
+      { x: 50, y: 50 }, // interior
+    ]);
+    expect(hull).toHaveLength(4);
+    expect(hull.some((p) => p.x === 50 && p.y === 50)).toBe(false);
+  });
+
+  it('generates deterministic organic paths that vary with seed', () => {
+    const p1 = generateCloudScallopPath(0, 0, 240, 140, { style: 'organic', seed: 1 }, 'n1');
+    const p1Again = generateCloudScallopPath(0, 0, 240, 140, { style: 'organic', seed: 1 }, 'n1');
+    const p2 = generateCloudScallopPath(0, 0, 240, 140, { style: 'organic', seed: 2 }, 'n1');
+    expect(p1).toBe(p1Again);
+    expect(p1).not.toBe(p2);
+    expect(p1.startsWith('M ')).toBe(true);
+    expect(p1.endsWith('Z')).toBe(true);
+  });
+
+  it('generates hull path hugging asymmetric node boxes', () => {
+    const path = generateCloudHullPath(
+      [
+        { x: 0, y: 80, width: 90, height: 40 },
+        { x: 150, y: 0, width: 220, height: 40 },
+        { x: 150, y: 160, width: 80, height: 40 },
+      ],
+      18,
+      14,
+      { style: 'soft', arcSize: 60, puffiness: 0.18 },
+      'branch-1'
+    );
+    expect(path).toContain('Q ');
+    expect(path.endsWith('Z')).toBe(true);
+    expect(generateCloudHullPath([], 18, 14)).toBe('');
   });
 });

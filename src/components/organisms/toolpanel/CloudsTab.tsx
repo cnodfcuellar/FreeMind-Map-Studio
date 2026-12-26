@@ -1,10 +1,17 @@
 import React from 'react';
-import { MindNode, CloudShape, NodePatternStyle, NodeGradientDirection, NodeBgImageMode } from '../../../types/mindmap';
+import { MindNode, CloudShape, NodeGradientDirection, NodeBgImageMode } from '../../../types/mindmap';
 import { CollapsibleSection } from '../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../atoms/ColorPicker';
 import { SliderInput } from '../../atoms/SliderInput';
 import { ToggleButtonGroup } from '../../atoms/ToggleButtonGroup';
 import { Switch } from '../../atoms/Switch';
+import { BorderStyleControls } from '../../molecules/BorderStyleControls';
+import { BackgroundModeSelector } from '../../molecules/BackgroundModeSelector';
+import { RectangleCornerControl } from '../../molecules/RectangleCornerControl';
+import { BubbleTailControl } from '../../molecules/BubbleTailControl';
+import { OvalQualitiesControl } from '../../molecules/OvalQualitiesControl';
+import { CloudQualitiesControl } from '../../molecules/CloudQualitiesControl';
+import { PatternControls } from '../../molecules/PatternControls';
 import {
   Cloud,
   Layers,
@@ -22,15 +29,31 @@ interface CloudsTabProps {
   onUpdateNode: (nodeId: string, updates: Partial<MindNode>) => void;
 }
 
-const CLOUD_SHAPES: { id: CloudShape; name: string; icon: React.ReactNode }[] = [
-  { id: 'cloud-scallop', name: 'Nube', icon: <Cloud className="w-4 h-4" /> },
-  { id: 'arc', name: 'Arco', icon: <Circle className="w-4 h-4" /> },
-  { id: 'round-rectangle', name: 'Redondeado', icon: <Square className="w-4 h-4 rounded-md" /> },
-  { id: 'rectangle', name: 'Rectángulo', icon: <Square className="w-4 h-4" /> },
-  { id: 'bubble', name: 'Burbuja', icon: <MessageSquare className="w-4 h-4" /> },
-  { id: 'oval', name: 'Óvalo', icon: <Circle className="w-4 h-4 scale-x-125" /> },
-  { id: 'hexagon', name: 'Hexágono', icon: <Hexagon className="w-4 h-4" /> },
-  { id: 'star', name: 'Estrella', icon: <Star className="w-4 h-4" /> },
+const CLOUD_SHAPES: { id: CloudShape; name: string; title: string; icon: React.ReactNode }[] = [
+  { id: 'cloud-scallop', name: 'Nube', title: 'Nube festoneada', icon: <Cloud className="w-4 h-4" /> },
+  {
+    id: 'rectangle',
+    name: 'Rectángulo',
+    title: 'Rectángulo (con esquinas configurables)',
+    icon: (
+      <svg className="w-5 h-4" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="2" y="2" width="20" height="12" rx="1.5" />
+      </svg>
+    ),
+  },
+  { id: 'bubble', name: 'Burbuja', title: 'Burbuja de diálogo', icon: <MessageSquare className="w-4 h-4" /> },
+  {
+    id: 'oval',
+    name: 'Óvalo',
+    title: 'Óvalo / Elipse',
+    icon: (
+      <svg className="w-5 h-4" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <ellipse cx="12" cy="8" rx="10" ry="6" />
+      </svg>
+    ),
+  },
+  { id: 'hexagon', name: 'Hexágono', title: 'Hexágono', icon: <Hexagon className="w-4 h-4" /> },
+  { id: 'star', name: 'Estrella', title: 'Estrella', icon: <Star className="w-4 h-4" /> },
 ];
 
 export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode }) => {
@@ -148,29 +171,111 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
             onToggle={() => toggleSection('shape')}
             icon={<Square className="w-3.5 h-3.5" />}
           >
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-3 gap-1.5">
               {CLOUD_SHAPES.map((s) => {
-                const isSelected = (currentCloud.shape || 'cloud-scallop') === s.id;
+                const rawShape = currentCloud.shape || 'cloud-scallop';
+                const normalizedShape =
+                  rawShape === 'round-rectangle' || rawShape === 'arc' ? 'rectangle' : rawShape;
+                const isSelected = normalizedShape === s.id;
                 return (
                   <button
                     key={s.id}
                     type="button"
-                    title={s.name}
+                    title={s.title}
                     onClick={() => updateCloudProps({ shape: s.id })}
                     className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
                       isSelected
-                        ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
+                        ? 'border-blue-600 dark:border-blue-400 bg-blue-500/12 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
                         : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                     }`}
                   >
                     {s.icon}
-                    <span className="text-[9.5px] mt-1 truncate w-full text-center">{s.name}</span>
+                    <span className="text-[10px] mt-1 text-center leading-tight">{s.name}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="pt-2 border-t border-slate-200/80 space-y-3">
+            {/* Cualidades reutilizadas directamente de las moléculas de Nodos */}
+            {(() => {
+              const rawShape = currentCloud.shape || 'cloud-scallop';
+              const normalizedShape =
+                rawShape === 'round-rectangle' || rawShape === 'arc' ? 'rectangle' : rawShape;
+              const cloudShapeOpts = currentCloud.shapeOptions || {};
+              const virtualCloudNode: MindNode = {
+                ...selectedNode,
+                shape: normalizedShape === 'cloud-scallop' ? 'bubble' : normalizedShape,
+                rectCornerStyle:
+                  cloudShapeOpts.rectCornerStyle ??
+                  currentCloud.rectCornerStyle ??
+                  (rawShape === 'round-rectangle' || rawShape === 'arc' ? 'rounded' : 'sharp'),
+                rectRadius:
+                  cloudShapeOpts.rectRadius ??
+                  currentCloud.rectRadius ??
+                  (rawShape === 'round-rectangle' ? 24 : rawShape === 'arc' ? 36 : undefined),
+                rectPreset: cloudShapeOpts.rectPreset,
+                rectCornerTopLeft: cloudShapeOpts.rectCornerTopLeft,
+                rectCornerTopRight: cloudShapeOpts.rectCornerTopRight,
+                rectCornerBottomRight: cloudShapeOpts.rectCornerBottomRight,
+                rectCornerBottomLeft: cloudShapeOpts.rectCornerBottomLeft,
+                tailStyle: cloudShapeOpts.tailStyle,
+                tailSide: cloudShapeOpts.tailSide,
+                tailLength: cloudShapeOpts.tailLength,
+                tailWidth: cloudShapeOpts.tailWidth,
+                tailOffset: cloudShapeOpts.tailOffset,
+                ovalPreset: cloudShapeOpts.ovalPreset,
+                ovalRatio: cloudShapeOpts.ovalRatio,
+                ovalRotation: cloudShapeOpts.ovalRotation,
+                ovalKeepTextHorizontal: cloudShapeOpts.ovalKeepTextHorizontal,
+              };
+
+              const handleUpdateCloudShape = (_id: string, updates: Partial<MindNode>) => {
+                updateCloudProps({
+                  ...(updates.rectCornerStyle !== undefined ? { rectCornerStyle: updates.rectCornerStyle } : {}),
+                  ...(updates.rectRadius !== undefined ? { rectRadius: updates.rectRadius } : {}),
+                  shapeOptions: {
+                    ...cloudShapeOpts,
+                    ...updates,
+                  },
+                });
+              };
+
+              if (normalizedShape === 'rectangle') {
+                return (
+                  <RectangleCornerControl
+                    node={virtualCloudNode}
+                    onUpdateNode={handleUpdateCloudShape}
+                  />
+                );
+              }
+              if (normalizedShape === 'bubble') {
+                return (
+                  <BubbleTailControl
+                    node={virtualCloudNode}
+                    onUpdateNode={handleUpdateCloudShape}
+                  />
+                );
+              }
+              if (normalizedShape === 'oval') {
+                return (
+                  <OvalQualitiesControl
+                    node={virtualCloudNode}
+                    onUpdateNode={handleUpdateCloudShape}
+                  />
+                );
+              }
+              if (normalizedShape === 'cloud-scallop') {
+                return (
+                  <CloudQualitiesControl
+                    cloud={currentCloud}
+                    onUpdateCloud={updateCloudProps}
+                  />
+                );
+              }
+              return null;
+            })()}
+
+            <div className="pt-2 border-t border-[var(--sp-border)] space-y-3">
               <SliderInput
                 label="Margen Horizontal Extra"
                 value={currentCloud.paddingX || 0}
@@ -195,10 +300,10 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
             </div>
           </CollapsibleSection>
 
-          {/* 2. Relleno y Color */}
+          {/* 2. Relleno y Color (5 modos compartidos con Nodos) */}
           <CollapsibleSection
             title="Relleno de la Nube"
-            subtitle="Color y transparencia de fondo"
+            subtitle="Color, degradado, trama o imagen"
             isOpen={sectionsOpen.fill}
             onToggle={() => toggleSection('fill')}
             icon={<Paintbrush className="w-3.5 h-3.5" />}
@@ -213,22 +318,94 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
             }
           >
             <div className="space-y-3">
-              <ColorPicker
-                label="Color de Nube"
-                value={currentCloud.color}
-                defaultColor="#3b82f6"
-                onChange={(color) => updateCloudProps({ color })}
-                onClear={() => updateCloudProps({ color: undefined })}
+              <BackgroundModeSelector
+                value={currentCloud.bgType || 'color'}
+                onChange={(mode) => updateCloudProps({ bgType: mode })}
               />
 
-              <SliderInput
-                label="Opacidad de Fondo"
-                value={Math.round((currentCloud.opacity !== undefined ? currentCloud.opacity : 0.08) * 100)}
-                min={0}
-                max={100}
-                unit="%"
-                onChange={(op) => updateCloudProps({ opacity: op / 100 })}
-              />
+              {(currentCloud.bgType || 'color') === 'color' && (
+                <ColorPicker
+                  label="Color de Nube"
+                  value={currentCloud.color}
+                  defaultColor="#3b82f6"
+                  onChange={(color) => updateCloudProps({ color, bgType: 'color' })}
+                  onClear={() => updateCloudProps({ color: undefined })}
+                />
+              )}
+
+              {currentCloud.bgType === 'gradient' && (
+                <div className="space-y-2.5">
+                  <ColorPicker
+                    label="Color Inicial"
+                    value={currentCloud.gradientColor1 || currentCloud.color || '#3b82f6'}
+                    onChange={(c) => updateCloudProps({ gradientColor1: c })}
+                  />
+                  <ColorPicker
+                    label="Color Final"
+                    value={currentCloud.gradientColor2 || '#1d4ed8'}
+                    onChange={(c) => updateCloudProps({ gradientColor2: c })}
+                  />
+                  <ToggleButtonGroup<NodeGradientDirection>
+                    size="sm"
+                    value={currentCloud.gradientDirection || 'to-r'}
+                    onChange={(dir) => updateCloudProps({ gradientDirection: dir })}
+                    options={[
+                      { value: 'to-r', label: 'Horiz.' },
+                      { value: 'to-b', label: 'Vert.' },
+                      { value: 'to-br', label: 'Diag.' },
+                      { value: 'radial', label: 'Radial' },
+                    ]}
+                  />
+                </div>
+              )}
+
+              {currentCloud.bgType === 'pattern' && (
+                <PatternControls
+                  pattern={currentCloud.cloudPattern}
+                  baseColor={currentCloud.color}
+                  patternColor={currentCloud.cloudPatternColor}
+                  patternSize={currentCloud.cloudPatternSize}
+                  patternOpacity={currentCloud.cloudPatternOpacity}
+                  onChangePattern={(cloudPattern) => updateCloudProps({ cloudPattern })}
+                  onChangeBaseColor={(color) => updateCloudProps({ color })}
+                  onChangePatternColor={(cloudPatternColor) => updateCloudProps({ cloudPatternColor })}
+                  onChangePatternSize={(cloudPatternSize) => updateCloudProps({ cloudPatternSize })}
+                  onChangePatternOpacity={(cloudPatternOpacity) => updateCloudProps({ cloudPatternOpacity })}
+                />
+              )}
+
+              {currentCloud.bgType === 'image' && (
+                <div className="space-y-2.5">
+                  <input
+                    type="text"
+                    value={currentCloud.bgImageUrl || ''}
+                    onChange={(e) => updateCloudProps({ bgImageUrl: e.target.value })}
+                    placeholder="https://... o data:image/..."
+                    className="w-full px-2.5 py-1.5 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] text-xs outline-none focus:border-blue-500"
+                  />
+                  <ToggleButtonGroup<NodeBgImageMode>
+                    size="sm"
+                    value={currentCloud.bgImageMode || 'cover'}
+                    onChange={(mode) => updateCloudProps({ bgImageMode: mode })}
+                    options={[
+                      { value: 'cover', label: 'Cubrir' },
+                      { value: 'contain', label: 'Contener' },
+                      { value: 'tile', label: 'Mosaico' },
+                    ]}
+                  />
+                </div>
+              )}
+
+              {currentCloud.bgType !== 'transparent' && (
+                <SliderInput
+                  label="Opacidad de Fondo"
+                  value={Math.round((currentCloud.opacity !== undefined ? currentCloud.opacity : 0.08) * 100)}
+                  min={0}
+                  max={100}
+                  unit="%"
+                  onChange={(op) => updateCloudProps({ opacity: op / 100 })}
+                />
+              )}
             </div>
           </CollapsibleSection>
 
@@ -250,49 +427,18 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
             }
           >
             <div className="space-y-3">
-              <ColorPicker
-                label="Color de Borde"
-                value={currentCloud.borderColor}
+              <BorderStyleControls
+                values={currentCloud}
+                defaultStyle="dashed"
                 defaultColor="#3b82f6"
-                onChange={(bc) => updateCloudProps({ borderColor: bc })}
-                onClear={() => updateCloudProps({ borderColor: undefined })}
+                defaultWidth={1.5}
+                maxWidth={10}
+                accent="blue"
+                onChange={(updates) => {
+                  const { borderStyle, ...rest } = updates;
+                  updateCloudProps(borderStyle !== undefined ? { ...rest, borderDash: borderStyle } : rest);
+                }}
               />
-
-              <SliderInput
-                label="Grosor de Borde"
-                value={currentCloud.borderWidth !== undefined ? currentCloud.borderWidth : 1.5}
-                min={0}
-                max={6}
-                step={0.5}
-                unit="px"
-                onChange={(bw) => updateCloudProps({ borderWidth: bw })}
-              />
-
-              <span className="text-[11px] font-semibold text-slate-600 block">Estilo de Línea</span>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { id: 'solid' as const, label: 'Sólido', stroke: 'border-solid' },
-                  { id: 'dashed' as const, label: 'Guiones', stroke: 'border-dashed' },
-                  { id: 'dotted' as const, label: 'Puntos', stroke: 'border-dotted' },
-                ].map((dash) => {
-                  const isSelected = (currentCloud.borderDash || 'dashed') === dash.id;
-                  return (
-                    <button
-                      key={dash.id}
-                      type="button"
-                      onClick={() => updateCloudProps({ borderDash: dash.id })}
-                      className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
-                        isSelected
-                          ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
-                          : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
-                      }`}
-                    >
-                      <div className={`w-8 border-t-2 ${dash.stroke} border-current my-1`} />
-                      <span className="text-[10px] text-center truncate w-full">{dash.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
 
               {/* Sombra Envolvente de Isla Conceptual */}
               <div className="pt-3 border-t border-[var(--sp-border)] space-y-3">
@@ -311,7 +457,7 @@ export const CloudsTab: React.FC<CloudsTabProps> = ({ selectedNode, onUpdateNode
                   <div className="space-y-3 pt-1">
                     {/* 4 Presets Rápidos */}
                     <div>
-                      <span className="text-[10px] font-medium text-slate-600 block mb-1.5">Presets Rápidos</span>
+                      <span className="text-[10px] font-medium text-[var(--sp-muted)] block mb-1.5">Presets Rápidos</span>
                       <div className="grid grid-cols-4 gap-1">
                         {[
                           { id: 'soft' as const, label: 'Suave' },

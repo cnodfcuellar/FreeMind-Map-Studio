@@ -70,8 +70,8 @@ export interface NodeCloud {
   shape: CloudShape;
   opacity?: number; // 0 to 1
   
-  // Background types (Solid, Gradient, Pattern, Image)
-  bgType?: 'color' | 'gradient' | 'pattern' | 'image';
+  // Background types (Solid, Gradient, Pattern, Image, Transparent)
+  bgType?: NodeBackgroundType;
   gradientColor1?: string;
   gradientColor2?: string;
   gradientDirection?: NodeGradientDirection;
@@ -89,10 +89,55 @@ export interface NodeCloud {
   paddingX?: number; // margen horizontal extra (-100 a +300 px)
   paddingY?: number; // margen vertical extra (-100 a +300 px)
 
-  // Border & Stroke Options
+  // Scalloped cloud qualities (box vs hull fit + classic/organic/soft style)
+  cloudFit?: 'box' | 'hull';
+  cloudStyle?: 'classic' | 'organic' | 'soft';
+  cloudArcSize?: number; // 20 to 90 px
+  cloudPuffiness?: number; // 0.10 to 0.55
+  cloudSeed?: number; // deterministic variation seed for organic mode
+
+  // Shared rectangle corner options (same as MindNode)
+  rectCornerStyle?: RectangleCornerStyle;
+  rectRadius?: number;
+
+  // Shared node shape quality overrides (reused by RectangleCornerControl, BubbleTailControl, OvalQualitiesControl)
+  shapeOptions?: Partial<
+    Pick<
+      MindNode,
+      | 'rectCornerStyle'
+      | 'rectRadius'
+      | 'rectPreset'
+      | 'rectCornerTopLeft'
+      | 'rectCornerTopRight'
+      | 'rectCornerBottomRight'
+      | 'rectCornerBottomLeft'
+      | 'tailStyle'
+      | 'tailSide'
+      | 'tailLength'
+      | 'tailWidth'
+      | 'tailOffset'
+      | 'ovalPreset'
+      | 'ovalRatio'
+      | 'ovalRotation'
+      | 'ovalKeepTextHorizontal'
+    >
+  >;
+
+  // Border & Stroke Options (same full parity as MindNode)
   borderColor?: string;
   borderWidth?: number;
-  borderDash?: 'solid' | 'dashed' | 'dotted';
+  borderDash?: NodeBorderStyle;
+  borderDashLength?: number;
+  borderDashSpace?: number;
+  borderDotShape?: 'circle' | 'square' | 'diamond';
+  borderDotSpacing?: number;
+  borderGap?: number;
+  borderColorInner?: string;
+  borderColorOuter?: string;
+  borderZigzagHeight?: number;
+  borderZigzagFreq?: number;
+  borderWaveHeight?: number;
+  borderWaveWidth?: number;
 
   // Cloud Shadow (Sombra envolvente de isla conceptual)
   shadow?: boolean;
