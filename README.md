@@ -1,495 +1,277 @@
 <div align="center">
 
-# 🧠 FreeMind Map Studio
+<h1>🧠 FreeMind Map Studio</h1>
 
-**Editor de Mapas Mentales · 100% Offline · Directo en el Navegador**
+<p><strong>Convierte ideas complejas en mapas mentales visuales, documentos y presentaciones — 100% offline, gratis y directo en tu navegador.</strong></p>
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Zustand](https://img.shields.io/badge/Zustand-5-433D37?style=for-the-badge)](https://zustand-demo.pmnd.rs/)
-[![Vitest](https://img.shields.io/badge/Tests-407%2F407%20Passing-22c55e?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev)
-[![Motion](https://img.shields.io/badge/Motion-12-ea580c?style=for-the-badge&logo=framer&logoColor=white)](https://motion.dev)
-[![Antigravity IDE](https://img.shields.io/badge/Antigravity%20IDE-2.0-4285F4?style=for-the-badge&logo=google&logoColor=white)](#)
-[![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
+<p>
+  <a href="#-privacidad-total"><img src="https://img.shields.io/badge/100%25-Offline-0ea5e9?style=flat-square" alt="100% Offline" /></a>
+  <a href="#-exporta-imprime-y-comparte"><img src="https://img.shields.io/badge/Compatible-Freeplane_.mm-2563eb?style=flat-square" alt="Compatible Freeplane .mm" /></a>
+  <a href="#-privacidad-total"><img src="https://img.shields.io/badge/Sin_cuentas-Sin_límites-8b5cf6?style=flat-square" alt="Sin cuentas ni límites" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="Licencia MIT" /></a>
+</p>
 
-> Crea, organiza y presenta mapas mentales complejos con la velocidad del teclado,  
-> sin instalar nada y sin conexión a internet.
+<p>
+  <a href="#-qué-puedes-hacer">Qué puedes hacer</a> ·
+  <a href="#-un-vistazo-al-editor">Editor</a> ·
+  <a href="#-diseña-y-personaliza-cada-idea">Diseño</a> ·
+  <a href="#-9-formas-de-organizar-tus-ideas">Layouts</a> ·
+  <a href="#-control-total-en-mapas-grandes">Mapas grandes</a> ·
+  <a href="#-presenta-tus-ideas-en-3-estilos">Presentaciones</a> ·
+  <a href="#-exporta-imprime-y-comparte">Exportar</a> ·
+  <a href="#-cómo-ejecutarlo-en-tu-equipo">Ejecutar</a>
+</p>
+
+<img src="doc/img/screenshots/screenshot-01-editor-principal.png" alt="Editor principal de FreeMind Map Studio" width="100%" />
 
 </div>
 
 ---
 
-## ✨ ¿Qué es FreeMind Map Studio?
+## ✨ ¿Qué puedes hacer?
 
-FreeMind Map Studio es una **aplicación web de mapas mentales de nivel profesional** que corre completamente en el navegador. Sin servidores, sin cuentas, sin límites. Toda la información se guarda localmente en tu navegador con `localStorage`.
-
-Inspirado en [Freeplane](https://www.freeplane.org/) y [Mindomo](https://www.mindomo.com/), combina una arquitectura moderna basada en **Atomic Design**, potencia de edición con atajos de teclado y **3 modos de presentación cinematográficos**.
-
----
-
-## 🗺️ Vista General de la Aplicación
-
-Vista real del editor actualizado (`UnifiedTopBar`, menú unificado **`Exportar ▾`**, lienzo vectorial e inspector de 6 pestañas):
-
-![Vista real de FreeMind Map Studio](doc/img/screenshots/screenshot-01-editor-principal.png)
-
-Distribución y medidas exactas de las áreas del `MainEditorLayout` (`h-12 = 48px` para `UnifiedTopBar`, `+36px` de lienzo):
-
-![Áreas y medidas de la interfaz](doc/img/medidas/medidas-areas.svg)
+- **Capturar ideas sin soltar el teclado:** añade subtemas con `Tab`, ideas paralelas con `Enter`, mueve ramas completas arrastrando y deshaz cualquier cambio con hasta 40 pasos de historial.
+- **Dar identidad visual a cada tema:** elige entre 10 formas, bocadillos de diálogo o pensamiento, 6 sombras independientes, nubes para agrupar áreas, conectores cruzados y más de 520 iconos vectoriales.
+- **Enriquecer cada nodo más allá de un título:** escribe notas con formato (listas, negritas, tablas, código), adjunta imágenes, añade enlaces, etiquetas y barras de progreso del 0% al 100%.
+- **Dominar mapas grandes sin perderte:** cambia a vista de esquema tipo índice, filtra por texto, etiquetas o avance con resaltado automático y salta a cualquier idea desde la paleta rápida `⌘K`.
+- **Presentar tus ideas en 3 estilos:** diapositivas clásicas listas al instante, cámara cinematográfica sobre el mapa o un escenario espacial 3D interactivo tipo Prezi.
+- **Compartir en el formato que necesites:** exporta **videos animados HD (`.webm`)**, imprime pósters gigantes en PDF, genera PowerPoint o LibreOffice, imágenes HD, Markdown, HTML interactivo o ábrelo en Freeplane (`.mm`).
 
 ---
 
-## 🚀 Características Principales
+## 🧭 Un vistazo al editor
 
-### 🧩 Editor de Nodos Modular
+<p><img src="doc/img/manual/manual-tour-interfaz.svg" alt="Recorrido visual por el editor de FreeMind Map Studio" width="100%" /></p>
 
-| Propiedad | Opciones |
-|-----------|---------|
-| **Formas** | `bubble` `fork` `rectangle` `square` `oval` `circle` `pill` `hexagon` `arrow` `star` |
-| **Colita de Burbuja** | 4 cualidades anatómicas: Longitud (0-32px), Ancho base (6-30px), Lado cardinal (auto/abajo/arriba/izq/der), Desplazamiento (15-85%), Estilo (recta/curva/pensamiento) |
-| **Fondo** | Color sólido · Transparente · Degradado (4 dir.) · Trama SVG (7 patrones) · Imagen de fondo |
-| **Tipografía** | Fuente · Tamaño · Negrita · Cursiva · Color · Alineación (para título y cuerpo por separado) |
-| **Imagen adjunta** | Posición: arriba · entre · abajo · izquierda · derecha · ajustar · Ancho 60–500px |
-| **Bordes** | Grosor 0–8px · Sólido / Discontinuo / Punteado · Color personalizado o automático |
-| **Sombras Modulares** | 6 objetos independientes con interruptores `Switch`: Texto, Imagen adjunta, Contorno del nodo, Nube envolvente, Aristas del árbol y Conectores |
-| **Tamaño** | Ancho 0–500px · Alto 0–300px · 0 = modo automático |
-| **Metadatos** | Progreso 0–100% · Iconos vectoriales · Tags · URL · Nota Markdown enriquecida |
+El editor está organizado en **3 zonas simples** para que todo quede a mano sin tapar tus ideas:
 
-### 🗂️ Gestión del Árbol y Productividad
-
-```
-Operaciones sobre el árbol
-├── Crear hijo (Tab / Insert)
-├── Crear hermano (Enter)
-├── Eliminar nodo + subtree (Supr / Backspace)
-├── Plegar / Desplegar rama (Espacio)
-├── Copiar subtree completo (Ctrl+C)
-├── Cortar subtree (Ctrl+X)
-├── Pegar como hijo (Ctrl+V)  ← clona con nuevos IDs
-├── Drag & Drop para re-parentar (con protección anti-ciclos)
-├── Aplicar estilo a hijos / hermanos
-└── Historial Undo/Redo (Ctrl+Z/Y) ← 40 estados inmutables
-```
-
-| Vista Esquema (`Alt+O`) | Línea de Tiempo (`Ctrl+Shift+H`) | Paleta de Comandos (`⌘K`) |
-| :---: | :---: | :---: |
-| ![Vista de Esquema](doc/img/screenshots/screenshot-07-outline-arbol.png) | ![Línea de Tiempo del Historial](doc/img/screenshots/screenshot-12-linea-tiempo-historial.png) | ![Paleta de Comandos](doc/img/screenshots/screenshot-13-paleta-comandos.png) |
-
-### 🎨 Temas y Algoritmos de Layout
-
-**8 Temas Visuales:**
-```
-  🔵 Clásico Azul     🌈 Arcoíris Vibrante   🌑 Modo Oscuro
-  🌲 Bosque Esmeralda  🌅 Atardecer Cálido    ⬜ Minimalista Mono
-  📐 Plano Técnico Blueprint  🍯 Panal Creativo
-```
-
-**9 Algoritmos de Layout Geométrico:**
-```
-  Standard (bifurcado)    Balanced-horizontal    Left (solo izquierda)
-  Right (solo derecha)    Top (solo arriba)      Bottom (solo abajo)
-  Tree-down (árbol)       Radial ●               Circular ○
-```
-
-**12 Fondos de Lienzo Interactivos:**
-```
-  Lienzo Puro     Cuaderno de Puntos    Papel Milimetrado
-  Blueprint Téc.  Panal Hexagonal       Malla Triangular
-  Rayas Cuaderno  Pizarra Oscura        Cyber Panal
-  Malla Neón      Grafito con Rayas     Brisa de Menta
-```
-
-| Panel Tema y Lienzo | Interfaz Clara | Interfaz Sepia |
-| :---: | :---: | :---: |
-| ![Panel de Tema y Lienzo](doc/img/screenshots/screenshot-06-panel-tema-lienzo.png) | ![Tema de Interfaz Claro](doc/img/screenshots/screenshot-17-tema-claro.png) | ![Tema de Interfaz Sepia](doc/img/screenshots/screenshot-18-tema-sepia.png) |
+1. **Barra superior:** crea nodos, deshaz cambios, auto-ordena el mapa, abre la búsqueda, lanza una presentación o exporta desde un solo lugar.
+2. **Lienzo infinito:** haz zoom libremente, arrastra ramas para reorganizarlas, dibuja relaciones entre ideas lejanas y usa el **clic derecho** para copiar o cortar solo un nodo o toda su rama, pegar como hermano y aplicar estilos en lote.
+3. **Panel lateral de edición:** aparece cuando lo necesitas para cambiar textos, colores, formas, notas, iconos, nubes o el tema general del mapa.
 
 ---
 
-## 🎬 3 Modos de Presentación Profesionales
+## 🎨 Diseña y personaliza cada idea
 
-FreeMind Map Studio cuenta con tres sistemas de presentación complementarios:
+Tienes control total tanto sobre un nodo individual como sobre todo el mapa con un solo clic:
 
-### 1. 🎞️ Modo Presentación Clásica (`PresentationMode.tsx`)
-Convierte el mapa mental en una secuencia de diapositivas automáticas sin scrollbars:
-- **Fase 1 — Tema Principal:** Título, cuerpo e imagen principal auto-paginados.
-- **Fase 2 — Notas del Presentador:** Markdown formateado (~9 líneas por slide con paginación limpia).
-- **Fase 3 — Subtemas e Hijos:** Grid de tarjetas interactivas (máximo 6 por diapositiva) con salto directo y tecla `Backspace` para volver.
-- **8 Temas Visuales:** los mismos del mapa (Clásico Azul, Arcoíris, Oscuro, Bosque, Atardecer, Minimalista, Blueprint, Panal).
-- **Tipografía Global Compartida:** tamaños en píxeles para título, cuerpo y notas sincronizados con el modo Elaborado.
+- **Formas y bocadillos:** burbuja, línea, rectángulo, cuadrado, óvalo, círculo, cápsula, hexágono, flecha y estrella. En los bocadillos puedes ajustar estilo (recto, curvo o nube de pensamiento), dirección y tamaño de la colita.
+- **Acabados visuales:** colores sólidos, degradados, tramas, imágenes de fondo, bordes personalizados y 6 sombras independientes (texto, imagen, nodo, nube, ramas y conectores).
+- **Agrupación y relaciones:** encierra temas relacionados con nubes en 6 formas distintas y une ideas de diferentes ramas con flechas curvas etiquetadas.
+- **Estilos listos para usar:** 8 temas de color para el mapa, 12 fondos de lienzo (cuadrícula, puntos, plano técnico, panal, pizarra y más) y 3 apariencias para el editor (**Oscuro**, **Claro** y **Sepia**).
 
-![Presentación Clásica](doc/img/screenshots/screenshot-15-presentacion-clasica.png)
-
-### 2. ✨ Modo Presentación Dinámica (Lienzo Cinematográfico Prezi-Style)
-Presentación continua con vuelo de cámara suave sobre el lienzo infinito:
-- **Creación Automática con 1 Clic (`1. Seleccionar Nodo`):** Al hacer clic sobre cualquier nodo, se crea al instante un marco perimetral con encuadre de cámara inmediato y se agrega a la tira inferior.
-- **Dibujo de Recuadros (`2. Dibujar Recuadro`):** Arrastra libremente un recuadro con indicador de dimensiones en tiempo real (`X × Y`) para agrupar múltiples nodos o regiones.
-- **Empezar de Cero:** Limpia el lienzo a 0 diapositivas para diseñar una presentación 100% personalizada.
-- **Tira Inferior (Filmstrip):** Navegación visual por chips con el orden de cada marco; en el editor, eliminar un marco con el icono al pasar el cursor.
-- **Cero Bloqueo de Puntero:** Capas desacopladas con `pointer-events-none` en los marcos para permitir interacción libre con los nodos.
-
-![Presentación Dinámica](doc/img/screenshots/screenshot-14-presentacion-dinamica.png)
-
-### 3. 🪐 Modo Presentación Espacial 3D (`ElaboratePresentationSystem.tsx`)
-Experiencia tridimensional inmersiva:
-- Vista isométrica/espacial con tarjetas 3D flotantes renderizadas con Motion.
-- Rotación cinemática de cámara y manipulación en vivo de tarjetas (arrastre, rotación, escala) con compensación angular continua.
-- Modal de detalle para inspección profunda de nodos y notas.
-- **Menú `Acomodar ▾` y Ajustes Globales:** selector desplegable con iconos (Espiral, Constelación, Matriz, Aleatorio, En Pila), 8 temas y tipografía global compartida.
-
-![Presentación Espacial Prezi](doc/img/screenshots/screenshot-16-presentacion-elaborada.png)
-
----
-
-## 🔗 Conectores Cruzados y Relaciones Libres
-
-- **Gestión Completa de Conectores:** Enlaza libremente cualquier par de nodos independientemente de la jerarquía del árbol.
-- **Edición en Vivo:** Haz **doble clic** sobre cualquier conector en el lienzo para abrir `ConnectorModal` en modo edición con todos sus datos precargados.
-- **Acceso Directo por Teclado:** Selecciona un conector con un clic y presiona `Supr` o `Backspace` para eliminarlo al instante.
-- **Panel Dedicado en Pestaña Mapa:** Al final de la pestaña *Mapa* (`ThemeTab.tsx`), una sección colapsable lista todas las conexiones activas con visualización de color, flechas ($\rightarrow$, $\leftrightarrow$), nombres de origen y destino, etiquetas y botones de edición y borrado rápido.
-- **Personalización Total:** Geometrías (`curved`, `bezier`, `straight`, `step`), curvatura ajustable con tirador interactivo, capas (`above`/`below`), estilo de trazo (`solid`, `dashed`, `dotted`), selector de flechas (`end`, `both`, `start`, `none`), color, opacidad y **Sombra Flotante** (presets Suave, Profunda, Glow).
-
----
-
-## 🎛️ Sistema Modular de Sombras (6 Objetos Independientes)
-
-Cada objeto visual posee su propio interruptor `<Switch>` desacoplado (desactivado por defecto para 0 costo de GPU):
-1. **Texto del Nodo (`textShadow`):** Presets Suave, Media, Fuerte y Glow neón en `ContentTab.tsx`.
-2. **Imagen Adjunta (`imageShadow`):** Sombra envolvente con `filter: drop-shadow(...)` contorneando siluetas transparentes PNG.
-3. **Contorno del Nodo (`nodeShadow`):** Doble motor inteligente (`box-shadow` en formas estándar y `filter: drop-shadow` en polígonos SVG como hexágonos y estrellas).
-4. **Nubes Envolventes (`cloudShadow`):** Efecto "Isla Conceptual" flotante proyectado con una capa de silueta sólida `<path>` debajo del tinte translúcido.
-5. **Aristas del Árbol (`edgeShadow`):** Sistema dual con control Global en el mapa (`ThemeTab.tsx`) y Local en el nodo (`FormatTab.tsx`), con resplandor neón multicolor y propagación a hijos/hermanos.
-6. **Conectores Libres (`Connector.shadow`):** Sombra flotante y resplandor neón en curvas, flechas y badges de relación.
-
----
-
-## 💬 Anatomía de la Colita de Bocadillo (`NodeBubbleTail`)
-
-Evolución de la forma `bubble` a un sistema anatómico vectorial totalmente configurable:
-- **Tamaño:** Longitud (`tailLength`) de 0 a 64px (0 = sin colita; presets: Clásico `20×20px`, Cómic `26×24px`, Pensar `36×22px`) y ancho de base (`tailWidth`) de 8 a 54px.
-- **Orientación Cardinal:** Selector de salida: `Auto (Padre)`, `↓ Abajo`, `↑ Arriba`, `← Izq`, `→ Der`.
-- **Desplazamiento en el Borde:** Posición porcentual (`15%` a `85%`) con presets Inicio (20%), Centro (50%), Fin (80%).
-- **Estilo Anatómico:** `▲ Recta` (diálogo clásico), `~ Curva` (dinámica estilo cómic) y `○ Nube` (3 burbujas decrecientes de pensamiento).
-- **Sinergia con Sombras:** Hereda idéntico filtro de sombra del nodo si `nodeShadow` está activo.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>Textos y tipografía a medida</strong></p>
+      <img src="doc/img/screenshots/screenshot-02-panel-contenido.png" alt="Edición de texto, cuerpo y tipografía" width="100%" />
+      <p>Personaliza título, descripción, fuente, tamaño, alineación, color y sombra del texto.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>Notas enriquecidas, enlaces y progreso</strong></p>
+      <img src="doc/img/screenshots/screenshot-03-panel-notas-markdown.png" alt="Notas Markdown, enlaces y progreso" width="100%" />
+      <p>Convierte cada nodo en una ficha completa con apuntes Markdown, enlaces y porcentaje de avance.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>Más de 520 iconos vectoriales</strong></p>
+      <img src="doc/img/screenshots/screenshot-04-panel-iconoteca.png" alt="Galería de iconos vectoriales" width="100%" />
+      <p>Señala prioridades, estados, categorías y conceptos con iconos nítidos a cualquier tamaño.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>Nubes para agrupar áreas completas</strong></p>
+      <img src="doc/img/screenshots/screenshot-05-panel-nubes.png" alt="Nubes de agrupación visual" width="100%" />
+      <p>Destaca fases, equipos o bloques enteros con 6 formas de nube, transparencia, tramas y sombra.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>8 temas de mapa y 12 fondos de lienzo</strong></p>
+      <img src="doc/img/screenshots/screenshot-06-panel-tema-lienzo.png" alt="Temas del mapa y fondos de lienzo" width="100%" />
+      <p>Cambia por completo la estética del mapa en un clic sin perder tu estructura ni tus notas.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>Más de 20 plantillas para no empezar en blanco</strong></p>
+      <img src="doc/img/screenshots/screenshot-09-galeria-plantillas.png" alt="Galería de plantillas" width="100%" />
+      <p>Arranca proyectos, clases, lluvia de ideas, planes estratégicos o resúmenes en segundos.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>Apariencia clara</strong></p>
+      <img src="doc/img/screenshots/screenshot-17-tema-claro.png" alt="Editor en apariencia clara" width="100%" />
+      <p>Ideal para trabajar con luz de día o preparar capturas limpias para documentos.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>Apariencia sepia</strong></p>
+      <img src="doc/img/screenshots/screenshot-18-tema-sepia.png" alt="Editor en apariencia sepia" width="100%" />
+      <p>Pensada para lectura y sesiones largas de escritura con menor fatiga visual.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## ☁️ Nubes de Agrupación Visual
+## 📐 9 formas de organizar tus ideas
 
-- Agrupación visual sobre cualquier nodo y todos sus descendientes con 6 formas canónicas (`cloud-scallop` en modo Caja/Hull, `rectangle`, `bubble`, `oval`, `hexagon`, `star`) y controles compartidos con los nodos.
-- Rellenos sólidos, degradados, tramas con teselación real y colores translúcidos con opacidad configurable.
-- Sombra envolvente de alta definición con slider de opacidad dedicado.
+Cambia la estructura de tu mapa cuando quieras y usa **Auto-ordenar** para evitar que las cajas o imágenes se encimen:
 
-![Panel de Nubes de Agrupación](doc/img/screenshots/screenshot-05-panel-nubes.png)
+- **Lluvia de ideas y síntesis:** *Estándar* (ramas a ambos lados), *Balanceado*, *Radial* o *Circular*.
+- **Procesos y líneas de lectura:** *Derecha* o *Izquierda*.
+- **Organigramas y jerarquías:** *Árbol descendente*, *Abajo* o *Arriba*.
 
-## 🔍 Búsqueda y Filtrado Avanzado con Spotlight
-
-Filtros reactivos en tiempo real (`Ctrl+F`):
-- Búsqueda textual integral (**título, cuerpo/subtexto, notas Markdown y #etiquetas**).
-- Filtrado por etiquetas exactas o multi-tag con lógica booleana (`AND` / `OR`).
-- Progreso multinivel: `Sin Iniciar (0%)`, `En Curso (1-99%)`, `Completado (100%)` o umbrales (`≥ 25%`, `≥ 50%`, `≥ 75%`).
-- Filtros de contenido: nodos con notas (`📝`), enlaces (`🔗`), imágenes (`🖼️`), nubes (`☁️`) o iconos (`⭐`).
-- Filtros por fecha: creados o editados hoy, en los últimos 7 días o en el último mes.
-- Modo **Árbol Contextual**: mantiene visible la ruta de ramas padre hasta la raíz.
-- **Efecto Spotlight en el lienzo**: atenuación automática al 20% de opacidad para nodos y aristas no coincidentes.
-
-![Buscador Spotlight y Filtros](doc/img/screenshots/screenshot-08-buscador-spotlight.png)
-
-## 📤 Exportar e Importar
-
-FreeMind Map Studio cuenta con una suite integral de exportación multipropósito que cubre desde entregables editoriales e imágenes en alta resolución hasta presentaciones de oficina, esquemas jerárquicos y compatibilidad con software de escritorio:
-
-| Formato / Módulo | Descripción y Capacidades |
-|------------------|---------------------------|
-| **PDF Vectorial (`.pdf`)** | Documentos de calidad imprenta sin rasterización vía `jsPDF`. Soporta **descarga directa de 1 hoja** autoajustada o **mosaico multipágina (2×1, 2×2, 3×2, 3×3)** con marcas de corte en escuadra (L) y franjas de solapamiento de 15 mm para murales gigantes en A4, A3, Carta u Oficio. |
-| **Imágenes HD (`.png`, `.jpg`, `.svg`)** | Renderizado de alta fidelidad en resoluciones **1x (Web), 2x (Retina) y 4x (Ultra HD)**. Incluye opción de fondo transparente o temático y botón para **copiar directamente al portapapeles** del sistema operativo. |
-| **Diapositivas (`.odp`, `.pptx`, `.webm`)** | Conversor automático de mapas a presentaciones de diapositivas con diseño de **tarjetas 2×3**:<br>• **LibreOffice Impress ODF (`.odp`)**: Estándar OASIS ODF 1.3 con soporte de temas y tipografía desacoplada.<br>• **PowerPoint (`.pptx`)**: Formato nativo en pantalla panorámica 16:9 Widescreen (13.333" × 7.5") con márgenes simétricos de 0.8".<br>• **Video cinemático (`.webm`)**: Grabación fluida a 30 FPS en 1080p o 720p sin audio para demos y video-tours. |
-| **Esquemas (`.md`, `.opml`)** | Exportación de estructura jerárquica a **Markdown** (encabezados `#` o listas `-`) y **OPML 2.0** para integración con herramientas de outliner (OmniOutliner, Workflowy, MindNode). |
-| **Freeplane XML (`.mm`)** | Compatibilidad bidireccional total con Freeplane 1.x / FreeMind (nodos, colores, notas, enlaces, iconos, conectores y nubes). |
-| **HTML Autónomo (`.html`)** | Página web interactiva single-file portable — **sin dependencias externas ni conexión a internet** (incluye visor completo, minimapa, búsqueda y botón "Imprimir / PDF"). |
-| **Respaldo JSON (`.json`)** | Copia de seguridad integral del estado interno del mapa para restauración exacta. |
-
-| Exportación `.mm / HTML / JSON` | Impresión PDF Vectorial y Mosaico Mural |
-| :---: | :---: |
-| ![Exportación de Formatos](doc/img/screenshots/screenshot-10-exportacion-formatos.png) | ![Impresión PDF Mural](doc/img/screenshots/screenshot-11-impresion-pdf-mural.png) |
+<p><img src="doc/img/diagramas/layouts.svg" alt="Comparativa visual de las 9 distribuciones del mapa" width="100%" /></p>
 
 ---
 
-## 🏗️ Estructura del Proyecto (Atomic Design + Zustand)
+## ⚡ Control total en mapas grandes
 
-El proyecto implementa estrictamente **Atomic Design**, separando componentes por nivel de complejidad y responsabilidad única:
+Cuando un mapa crece a decenas o cientos de ideas, tienes cuatro herramientas para mantener el control:
 
-```
-freemind-map-studio/
-│
-├── 📄 index.html                      # Punto de entrada HTML
-├── 📦 package.json                    # React 19, TypeScript 5.8, Vite 6, Tailwind 4, Zustand 5
-├── ⚙️ vite.config.ts                  # Configuración de Vite y Vitest
-├── 🔷 tsconfig.json                   # TypeScript estricto sin errores
-│
-├── 📂 src/
-│   ├── 🎯 App.tsx                     # Orquestador — consume store y envuelve en ErrorBoundary
-│   ├── 🎨 index.css                   # Estilos globales + Tailwind v4
-│   ├── ⚛️ main.tsx                    # ReactDOM.createRoot
-│   │
-│   ├── 📂 types/
-│   │   └── 🔷 mindmap.ts              # Tipos TypeScript centralizados (MindMap, MindNode, SlideFrame...)
-│   │
-│   ├── 📂 hooks/                      # LÓGICA DE NEGOCIO Y ESTADO GLOBAL
-│   │   ├── 🧠 useMindMapStore.ts      # Store Zustand — CRUD, historial inmutable, portapapeles, persistencia
-│   │   ├── 🔍 useSearchFilter.ts      # Filtro reactivo en tiempo real
-│   │   └── ⌨️ useKeyboardShortcuts.ts # Atajos globales de teclado desacoplados
-│   │
-│   ├── 📂 components/
-│   │   │
-│   │   │  ── TEMPLATES (Estructura de Pantalla) ──
-│   │   ├── 📂 templates/
-│   │   │   ├── MainEditorLayout.tsx   # Template del editor: MenuBar, ToolBar, Canvas, Paneles, Modales
-│   │   │   └── 📂 __tests__/          # Pruebas de integración del template
-│   │   │
-│   │   │  ── ÁTOMOS (Componentes Primitivos Reutilizables) ──
-│   │   ├── 📂 atoms/
-│   │   │   ├── Badge.tsx              # Insignia para tags, conteos y estados
-│   │   │   ├── Button.tsx             # Botón configurable (primary, secondary, danger, etc.)
-│   │   │   ├── IconButton.tsx         # Botón compacto para iconos con tooltip
-│   │   │   ├── Input.tsx              # Input de texto accesible y estilizado
-│   │   │   ├── ModalBackdrop.tsx      # Fondo translúcido común para todos los modales
-│   │   │   ├── ErrorBoundary.tsx      # Captura de errores en cascada para evitar pantallas blancas
-│   │   │   ├── CollapsibleSection.tsx # Acordeón colapsable
-│   │   │   ├── ColorPicker.tsx        # Selector de color con paletas y entrada hexadecimal
-│   │   │   ├── SliderInput.tsx        # Control deslizante numérico sincronizado
-│   │   │   ├── Switch.tsx             # Interruptor iOS-style ON/OFF con etiqueta y accesibilidad
-│   │   │   ├── ToggleButton.tsx       # Botón conmutable con icono
-│   │   │   ├── ToggleButtonGroup.tsx  # Grupo de botones de opción única
-│   │   │   └── 📂 __tests__/          # Pruebas unitarias de átomos
-│   │   │
-│   │   │  ── MOLÉCULAS (Combinaciones Funcionales de Átomos) ──
-│   │   ├── 📂 molecules/
-│   │   │   ├── ModalHeader.tsx        # Encabezado estandarizado para modales con icono y cierre
-│   │   │   ├── SearchInput.tsx        # Campo de búsqueda con icono y botón de limpieza
-│   │   │   ├── HistoryControls.tsx    # Controles de Deshacer / Rehacer con atajos visibles
-│   │   │   ├── ZoomControls.tsx       # Controles unificados de zoom (+, -, 100%, encuadrar)
-│   │   │   ├── FontFormatToolbar.tsx  # Barra de tipografía (negrita, cursiva, fuente, tamaño, color)
-│   │   │   ├── ShapeSelector.tsx      # Selector visual de las 10 formas de nodo
-│   │   │   ├── ExportMenuItems.tsx    # Menú unificado de las 5 exportaciones (3 categorías)
-│   │   │   ├── PresentationThemeGrid.tsx         # Selector compartido de los 8 temas de presentación
-│   │   │   ├── PresentationTypographyControls.tsx # Sliders globales Título/Cuerpo/Notas (Clásico y Prezi)
-│   │   │   ├── TagManager.tsx         # Gestor de etiquetas con chips interactivos
-│   │   │   └── 📂 node/               # Sub-moléculas especializadas de NodeComponent
-│   │   │       ├── NodeBackgroundRenderer.tsx # Formas SVG (hexágonos, estrellas, colas de burbuja)
-│   │   │       ├── NodeHeaderRow.tsx          # Fila de título, cuerpo editable e iconos
-│   │   │       ├── NodeBadgesBar.tsx          # Badges de tags, notas, links y progreso
-│   │   │       └── NodeActionButtons.tsx      # Botones de agregar hijo (+) y plegar rama
-│   │   │
-│   │   │  ── ORGANISMOS (Secciones Complejas de la Interfaz) ──
-│   │   ├── 📂 organisms/
-│   │   │   ├── 📂 canvas/
-│   │   │   │   ├── CanvasBackgroundLayer.tsx  # Renderizado de los 12 fondos de lienzo
-│   │   │   │   ├── CanvasCloudsLayer.tsx      # Renderizado de nubes envolventes (box/hull, sombras, tramas)
-│   │   │   │   ├── CanvasDrawingOverlay.tsx   # Marcos de diapositivas y dibujo de áreas
-│   │   │   │   ├── CanvasPresentationHUD.tsx  # Barra flotante de control de presentaciones dinámicas
-│   │   │   │   └── CanvasContextMenu.tsx      # Menú contextual auto-ajustado (incl. Copiar/Cortar solo Nodo)
-│   │   │   ├── 📂 toolpanel/                  # Pestañas del Inspector
-│   │   │   │   ├── ContentTab.tsx             # Edición de título, cuerpo y tipografía
-│   │   │   │   ├── FormatTab.tsx              # Formas, bordes, fondos, imágenes y aristas
-│   │   │   │   ├── NotesTab.tsx               # Editor Markdown, hipervínculos y barra de progreso
-│   │   │   │   ├── IconsTab.tsx               # Selector de iconos temáticos
-│   │   │   │   ├── CloudsTab.tsx              # Configuración de nubes de agrupación
-│   │   │   │   └── ThemeTab.tsx               # Selección global de temas, layouts y fondos
-│   │   │   └── 📂 presentation/
-│   │   │       ├── ElaboratePresentationSystem.tsx # Presentación espacial 3D
-│   │   │       ├── SpatialSlideCardComponent.tsx   # Tarjetas 3D flotantes con transformaciones
-│   │   │       └── SlideDetailModal.tsx            # Modal de detalle de diapositiva
-│   │   │
-│   │   │  ── COMPONENTES PRINCIPALES ──
-│   │   ├── UnifiedTopBar.tsx          # Barra superior unificada (Menú ▾, píldora de edición y salida)
-│   │   ├── FilterBar.tsx              # Barra colapsable de filtrado y búsqueda
-│   │   ├── MindMapCanvas.tsx          # Lienzo infinito orquestador de capas
-│   │   ├── NodeComponent.tsx          # Renderizador de nodo modularizado
-│   │   ├── ToolPanel.tsx              # Contenedor del inspector de 6 pestañas
-│   │   ├── PresentationMode.tsx       # Modo presentación clásica
-│   │   ├── OutlineView.tsx            # Vista en árbol jerárquico tipo esquema
-│   │   ├── MiniMap.tsx                # Minimapa radar flotante con ZoomControls integrados
-│   │   └── StatusBar.tsx              # Barra de estado inferior con métricas en tiempo real
-│   │
-│   ├── 📂 Modals/                     # MODALES ESTANDARIZADOS (con ModalBackdrop + ModalHeader)
-│   │   ├── CommandPaletteModal.tsx    # Paleta de comandos spotlight (Ctrl+K) y buscador universal de nodos
-│   │   ├── HistoryTimelineModal.tsx   # Línea de tiempo interactiva del historial (40 niveles de undo/redo)
-│   │   ├── PdfExportModal.tsx         # Exportación a PDF vectorial profesional (póster, mosaico mural y 1 hoja)
-│   │   ├── ImageExportModal.tsx       # Exportación de imágenes HD (PNG/JPG/SVG) y esquemas (Markdown/OPML)
-│   │   ├── PresentationExportModal.tsx # Exportación de diapositivas (ODF, PPTX panorámico y Video WebM)
-│   │   ├── ExportImportModal.tsx      # Exportación a formatos base e importación .mm/.json
-│   │   ├── ShortcutsModal.tsx         # Guía de atajos de teclado
-│   │   ├── TemplatesModal.tsx         # Galería con +20 plantillas profesionales
-│   │   ├── SavedMapsModal.tsx         # Gestor de mapas guardados en localStorage
-│   │   ├── ConnectorModal.tsx         # Asistente de conectores cruzados
-│   │   └── IconPackModal.tsx          # Catálogo de iconos vectoriales
-│   │
-│   └── 📂 utils/                      # UTILIDADES PURAS Y ALGORITMOS
-│       ├── layoutEngine.ts            # Motor matemático de layout (9 algoritmos)
-│       ├── historyDiff.ts             # Analizador semántico de diferencias del historial y formateador
-│       ├── pdfExporter.ts             # Motor de renderizado vectorial SVG/PDF con directivas @page y jsPDF
-│       ├── imageExporter.ts           # Motor de exportación a PNG/JPG/SVG en 1x/2x/4x y portapapeles
-│       ├── presentationOdpExporter.ts # Generador ODF 1.3 (.odp) con tarjetas 2×3 para LibreOffice Impress
-│       ├── presentationPptxExporter.ts# Generador PowerPoint (.pptx) en relación 16:9 con tarjetas 2×3
-│       ├── presentationVideoRecorder.ts# Grabador cinemático de canvas a video WebM a 30 FPS
-│       ├── outlineExporter.ts         # Generador de esquemas jerárquicos OPML 2.0 y Markdown
-│       ├── themes.ts                  # Definición de 8 temas y 12 fondos de lienzo
-│       ├── markdownRenderer.tsx       # Parser Markdown propio sin dependencias
-│       ├── connectorUtils.ts          # Cálculo geométrico de curvas Bézier y filtros de sombra
-│       ├── bubbleTailUtils.ts         # Motor geométrico de colita de burbuja (4 dimensiones)
-│       ├── cloudUtils.ts              # Motor de silueta y sombras para nubes envolventes
-│       ├── edgeUtils.ts               # Motor de sombras de aristas (dual global/local y neón)
-│       ├── borderPathUtils.ts         # Geometría SVG avanzada y trazados perimetrales
-│       ├── freeplaneConverter.ts      # Importador y exportador nativo de XML .mm
-│       ├── htmlExporter.ts            # Generador de archivo HTML autónomo portable
-│       ├── storage.ts                 # Adaptador de almacenamiento en localStorage
-│       ├── sampleMaps.ts              # Mapa tutorial de bienvenida y mapas base
-│       ├── additionalTemplates.ts     # Catálogo temático de plantillas
-│       ├── templateIllustrations.ts   # Ilustraciones vectoriales de vista previa
-│       ├── iconMap.tsx                # Mapeo de identificadores a iconos
-│       ├── vectorIconPack.tsx         # Paquete de iconos vectoriales premium (520+)
-│       └── 📂 __tests__/              # 62 suites de pruebas unitarias y de integración (407 tests)
-│
-├── 📂 doc/                            # DOCUMENTACIÓN
-│   ├── MANUAL_DE_USUARIO.md           # Manual de usuario completo paso a paso (todas las funciones y atajos)
-│   ├── PROJECT_ARCHITECTURE.md        # Arquitectura v4.0 verificada contra código + cookbook + guía GitHub
-│   ├── DESIGN.md                      # Sistema de diseño verificado (tokens, componentes, reglas)
-│   ├── INTERFACE_SPEC.md              # Especificación de interfaz
-│   ├── FEATURE_TREE.md                # Árbol de características (funcional + por interfaz)
-│   ├── MEASURES.md                    # Hoja de medidas de la interfaz (áreas grandes)
-│   ├── CHANGELOG.md                   # Historial de cambios
-│   └── 📂 img/                        # Diagramas SVG (áreas, wireframe, layouts) y capturas
-```
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>Vista de esquema tipo índice (<code>Alt+O</code>)</strong></p>
+      <img src="doc/img/screenshots/screenshot-07-outline-arbol.png" alt="Vista de esquema jerárquico" width="100%" />
+      <p>Recorre y edita tu mapa como una lista ordenada que se sincroniza al instante con el lienzo.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>Búsqueda con filtros y enfoque (<code>Ctrl+F</code>)</strong></p>
+      <img src="doc/img/screenshots/screenshot-08-buscador-spotlight.png" alt="Búsqueda avanzada con resaltado" width="100%" />
+      <p>Encuentra nodos por texto, notas, etiquetas, progreso, fecha o adjuntos mientras atenúa el resto del mapa.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>Historial visual de 40 pasos (<code>Ctrl+Shift+H</code>)</strong></p>
+      <img src="doc/img/screenshots/screenshot-12-linea-tiempo-historial.png" alt="Línea de tiempo del historial" width="100%" />
+      <p>Revisa qué cambió en cada paso y vuelve con un clic a una versión anterior de tu sesión.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>Paleta rápida de comandos (<code>⌘K</code>)</strong></p>
+      <img src="doc/img/screenshots/screenshot-13-paleta-comandos.png" alt="Paleta rápida de comandos" width="100%" />
+      <p>Ejecuta cualquier acción o salta directo a un nodo escribiendo dos o tres letras.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## ⌨️ Atajos de Teclado Principales
+## 🎬 Presenta tus ideas en 3 estilos
 
-### Edición del Mapa
+Sin rehacer nada en otra herramienta: tu mismo mapa se convierte en una presentación lista para exponer.
+
+<p><img src="doc/img/manual/manual-presentaciones-3-modos.svg" alt="Comparativa de los 3 modos de presentación" width="100%" /></p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>1. Clásica — Diapositivas automáticas</strong></p>
+      <img src="doc/img/screenshots/screenshot-15-presentacion-clasica.png" alt="Presentación clásica en diapositivas" width="100%" />
+      <p>Ideal para reuniones y clases: genera diapositivas limpias con título, notas y tarjetas navegables de los subtemas.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>2. Dinámica — Recorrido sobre el mapa</strong></p>
+      <img src="doc/img/screenshots/screenshot-14-presentacion-dinamica.png" alt="Presentación dinámica sobre el lienzo" width="100%" />
+      <p>Ideal para contar una historia visual: elige qué zonas mostrar y la cámara viaja con fluidez entre ellas.</p>
+    </td>
+  </tr>
+</table>
+
+**3. Espacial 3D — Estilo Prezi interactivo:** perfecto para exposiciones de impacto. Acomoda tarjetas flotantes en espiral, constelación, matriz, pila o libremente, y ajusta tema y tamaños de letra para toda la presentación desde un solo panel:
+
+<p><img src="doc/img/screenshots/screenshot-16-presentacion-elaborada.png" alt="Presentación espacial 3D interactiva" width="100%" /></p>
+
+> 🎥 **Exporta tu presentación lista para compartir:** puedes **grabarla como video HD (`.webm` en 1080p o 720p a 30 FPS)** para demos, clases o redes, o exportarla directamente como diapositivas editables en **PowerPoint (`.pptx`)** y **LibreOffice Impress (`.odp`)**.
+
+---
+
+## 📤 Exporta, imprime y comparte
+
+<p><img src="doc/img/manual/manual-suite-exportacion.svg" alt="Opciones de exportación disponibles" width="100%" /></p>
+
+| ¿Qué necesitas hacer? | Formato | Qué obtienes |
+| :--- | :--- | :--- |
+| **Imprimir en papel o armar un póster** | **PDF vectorial** | Una hoja perfecta o mural gigante (2×1, 2×2, 3×2, 3×3) con guías de corte y solapamiento para pegar. |
+| **Grabar una demo o clase en video** | **Video HD (`.webm`)** | Recorrido animado y fluido de tu presentación en **1080p o 720p a 30 FPS**, listo para compartir o subir a redes. |
+| **Compartir con alguien sin instalar nada** | **HTML interactivo** | Un único archivo que cualquiera abre en su navegador con zoom, búsqueda y minimapa incluidos. |
+| **Abrir o editar en Freeplane / FreeMind** | **`.mm` XML** | Intercambio completo de nodos, colores, notas, enlaces, iconos, nubes y conectores. |
+| **Llevarlo a una presentación de oficina** | **PowerPoint (`.pptx`) / Impress (`.odp`)** | Diapositivas panorámicas listas para proyectar o editar. |
+| **Insertarlo en un documento o red social** | **PNG / JPG / SVG** | Imágenes nítidas en 1x, 2x o 4x, con fondo transparente o copia directa al portapapeles. |
+| **Pasarlo a apuntes u otras apps de esquemas** | **Markdown / OPML** | Estructura jerárquica limpia lista para reutilizar. |
+| **Guardar una copia exacta de seguridad** | **JSON** | Respaldo íntegro del mapa para restaurarlo tal cual en cualquier momento. |
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><strong>Exportar e importar (<code>.mm</code>, HTML y JSON)</strong></p>
+      <img src="doc/img/screenshots/screenshot-10-exportacion-formatos.png" alt="Ventana de exportación e importación" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <p><strong>PDF vectorial y mural multipágina</strong></p>
+      <img src="doc/img/screenshots/screenshot-11-impresion-pdf-mural.png" alt="Ventana de impresión PDF mural" width="100%" />
+    </td>
+  </tr>
+</table>
+
+---
+
+## ⌨️ Atajos esenciales
+
+<details>
+<summary><strong>Ver lista rápida de atajos de teclado</strong></summary>
 
 | Atajo | Acción |
-|-------|--------|
-| `Tab` / `Insert` | Crear nodo **hijo** |
-| `Enter` | Crear nodo **hermano** |
-| `F2` / Doble clic | Editar texto inline |
-| `Espacio` | Plegar / Desplegar rama |
-| `Supr` / `Backspace` | Eliminar nodo + sub-árbol |
-| `↑` `↓` `←` `→` | Navegar entre nodos adyacentes |
-| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copiar / Cortar / Pegar sub-árbol |
-| `Ctrl+Z` / `Ctrl+Y` | Deshacer / Rehacer (40 niveles inmutables) |
-| `Doble clic en conector` | Abrir editor modal de conector |
-| `Supr / Backspace en conector` | Eliminar conector libre seleccionado |
-| `Escape` | Seleccionar nodo raíz / Cerrar modales |
+| :--- | :--- |
+| `Tab` / `Insert` | Añadir nodo hijo |
+| `Enter` | Añadir nodo hermano |
+| `F2` o doble clic | Editar texto del nodo |
+| `Espacio` | Plegar o desplegar una rama |
+| `Supr` / `Backspace` | Eliminar nodo (o conector seleccionado) |
+| `↑` `↓` `←` `→` | Moverse entre nodos |
+| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copiar, cortar y pegar rama |
+| `Ctrl+Z` / `Ctrl+Y` | Deshacer y rehacer |
+| `Ctrl+K` / `⌘K` | Abrir paleta rápida de comandos |
+| `Ctrl+F` | Buscar y filtrar en el mapa |
+| `Alt+O` | Mostrar u ocultar vista de esquema |
+| `Alt+P` | Mostrar u ocultar panel de edición |
+| `Ctrl+Shift+H` | Abrir historial visual |
+| `F5` | Iniciar o salir de la presentación |
 
-### Vistas y Navegación
-
-| Atajo | Acción |
-|-------|--------|
-| `Ctrl+K` / `⌘K` | Abrir **paleta de comandos rápida** y buscador de nodos |
-| `Ctrl+F` | Abrir / Cerrar barra de búsqueda y filtrado |
-| `Alt+O` | Abrir / Cerrar vista de Esquema (`OutlineView`) |
-| `Alt+P` | Abrir / Cerrar panel de propiedades (`ToolPanel`) |
-| `F5` | Alternar modo presentación (reabre el último modo usado) |
-
-### Modos de Presentación
-
-| Tecla | Acción |
-|-------|--------|
-| `→` / `Espacio` | Siguiente diapositiva |
-| `←` | Diapositiva anterior |
-| `Backspace` | Volver al origen del salto entre tarjetas |
-| `E` | Alternar entre modo reproducción y edición de marcos |
-| `Esc` | Salir del modo presentación |
+</details>
 
 ---
 
-## 🏃 Inicio Rápido y Comandos
+## 🔒 Privacidad total
 
-### Requisitos
+Tus mapas se guardan únicamente en tu propio navegador. No hay cuentas, no hay servidores intermediarios, no hay suscripciones ni rastreo: tus ideas nunca salen de tu equipo salvo cuando tú decides exportarlas.
 
-- **Node.js** 18+ o **Bun**
-- **pnpm** (recomendado), **npm** o **yarn**
+---
 
-### Instalación y Desarrollo
+## 🚀 Cómo ejecutarlo en tu equipo
+
+Necesitas **Node.js 18+** y **[pnpm](https://pnpm.io/)**:
 
 ```bash
-# 1. Clonar el repositorio
 git clone https://github.com/cnodfcuellar/FreeMind-Map-Studio.git
 cd FreeMind-Map-Studio
-
-# 2. Instalar dependencias
 pnpm install
-
-# 3. Iniciar servidor de desarrollo con Vite
 pnpm dev
 ```
 
-La aplicación estará disponible en **http://localhost:3000** (puerto fijado en `package.json`).
-
-### Verificación y Pruebas Automatizadas
-
-```bash
-# Comprobación de tipos estricta con TypeScript
-pnpm lint          # ejecuta tsc --noEmit
-
-# Suite de pruebas unitarias con Vitest (131 tests / 29 archivos)
-pnpm test          # ejecuta vitest run (en Windows, si se cuelga: pnpm vitest run --pool=forks)
-
-# Compilación optimizada para producción
-pnpm build
-
-# Vista previa local del empaquetado de producción
-pnpm preview
-```
+Luego abre **http://localhost:3000** en tu navegador.
 
 ---
 
-## 💾 Privacidad y Persistencia de Datos
+## 📚 Manual y documentación
 
-Todos los datos se guardan estrictamente en el `localStorage` de tu navegador:
-
-```
-localStorage
-├── freemind_current_map_v1         ← Mapa activo en edición (auto-guardado continuo)
-├── freemind_saved_maps_index_v1    ← Índice de mapas guardados en la galería local
-└── freemind_map_{id}               ← Contenido JSON íntegro de cada mapa individual
-```
-
-- **Sin servidores intermedios:** Tu información nunca sale de tu equipo.
-- **Sin cuentas requeridas:** Acceso inmediato sin necesidad de registro ni telemetría.
-- **100% Portable:** El archivo `.html` exportado incluye el visor interactivo completo y puede abrirse en cualquier dispositivo sin conexión.
-
----
-
-## 📚 Documentación Técnica Detallada
-
-- [`doc/PROJECT_ARCHITECTURE.md`](doc/PROJECT_ARCHITECTURE.md): arquitectura v4.0 verificada contra el código, cookbook de extensión y guía de qué subir a GitHub.
-- [`doc/DESIGN.md`](doc/DESIGN.md): sistema de diseño verificado (tokens, componentes, reglas para futuras implementaciones).
-- [`doc/INTERFACE_SPEC.md`](doc/INTERFACE_SPEC.md): especificación de la interfaz.
-- [`doc/FEATURE_TREE.md`](doc/FEATURE_TREE.md): árbol de características del producto (uno funcional y otro por superficie de interfaz).
-- [`doc/MEASURES.md`](doc/MEASURES.md): hoja de medidas de la interfaz (áreas grandes: barras, paneles, lienzo, controles flotantes).
-- [`doc/CHANGELOG.md`](doc/CHANGELOG.md): historial de cambios.
-
----
-
-## 🤝 Contribuir
-
-Las contribuciones son bienvenidas:
-
-1. Haz un Fork del repositorio.
-2. Crea una rama para tu funcionalidad (`git checkout -b feature/nueva-mejora`).
-3. Confirma tus cambios (`git commit -m 'feat: agrega nueva mejora'`).
-4. Sube la rama (`git push origin feature/nueva-mejora`).
-5. Abre un **Pull Request**.
+- **Para aprender a usarlo paso a paso:** lee el [Manual de Usuario](doc/MANUAL_DE_USUARIO.md).
+- **Para desarrolladores y colaboradores:** consulta la carpeta [`doc/`](doc/), donde están la [arquitectura](doc/PROJECT_ARCHITECTURE.md), la [guía visual](doc/DESIGN.md), la [hoja de medidas](doc/MEASURES.md), el [árbol de funciones](doc/FEATURE_TREE.md), la [especificación de interfaz](doc/INTERFACE_SPEC.md) y el [historial de cambios](doc/CHANGELOG.md).
 
 ---
 
 <div align="center">
-
-**FreeMind Map Studio** — Diseñado con ❤️ para la productividad y el pensamiento visual.
-
-*100% Offline. Sin suscripciones. Potencia creativa total.*
-
+  <p><strong>FreeMind Map Studio</strong> · Licencia <a href="LICENSE">MIT</a></p>
+  <p><em>Tus ideas, tu navegador, tu control.</em></p>
 </div>

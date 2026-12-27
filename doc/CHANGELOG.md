@@ -6,6 +6,26 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.69] — 2026-12-27: Guía Clara de Exportación de Presentaciones y Video en `MANUAL_DE_USUARIO.md`
+
+### 🎯 Objetivo y Motivación
+La sección 13.3 del manual explicaba la exportación de presentaciones y videos con demasiada jerga técnica y poca guía paso a paso para el usuario final.
+
+### 🚀 Cambios Realizados
+- **`doc/MANUAL_DE_USUARIO.md`**: Reescrita y ampliada la **sección 13.3** con explicaciones claras orientadas al usuario (nombres reales de pestañas, opciones y botones de `PresentationExportModal`), tabla de qué se exporta según el modo activo (**Clásica**, **Dinámica**, **Elaborada 3D**), control compartido **`Rango de Diapositivas (Desde / Hasta)`**, subsección detallada de **Ofimática (`.odp` / `.pptx`)**, subsección completa de **Video Cinemático (`.webm` / `.mp4` sin audio a 30 FPS)** con vuelo de cámara continuo, duración individual `1–60 s`, vista previa sincronizada, resoluciones `1080p` / `720p`, consejo de compatibilidad, y el nuevo **Caso Práctico Real 9**.
+
+---
+
+## 📌 [Fase 4.68] — 2026-12-27: Reescritura de `README.md` Orientada al Usuario y al Producto
+
+### 🎯 Objetivo y Motivación
+Reemplazar el enfoque técnico/interno anterior por un `README.md` claro, directo e ilustrado que explique en lenguaje cotidiano **qué hace FreeMind Map Studio y qué puede lograr el usuario**, sin jerga de implementación ni diagramas técnicos de píxeles.
+
+### 🚀 Cambios Realizados
+- **`README.md`**: Reescritura completa centrada en beneficios, flujos reales y casos de uso: portada con 4 badges de producto (`100% Offline`, `Compatible Freeplane .mm`, `Sin cuentas`, `MIT`), sección *¿Qué puedes hacer?*, recorrido de las 3 zonas del editor, personalización visual, 9 formas de organizar ideas, control de mapas grandes, 3 estilos de presentación, tabla de exportación orientada a tareas (*"¿Qué necesitas hacer?" → Formato*), atajos colapsables (`<details>`), privacidad total, inicio rápido con `pnpm` al final y enlace al Manual de Usuario. Incluye las **18/18 capturas PNG reales** (`screenshot-01`..`screenshot-18.png`) en rejillas HTML equilibradas de 2 columnas (`width="50%"`, `valign="top"`) y **4 SVGs de producto** a ancho completo (`manual-tour-interfaz.svg`, `layouts.svg`, `manual-presentaciones-3-modos.svg`, `manual-suite-exportacion.svg`). Se destacó explícitamente la **exportación de presentaciones en video HD (`.webm` 1080p/720p a 30 FPS)** en el resumen inicial, la sección de presentaciones y la tabla de exportación.
+
+---
+
 ## 📌 [Fase 4.67] — 2026-12-27: Actualización de Medidas (`MEASURES.md` + SVGs) y Eliminación de Legacy `MenuBar`/`ToolBar`
 
 ### 🎯 Objetivo y Motivación

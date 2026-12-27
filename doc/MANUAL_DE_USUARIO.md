@@ -750,30 +750,79 @@ Accede desde Menú **Archivo** > **Exportar Imagen HD (PNG / JPG)...**:
 
 ---
 
-### 3. Diapositivas de Presentación y Video Cinemático ([PresentationExportModal.tsx](../src/components/Modals/PresentationExportModal.tsx))
+### 3. Exportación de Presentaciones y Video Cinemático (`.odp`, `.pptx`, `.webm` / `.mp4`)
 
-Accede desde el botón **Exportar** dentro de cualquiera de los 3 modos (o Menú **Archivo** > **Exportar Diapositivas (ODF / PPTX / Video)...**):
+Convierte tus presentaciones en archivos listos para proyectar, editar en suites de oficina o compartir como **video HD silencioso**.
 
-Exporta **fielmente lo que editaste en el modo activo** mediante `buildExportDeck`:
-- **Clásica:** jerarquía paginada en cuadrícula 2×3 enriquecida con **`#etiquetas`**, **progreso `%`** e **imágenes adjuntas** (`PNG/JPEG`), respetando banderas de ocultación.
-- **Dinámica:** captura visual real de cada `SlideFrame` desde el motor vectorial del mapa (`dynamicFrameRenderer.ts`) en `1920×1080` (`16:9`) o `1600×1200` (`4:3`).
-- **Elaborada 3D:** captura visual fiel de cada `SpatialSlideCard` (`spatialCardRenderer.ts`: fondos sólidos, gradientes, patrones SVG, bordes, radio, alineación, sub-ítems, `%`, `#tags` y notas).
+#### Cómo abrir la ventana de exportación
+Tienes dos formas de acceder a **Exportar Presentación Multi-Formato**:
+1. **Desde dentro de cualquier modo de presentación (recomendado):** pulsa el botón **Exportar** en la cabecera superior de la presentación **Clásica**, **Dinámica** o **Elaborada 3D**. Así exportas exactamente lo que diseñaste y ordenaste en ese modo.
+2. **Desde la barra superior del editor:** abre el menú **`Exportar ▾`** y elige exportar diapositivas/video (por defecto toma tu mapa en modo **Clásico**).
 
-Controles compartidos en los 3 modos:
-- **Rango `Desde / Hasta`** (`sliceSlidesByRange`) para exportar solo un subconjunto en `.odp`, `.pptx` o `.webm`.
-- **Selector de 3 temas** (`Tema del mapa` con contraste WCAG, `Oscuro` o `Claro`).
-- **Duración única por diapositiva (`1–60 s`)** en Video, siempre visible con atajo **Aplicar a todas**, total estimado y **vista previa sincronizada en vivo** al hacer clic o editar cada fila.
+#### Qué se exporta según el modo activo
 
-* **LibreOffice Impress ODF (`.odp`)** ([presentationOdpExporter.ts](../src/utils/presentationOdpExporter.ts)):
-  * Estándar abierto OASIS OpenDocument Presentation 1.3 con `<draw:rect>` y `<draw:frame>` desacoplados.
-  * Incrustación real de imágenes en `Pictures/` declaradas en `META-INF/manifest.xml` (`xmlns:xlink`).
-  * Notas del orador editables en `<presentation:notes>`.
-* **Microsoft PowerPoint (`.pptx`)** ([presentationPptxExporter.ts](../src/utils/presentationPptxExporter.ts)):
-  * Presentaciones nativas PPTX en **16:9 Widescreen** (13.333 × 7.5 pulgadas) o **4:3**.
-  * Imágenes de marcos dinámicos, tarjetas espaciales e imágenes adjuntas de nodos con `slide.addImage` y notas con `slide.addNotes`.
-* **Video Cinemático (`.webm` / `.mp4`)** ([presentationVideoRecorder.ts](../src/utils/presentationVideoRecorder.ts)):
-  * Salida sin audio (`audio: false`) topada a **`1080p` (`1920×1080`) o `720p` (`1280×720`)** a 30 FPS con `createSafeMediaRecorder` (conservando el codec completo y banner de error visible si el navegador lo rechaza).
-  * **Dinámica y Elaborada 3D:** vuelo continuo de cámara sin cortes (`easeInOutCubic` — paneo, zoom y rotación en 3D por el camino más corto), sin sombras fantasma de diapositivas vecinas y con cross-fade suave.
+| Modo activo | Qué incluye cada diapositiva o escena |
+| :--- | :--- |
+| **Clásica** | Diapositivas en cuadrícula 2×3 con títulos, descripciones, `#etiquetas`, porcentaje de progreso (`%`), imágenes adjuntas (`PNG`/`JPEG`) y notas del orador. |
+| **Dinámica** | Captura visual fiel de cada **marco** (`1920×1080` en `16:9` o `1600×1200` en `4:3`) tal como lo encuadraste sobre el mapa real. |
+| **Elaborada 3D** | Captura visual fiel de cada **tarjeta espacial** (fondo, degradado, trama, borde, radio, alineación, subtemas, `%`, `#etiquetas` y notas). |
+
+#### Control común: Rango de Diapositivas (`Desde / Hasta`)
+Si no necesitas exportar toda la presentación, usa **`Desde`** y **`Hasta`** en la parte superior izquierda para elegir únicamente las diapositivas, marcos o tarjetas que quieres incluir. Este filtro funciona igual en **`.odp`**, **`.pptx`** y **Video**.
+
+---
+
+#### Pestaña 1: Ofimática (`ODF .odp` y `PowerPoint .pptx`)
+
+1. **Formato de Diapositivas:**
+   - **LibreOffice / OpenOffice ODF (`.odp`) *(Preferido)*:** formato abierto compatible con LibreOffice Impress, OpenOffice y Google Presentaciones. Incrusta las imágenes dentro del archivo y conserva las notas del orador.
+   - **Microsoft PowerPoint (`.pptx`):** presentación nativa compatible con Microsoft PowerPoint, Apple Keynote y suites web, con imágenes y notas editables en cada diapositiva.
+2. **Estilo Visual de Diapositiva:** elige entre **`Tema del mapa`** (respeta los colores activos), **`Oscuro`** o **`Claro`**.
+3. **Opciones adicionales:**
+   - *Inyectar notas del orador en el panel de diapositiva* (para leer tu guion al proyectar).
+   - *Generar diapositiva de portada inicial*.
+4. **Proporción de Pantalla:** **`16:9 Panorámica (Estándar)`** o **`4:3 Clásica`**.
+5. Pulsa **`Descargar LibreOffice ODF (.odp)`** o **`Descargar PowerPoint (.pptx)`**.
+
+---
+
+#### Pestaña 2: Video Cinemático (`.webm` / `.mp4` — Sin Audio)
+
+Genera un video listo para demos, clases, documentación o redes sociales **directamente en tu navegador**, sin instalar editores externos ni subir tus mapas a ningún servidor.
+
+- **Grabación visual pura (sin audio):** el video se renderiza cuadro a cuadro a **30 FPS** sin pistas de audio, por lo que **no activa el micrófono ni pide permisos adicionales**. Puedes añadir voz en off o música después en cualquier editor si lo deseas.
+- **Cómo se anima el video según el modo:**
+  - **En modo Clásica:** avanza de forma limpia diapositiva a diapositiva.
+  - **En modo Dinámica (2 o más marcos):** realiza un **vuelo continuo de cámara sin cortes** (paneo y zoom suaves de ~1,0 s entre cada marco) recorriendo el mapa real.
+  - **En modo Elaborada 3D (2 o más tarjetas):** realiza un **vuelo espacial 3D sin cortes** (paneo, zoom y rotación suaves de ~1,1 s entre tarjetas).
+- **Estilo Visual de Video:** elige **`Tema mapa`**, **`Oscuro`** o **`Claro`** (en modo Clásico y vistas de tarjetas).
+- **Duración por Diapositiva (`1–60 s`) y vista previa en vivo:**
+  - En la lista de diapositivas puedes asignar una **duración distinta a cada una** (por ejemplo, `2 s` para una portada y `7 s` para una diapositiva con mucho contenido).
+  - Al **hacer clic o editar cualquier fila**, la **Simulación de Diapositiva Generada** (a la derecha) se actualiza al instante para mostrarte exactamente qué diapositiva estás ajustando.
+  - El contador **`Total ~Xs`** calcula la duración final estimada del video, incluyendo las transiciones de cámara en los modos Dinámica y Elaborada 3D.
+  - ¿Quieres el mismo tiempo en todas? Escribe un número en **`Aplicar a todas:`** y pulsa **`Aplicar`**.
+- **Resolución de Video:**
+  - **`1080p Full HD (1920×1080)`:** máxima nitidez para pantallas grandes, YouTube o presentaciones ejecutivas.
+  - **`720p HD (1280×720)`:** archivo más ligero y renderizado más rápido (recomendado para presentaciones largas o equipos con poca memoria).
+- **Progreso, formato y descarga automática:**
+  - Al pulsar **`Grabar y Descargar Video (Sin Audio)`**, aparece una barra de progreso (*`Grabando diapositiva X de Y...`*).
+  - **Mantén la pestaña del navegador visible y activa** mientras dura la grabación para evitar pausas o saltos de fotograma.
+  - Al llegar al `100%`, el archivo se descarga automáticamente como **`.webm`** (o **`.mp4`** si tu navegador admite ese códec nativamente). Si el navegador rechaza el códec o la grabación falla, aparecerá un aviso de error en rojo dentro del mismo modal.
+
+> 💡 **Consejo práctico:** si necesitas compartir el video en apps que no abren `.webm` (como algunos celulares o WhatsApp antiguo), puedes convertirlo en segundos a `.mp4` con VLC, HandBrake o FFmpeg.
+
+---
+
+### 🌟 Caso Práctico Real 9: Grabar un Video Cinemático 1080p de tu Presentación
+
+1. **Prepara tu recorrido:** abre el modo de presentación que prefieras (por ejemplo, **Dinámica** con 4 marcos o **Elaborada 3D** con 4 tarjetas) y comprueba el orden en la pantalla.
+2. **Abre el exportador de video:** pulsa **Exportar** en la cabecera de la presentación y haz clic en la pestaña **`Video Cinemático (.mp4 / .webm)`**.
+3. **Ajusta qué y cuánto dura cada escena:**
+   - Si solo quieres grabar una parte, ajusta **`Desde`** y **`Hasta`**.
+   - Haz clic en cada fila de la lista **Duración por Diapositiva** para verla en la vista previa derecha y ponle sus segundos (ej. portada `3 s`, contenido `6 s`, cierre `4 s`), o usa **`Aplicar a todas:`** → **`Aplicar`**.
+   - Revisa el indicador **`Total ~Xs`**.
+4. **Elige calidad y graba:** selecciona **`1080p Full HD (1920×1080)`** (o `720p HD` si prefieres un archivo más liviano) y pulsa **`Grabar y Descargar Video (Sin Audio)`**.
+5. **Espera sin cerrar la pestaña:** cuando la barra de progreso llegue al `100%`, el video se descargará automáticamente con el título de tu mapa.
 
 ---
 
