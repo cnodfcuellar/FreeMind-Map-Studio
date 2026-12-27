@@ -20,8 +20,7 @@ import { ErrorBoundary } from './components/atoms/ErrorBoundary';
 
 
 // Componentes Principales (Organisms)
-import { MenuBar } from './components/MenuBar';
-import { ToolBar } from './components/ToolBar';
+import { UnifiedTopBar } from './components/UnifiedTopBar';
 import { FilterBar } from './components/FilterBar';
 import { MindMapCanvas } from './components/MindMapCanvas';
 import { ToolPanel } from './components/organisms/toolpanel/ToolPanel';
@@ -255,10 +254,19 @@ export default function App() {
       isToolPanelOpen={isToolPanelOpen}
       isFilterBarOpen={isFilterBarOpen}
       menuBar={
-        <MenuBar
+        <UnifiedTopBar
           mindMap={mindMap}
+          selectedNode={selectedNode}
           canUndo={historyPast.length > 0}
           canRedo={historyFuture.length > 0}
+          isToolPanelOpen={isToolPanelOpen}
+          isFilterBarOpen={isFilterBarOpen}
+          historyCount={historyPast.length + historyFuture.length}
+          uiTheme={uiTheme}
+          onCycleTheme={() => setUiTheme((t) => getNextTheme(t))}
+          onTitleChange={(newTitle) =>
+            setMindMap((m) => ({ ...m, title: newTitle, updatedAt: Date.now() }))
+          }
           onNewMap={() => {
             pushHistory(mindMap);
             setMindMap({
@@ -272,12 +280,6 @@ export default function App() {
           onOpenTemplates={() => setIsTemplatesModalOpen(true)}
           onOpenSavedMaps={() => setIsSavedMapsModalOpen(true)}
           onSaveMap={() => saveCurrentMap(mindMap)}
-          onOpenExportModal={() => setIsExportModalOpen(true)}
-          onOpenPdfModal={() => setIsPdfModalOpen(true)}
-          onOpenImageModal={(tab) => {
-            setImageExportInitialTab(tab || 'image');
-            setIsImageExportModalOpen(true);
-          }}
           onOpenImportModal={() => setIsExportModalOpen(true)}
           onUndo={handleUndo}
           onRedo={handleRedo}
@@ -285,26 +287,7 @@ export default function App() {
           onAddChild={() => handleAddChild()}
           onAddSibling={() => handleAddSibling()}
           onDeleteNode={() => handleDeleteNode()}
-          onToggleOutline={() => setIsOutlineOpen((o) => !o)}
-          onStartPresentation={(mode) => {
-            if (mode === 'elaborate') {
-              setPresentationType('elaborate');
-            } else if (mode === 'classic') {
-              setPresentationType('classic');
-            } else {
-              setPresentationType('dynamic');
-            }
-            setIsPresentationMode(true);
-          }}
-          onOpenShortcuts={() => setIsShortcutsModalOpen(true)}
-          onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-          onToggleFullscreen={() => {
-            if (!document.fullscreenElement) {
-              document.documentElement.requestFullscreen();
-            } else {
-              document.exitFullscreen();
-            }
-          }}
+          onToggleFold={() => handleToggleFold()}
           onFoldAll={handleFoldAll}
           onUnfoldAll={handleUnfoldAll}
           onOpenConnectorModal={() => setConnectorSourceId(selectedNodeId || mindMap.rootId)}
@@ -328,41 +311,14 @@ export default function App() {
               });
             }
           }}
-          onTitleChange={(newTitle) =>
-            setMindMap((m) => ({ ...m, title: newTitle, updatedAt: Date.now() }))
-          }
-          onOpenIconPack={() => setIsIconPackModalOpen(true)}
-          uiTheme={uiTheme}
-          onCycleTheme={() => setUiTheme((t) => getNextTheme(t))}
+          onOpenIconPackModal={() => setIsIconPackModalOpen(true)}
           onChangeTheme={(themeId) => {
             pushHistory(mindMap);
             setMindMap((m) => ({ ...m, themeId, updatedAt: Date.now() }));
           }}
-          onChangeShape={(shape) => {
-            if (selectedNode) updateNode(selectedNode.id, { shape });
-          }}
           onResetFormat={handleResetNodeFormat}
-        />
-      }
-      toolBar={
-        <ToolBar
-          mindMap={mindMap}
-          selectedNode={selectedNode}
-          canUndo={historyPast.length > 0}
-          canRedo={historyFuture.length > 0}
-          isToolPanelOpen={isToolPanelOpen}
-          isFilterBarOpen={isFilterBarOpen}
-          onUndo={handleUndo}
-          onRedo={handleRedo}
-          onOpenHistoryTimeline={() => setIsHistoryModalOpen(true)}
-          historyCount={historyPast.length + historyFuture.length}
-          onAddChild={() => handleAddChild()}
-          onAddSibling={() => handleAddSibling()}
-          onDeleteNode={() => handleDeleteNode()}
-          onToggleOutline={() => setIsOutlineOpen((o) => !o)}
-          onToggleToolPanel={() => setIsToolPanelOpen((t) => !t)}
-          onToggleFilterBar={() => setIsFilterBarOpen((f) => !f)}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+          onToggleFilterBar={() => setIsFilterBarOpen((f) => !f)}
           onAutoArrange={(mode) => {
             pushHistory(mindMap);
             setMindMap((m) => {
@@ -378,10 +334,20 @@ export default function App() {
             });
             setFocusTarget({ nodeId: mindMap.rootId, timestamp: Date.now() });
           }}
-          onToggleGlobalVisibility={(key: 'hideAllBodies' | 'hideAllImages' | 'hideAllTags' | 'hideAllIcons' | 'hideAllLinks') => {
+          onToggleGlobalVisibility={(key) => {
             pushHistory(mindMap);
             setMindMap((m) => ({ ...m, [key]: !m[key], updatedAt: Date.now() }));
           }}
+          onToggleOutline={() => setIsOutlineOpen((o) => !o)}
+          onToggleToolPanel={() => setIsToolPanelOpen((t) => !t)}
+          onToggleFullscreen={() => {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen();
+            } else {
+              document.exitFullscreen();
+            }
+          }}
+          onOpenShortcuts={() => setIsShortcutsModalOpen(true)}
           onStartPresentation={(mode) => {
             if (mode === 'elaborate') {
               setPresentationType('elaborate');
@@ -399,30 +365,6 @@ export default function App() {
             setIsImageExportModalOpen(true);
           }}
           onOpenPresentationExportModal={() => setIsPresentationExportOpen(true)}
-          onOpenConnectorModal={() => setConnectorSourceId(selectedNodeId || mindMap.rootId)}
-          onToggleCloud={() => {
-            if (selectedNodeId) {
-              const curr = mindMap.nodes[selectedNodeId];
-              updateNode(selectedNodeId, {
-                cloud: curr?.cloud?.enabled
-                  ? undefined
-                  : {
-                      enabled: true,
-                      color: '#3b82f6',
-                      shape: 'cloud-scallop',
-                      opacity: 0.08,
-                      bgType: 'color',
-                      borderColor: '#3b82f6',
-                      borderWidth: 1.5,
-                      borderDash: 'dashed',
-                      shadow: true,
-                    },
-              });
-            }
-          }}
-          onChangeShape={(shape: NodeShape) => {
-            if (selectedNode) updateNode(selectedNode.id, { shape });
-          }}
         />
       }
       filterBar={

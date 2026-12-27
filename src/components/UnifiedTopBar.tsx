@@ -1,0 +1,864 @@
+import React, { useState, useRef, useEffect } from 'react';
+import type { MindMap, MindNode } from '../types/mindmap';
+import type { UiTheme } from '../utils/uiTheme';
+import { THEMES } from '../utils/themes';
+import { ExportMenuItems } from './molecules/ExportMenuItems';
+import {
+  Menu,
+  ChevronDown,
+  Plus,
+  FolderPlus,
+  Trash2,
+  Minimize2,
+  Maximize2,
+  Undo2,
+  Redo2,
+  History,
+  Command,
+  Search,
+  Sparkles,
+  Eye,
+  EyeOff,
+  Presentation,
+  FileDown,
+  FileUp,
+  Save,
+  FolderOpen,
+  LayoutTemplate,
+  Cloud,
+  Link,
+  Eraser,
+  ListTree,
+  Sliders,
+  HelpCircle,
+  Maximize,
+  Map,
+  Zap,
+  Image as ImageIcon,
+  FileText,
+  Tag,
+  Sun,
+  Moon,
+  Coffee,
+  Palette,
+  ChevronsDownUp,
+  ChevronsUpDown,
+} from 'lucide-react';
+
+export interface UnifiedTopBarProps {
+  mindMap: MindMap;
+  selectedNode: MindNode | null;
+  canUndo: boolean;
+  canRedo: boolean;
+  isFilterBarOpen: boolean;
+  isToolPanelOpen: boolean;
+  historyCount?: number;
+  uiTheme?: UiTheme;
+  onCycleTheme?: () => void;
+  onTitleChange: (newTitle: string) => void;
+
+  // Archivo
+  onNewMap: () => void;
+  onOpenTemplates: () => void;
+  onOpenSavedMaps: () => void;
+  onSaveMap: () => void;
+  onOpenImportModal: () => void;
+
+  // Edición y estructura
+  onUndo: () => void;
+  onRedo: () => void;
+  onOpenHistoryTimeline?: () => void;
+  onAddChild: () => void;
+  onAddSibling: () => void;
+  onDeleteNode: () => void;
+  onToggleFold?: () => void;
+  onFoldAll: () => void;
+  onUnfoldAll: () => void;
+
+  // Insertar / Formato
+  onOpenConnectorModal: () => void;
+  onToggleCloud: () => void;
+  onOpenIconPackModal?: () => void;
+  onChangeTheme?: (themeId: string) => void;
+  onResetFormat?: () => void;
+
+  // Navegar / Organizar / Vista
+  onOpenCommandPalette?: () => void;
+  onToggleFilterBar: () => void;
+  onAutoArrange?: (mode: 'balanced' | 'compact' | 'spacious' | 'fit') => void;
+  onToggleGlobalVisibility?: (
+    key: 'hideAllBodies' | 'hideAllImages' | 'hideAllTags' | 'hideAllIcons' | 'hideAllLinks'
+  ) => void;
+  onToggleOutline: () => void;
+  onToggleToolPanel: () => void;
+  onToggleFullscreen: () => void;
+  onOpenShortcuts: () => void;
+
+  // Salida
+  onStartPresentation: (mode?: 'classic' | 'dynamic' | 'elaborate') => void;
+  onOpenExportModal: () => void;
+  onOpenPdfModal?: () => void;
+  onOpenImageModal?: (tab?: 'image' | 'outline') => void;
+  onOpenPresentationExportModal?: () => void;
+}
+
+type OpenPopover = 'menu' | 'autoArrange' | 'visibility' | 'presentation' | 'export' | null;
+
+export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
+  mindMap,
+  selectedNode,
+  canUndo,
+  canRedo,
+  isFilterBarOpen,
+  historyCount,
+  uiTheme = 'claro',
+  onCycleTheme,
+  onTitleChange,
+  onNewMap,
+  onOpenTemplates,
+  onOpenSavedMaps,
+  onSaveMap,
+  onOpenImportModal,
+  onUndo,
+  onRedo,
+  onOpenHistoryTimeline,
+  onAddChild,
+  onAddSibling,
+  onDeleteNode,
+  onToggleFold,
+  onFoldAll,
+  onUnfoldAll,
+  onOpenConnectorModal,
+  onToggleCloud,
+  onOpenIconPackModal,
+  onChangeTheme,
+  onResetFormat,
+  onOpenCommandPalette,
+  onToggleFilterBar,
+  onAutoArrange,
+  onToggleGlobalVisibility,
+  onToggleOutline,
+  onToggleToolPanel,
+  onToggleFullscreen,
+  onOpenShortcuts,
+  onStartPresentation,
+  onOpenExportModal,
+  onOpenPdfModal,
+  onOpenImageModal,
+  onOpenPresentationExportModal,
+}) => {
+  const [openPopover, setOpenPopover] = useState<OpenPopover>(null);
+  const [isThemesOpen, setIsThemesOpen] = useState(false);
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [titleInput, setTitleInput] = useState(mindMap.title);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setTitleInput(mindMap.title);
+  }, [mindMap.title]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setOpenPopover(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const togglePopover = (name: Exclude<OpenPopover, null>) => {
+    setOpenPopover((prev) => (prev === name ? null : name));
+    if (name !== 'menu') {
+      setIsThemesOpen(false);
+    }
+  };
+
+  const closeAll = () => {
+    setOpenPopover(null);
+    setIsThemesOpen(false);
+  };
+
+  const handleTitleSubmit = () => {
+    if (titleInput.trim()) {
+      onTitleChange(titleInput.trim());
+    } else {
+      setTitleInput(mindMap.title);
+    }
+    setIsEditingTitle(false);
+  };
+
+  const hasAnyHiddenGlobal = Boolean(
+    mindMap?.hideAllBodies ||
+      mindMap?.hideAllImages ||
+      mindMap?.hideAllTags ||
+      mindMap?.hideAllIcons ||
+      mindMap?.hideAllLinks
+  );
+
+  const canDeleteSelected = Boolean(selectedNode && selectedNode.parentId !== null);
+  const canFoldSelected = Boolean(selectedNode && selectedNode.children && selectedNode.children.length > 0);
+  const themeEntries = Object.values(THEMES);
+
+  return (
+    <header
+      ref={headerRef}
+      className="h-12 min-h-[46px] bg-[var(--chrome-toolbar)] border-b border-[var(--sp-border)] px-2 sm:px-3 flex items-center justify-between gap-2 z-50 relative shrink-0 select-none text-xs"
+    >
+      {/* 1. Left Zone: Vector Logo + Menú ▾ + Editable Map Title */}
+      <div className="flex items-center gap-2 min-w-0 shrink">
+        {/* Vector Brand Mark */}
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          className="shrink-0"
+          aria-hidden="true"
+        >
+          <rect width="24" height="24" rx="6" fill="#2563eb" />
+          <path
+            d="M8.5 11.2 L15 7.5 M8.5 12.8 L15 16.5"
+            stroke="#ffffff"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <circle cx="7" cy="12" r="2.6" fill="#ffffff" />
+          <circle cx="16.5" cy="7" r="2.1" fill="#bfdbfe" />
+          <circle cx="16.5" cy="17" r="2.1" fill="#bfdbfe" />
+        </svg>
+
+        {/* Consolidated Menú ▾ */}
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            title="Menú principal (Archivo, Insertar, Formato, Ver y Ayuda)"
+            onClick={() => togglePopover('menu')}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--chrome-bar)] text-white hover:opacity-90 font-semibold text-xs transition-opacity cursor-pointer"
+          >
+            <Menu className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Menú</span>
+            <ChevronDown
+              className={`w-3 h-3 transition-transform duration-150 ${
+                openPopover === 'menu' ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {openPopover === 'menu' && (
+            <div className="absolute top-full left-0 mt-1.5 w-72 max-h-[calc(100vh-64px)] overflow-y-auto bg-[var(--sp-pop)] backdrop-blur-md text-[var(--sp-text)] rounded-2xl border border-[var(--sp-border)] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              {/* Brand & Offline Header */}
+              <div className="px-2.5 py-1.5 mb-1 border-b border-[var(--sp-border)] flex items-center justify-between gap-2">
+                <span className="font-bold text-[11.5px] truncate">FreeMind Map Studio</span>
+                <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-700/60 text-emerald-300 text-[9.5px] font-semibold shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  100% Offline
+                </span>
+              </div>
+
+              {/* Archivo */}
+              <div className="px-2.5 pt-1 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                Archivo
+              </div>
+              <button
+                type="button"
+                onClick={() => { onNewMap(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5 text-blue-500" /> Nuevo Mapa
+              </button>
+              <button
+                type="button"
+                onClick={() => { onOpenTemplates(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <LayoutTemplate className="w-3.5 h-3.5 text-indigo-500" /> Plantillas de Ejemplo
+              </button>
+              <button
+                type="button"
+                onClick={() => { onOpenSavedMaps(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <FolderOpen className="w-3.5 h-3.5 text-amber-500" /> Mis Mapas Guardados
+              </button>
+              <button
+                type="button"
+                onClick={() => { onSaveMap(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <Save className="w-3.5 h-3.5 text-emerald-500" /> Guardar Ahora
+                </span>
+                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">Ctrl+S</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => { onOpenImportModal(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <FileUp className="w-3.5 h-3.5 text-purple-500" /> Importar Freeplane (.mm)
+              </button>
+
+              <div className="my-1.5 border-t border-[var(--sp-border)]" />
+
+              {/* Insertar y Formato */}
+              <div className="px-2.5 pt-0.5 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                Insertar y Formato
+              </div>
+              <button
+                type="button"
+                onClick={() => { onOpenConnectorModal(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <Link className="w-3.5 h-3.5 text-cyan-500" /> Conector de Relación
+              </button>
+              <button
+                type="button"
+                onClick={() => { onToggleCloud(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <Cloud className="w-3.5 h-3.5 text-amber-500" /> Nube de Rama
+              </button>
+              {onOpenIconPackModal && (
+                <button
+                  type="button"
+                  onClick={() => { onOpenIconPackModal(); closeAll(); }}
+                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5 text-indigo-500" /> Pack Iconos Vectoriales
+                  </span>
+                  <span className="text-[9.5px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 px-1.5 py-0.5 rounded-full">
+                    500+
+                  </span>
+                </button>
+              )}
+              {onChangeTheme && (
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setIsThemesOpen((o) => !o)}
+                    className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 font-medium">
+                      <Palette className="w-3.5 h-3.5 text-blue-500" /> Temas del Mapa ({themeEntries.length})
+                    </span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 text-[var(--sp-muted)] transition-transform duration-150 ${
+                        isThemesOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isThemesOpen && (
+                    <div className="mx-1 my-1 p-1.5 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-bg2)] grid grid-cols-1 gap-0.5">
+                      {themeEntries.map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => { onChangeTheme(t.id); closeAll(); }}
+                          className={`w-full px-2 py-1 rounded-lg text-left flex items-center justify-between text-[11px] hover:bg-[var(--sp-hover)] cursor-pointer ${
+                            mindMap.themeId === t.id ? 'font-bold text-blue-600 dark:text-blue-400' : ''
+                          }`}
+                        >
+                          <span className="flex items-center gap-2 truncate">
+                            <span
+                              className="w-3 h-3 rounded-full border border-black/15 shrink-0"
+                              style={{ backgroundColor: t.rootBg }}
+                            />
+                            <span className="truncate">{t.name}</span>
+                          </span>
+                          {mindMap.themeId === t.id && (
+                            <span className="text-[9px] font-bold">Activo</span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+              {onResetFormat && (
+                <button
+                  type="button"
+                  onClick={() => { onResetFormat(); closeAll(); }}
+                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                >
+                  <Eraser className="w-3.5 h-3.5" /> Restablecer Formato del Nodo
+                </button>
+              )}
+
+              <div className="my-1.5 border-t border-[var(--sp-border)]" />
+
+              {/* Ver y Ayuda */}
+              <div className="px-2.5 pt-0.5 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                Ver y Ayuda
+              </div>
+              <button
+                type="button"
+                onClick={() => { onToggleOutline(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <ListTree className="w-3.5 h-3.5 text-indigo-500" /> Panel de Esquema
+                </span>
+                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">Alt+O</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => { onToggleToolPanel(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <Sliders className="w-3.5 h-3.5 text-blue-500" /> Panel de Propiedades
+                </span>
+                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">Alt+P</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => { onToggleFilterBar(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <Search className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Buscar y Filtrar
+                </span>
+                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">Ctrl+F</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => { onUnfoldAll(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <ChevronsUpDown className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Desplegar Todo el Mapa
+              </button>
+              <button
+                type="button"
+                onClick={() => { onFoldAll(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <ChevronsDownUp className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Plegar Todas las Ramas
+              </button>
+              <button
+                type="button"
+                onClick={() => { onToggleFullscreen(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <Maximize className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Pantalla Completa
+                </span>
+                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">F11</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => { onOpenShortcuts(); closeAll(); }}
+                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <HelpCircle className="w-3.5 h-3.5 text-blue-500" /> Atajos de Teclado
+                </span>
+                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">?</kbd>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Editable Map Title */}
+        {isEditingTitle ? (
+          <input
+            type="text"
+            autoFocus
+            value={titleInput}
+            onChange={(e) => setTitleInput(e.target.value)}
+            onBlur={handleTitleSubmit}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleTitleSubmit();
+              if (e.key === 'Escape') {
+                setTitleInput(mindMap.title);
+                setIsEditingTitle(false);
+              }
+            }}
+            className="w-44 lg:w-56 bg-[var(--sp-input)] border border-blue-500 rounded-md px-2 py-1 text-xs font-semibold text-[var(--sp-text)] outline-none"
+          />
+        ) : (
+          <button
+            type="button"
+            title="Doble clic para cambiar el título del mapa"
+            onDoubleClick={() => setIsEditingTitle(true)}
+            className="max-w-[140px] lg:max-w-[210px] xl:max-w-[260px] truncate px-2 py-1 rounded-md text-xs font-bold text-[var(--sp-text)] hover:bg-[var(--sp-hover)] transition-colors cursor-text"
+          >
+            {mindMap.title}
+          </button>
+        )}
+      </div>
+
+      {/* 2. Center Zone: Dark Editing Pill */}
+      <div className="flex items-center gap-0.5 bg-[var(--chrome-bar)] text-white rounded-full px-1.5 py-1 shadow-xs shrink-0">
+        <button
+          type="button"
+          title="Deshacer (Ctrl+Z)"
+          disabled={!canUndo}
+          onClick={onUndo}
+          className="p-1.5 rounded-full hover:bg-white/10 disabled:opacity-35 disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-default"
+        >
+          <Undo2 className="w-3.5 h-3.5" />
+        </button>
+        <button
+          type="button"
+          title="Rehacer (Ctrl+Y)"
+          disabled={!canRedo}
+          onClick={onRedo}
+          className="p-1.5 rounded-full hover:bg-white/10 disabled:opacity-35 disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-default"
+        >
+          <Redo2 className="w-3.5 h-3.5" />
+        </button>
+        {onOpenHistoryTimeline && (
+          <button
+            type="button"
+            title="Línea de Tiempo del Historial (Ctrl+Shift+H)"
+            onClick={onOpenHistoryTimeline}
+            className="relative p-1.5 rounded-full text-indigo-300 hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <History className="w-3.5 h-3.5" />
+            {typeof historyCount === 'number' && historyCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 px-1 min-w-[14px] h-3.5 bg-indigo-500 text-white rounded-full text-[9px] font-bold flex items-center justify-center">
+                {historyCount}
+              </span>
+            )}
+          </button>
+        )}
+
+        <div className="w-px h-4 bg-white/15 mx-1" />
+
+        <button
+          type="button"
+          title="Agregar Nodo Hijo (Tab o Insert)"
+          onClick={onAddChild}
+          className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-colors cursor-pointer"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Hijo</span>
+        </button>
+        <button
+          type="button"
+          title="Agregar Nodo Hermano (Enter)"
+          onClick={onAddSibling}
+          className="flex items-center gap-1 px-2 py-1 rounded-full text-emerald-300 hover:bg-white/10 font-semibold text-xs transition-colors cursor-pointer"
+        >
+          <FolderPlus className="w-3.5 h-3.5" />
+          <span className="hidden lg:inline">Hermano</span>
+        </button>
+        <button
+          type="button"
+          title="Eliminar Nodo Seleccionado (Supr / Delete)"
+          disabled={!canDeleteSelected}
+          onClick={onDeleteNode}
+          className="p-1.5 rounded-full text-rose-300 hover:bg-rose-500/20 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-default"
+        >
+          <Trash2 className="w-3.5 h-3.5" />
+        </button>
+        <button
+          type="button"
+          title="Plegar / Desplegar Rama (Espacio)"
+          disabled={!canFoldSelected}
+          onClick={onToggleFold}
+          className="p-1.5 rounded-full text-slate-200 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-default"
+        >
+          {selectedNode?.folded ? (
+            <Maximize2 className="w-3.5 h-3.5" />
+          ) : (
+            <Minimize2 className="w-3.5 h-3.5" />
+          )}
+        </button>
+
+        <div className="w-px h-4 bg-white/15 mx-1" />
+
+        {onOpenCommandPalette && (
+          <button
+            type="button"
+            title="Paleta de Comandos Rápida (Ctrl+K / ⌘K)"
+            onClick={onOpenCommandPalette}
+            className="flex items-center gap-1 px-2 py-1 rounded-full text-blue-300 hover:bg-white/10 font-semibold text-[11px] transition-colors cursor-pointer"
+          >
+            <Command className="w-3 h-3" />
+            <span className="hidden sm:inline font-mono">⌘K</span>
+          </button>
+        )}
+        <button
+          type="button"
+          title="Buscar y Filtrar (Ctrl+F)"
+          onClick={onToggleFilterBar}
+          className={`p-1.5 rounded-full transition-colors cursor-pointer ${
+            isFilterBarOpen
+              ? 'bg-blue-500 text-white'
+              : 'text-slate-200 hover:bg-white/10'
+          }`}
+        >
+          <Search className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      {/* 3. Right Zone: Auto-ordenar · Vista · Presentar · Exportar · Tema UI */}
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        {/* Auto-ordenar Split Button */}
+        {onAutoArrange && (
+          <div className="relative shrink-0">
+            <div className="flex items-center rounded-lg overflow-hidden border border-blue-200/80 dark:border-blue-800/80 bg-blue-50/80 dark:bg-blue-950/40">
+              <button
+                type="button"
+                title="Auto-ordenar mapa (evita colisiones y solapamientos)"
+                onClick={() => {
+                  onAutoArrange('balanced');
+                  closeAll();
+                }}
+                className="flex items-center gap-1 px-2 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 transition-colors cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span className="hidden xl:inline">Auto-ordenar</span>
+              </button>
+              <button
+                type="button"
+                title="Opciones de densidad de auto-ordenamiento"
+                onClick={() => togglePopover('autoArrange')}
+                className="px-1 py-1.5 border-l border-blue-200/80 dark:border-blue-800/80 text-blue-700 dark:text-blue-300 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 transition-colors cursor-pointer"
+              >
+                <ChevronDown
+                  className={`w-3 h-3 transition-transform duration-150 ${
+                    openPopover === 'autoArrange' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </div>
+
+            {openPopover === 'autoArrange' && (
+              <div className="absolute right-0 top-full mt-1.5 w-64 bg-[var(--sp-pop)] backdrop-blur-md rounded-2xl border border-[var(--sp-border)] shadow-2xl p-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-xs">
+                <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                  Auto-ordenar (Anti-colisión)
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { onAutoArrange('balanced'); closeAll(); }}
+                  className="w-full px-2.5 py-2 rounded-xl text-left hover:bg-[var(--sp-hover)] flex items-center justify-between text-[var(--sp-text)] cursor-pointer"
+                >
+                  <span className="font-semibold">Equilibrado</span>
+                  <span className="text-[10px] text-[var(--sp-muted)]">Recomendado</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { onAutoArrange('compact'); closeAll(); }}
+                  className="w-full px-2.5 py-2 rounded-xl text-left hover:bg-[var(--sp-hover)] flex items-center justify-between text-[var(--sp-text)] cursor-pointer"
+                >
+                  <span>Compacto</span>
+                  <span className="text-[10px] text-[var(--sp-muted)]">Más denso</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { onAutoArrange('spacious'); closeAll(); }}
+                  className="w-full px-2.5 py-2 rounded-xl text-left hover:bg-[var(--sp-hover)] flex items-center justify-between text-[var(--sp-text)] cursor-pointer"
+                >
+                  <span>Amplio</span>
+                  <span className="text-[10px] text-[var(--sp-muted)]">Más aire</span>
+                </button>
+                <div className="my-1 border-t border-[var(--sp-border)]" />
+                <button
+                  type="button"
+                  onClick={() => { onAutoArrange('fit'); closeAll(); }}
+                  className="w-full px-2.5 py-2 rounded-xl text-left hover:bg-[var(--sp-hover)] flex items-center gap-2 text-blue-700 dark:text-blue-300 font-semibold cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Solo separar y centrar vista</span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Vista (Global Visibility Dropdown) */}
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            title="Visibilidad de elementos y modo enfoque (Ocultar/Mostrar imágenes, cuerpo, tags)"
+            onClick={() => togglePopover('visibility')}
+            className={`flex items-center gap-1 px-2 py-1.5 rounded-lg font-semibold text-xs border transition-colors cursor-pointer ${
+              openPopover === 'visibility'
+                ? 'bg-amber-100 border-amber-300 text-amber-800 dark:bg-amber-900/50 dark:border-amber-700 dark:text-amber-200'
+                : hasAnyHiddenGlobal
+                ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-300'
+                : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+            }`}
+          >
+            {hasAnyHiddenGlobal ? (
+              <EyeOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+            ) : (
+              <Eye className="w-3.5 h-3.5 text-[var(--sp-muted)]" />
+            )}
+            <span className="hidden lg:inline">Vista</span>
+            <ChevronDown
+              className={`w-3 h-3 text-[var(--sp-muted)] transition-transform duration-150 ${
+                openPopover === 'visibility' ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {openPopover === 'visibility' && (
+            <div className="absolute right-0 top-full mt-1.5 w-64 bg-[var(--sp-pop)] backdrop-blur-md rounded-2xl border border-[var(--sp-border)] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="px-2.5 py-1.5 border-b border-[var(--sp-border)] mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                  Visibilidad Global (Modo Enfoque)
+                </span>
+              </div>
+              {[
+                { key: 'hideAllBodies' as const, label: 'Cuerpos / Explicación', Icon: FileText, color: 'text-emerald-600', badge: 'bg-emerald-100 text-emerald-700' },
+                { key: 'hideAllImages' as const, label: 'Imágenes adjuntas', Icon: ImageIcon, color: 'text-purple-600', badge: 'bg-purple-100 text-purple-700' },
+                { key: 'hideAllTags' as const, label: 'Etiquetas (#Tags)', Icon: Tag, color: 'text-amber-600', badge: 'bg-amber-100 text-amber-700' },
+                { key: 'hideAllIcons' as const, label: 'Iconos temáticos', Icon: Sparkles, color: 'text-blue-600', badge: 'bg-blue-100 text-blue-700' },
+                { key: 'hideAllLinks' as const, label: 'Insignias de enlace', Icon: Link, color: 'text-cyan-600', badge: 'bg-cyan-100 text-cyan-700' },
+              ].map((item) => {
+                const isHidden = Boolean(mindMap?.[item.key]);
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => onToggleGlobalVisibility?.(item.key)}
+                    className="w-full px-2.5 py-2 rounded-xl text-left hover:bg-[var(--sp-hover)] flex items-center justify-between text-xs transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2 text-[var(--sp-text)] font-medium">
+                      <item.Icon className={`w-4 h-4 ${item.color}`} />
+                      <span>{item.label}</span>
+                    </div>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        isHidden ? 'bg-rose-100 text-rose-700' : item.badge
+                      }`}
+                    >
+                      {isHidden ? 'Oculto' : 'Visible'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Presentar Dropdown */}
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            title="Modos de Presentación (F5)"
+            onClick={() => togglePopover('presentation')}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg font-semibold text-xs border border-purple-200/80 dark:border-purple-800/80 bg-purple-50/80 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 hover:bg-purple-100/80 dark:hover:bg-purple-900/50 transition-colors cursor-pointer"
+          >
+            <Presentation className="w-3.5 h-3.5" />
+            <span className="hidden lg:inline">Presentar</span>
+            <ChevronDown
+              className={`w-3 h-3 transition-transform duration-150 ${
+                openPopover === 'presentation' ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {openPopover === 'presentation' && (
+            <div className="absolute right-0 top-full mt-1.5 w-72 bg-[var(--sp-pop)] backdrop-blur-md rounded-2xl border border-[var(--sp-border)] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="px-2.5 py-1.5 border-b border-[var(--sp-border)] mb-1 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                  Tipos de Presentación
+                </span>
+                <span className="text-[9px] font-mono text-purple-600 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 px-1.5 py-0.5 rounded-md font-semibold">
+                  F5
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => { closeAll(); onStartPresentation('classic'); }}
+                className="w-full p-2 rounded-xl text-left hover:bg-purple-50 dark:hover:bg-purple-950/40 flex items-start gap-2.5 transition-colors cursor-pointer"
+              >
+                <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <Presentation className="w-4 h-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="font-bold text-xs text-[var(--sp-text)]">Clásico</div>
+                  <p className="text-[11px] text-[var(--sp-muted)] leading-tight mt-0.5">
+                    Diapositivas paso a paso por nodos y notas
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { closeAll(); onStartPresentation('elaborate'); }}
+                className="w-full p-2 rounded-xl text-left hover:bg-indigo-50 dark:hover:bg-indigo-950/40 flex items-start gap-2.5 transition-colors cursor-pointer"
+              >
+                <div className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <Map className="w-4 h-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="font-bold text-xs text-[var(--sp-text)]">Elaborado (Espacial Prezi)</div>
+                  <p className="text-[11px] text-[var(--sp-muted)] leading-tight mt-0.5">
+                    Lienzo libre, rotación de tarjetas y vuelo cinemático con zoom
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { closeAll(); onStartPresentation('dynamic'); }}
+                className="w-full p-2 rounded-xl text-left hover:bg-pink-50 dark:hover:bg-pink-950/40 flex items-start gap-2.5 transition-colors cursor-pointer"
+              >
+                <div className="w-8 h-8 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <Zap className="w-4 h-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="font-bold text-xs text-[var(--sp-text)]">Dinámico (Estilo Mindomo)</div>
+                  <p className="text-[11px] text-[var(--sp-muted)] leading-tight mt-0.5">
+                    Vuelo de cámara sobre el lienzo con editor de marcos y foco Spotlight
+                  </p>
+                </div>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Unified Export Dropdown */}
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            title="Exportar mapa (PDF, Imagen HD, Markdown, .mm/HTML, Diapositivas)"
+            onClick={() => togglePopover('export')}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold text-xs shadow-xs transition-colors cursor-pointer"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Exportar</span>
+            <ChevronDown
+              className={`w-3 h-3 transition-transform duration-150 ${
+                openPopover === 'export' ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {openPopover === 'export' && (
+            <div className="absolute right-0 top-full mt-1.5 w-72 bg-[var(--sp-pop)] backdrop-blur-md rounded-2xl border border-[var(--sp-border)] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <ExportMenuItems
+                onOpenExportModal={onOpenExportModal}
+                onOpenPdfModal={onOpenPdfModal}
+                onOpenImageModal={onOpenImageModal}
+                onOpenPresentationExportModal={onOpenPresentationExportModal}
+                onItemSelect={closeAll}
+              />
+            </div>
+          )}
+        </div>
+
+        {/* UI Theme Switcher */}
+        {onCycleTheme && (
+          <button
+            type="button"
+            onClick={onCycleTheme}
+            title={`Tema de interfaz: ${uiTheme} (clic para cambiar)`}
+            className="p-1.5 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
+          >
+            {uiTheme === 'claro' && <Sun className="w-3.5 h-3.5" />}
+            {uiTheme === 'oscuro' && <Moon className="w-3.5 h-3.5" />}
+            {uiTheme === 'sepia' && <Coffee className="w-3.5 h-3.5" />}
+          </button>
+        )}
+      </div>
+    </header>
+  );
+};

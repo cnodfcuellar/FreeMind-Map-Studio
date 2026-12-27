@@ -1,0 +1,176 @@
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { UnifiedTopBar } from '../UnifiedTopBar';
+import { BLANK_MAP } from '../../utils/sampleMaps';
+import { THEMES } from '../../utils/themes';
+
+const baseProps = {
+  mindMap: structuredClone(BLANK_MAP),
+  selectedNode: null,
+  canUndo: false,
+  canRedo: false,
+  isFilterBarOpen: false,
+  isToolPanelOpen: false,
+  onTitleChange: vi.fn(),
+  onNewMap: vi.fn(),
+  onOpenTemplates: vi.fn(),
+  onOpenSavedMaps: vi.fn(),
+  onSaveMap: vi.fn(),
+  onOpenImportModal: vi.fn(),
+  onUndo: vi.fn(),
+  onRedo: vi.fn(),
+  onAddChild: vi.fn(),
+  onAddSibling: vi.fn(),
+  onDeleteNode: vi.fn(),
+  onFoldAll: vi.fn(),
+  onUnfoldAll: vi.fn(),
+  onOpenConnectorModal: vi.fn(),
+  onToggleCloud: vi.fn(),
+  onToggleFilterBar: vi.fn(),
+  onToggleOutline: vi.fn(),
+  onToggleToolPanel: vi.fn(),
+  onToggleFullscreen: vi.fn(),
+  onOpenShortcuts: vi.fn(),
+  onStartPresentation: vi.fn(),
+  onOpenExportModal: vi.fn(),
+};
+
+describe('UnifiedTopBar', () => {
+  it('renderiza la barra única sin los botones Esquema ni Propiedades fuera del menú', () => {
+    render(
+      <UnifiedTopBar
+        {...baseProps}
+        onOpenCommandPalette={vi.fn()}
+        onAutoArrange={vi.fn()}
+        onToggleGlobalVisibility={vi.fn()}
+        uiTheme="sepia"
+        onCycleTheme={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText('Menú')).toBeDefined();
+    expect(screen.getByText(baseProps.mindMap.title)).toBeDefined();
+    expect(screen.getByText('Hijo')).toBeDefined();
+    expect(screen.getByText('Hermano')).toBeDefined();
+    expect(screen.getByText('Auto-ordenar')).toBeDefined();
+    expect(screen.getByText('Vista')).toBeDefined();
+    expect(screen.getByText('Presentar')).toBeDefined();
+    expect(screen.getByText('Exportar')).toBeDefined();
+
+    // No deben existir en la barra superior principal
+    expect(screen.queryByText('Esquema')).toBeNull();
+    expect(screen.queryByText('Propiedades')).toBeNull();
+  });
+
+  it('el desplegable Menú expone 100% Offline, Archivo, los 8 temas reales de THEMES y paneles', () => {
+    const onChangeTheme = vi.fn();
+    const onNewMap = vi.fn();
+    const onToggleToolPanel = vi.fn();
+    const onToggleOutline = vi.fn();
+
+    render(
+      <UnifiedTopBar
+        {...baseProps}
+        onNewMap={onNewMap}
+        onChangeTheme={onChangeTheme}
+        onToggleToolPanel={onToggleToolPanel}
+        onToggleOutline={onToggleOutline}
+      />
+    );
+
+    fireEvent.click(screen.getByText('Menú'));
+    expect(screen.getByText('100% Offline')).toBeDefined();
+    expect(screen.getByText('Nuevo Mapa')).toBeDefined();
+    expect(screen.getByText('Guardar Ahora')).toBeDefined();
+    expect(screen.getByText('Panel de Esquema')).toBeDefined();
+    expect(screen.getByText('Panel de Propiedades')).toBeDefined();
+
+    // Submenú dinámico de los 8 temas
+    const totalThemes = Object.keys(THEMES).length;
+    fireEvent.click(screen.getByText(`Temas del Mapa (${totalThemes})`));
+    for (const theme of Object.values(THEMES)) {
+      expect(screen.getByText(theme.name)).toBeDefined();
+    }
+
+    fireEvent.click(screen.getByText(THEMES.forest.name));
+    expect(onChangeTheme).toHaveBeenCalledWith('forest');
+  });
+
+  it('Exportar abre el menú unificado con las 5 opciones y dispara cada callback', () => {
+    const onOpenExportModal = vi.fn();
+    const onOpenPdfModal = vi.fn();
+    const onOpenImageModal = vi.fn();
+    const onOpenPresentationExportModal = vi.fn();
+
+    render(
+      <UnifiedTopBar
+        {...baseProps}
+        onOpenExportModal={onOpenExportModal}
+        onOpenPdfModal={onOpenPdfModal}
+        onOpenImageModal={onOpenImageModal}
+        onOpenPresentationExportModal={onOpenPresentationExportModal}
+      />
+    );
+
+    const trigger = screen.getByTitle(/Exportar mapa/);
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('PDF Vectorial (Póster)'));
+    expect(onOpenPdfModal).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('Imagen HD (PNG / JPG)'));
+    expect(onOpenImageModal).toHaveBeenLastCalledWith('image');
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('Esquema (Markdown / OPML)'));
+    expect(onOpenImageModal).toHaveBeenLastCalledWith('outline');
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('Mapa Interactivo (.mm / HTML)'));
+    expect(onOpenExportModal).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('Diapositivas y Video (ODF / PPTX)'));
+    expect(onOpenPresentationExportModal).toHaveBeenCalledTimes(1);
+  });
+
+  it('Vista alterna hideAllBodies y muestra estado Visible/Oculto', () => {
+    const onToggleGlobalVisibility = vi.fn();
+    const map = structuredClone(BLANK_MAP);
+    map.hideAllImages = true;
+
+    render(
+      <UnifiedTopBar
+        {...baseProps}
+        mindMap={map}
+        onToggleGlobalVisibility={onToggleGlobalVisibility}
+      />
+    );
+
+    fireEvent.click(screen.getByTitle(/Visibilidad de elementos/));
+    expect(screen.getByText('Oculto')).toBeDefined();
+    expect(screen.getAllByText('Visible').length).toBe(4);
+    fireEvent.click(screen.getByText('Cuerpos / Explicación'));
+    expect(onToggleGlobalVisibility).toHaveBeenCalledWith('hideAllBodies');
+  });
+
+  it('permite editar el título del mapa con doble clic y Enter', () => {
+    const onTitleChange = vi.fn();
+    render(<UnifiedTopBar {...baseProps} onTitleChange={onTitleChange} />);
+
+    fireEvent.doubleClick(screen.getByText(baseProps.mindMap.title));
+    const input = screen.getByDisplayValue(baseProps.mindMap.title);
+    fireEvent.change(input, { target: { value: 'Nuevo Título' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+
+    expect(onTitleChange).toHaveBeenCalledWith('Nuevo Título');
+  });
+
+  it('el botón de tema de interfaz dispara onCycleTheme', () => {
+    const onCycleTheme = vi.fn();
+    render(<UnifiedTopBar {...baseProps} uiTheme="sepia" onCycleTheme={onCycleTheme} />);
+
+    fireEvent.click(screen.getByTitle(/Tema de interfaz: sepia/));
+    expect(onCycleTheme).toHaveBeenCalledTimes(1);
+  });
+});

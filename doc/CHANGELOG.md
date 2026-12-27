@@ -6,6 +6,22 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.62] — 2026-12-27: Barra Superior Unificada `UnifiedTopBar` (Alternativa 2)
+
+### 🎯 Objetivo y Motivación
+Fusionar `MenuBar` (40px) y `ToolBar` (44px) en una única barra superior (~48px), recuperando altura vertical de lienzo y eliminando duplicidades (`Esquema`, `Propiedades`, `B/I`, selector incompleto de formas y emoji `🧠` de marca).
+
+### 🚀 Cambios Realizados
+- **`src/components/UnifiedTopBar.tsx`** *(nuevo organismo)*:
+  - **Zona izquierda:** logotipo SVG vectorial, menú unificado **`Menú ▾`** (con indicador `100% Offline`, **Archivo**, **Insertar y Formato** con los 8 temas generados dinámicamente desde `THEMES`, y **Ver y Ayuda**) y **título editable** inline del mapa.
+  - **Píldora central oscura:** `Deshacer`, `Rehacer`, `Historial` (con contador), `+ Hijo`, `Hermano`, `Eliminar`, `Plegar/Desplegar`, `⌘K` y `Buscar`.
+  - **Zona derecha:** `Auto-ordenar | ▾`, `Vista ▾` (5 toggles globales), `Presentar ▾` (3 modos sin badges redundantes), **`Exportar ▾`** (reutilizando `<ExportMenuItems />`) y cambio de **Tema UI** (`claro` / `oscuro` / `sepia`).
+  - Sin botones de **Esquema** ni **Propiedades** en la barra superior (se mantienen como pills flotantes en el lienzo, atajos `Alt+O` / `Alt+P` y dentro de `Menú ▾`).
+- **`src/App.tsx`**: Reemplazados `<MenuBar />` + `<ToolBar />` por `<UnifiedTopBar />` en `MainEditorLayout` *(conservando `MenuBar.tsx` y `ToolBar.tsx` intactos para no romper tests previos)*.
+- **`src/components/__tests__/UnifiedTopBar.test.tsx`**: 6 tests unitarios cubriendo layout sin Esquema/Propiedades, `Menú ▾` + 8 temas, `Exportar ▾` unificado, `Vista ▾`, edición de título y tema UI.
+
+---
+
 ## 📌 [Fase 4.61] — 2026-12-27: Menú Unificado «Exportar ▾» (Propuesta UX #1)
 
 ### 🎯 Objetivo y Motivación
