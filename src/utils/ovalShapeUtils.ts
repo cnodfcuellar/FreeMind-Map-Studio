@@ -33,34 +33,70 @@ export const isOvalSvgShape = (node: MindNode): boolean => {
 };
 
 /**
- * Computes CSS padding for an oval based on its ratio / slender proportion
+ * Computes CSS padding for an oval based on its ratio / slender proportion.
+ * When width and height are provided, enforces an inscribed box (0.70W × 0.70H)
+ * whose corners stay strictly inside the ellipse (0.70² + 0.70² = 0.98 < 1).
  */
-export const computeOvalPadding = (node: MindNode): {
+export const computeOvalPadding = (
+  node: MindNode,
+  width?: number,
+  height?: number
+): {
   paddingLeft: string;
   paddingRight: string;
   paddingTop: string;
   paddingBottom: string;
 } => {
   const ratio = node.ovalRatio || 'classic';
-  if (ratio === 'slender') {
+  const baseX = ratio === 'slender' ? 34 : ratio === 'capsule' ? 14 : 22;
+  const baseY = ratio === 'slender' ? 5 : ratio === 'capsule' ? 10 : 6;
+
+  if (width && width > 0 && height && height > 0) {
+    const padX = Math.max(baseX, Math.round(width * 0.15));
+    const padY = Math.max(baseY, Math.round(height * 0.15));
     return {
-      paddingLeft: '34px',
-      paddingRight: '34px',
-      paddingTop: '5px',
-      paddingBottom: '5px',
+      paddingLeft: `${padX}px`,
+      paddingRight: `${padX}px`,
+      paddingTop: `${padY}px`,
+      paddingBottom: `${padY}px`,
     };
   }
-  if (ratio === 'capsule') {
+
+  return {
+    paddingLeft: `${baseX}px`,
+    paddingRight: `${baseX}px`,
+    paddingTop: `${baseY}px`,
+    paddingBottom: `${baseY}px`,
+  };
+};
+
+/**
+ * Computes CSS padding for a capsule (pill) shape so text stays strictly
+ * inside the semicircular end caps at any node height.
+ */
+export const computePillPadding = (
+  width?: number,
+  height?: number
+): {
+  paddingLeft: string;
+  paddingRight: string;
+  paddingTop: string;
+  paddingBottom: string;
+} => {
+  if (width && width > 0 && height && height > 0) {
+    const R = Math.min(width, height) / 2;
+    const padX = Math.min(Math.round(width * 0.28), Math.max(20, Math.round(R * 0.62)));
+    const padY = Math.max(8, Math.round(R * 0.16));
     return {
-      paddingLeft: '14px',
-      paddingRight: '14px',
-      paddingTop: '10px',
-      paddingBottom: '10px',
+      paddingLeft: `${padX}px`,
+      paddingRight: `${padX}px`,
+      paddingTop: `${padY}px`,
+      paddingBottom: `${padY}px`,
     };
   }
   return {
-    paddingLeft: '22px',
-    paddingRight: '22px',
+    paddingLeft: '20px',
+    paddingRight: '20px',
     paddingTop: '6px',
     paddingBottom: '6px',
   };

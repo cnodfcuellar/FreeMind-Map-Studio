@@ -6,6 +6,50 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.61] — 2026-12-27: Menú Unificado «Exportar ▾» (Propuesta UX #1)
+
+### 🎯 Objetivo y Motivación
+Consolidar las 7 rutas de exportación dispersas entre `MenuBar › Archivo` (5 botones separados), `MenuBar › Ver` (1 duplicado de diapositivas) y `ToolBar` (botón limitado a `.mm/HTML`) en una única molécula reutilizable categorizada por propósito.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/ExportMenuItems.tsx`** *(nueva molécula)*: Agrupa las 5 exportaciones en 3 categorías (**Visual / Impresión**, **Documento / Mapa**, **Presentación**) usando tokens `--sp-*`.
+- **`src/components/ToolBar.tsx`**: Convierte el botón azul **`Exportar`** en un dropdown **`Exportar ▾`** con acceso a todos los exportadores mediante `<ExportMenuItems />`.
+- **`src/App.tsx`**: Conecta `onOpenPdfModal`, `onOpenImageModal` y `onOpenPresentationExportModal` a `<ToolBar />`.
+- **`src/components/MenuBar.tsx`**: Reemplaza los 5 botones separados de exportación en **`Archivo`** por un único desplegable inline **`Exportar…`** que reutiliza `<ExportMenuItems compact />`, y elimina el botón duplicado *Exportar Diapositivas* del menú **`Ver`**.
+- **`src/components/__tests__/ToolBar.test.tsx`** y **`src/components/__tests__/MenuBar.test.tsx`**: Añadidos tests verificando las 5 opciones unificadas en `ToolBar`, el desplegable único en `Archivo` y la ausencia de la entrada duplicada en `Ver`.
+
+---
+
+## 📌 [Fase 4.60] — 2026-12-27: Padding Dinámico y Auto-dimensionamiento en Cápsula (`pill`) y Óvalo (`oval`)
+
+### 🎯 Objetivo y Motivación
+Evitar que el texto y los badges sobresalgan por las esquinas curvas o los extremos semicirculares en nodos con forma **`oval`** y **`pill`** (cápsula), especialmente en nodos altos o multilínea.
+
+### 🚀 Cambios Realizados
+- **`src/utils/ovalShapeUtils.ts`**:
+  - `computeOvalPadding(node, width?, height?)` ahora garantiza una caja interior inscrita (`0.70W × 0.70H`, `padding = max(base, 15%)`) cuyas esquinas quedan estrictamente dentro de la elipse (`0.70² + 0.70² = 0.98 < 1`).
+  - Añadida `computePillPadding(width?, height?)` para escalar el padding horizontal y vertical en función del radio `R = min(W, H) / 2` de las tapas semicirculares.
+- **`src/components/NodeComponent.tsx`**: Aplica `computeOvalPadding` y `computePillPadding` dinámicos con `effectiveWidth` y `effectiveHeight` (junto con `computeArrowContentPadding`).
+- **`src/utils/layoutEngine.ts`**: Reserva margen adicional automático para formas `pill` (`+max(36, 0.62*H)` de ancho, `+10` de alto) y `oval` (factores por proporción `classic`/`slender`/`capsule`), respetando siempre `customWidth`/`customHeight` cuando el usuario los define.
+- **`src/utils/__tests__/ovalShapeUtils.test.ts`** y **`src/utils/__tests__/layoutEngine.test.ts`**: Tests unitarios de padding dinámico inscrito y expansión automática de `oval`/`pill`.
+
+---
+
+## 📌 [Fase 4.59] — 2026-12-27: Vectorización de Iconos en Controles de Burbuja, HUD e Historial
+
+### 🎯 Objetivo y Motivación
+Reemplazar emojis rasterizados de sistema (`🎯`, `👆`, `📍`) y flechas/símbolos tipográficos (`↓↑←→`, `▲`, `~`, `○`) por iconos SVG nítidos de `lucide-react` que escalen limpiamente y hereden el color activo del tema (`claro` / `oscuro` / `sepia`).
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/BubbleTailControl.tsx`**:
+  - Presets de bocadillo vectorizados con `Triangle` (**Clásico**), `MessageCircle` (**Cómic**) y `Cloud` (**Pensar**).
+  - Selector cardinal **Hacia dónde apunta** vectorizado con `Crosshair` (**Auto**), `ArrowDown` (**Abajo**), `ArrowUp` (**Arriba**), `ArrowLeft` (**Izq**) y `ArrowRight` (**Der**).
+- **`src/components/organisms/canvas/CanvasPresentationHUD.tsx`**: Reemplazado emoji `👆` por `MousePointerClick`.
+- **`src/components/Modals/HistoryTimelineModal.tsx`**: Reemplazado emoji `📍` por `MapPin`.
+- **`src/components/molecules/__tests__/SharedStyleMolecules.test.tsx`**: Añadido test verificando iconos SVG sin emoji `🎯` y callbacks de `BubbleTailControl`.
+
+---
+
 ## 📌 [Fase 4.58] — 2026-12-26: Fix de Re-centrado de Cámara al Editar y Colas de Burbuja Más Expresivas
 
 ### 🎯 Objetivo y Motivación

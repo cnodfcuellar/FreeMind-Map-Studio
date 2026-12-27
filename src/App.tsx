@@ -393,6 +393,12 @@ export default function App() {
             setIsPresentationMode(true);
           }}
           onOpenExportModal={() => setIsExportModalOpen(true)}
+          onOpenPdfModal={() => setIsPdfModalOpen(true)}
+          onOpenImageModal={(tab) => {
+            setImageExportInitialTab(tab || 'image');
+            setIsImageExportModalOpen(true);
+          }}
+          onOpenPresentationExportModal={() => setIsPresentationExportOpen(true)}
           onOpenConnectorModal={() => setConnectorSourceId(selectedNodeId || mindMap.rootId)}
           onToggleCloud={() => {
             if (selectedNodeId) {

@@ -11,6 +11,7 @@ import {
   CheckSquare,
   Crop,
   MousePointer,
+  MousePointerClick,
   Plus,
   FileText,
   ChevronLeft,
@@ -254,7 +255,7 @@ export const CanvasPresentationHUD: React.FC<CanvasPresentationHUDProps> = ({
 
           {editorTool === 'pick_nodes' && (
             <span className="text-[11px] text-blue-300 font-medium bg-blue-500/10 px-2.5 py-1 rounded-lg border border-blue-500/20 flex items-center gap-1.5 animate-pulse">
-              <span>👆 Haz clic en cualquier nodo para crear un marco automáticamente</span>
+              <span className="inline-flex items-center gap-1.5"><MousePointerClick className="w-3.5 h-3.5 shrink-0" />Haz clic en cualquier nodo para crear un marco automáticamente</span>
             </span>
           )}
 

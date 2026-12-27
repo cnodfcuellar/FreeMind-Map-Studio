@@ -14,7 +14,7 @@ import { NodeHeaderRow } from './molecules/node/NodeHeaderRow';
 import { NodeBadgesBar } from './molecules/node/NodeBadgesBar';
 import { NodeActionButtons } from './molecules/node/NodeActionButtons';
 import { isRectangleSvgShape, isSquareRotated, resolveRectangleCorners } from '../utils/rectangleCornerUtils';
-import { isOvalSvgShape } from '../utils/ovalShapeUtils';
+import { isOvalSvgShape, computeOvalPadding, computePillPadding } from '../utils/ovalShapeUtils';
 import { computeArrowContentPadding } from '../utils/arrowShapeUtils';
 
 export interface NodeComponentProps {
@@ -164,9 +164,13 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
     ? (nodeShadowStyle.boxShadow ? { boxShadow: nodeShadowStyle.boxShadow } : {})
     : nodeShadowStyle;
 
-  const dynamicArrowPadding =
+  const dynamicShapePadding =
     shape === 'arrow'
       ? computeArrowContentPadding(node, effectiveWidth, effectiveHeight)
+      : shape === 'oval'
+      ? computeOvalPadding(node, effectiveWidth, effectiveHeight)
+      : shape === 'pill'
+      ? computePillPadding(effectiveWidth, effectiveHeight)
       : undefined;
 
   return (
@@ -179,7 +183,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         width: `${layout.width}px`,
         ...(hasCustomHeight ? { height: `${layout.height}px` } : { minHeight: `${layout.height}px` }),
         ...shapeStyles,
-        ...(dynamicArrowPadding || {}),
+        ...(dynamicShapePadding || {}),
         ...containerShadowStyle,
         ...(effectiveForkFilter ? { filter: effectiveForkFilter } : {}),
       }}

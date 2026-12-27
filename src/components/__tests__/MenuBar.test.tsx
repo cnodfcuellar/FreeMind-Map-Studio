@@ -78,3 +78,29 @@ describe('MenuBar Formato → Temas Visuales (regresión de ids inválidos)', ()
     expect(screen.queryByText('Creativo Púrpura')).toBeNull();
   });
 });
+
+describe('MenuBar Exportación unificada', () => {
+  it('Archivo agrupa exportación en un solo botón «Exportar…» y Ver ya no repite Exportar Diapositivas', () => {
+    const onOpenPdfModal = vi.fn();
+    const onOpenPresentationExportModal = vi.fn();
+    render(
+      <MenuBar
+        {...baseProps}
+        onOpenPdfModal={onOpenPdfModal}
+        onOpenImageModal={vi.fn()}
+        onOpenPresentationExportModal={onOpenPresentationExportModal}
+      />
+    );
+
+    // En Ver ya no debe existir la acción duplicada de exportación
+    fireEvent.click(screen.getByText('Ver'));
+    expect(screen.queryByText(/Exportar Diapositivas/i)).toBeNull();
+
+    // En Archivo aparece un único botón Exportar… desplegable
+    fireEvent.click(screen.getByText('Archivo'));
+    expect(screen.queryByText('PDF Vectorial (Póster)')).toBeNull();
+    fireEvent.click(screen.getByText('Exportar…'));
+    fireEvent.click(screen.getByText('PDF Vectorial (Póster)'));
+    expect(onOpenPdfModal).toHaveBeenCalledTimes(1);
+  });
+});

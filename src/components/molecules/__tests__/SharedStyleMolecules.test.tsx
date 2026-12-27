@@ -6,6 +6,7 @@ import { GradientControls } from '../GradientControls';
 import { ImageBackgroundControls } from '../ImageBackgroundControls';
 import { CloudQualitiesControl } from '../CloudQualitiesControl';
 import { SvgPatternDef } from '../SvgPatternDef';
+import { BubbleTailControl } from '../BubbleTailControl';
 
 describe('SharedStyleMolecules', () => {
   it('PatternControls renderiza los 8 patrones y dispara callbacks', () => {
@@ -128,5 +129,34 @@ describe('SharedStyleMolecules', () => {
     const pat = container.querySelector('#pat-iso');
     expect(pat).not.toBeNull();
     expect(pat!.querySelectorAll('line').length).toBe(4);
+  });
+
+  it('BubbleTailControl usa iconos vectoriales SVG (sin emoji 🎯) y dispara callbacks', () => {
+    const onUpdateNode = vi.fn();
+    const { container } = render(
+      <BubbleTailControl
+        node={{
+          id: 'n1',
+          text: 'Burbuja',
+          parentId: 'root',
+          children: [],
+          shape: 'bubble',
+        }}
+        onUpdateNode={onUpdateNode}
+      />
+    );
+
+    expect(container.textContent).not.toContain('🎯');
+    expect(container.querySelectorAll('svg').length).toBeGreaterThanOrEqual(9);
+
+    fireEvent.click(screen.getByText('Abajo'));
+    expect(onUpdateNode).toHaveBeenCalledWith('n1', { tailSide: 'bottom' });
+
+    fireEvent.click(screen.getByText('Pensar'));
+    expect(onUpdateNode).toHaveBeenCalledWith('n1', {
+      tailLength: 36,
+      tailWidth: 22,
+      tailStyle: 'thought',
+    });
   });
 });

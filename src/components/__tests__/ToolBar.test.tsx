@@ -55,3 +55,43 @@ describe('ToolBar grupo de tipografía (regresión del breakpoint xs)', () => {
     expect(group?.className).not.toContain('xs:');
   });
 });
+
+describe('ToolBar menú unificado Exportar', () => {
+  it('abre el dropdown con las 5 opciones categorizadas y dispara cada callback', () => {
+    const onOpenExportModal = vi.fn();
+    const onOpenPdfModal = vi.fn();
+    const onOpenImageModal = vi.fn();
+    const onOpenPresentationExportModal = vi.fn();
+
+    render(
+      <ToolBar
+        {...baseProps}
+        onOpenExportModal={onOpenExportModal}
+        onOpenPdfModal={onOpenPdfModal}
+        onOpenImageModal={onOpenImageModal}
+        onOpenPresentationExportModal={onOpenPresentationExportModal}
+      />
+    );
+
+    const trigger = screen.getByTitle(/Exportar mapa/);
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('PDF Vectorial (Póster)'));
+    expect(onOpenPdfModal).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('Imagen HD (PNG / JPG)'));
+    expect(onOpenImageModal).toHaveBeenLastCalledWith('image');
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('Esquema (Markdown / OPML)'));
+    expect(onOpenImageModal).toHaveBeenLastCalledWith('outline');
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('Mapa Interactivo (.mm / HTML)'));
+    expect(onOpenExportModal).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByText('Diapositivas y Video (ODF / PPTX)'));
+    expect(onOpenPresentationExportModal).toHaveBeenCalledTimes(1);
+  });
+});

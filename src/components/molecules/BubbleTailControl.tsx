@@ -1,7 +1,19 @@
 import React from 'react';
 import type { MindNode, BubbleTailSide } from '../../types/mindmap';
 import { SliderInput } from '../atoms/SliderInput';
-import { MessageSquare, SlidersHorizontal, ChevronDown } from 'lucide-react';
+import {
+  MessageSquare,
+  SlidersHorizontal,
+  ChevronDown,
+  Crosshair,
+  ArrowDown,
+  ArrowUp,
+  ArrowLeft,
+  ArrowRight,
+  Triangle,
+  MessageCircle,
+  Cloud,
+} from 'lucide-react';
 
 export interface BubbleTailControlProps {
   node: MindNode;
@@ -31,21 +43,24 @@ export const BubbleTailControl: React.FC<BubbleTailControlProps> = ({
         {[
           {
             id: 'classic',
-            label: '▲ Clásico',
+            Icon: Triangle,
+            label: 'Clásico',
             sub: 'Recta',
             isActive: (node.tailStyle || 'straight') === 'straight',
             apply: () => onUpdateNode(node.id, { tailLength: 20, tailWidth: 20, tailStyle: 'straight' }),
           },
           {
             id: 'curved',
-            label: '~ Cómic',
+            Icon: MessageCircle,
+            label: 'Cómic',
             sub: 'Curva',
             isActive: node.tailStyle === 'curved',
             apply: () => onUpdateNode(node.id, { tailLength: 26, tailWidth: 24, tailStyle: 'curved' }),
           },
           {
             id: 'thought',
-            label: '○ Pensar',
+            Icon: Cloud,
+            label: 'Pensar',
             sub: 'Nube',
             isActive: node.tailStyle === 'thought',
             apply: () => onUpdateNode(node.id, { tailLength: 36, tailWidth: 22, tailStyle: 'thought' }),
@@ -61,8 +76,9 @@ export const BubbleTailControl: React.FC<BubbleTailControlProps> = ({
                 : 'border-[var(--sp-border)] bg-[var(--sp-input)] hover:bg-[var(--sp-hover)]'
             }`}
           >
-            <div className={`text-[10.5px] font-bold ${preset.isActive ? 'text-blue-700 dark:text-blue-300' : 'text-[var(--sp-text)]'}`}>
-              {preset.label}
+            <div className={`text-[10.5px] font-bold flex items-center gap-1 ${preset.isActive ? 'text-blue-700 dark:text-blue-300' : 'text-[var(--sp-text)]'}`}>
+              <preset.Icon className="w-3 h-3 shrink-0" strokeWidth={2} />
+              <span>{preset.label}</span>
             </div>
             <div className={`text-[9px] ${preset.isActive ? 'text-blue-600/80 dark:text-blue-300/80' : 'text-[var(--sp-muted)]'}`}>
               {preset.sub}
@@ -78,11 +94,11 @@ export const BubbleTailControl: React.FC<BubbleTailControlProps> = ({
         </span>
         <div className="grid grid-cols-5 gap-1 bg-[var(--sp-bg2)] p-1 rounded-xl border border-[var(--sp-border)]">
           {[
-            { id: 'auto' as BubbleTailSide, label: 'Auto', icon: '🎯' },
-            { id: 'bottom' as BubbleTailSide, label: 'Abajo', icon: '↓' },
-            { id: 'top' as BubbleTailSide, label: 'Arriba', icon: '↑' },
-            { id: 'left' as BubbleTailSide, label: 'Izq', icon: '←' },
-            { id: 'right' as BubbleTailSide, label: 'Der', icon: '→' },
+            { id: 'auto' as BubbleTailSide, label: 'Auto', Icon: Crosshair },
+            { id: 'bottom' as BubbleTailSide, label: 'Abajo', Icon: ArrowDown },
+            { id: 'top' as BubbleTailSide, label: 'Arriba', Icon: ArrowUp },
+            { id: 'left' as BubbleTailSide, label: 'Izq', Icon: ArrowLeft },
+            { id: 'right' as BubbleTailSide, label: 'Der', Icon: ArrowRight },
           ].map((sideOpt) => {
             const isSelected = (node.tailSide || 'auto') === sideOpt.id;
             return (
@@ -97,7 +113,7 @@ export const BubbleTailControl: React.FC<BubbleTailControlProps> = ({
                     : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
                 }`}
               >
-                <span className="text-xs leading-none">{sideOpt.icon}</span>
+                <sideOpt.Icon className="w-3.5 h-3.5" strokeWidth={2} />
                 <span className="text-[9px] mt-0.5">{sideOpt.label}</span>
               </button>
             );

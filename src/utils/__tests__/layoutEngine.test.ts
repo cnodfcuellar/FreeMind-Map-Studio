@@ -244,5 +244,17 @@ describe('layoutEngine', () => {
       const ci: MindNode = { id: 'c1', parentId: 'root', text: 'Corto', children: [], shape: 'circle', customHeight: 180 };
       expect(estimateNodeSize(ci)).toEqual({ width: 180, height: 180 });
     });
+
+    it('expande automáticamente pill y oval respecto a un nodo de una línea sin extremos curvos', () => {
+      const sampleText = 'Objetivo';
+      const baseSize = estimateNodeSize({ id: 'f2', parentId: 'root', text: sampleText, children: [], shape: 'fork' });
+      const pillSize = estimateNodeSize({ id: 'p2', parentId: 'root', text: sampleText, children: [], shape: 'pill' });
+      const ovalSize = estimateNodeSize({ id: 'o2', parentId: 'root', text: sampleText, children: [], shape: 'oval' });
+
+      expect(pillSize.width).toBeGreaterThan(baseSize.width);
+      expect(pillSize.height).toBeGreaterThan(baseSize.height);
+      expect(ovalSize.width).toBeGreaterThan(baseSize.width);
+      expect(ovalSize.height).toBeGreaterThan(baseSize.height);
+    });
   });
 });

@@ -22,6 +22,7 @@ import {
   Copy,
   Clock,
   Info,
+  MapPin,
 } from 'lucide-react';
 
 export interface HistoryTimelineModalProps {
@@ -473,7 +474,7 @@ export const HistoryTimelineModal: React.FC<HistoryTimelineModalProps> = ({
                   <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1 text-xs">
                     {/* Raíz */}
                     <div className="px-2 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 font-semibold text-indigo-900 dark:text-indigo-200 truncate">
-                      📍 {rootNode.text || 'Idea Central'}
+                      <MapPin className="w-3 h-3 shrink-0 inline-block mr-1" />{rootNode.text || 'Idea Central'}
                     </div>
 
                     {/* Primer nivel de hijos */}

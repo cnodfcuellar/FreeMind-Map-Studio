@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import type { MindNode, NodeShape, MindMap } from '../types/mindmap';
+import { ExportMenuItems } from './molecules/ExportMenuItems';
 
 import {
   Command,
@@ -62,6 +63,9 @@ interface ToolBarProps {
   onOpenConnectorModal: () => void;
   onToggleCloud: () => void;
   onOpenExportModal: () => void;
+  onOpenPdfModal?: () => void;
+  onOpenImageModal?: (tab?: 'image' | 'outline') => void;
+  onOpenPresentationExportModal?: () => void;
   onOpenIconPackModal?: () => void;
 }
 
@@ -95,16 +99,21 @@ export const ToolBar: React.FC<ToolBarProps> = ({
   onOpenConnectorModal,
   onToggleCloud,
   onOpenExportModal,
+  onOpenPdfModal,
+  onOpenImageModal,
+  onOpenPresentationExportModal,
   onOpenIconPackModal,
 }) => {
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const [isPresentationMenuOpen, setIsPresentationMenuOpen] = useState(false);
   const [isVisibilityMenuOpen, setIsVisibilityMenuOpen] = useState(false);
   const [isAutoArrangeMenuOpen, setIsAutoArrangeMenuOpen] = useState(false);
+  const [isExportMenuOpen, setIsExportMenuOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const presentationMenuRef = useRef<HTMLDivElement>(null);
   const visibilityMenuRef = useRef<HTMLDivElement>(null);
   const autoArrangeMenuRef = useRef<HTMLDivElement>(null);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
 
   const hasAnyHiddenGlobal = Boolean(
     mindMap?.hideAllBodies ||
@@ -128,6 +137,9 @@ export const ToolBar: React.FC<ToolBarProps> = ({
       }
       if (autoArrangeMenuRef.current && !autoArrangeMenuRef.current.contains(e.target as Node)) {
         setIsAutoArrangeMenuOpen(false);
+      }
+      if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as Node)) {
+        setIsExportMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -702,15 +714,31 @@ export const ToolBar: React.FC<ToolBarProps> = ({
           )}
         </div>
 
-        {/* Export / Portable HTML */}
-        <button
-          title="Exportar archivo .mm / HTML Portable"
-          onClick={onOpenExportModal}
-          className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold text-xs shadow-xs transition-colors shrink-0"
-        >
-          <FileDown className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Exportar</span>
-        </button>
+        {/* Unified Export Dropdown */}
+        <div className="relative shrink-0" ref={exportMenuRef}>
+          <button
+            type="button"
+            title="Exportar mapa (PDF, Imagen HD, Markdown, .mm/HTML, Diapositivas)"
+            onClick={() => setIsExportMenuOpen((o) => !o)}
+            className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold text-xs shadow-xs transition-colors shrink-0 cursor-pointer"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Exportar</span>
+            <ChevronDown className={`w-3 h-3 transition-transform duration-150 ${isExportMenuOpen ? 'rotate-180' : ''}`} />
+          </button>
+
+          {isExportMenuOpen && (
+            <div className="absolute right-0 top-full mt-1.5 w-72 bg-[var(--sp-pop)] backdrop-blur-md rounded-2xl border border-[var(--sp-border)] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 select-none">
+              <ExportMenuItems
+                onOpenExportModal={onOpenExportModal}
+                onOpenPdfModal={onOpenPdfModal}
+                onOpenImageModal={onOpenImageModal}
+                onOpenPresentationExportModal={onOpenPresentationExportModal}
+                onItemSelect={() => setIsExportMenuOpen(false)}
+              />
+            </div>
+          )}
+        </div>
 
         <div className="w-px h-5 bg-[var(--sp-border)] mx-0.5 sm:mx-1 shrink-0" />
 

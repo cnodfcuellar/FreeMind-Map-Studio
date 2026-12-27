@@ -366,6 +366,16 @@ function estimateNodeSizeInner(
       width = node.customWidth || (width + Math.max(72, Math.round(height * 0.75)));
       height = node.customHeight || Math.max(height, 42);
     }
+  } else if (node.shape === 'pill') {
+    const pillExtraX = Math.max(36, Math.round(height * 0.62));
+    width = node.customWidth || (width + pillExtraX);
+    height = node.customHeight || Math.max(height + 10, 38);
+  } else if (node.shape === 'oval') {
+    const ratio = node.ovalRatio || 'classic';
+    const wFactor = ratio === 'slender' ? 1.44 : ratio === 'capsule' ? 1.28 : 1.36;
+    const hFactor = ratio === 'slender' ? 1.28 : ratio === 'capsule' ? 1.42 : 1.36;
+    width = node.customWidth || Math.round(Math.max(width * wFactor, width + 44));
+    height = node.customHeight || Math.round(Math.max(height * hFactor, height + 20));
   }
 
   return { width, height };

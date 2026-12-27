@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import type { MindMap, NodeShape } from '../types/mindmap';
 import { UiTheme } from '../utils/uiTheme';
+import { ExportMenuItems } from './molecules/ExportMenuItems';
 import {
   Command,
-  Printer,
-  FileText,
+  ChevronDown,
   Save,
   FolderOpen,
   Plus,
@@ -33,7 +33,6 @@ import {
   Sun,
   Moon,
   Coffee,
-  Image as ImageIcon,
 } from 'lucide-react';
 
 interface MenuBarProps {
@@ -110,6 +109,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
   onCycleTheme,
 }) => {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [isFileExportOpen, setIsFileExportOpen] = useState(false);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [titleInput, setTitleInput] = useState(mindMap.title);
 
@@ -124,6 +124,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setOpenMenu(null);
+        setIsFileExportOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -139,6 +140,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
 
   const handleMenuClick = (menuName: string) => {
     setOpenMenu(openMenu === menuName ? null : menuName);
+    setIsFileExportOpen(false);
   };
 
   return (
@@ -193,47 +195,31 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                 <kbd className="text-[10px] text-slate-400 font-mono">Ctrl+S</kbd>
               </button>
               <div className="my-1 border-t border-slate-100" />
-              {onOpenPdfModal && (
-                <button
-                  onClick={() => { onOpenPdfModal(); setOpenMenu(null); }}
-                  className="w-full px-3 py-1.5 text-left flex items-center justify-between font-semibold text-purple-600 hover:bg-purple-50 cursor-pointer"
-                >
-                  <span className="flex items-center gap-2"><Printer className="w-3.5 h-3.5 text-purple-600" /> Exportar PDF Vectorial...</span>
-                  <span className="text-[9px] font-bold text-purple-700 bg-purple-100 px-1.5 py-0.2 rounded-full">Póster</span>
-                </button>
-              )}
-              {onOpenImageModal && (
-                <>
-                  <button
-                    onClick={() => { onOpenImageModal('image'); setOpenMenu(null); }}
-                    className="w-full px-3 py-1.5 text-left flex items-center justify-between font-semibold text-emerald-600 hover:bg-emerald-50 cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2"><ImageIcon className="w-3.5 h-3.5 text-emerald-600" /> Exportar Imagen HD (PNG / JPG)...</span>
-                    <span className="text-[9px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded-full">2x / 4x</span>
-                  </button>
-                  <button
-                    onClick={() => { onOpenImageModal('outline'); setOpenMenu(null); }}
-                    className="w-full px-3 py-1.5 text-left flex items-center justify-between text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2"><FileText className="w-3.5 h-3.5 text-slate-600" /> Exportar Esquema (Markdown / OPML)...</span>
-                  </button>
-                </>
-              )}
-              {onOpenPresentationExportModal && (
-                <button
-                  onClick={() => { onOpenPresentationExportModal(); setOpenMenu(null); }}
-                  className="w-full px-3 py-1.5 text-left flex items-center justify-between font-semibold text-indigo-600 hover:bg-indigo-50 cursor-pointer"
-                >
-                  <span className="flex items-center gap-2"><Presentation className="w-3.5 h-3.5 text-indigo-600" /> Exportar Diapositivas (ODF / PPTX / Video)...</span>
-                  <span className="text-[9px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.2 rounded-full">ODF</span>
-                </button>
-              )}
               <button
-                onClick={() => { onOpenExportModal(); setOpenMenu(null); }}
-                className="w-full px-3 py-1.5 text-left flex items-center justify-between font-semibold text-blue-600 hover:bg-blue-50 cursor-pointer"
+                type="button"
+                onClick={() => setIsFileExportOpen((o) => !o)}
+                className="w-full px-3 py-1.5 text-left flex items-center justify-between font-semibold text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40 cursor-pointer"
               >
-                <span className="flex items-center gap-2"><FileDown className="w-3.5 h-3.5" /> Exportar (.mm / HTML)</span>
+                <span className="flex items-center gap-2">
+                  <FileDown className="w-3.5 h-3.5" /> Exportar…
+                </span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${isFileExportOpen ? 'rotate-180' : ''}`} />
               </button>
+              {isFileExportOpen && (
+                <div className="mx-1.5 my-1 p-1.5 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-bg2)]">
+                  <ExportMenuItems
+                    compact
+                    onOpenExportModal={onOpenExportModal}
+                    onOpenPdfModal={onOpenPdfModal}
+                    onOpenImageModal={onOpenImageModal}
+                    onOpenPresentationExportModal={onOpenPresentationExportModal}
+                    onItemSelect={() => {
+                      setIsFileExportOpen(false);
+                      setOpenMenu(null);
+                    }}
+                  />
+                </div>
+              )}
               <button
                 onClick={() => { onOpenImportModal(); setOpenMenu(null); }}
                 className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600"
@@ -520,15 +506,6 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                 <span className="flex items-center gap-2"><Map className="w-3.5 h-3.5 text-indigo-600" /> Presentación Elaborada (Espacial)</span>
                 <span className="text-[9px] font-bold text-green-700 bg-green-100 px-1.5 py-0.5 rounded-full">Activo</span>
               </button>
-              {onOpenPresentationExportModal && (
-                <button
-                  onClick={() => { onOpenPresentationExportModal(); setOpenMenu(null); }}
-                  className="w-full px-3 py-1.5 text-left flex items-center justify-between font-semibold text-indigo-600 hover:bg-indigo-50 cursor-pointer"
-                >
-                  <span className="flex items-center gap-2"><Presentation className="w-3.5 h-3.5 text-indigo-600" /> Exportar Diapositivas (ODF / PPTX)...</span>
-                  <span className="text-[9px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.2 rounded-full">ODF</span>
-                </button>
-              )}
               <div className="my-1 border-t border-slate-100" />
               <button
                 onClick={() => { onUnfoldAll(); setOpenMenu(null); }}

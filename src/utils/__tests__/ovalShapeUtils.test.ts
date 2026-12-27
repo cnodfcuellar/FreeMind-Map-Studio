@@ -3,6 +3,7 @@ import {
   resolveOvalConfig,
   isOvalSvgShape,
   computeOvalPadding,
+  computePillPadding,
   computeOvalSvgTransform,
 } from '../ovalShapeUtils';
 import type { MindNode } from '../../types/mindmap';
@@ -71,6 +72,30 @@ describe('ovalShapeUtils', () => {
       const classicPadding = computeOvalPadding(createNode({ ovalRatio: 'classic' }));
       expect(classicPadding.paddingLeft).toBe('22px');
       expect(classicPadding.paddingTop).toBe('6px');
+    });
+
+    it('computes dynamic inscribed padding for large ovals so corners stay inside the ellipse', () => {
+      const pad = computeOvalPadding(createNode({ ovalRatio: 'classic' }), 300, 160);
+      expect(pad.paddingLeft).toBe('45px');
+      expect(pad.paddingRight).toBe('45px');
+      expect(pad.paddingTop).toBe('24px');
+      expect(pad.paddingBottom).toBe('24px');
+    });
+  });
+
+  describe('computePillPadding', () => {
+    it('scales padding to semicircular cap radius for tall pills and keeps compact defaults for short pills', () => {
+      const tall = computePillPadding(280, 140);
+      expect(tall.paddingLeft).toBe('43px');
+      expect(tall.paddingRight).toBe('43px');
+      expect(tall.paddingTop).toBe('11px');
+      expect(tall.paddingBottom).toBe('11px');
+
+      const short = computePillPadding(180, 40);
+      expect(short.paddingLeft).toBe('20px');
+      expect(short.paddingRight).toBe('20px');
+      expect(short.paddingTop).toBe('8px');
+      expect(short.paddingBottom).toBe('8px');
     });
   });
 
