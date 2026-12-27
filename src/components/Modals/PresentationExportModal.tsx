@@ -18,6 +18,8 @@ import {
   recordDynamicCameraVideo,
   recordSpatialCameraVideo,
   downloadRecordedVideo,
+  getSupportedVideoFormats,
+  type VideoFormat,
 } from '../../utils/presentationVideoRecorder';
 import {
   generateDynamicFrameSvg,
@@ -71,6 +73,10 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
   const useDarkTheme = visualThemeMode === 'dark';
 
   // Video settings: strictly pure visual (NO audio track)
+  const supportedVideoFormats = useMemo(() => getSupportedVideoFormats(), []);
+  const [videoFormat, setVideoFormat] = useState<VideoFormat>(() =>
+    supportedVideoFormats.mp4 ? 'mp4' : 'webm'
+  );
   const [secondsPerSlide, setSecondsPerSlide] = useState(4);
   const [slideDurations, setSlideDurations] = useState<Record<string, number>>({});
   const [videoResolution, setVideoResolution] = useState<'1080p' | '720p'>('1080p');
@@ -247,6 +253,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
       if (isDynamicWithFrames && rangedDynamicSlides.length >= 2) {
         // Smooth uncut camera pan/zoom flight across dynamic frames (capped <= 1080p)
         videoBlob = await recordDynamicCameraVideo(mindMap, rangedDynamicSlides, {
+          format: videoFormat,
           secondsPerSlide,
           slideDurations,
           transitionSeconds: 1.0,
@@ -260,6 +267,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
       } else if (isElaborateWithCards && rangedSpatialSlides.length >= 2) {
         // Smooth uncut Prezi-style pan/zoom/rotation flight across spatial cards (capped <= 1080p)
         videoBlob = await recordSpatialCameraVideo(mindMap, rangedSpatialSlides, {
+          format: videoFormat,
           secondsPerSlide,
           slideDurations,
           transitionSeconds: 1.1,
@@ -280,6 +288,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
         }
         videoBlob = await recordPresentationVideo(mindMap, {
           ...finalOptions,
+          format: videoFormat,
           secondsPerSlide,
           slideDurations,
           width,
@@ -734,6 +743,50 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
                   </div>
                 </div>
 
+                {/* Video File Format Selector */}
+                <div>
+                  <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
+                    <Video className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Formato de Archivo de Video</span>
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      disabled={!supportedVideoFormats.mp4}
+                      onClick={() => setVideoFormat('mp4')}
+                      className={`p-2 rounded-xl border text-left transition-all ${
+                        !supportedVideoFormats.mp4
+                          ? 'opacity-50 cursor-not-allowed border-[var(--sp-border)] text-slate-400'
+                          : videoFormat === 'mp4'
+                          ? 'cursor-pointer border-emerald-600 bg-emerald-50/70 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200 font-semibold'
+                          : 'cursor-pointer border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-hover)]'
+                      }`}
+                    >
+                      <div className="text-[11.5px] font-bold">.mp4 (H.264)</div>
+                      <div className="text-[9.5px] opacity-80">
+                        {supportedVideoFormats.mp4 ? 'Universal / Redes' : 'No soportado en este navegador'}
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!supportedVideoFormats.webm}
+                      onClick={() => setVideoFormat('webm')}
+                      className={`p-2 rounded-xl border text-left transition-all ${
+                        !supportedVideoFormats.webm
+                          ? 'opacity-50 cursor-not-allowed border-[var(--sp-border)] text-slate-400'
+                          : videoFormat === 'webm'
+                          ? 'cursor-pointer border-emerald-600 bg-emerald-50/70 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200 font-semibold'
+                          : 'cursor-pointer border-[var(--sp-border)] dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[var(--sp-hover)]'
+                      }`}
+                    >
+                      <div className="text-[11.5px] font-bold">.webm (VP9)</div>
+                      <div className="text-[9.5px] opacity-80">
+                        {supportedVideoFormats.webm ? 'Web / Alta nitidez' : 'No soportado en este navegador'}
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
                 {/* Video Resolution */}
                 <div>
                   <label className="block text-[var(--sp-text)] dark:text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
@@ -948,7 +1001,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
           {activeTab === 'office' ? (
             <span>Formato: <strong className="text-indigo-600">{officeFormat.toUpperCase()}</strong> ({officeFormat === 'odp' ? 'LibreOffice Impress' : 'Microsoft PowerPoint'})</span>
           ) : (
-            <span>Grabación Full HD a 30 FPS • Sin pistas de audio</span>
+            <span>Formato: <strong className="text-emerald-600">.{videoFormat.toUpperCase()}</strong> ({videoResolution} a 30 FPS • Sin audio)</span>
           )}
         </div>
 
@@ -993,7 +1046,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
               ) : (
                 <span className="flex items-center gap-1.5">
                   <Video className="w-3.5 h-3.5" />
-                  <span>Grabar y Descargar Video (Sin Audio)</span>
+                  <span>Grabar y Descargar Video (.{videoFormat})</span>
                 </span>
               )}
             </Button>

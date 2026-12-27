@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import {
   isVideoExportSupported,
+  getSupportedVideoFormats,
+  createSafeMediaRecorder,
   renderSlideToCanvas,
   downloadRecordedVideo,
 } from '../presentationVideoRecorder';
@@ -99,5 +101,54 @@ describe('presentationVideoRecorder', () => {
 
     expect(appendSpy).toHaveBeenCalled();
     expect(removeSpy).toHaveBeenCalled();
+  });
+
+  it('getSupportedVideoFormats detecta soporte real de webm y mp4 según MediaRecorder', () => {
+    const original = (globalThis as { MediaRecorder?: unknown }).MediaRecorder;
+
+    class MockMediaRecorder {
+      static isTypeSupported(mime: string) {
+        return mime === 'video/webm;codecs=vp9' || mime === 'video/mp4;codecs=avc1';
+      }
+      mimeType = '';
+      constructor(_stream: unknown, opts?: { mimeType?: string }) {
+        this.mimeType = opts?.mimeType || '';
+      }
+    }
+
+    (globalThis as { MediaRecorder?: unknown }).MediaRecorder = MockMediaRecorder;
+    try {
+      expect(getSupportedVideoFormats()).toEqual({ webm: true, mp4: true });
+
+      MockMediaRecorder.isTypeSupported = (mime: string) => mime === 'video/webm;codecs=vp9';
+      expect(getSupportedVideoFormats()).toEqual({ webm: true, mp4: false });
+    } finally {
+      (globalThis as { MediaRecorder?: unknown }).MediaRecorder = original;
+    }
+  });
+
+  it('createSafeMediaRecorder respeta preferredFormat (mp4 vs webm)', () => {
+    const original = (globalThis as { MediaRecorder?: unknown }).MediaRecorder;
+
+    class MockMediaRecorder {
+      static isTypeSupported(mime: string) {
+        return mime === 'video/webm;codecs=vp9' || mime === 'video/mp4;codecs=avc1';
+      }
+      mimeType = '';
+      constructor(_stream: unknown, opts?: { mimeType?: string }) {
+        this.mimeType = opts?.mimeType || '';
+      }
+    }
+
+    (globalThis as { MediaRecorder?: unknown }).MediaRecorder = MockMediaRecorder;
+    try {
+      const mp4Res = createSafeMediaRecorder({} as MediaStream, 4_000_000, 'mp4');
+      expect(mp4Res.mimeType).toBe('video/mp4;codecs=avc1');
+
+      const webmRes = createSafeMediaRecorder({} as MediaStream, 4_000_000, 'webm');
+      expect(webmRes.mimeType).toBe('video/webm;codecs=vp9');
+    } finally {
+      (globalThis as { MediaRecorder?: unknown }).MediaRecorder = original;
+    }
   });
 });

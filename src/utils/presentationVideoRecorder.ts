@@ -13,7 +13,10 @@ import {
 import { renderSpatialCardTexture } from './spatialCardRenderer';
 import { THEMES } from './themes';
 
+export type VideoFormat = 'webm' | 'mp4';
+
 export interface VideoRecordOptions {
+  format?: VideoFormat;
   secondsPerSlide?: number;
   /** Optional per-slide duration overrides in seconds, keyed by slide/frame/card id. */
   slideDurations?: Record<string, number>;
@@ -323,17 +326,40 @@ export function renderSlideToCanvas(
  * Creates a MediaRecorder using the first mimeType actually accepted by the browser
  * (keeps the full codec string and falls back cleanly on NotSupportedError).
  */
+const WEBM_CANDIDATES = [
+  'video/webm;codecs=vp9',
+  'video/webm;codecs=vp8',
+  'video/webm',
+];
+
+const MP4_CANDIDATES = [
+  'video/mp4;codecs=avc1',
+  'video/mp4;codecs=h264',
+  'video/mp4',
+];
+
+/**
+ * Checks which video container formats (.webm / .mp4) are supported by MediaRecorder in this browser.
+ */
+export function getSupportedVideoFormats(): { webm: boolean; mp4: boolean } {
+  if (!isVideoExportSupported() || typeof MediaRecorder.isTypeSupported !== 'function') {
+    return { webm: false, mp4: false };
+  }
+  return {
+    webm: WEBM_CANDIDATES.some((m) => MediaRecorder.isTypeSupported(m)),
+    mp4: MP4_CANDIDATES.some((m) => MediaRecorder.isTypeSupported(m)),
+  };
+}
+
 export function createSafeMediaRecorder(
   stream: MediaStream,
-  videoBitsPerSecond: number
+  videoBitsPerSecond: number,
+  preferredFormat?: VideoFormat
 ): { recorder: MediaRecorder; mimeType: string } {
-  const candidates = [
-    'video/webm;codecs=vp9',
-    'video/webm;codecs=vp8',
-    'video/webm',
-    'video/mp4;codecs=avc1',
-    'video/mp4',
-  ];
+  const candidates =
+    preferredFormat === 'mp4'
+      ? [...MP4_CANDIDATES, ...WEBM_CANDIDATES]
+      : [...WEBM_CANDIDATES, ...MP4_CANDIDATES];
 
   for (const candidate of candidates) {
     if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported?.(candidate)) {
@@ -412,7 +438,7 @@ export async function recordPresentationVideo(
   // Pure video stream (strictly NO audio track)
   const stream = canvas.captureStream(fps);
 
-  const { recorder, mimeType } = createSafeMediaRecorder(stream, 4_000_000);
+  const { recorder, mimeType } = createSafeMediaRecorder(stream, 4_000_000, options.format);
   const blobType = mimeType.split(';')[0] || 'video/webm';
 
   const recordedChunks: Blob[] = [];
@@ -618,7 +644,8 @@ export async function recordDynamicCameraVideo(
   const stream = canvas.captureStream(fps);
   const { recorder, mimeType } = createSafeMediaRecorder(
     stream,
-    width >= 1920 ? 4_000_000 : 2_500_000
+    width >= 1920 ? 4_000_000 : 2_500_000,
+    options.format
   );
   const blobType = mimeType.split(';')[0] || 'video/webm';
 
@@ -817,7 +844,8 @@ export async function recordSpatialCameraVideo(
   const stream = canvas.captureStream(fps);
   const { recorder, mimeType } = createSafeMediaRecorder(
     stream,
-    width >= 1920 ? 4_000_000 : 2_500_000
+    width >= 1920 ? 4_000_000 : 2_500_000,
+    options.format
   );
   const blobType = mimeType.split(';')[0] || 'video/webm';
 

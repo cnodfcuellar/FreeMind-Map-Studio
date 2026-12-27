@@ -6,6 +6,19 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.78] — 2026-12-27: Selector Explícito de Formato de Video (`.mp4` / `.webm`) con Detección Real
+
+### 🎯 Objetivo y Motivación
+Al exportar presentaciones en video no era visible qué extensión se iba a generar ni se permitía elegir entre `.mp4` y `.webm` según el soporte del navegador.
+
+### 🚀 Cambios Realizados
+- **`src/utils/presentationVideoRecorder.ts`**: Exportados `VideoFormat` y `getSupportedVideoFormats()`, añadido `format?: VideoFormat` a `VideoRecordOptions` y actualizado `createSafeMediaRecorder` para priorizar `mp4` o `webm` en los 3 grabadores (`recordPresentationVideo`, `recordDynamicCameraVideo`, `recordSpatialCameraVideo`).
+- **`src/components/Modals/PresentationExportModal.tsx`**: Añadido selector **Formato de Archivo de Video** (`.mp4 (H.264)` y `.webm (VP9)`) deshabilitando automáticamente el que no soporte el navegador; reflejada la extensión activa en el pie del modal y en el botón **`Grabar y Descargar Video (.mp4 / .webm)`**.
+- **`src/utils/__tests__/presentationVideoRecorder.test.ts`**: Añadidas 2 pruebas para `getSupportedVideoFormats()` y prioridad `preferredFormat` en `createSafeMediaRecorder`.
+- **`src/components/Modals/__tests__/PresentationExportModal.test.tsx`**: Actualizada aserción del botón de grabación para validar el selector `Formato de Archivo de Video` y la extensión dinámica (`.mp4` / `.webm`).
+
+---
+
 ## 📌 [Fase 4.77] — 2026-12-27: Organización de `dist/assets/` por Subcarpetas y Fuentes Solo `latin`
 
 ### 🎯 Objetivo y Motivación

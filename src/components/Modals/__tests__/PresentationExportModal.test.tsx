@@ -58,7 +58,8 @@ describe('PresentationExportModal', () => {
     fireEvent.click(videoTab);
 
     expect(screen.getByText('Grabación Visual Pura (Sin Audio)')).toBeDefined();
-    expect(screen.getByText('Grabar y Descargar Video (Sin Audio)')).toBeDefined();
+    expect(screen.getByText('Formato de Archivo de Video')).toBeDefined();
+    expect(screen.getByText(/Grabar y Descargar Video \(\.(mp4|webm)\)/)).toBeDefined();
   });
 
   it('permite alternar entre formato ODP y PPTX', () => {
