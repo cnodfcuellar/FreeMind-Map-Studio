@@ -118,7 +118,9 @@ export const computeArrowPolygonPoints = (
  * with the pointed arrow tip(s) or notch.
  */
 export const computeArrowContentPadding = (
-  node: MindNode
+  node: MindNode,
+  width?: number,
+  height?: number
 ): {
   paddingLeft: string;
   paddingRight: string;
@@ -129,6 +131,41 @@ export const computeArrowContentPadding = (
   const dir = config.effectiveDirection;
   const isBidi = config.isBidirectional;
   const isFlat = config.tailStyle === 'flat';
+  const tipRatio = config.tipRatio;
+
+  if (width && height && width > 0 && height > 0) {
+    if (dir === 'up' || dir === 'down') {
+      const arrowTipY = Math.min(height * tipRatio, Math.max(24, width * 0.65));
+      const notchY = Math.min(height * (tipRatio * 0.5), Math.max(12, width * 0.35));
+      const maxPadY = Math.round(height * 0.38);
+      const tipPad = Math.min(maxPadY, Math.round(arrowTipY + 8));
+      const tailPad = Math.min(
+        maxPadY,
+        Math.round((isBidi ? arrowTipY : isFlat ? 8 : notchY) + (isFlat && !isBidi ? 0 : 10))
+      );
+      return {
+        paddingTop: `${dir === 'up' ? tipPad : tailPad}px`,
+        paddingBottom: `${dir === 'down' ? tipPad : tailPad}px`,
+        paddingLeft: '14px',
+        paddingRight: '14px',
+      };
+    }
+
+    const arrowTip = Math.min(width * tipRatio, Math.max(28, height * 0.7));
+    const notch = Math.min(width * (tipRatio * 0.5), Math.max(14, height * 0.4));
+    const maxPadX = Math.round(width * 0.42);
+    const tipPad = Math.min(maxPadX, Math.round(arrowTip + 8));
+    const tailPad = Math.min(
+      maxPadX,
+      Math.round((isBidi ? arrowTip : isFlat ? 14 : notch) + (isFlat && !isBidi ? 0 : 12))
+    );
+    return {
+      paddingLeft: `${dir === 'left' ? tipPad : tailPad}px`,
+      paddingRight: `${dir === 'right' ? tipPad : tailPad}px`,
+      paddingTop: '8px',
+      paddingBottom: '8px',
+    };
+  }
 
   if (dir === 'up') {
     return {

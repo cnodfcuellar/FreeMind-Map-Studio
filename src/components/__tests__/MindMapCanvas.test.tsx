@@ -123,4 +123,56 @@ describe('MindMapCanvas Component Tests', () => {
     expect(screen.getByText(/Agregar Nodo Hijo/)).toBeDefined();
     expect(screen.getByText(/Agregar Nodo Hermano/)).toBeDefined();
   });
+
+  it('no vuelve a centrar la cámara en el focusTarget al editar un nodo hijo con el mismo timestamp', () => {
+    const initialFocus = { nodeId: 'root', timestamp: 1000 };
+    const { container, rerender } = render(
+      <MindMapCanvas {...defaultProps} focusTarget={initialFocus} />
+    );
+
+    const bg = container.querySelector('#canvas-background') as HTMLElement;
+    const viewport = container.querySelector('#canvas-viewport') as HTMLElement;
+    expect(bg).not.toBeNull();
+    expect(viewport).not.toBeNull();
+
+    const transformBeforePan = viewport.style.transform;
+
+    // Simular paneo manual del usuario
+    fireEvent.mouseDown(bg, { button: 0, clientX: 200, clientY: 200 });
+    fireEvent.mouseMove(bg, { clientX: 350, clientY: 280 });
+    fireEvent.mouseUp(bg);
+
+    const transformAfterPan = viewport.style.transform;
+    expect(transformAfterPan).not.toBe(transformBeforePan);
+
+    // Editar color de un nodo hijo manteniendo el mismo focusTarget
+    const updatedMap: MindMap = {
+      ...defaultProps.mindMap,
+      nodes: {
+        ...defaultProps.mindMap.nodes,
+        'node-1': {
+          ...defaultProps.mindMap.nodes['node-1'],
+          color: '#ff0000',
+        },
+      },
+    };
+    rerender(
+      <MindMapCanvas
+        {...defaultProps}
+        mindMap={updatedMap}
+        focusTarget={initialFocus}
+      />
+    );
+    expect(viewport.style.transform).toBe(transformAfterPan);
+
+    // Un nuevo focusTarget (timestamp distinto) sí debe volver a enfocar
+    rerender(
+      <MindMapCanvas
+        {...defaultProps}
+        mindMap={updatedMap}
+        focusTarget={{ nodeId: 'root', timestamp: 2000 }}
+      />
+    );
+    expect(viewport.style.transform).not.toBe(transformAfterPan);
+  });
 });

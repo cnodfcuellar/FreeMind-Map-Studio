@@ -48,18 +48,18 @@ describe('bubbleTailUtils', () => {
       expect(computeBubbleTailGeometry({ node, layoutSide: 'right' })).toBeNull();
     });
 
-    it('uses defaults (length: 12, width: 14, offset: 50%, style: straight)', () => {
+    it('uses defaults (length: 18, width: 18, offset: 50%, style: straight)', () => {
       const node = createNode({ shape: 'bubble' });
       const geom = computeBubbleTailGeometry({ node, layoutSide: 'right' });
       expect(geom).not.toBeNull();
       if (!geom) return;
 
       expect(geom.resolvedSide).toBe('left');
-      expect(geom.svgWidth).toBe(12);
-      expect(geom.svgHeight).toBe(14);
-      expect(geom.viewBox).toBe('0 0 12 14');
-      expect(geom.pathD).toBe('M 12,0 L 0,7 L 12,14 Z');
-      expect(geom.coverLine).toEqual({ x1: 12, y1: 0, x2: 12, y2: 14 });
+      expect(geom.svgWidth).toBe(18);
+      expect(geom.svgHeight).toBe(18);
+      expect(geom.viewBox).toBe('0 0 18 18');
+      expect(geom.pathD).toBe('M 18,0 L 0,9 L 18,18 Z');
+      expect(geom.coverLine).toEqual({ x1: 18, y1: 0, x2: 18, y2: 18 });
       expect(geom.containerStyle.top).toBe('50%');
       expect(geom.thoughtCircles).toBeUndefined();
     });
@@ -128,10 +128,12 @@ describe('bubbleTailUtils', () => {
       expect(geom.coverLine).toBeUndefined();
       expect(geom.pathD).toBeUndefined();
 
-      // Check decreasing radius
+      // Check decreasing, prominent radius
       const [c1, c2, c3] = geom.thoughtCircles!;
+      expect(c1.r).toBeGreaterThanOrEqual(4.5);
       expect(c1.r).toBeGreaterThan(c2.r);
       expect(c2.r).toBeGreaterThan(c3.r);
+      expect(c3.r).toBeGreaterThanOrEqual(2.2);
     });
 
     it('clamps tailOffset between 10% and 90%', () => {

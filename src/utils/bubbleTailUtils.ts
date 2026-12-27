@@ -32,17 +32,20 @@ export const computeBubbleTailGeometry = (params: {
   const { node, layoutSide } = params;
   if ((node.shape || 'bubble') !== 'bubble') return null;
 
-  const length = node.tailLength !== undefined ? node.tailLength : 12;
+  const length = node.tailLength !== undefined ? node.tailLength : 18;
   // If tail length is 0, tail is disabled/hidden
   if (length <= 0) return null;
 
-  const width = node.tailWidth !== undefined ? node.tailWidth : 14;
+  const width = node.tailWidth !== undefined ? node.tailWidth : 18;
   const offset = Math.max(10, Math.min(90, node.tailOffset !== undefined ? node.tailOffset : 50));
   const style: BubbleTailStyle = node.tailStyle || 'straight';
   const resolvedSide = resolveBubbleTailSide(node.tailSide, layoutSide);
 
   const L = length;
   const W = width;
+  const r1 = Math.max(4.5, Math.min(W * 0.34, L * 0.22));
+  const r2 = Math.max(3.2, Math.min(W * 0.24, L * 0.15));
+  const r3 = Math.max(2.2, Math.min(W * 0.16, L * 0.10));
 
   if (resolvedSide === 'left') {
     const containerStyle: React.CSSProperties = {
@@ -65,9 +68,9 @@ export const computeBubbleTailGeometry = (params: {
         svgHeight: W,
         viewBox: `0 0 ${L} ${W}`,
         thoughtCircles: [
-          { cx: L * 0.72, cy: W * 0.5, r: Math.max(1.5, Math.min(W * 0.28, L * 0.24)) },
-          { cx: L * 0.40, cy: W * 0.44, r: Math.max(1.2, Math.min(W * 0.20, L * 0.17)) },
-          { cx: L * 0.14, cy: W * 0.38, r: Math.max(0.8, Math.min(W * 0.12, L * 0.11)) },
+          { cx: L * 0.78, cy: W * 0.50, r: r1 },
+          { cx: L * 0.44, cy: W * 0.42, r: r2 },
+          { cx: L * 0.14, cy: W * 0.30, r: r3 },
         ],
       };
     }
@@ -79,7 +82,7 @@ export const computeBubbleTailGeometry = (params: {
         svgWidth: L,
         svgHeight: W,
         viewBox: `0 0 ${L} ${W}`,
-        pathD: `M ${L},0 Q ${L * 0.4},${W * 0.15} 0,${W * 0.85} Q ${L * 0.35},${W * 0.65} ${L},${W} Z`,
+        pathD: `M ${L},0 Q ${L * 0.45},${W * 0.55} 0,${W * 1.15} Q ${L * 0.55},${W * 0.95} ${L},${W} Z`,
         coverLine: { x1: L, y1: 0, x2: L, y2: W },
       };
     }
@@ -117,9 +120,9 @@ export const computeBubbleTailGeometry = (params: {
         svgHeight: W,
         viewBox: `0 0 ${L} ${W}`,
         thoughtCircles: [
-          { cx: L * 0.28, cy: W * 0.5, r: Math.max(1.5, Math.min(W * 0.28, L * 0.24)) },
-          { cx: L * 0.60, cy: W * 0.44, r: Math.max(1.2, Math.min(W * 0.20, L * 0.17)) },
-          { cx: L * 0.86, cy: W * 0.38, r: Math.max(0.8, Math.min(W * 0.12, L * 0.11)) },
+          { cx: L * 0.22, cy: W * 0.50, r: r1 },
+          { cx: L * 0.56, cy: W * 0.42, r: r2 },
+          { cx: L * 0.86, cy: W * 0.30, r: r3 },
         ],
       };
     }
@@ -131,7 +134,7 @@ export const computeBubbleTailGeometry = (params: {
         svgWidth: L,
         svgHeight: W,
         viewBox: `0 0 ${L} ${W}`,
-        pathD: `M 0,0 Q ${L * 0.6},${W * 0.15} ${L},${W * 0.85} Q ${L * 0.65},${W * 0.65} 0,${W} Z`,
+        pathD: `M 0,0 Q ${L * 0.55},${W * 0.55} ${L},${W * 1.15} Q ${L * 0.45},${W * 0.95} 0,${W} Z`,
         coverLine: { x1: 0, y1: 0, x2: 0, y2: W },
       };
     }
@@ -169,9 +172,9 @@ export const computeBubbleTailGeometry = (params: {
         svgHeight: L,
         viewBox: `0 0 ${W} ${L}`,
         thoughtCircles: [
-          { cx: W * 0.5, cy: L * 0.28, r: Math.max(1.5, Math.min(W * 0.28, L * 0.24)) },
-          { cx: W * 0.44, cy: L * 0.60, r: Math.max(1.2, Math.min(W * 0.20, L * 0.17)) },
-          { cx: W * 0.38, cy: L * 0.86, r: Math.max(0.8, Math.min(W * 0.12, L * 0.11)) },
+          { cx: W * 0.50, cy: L * 0.22, r: r1 },
+          { cx: W * 0.42, cy: L * 0.56, r: r2 },
+          { cx: W * 0.30, cy: L * 0.86, r: r3 },
         ],
       };
     }
@@ -183,7 +186,7 @@ export const computeBubbleTailGeometry = (params: {
         svgWidth: W,
         svgHeight: L,
         viewBox: `0 0 ${W} ${L}`,
-        pathD: `M 0,0 Q ${W * 0.35},${L * 0.65} ${-W * 0.15},${L} Q ${W * 0.55},${L * 0.60} ${W},0 Z`,
+        pathD: `M 0,0 Q ${W * 0.45},${L * 0.55} ${-W * 0.35},${L} Q ${W * 0.75},${L * 0.65} ${W},0 Z`,
         coverLine: { x1: 0, y1: 0, x2: W, y2: 0 },
       };
     }
@@ -221,9 +224,9 @@ export const computeBubbleTailGeometry = (params: {
       svgHeight: L,
       viewBox: `0 0 ${W} ${L}`,
       thoughtCircles: [
-        { cx: W * 0.5, cy: L * 0.72, r: Math.max(1.5, Math.min(W * 0.28, L * 0.24)) },
-        { cx: W * 0.44, cy: L * 0.40, r: Math.max(1.2, Math.min(W * 0.20, L * 0.17)) },
-        { cx: W * 0.38, cy: L * 0.14, r: Math.max(0.8, Math.min(W * 0.12, L * 0.11)) },
+        { cx: W * 0.50, cy: L * 0.78, r: r1 },
+        { cx: W * 0.42, cy: L * 0.44, r: r2 },
+        { cx: W * 0.30, cy: L * 0.14, r: r3 },
       ],
     };
   }
@@ -235,7 +238,7 @@ export const computeBubbleTailGeometry = (params: {
       svgWidth: W,
       svgHeight: L,
       viewBox: `0 0 ${W} ${L}`,
-      pathD: `M 0,${L} Q ${W * 0.35},${L * 0.35} ${-W * 0.15},0 Q ${W * 0.55},${L * 0.40} ${W},${L} Z`,
+      pathD: `M 0,${L} Q ${W * 0.45},${L * 0.45} ${-W * 0.35},0 Q ${W * 0.75},${L * 0.35} ${W},${L} Z`,
       coverLine: { x1: 0, y1: L, x2: W, y2: L },
     };
   }

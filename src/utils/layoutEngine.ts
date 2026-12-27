@@ -31,7 +31,11 @@ export function estimateNodeSize(
     showAllNotesInline?: boolean;
   }
 ): { width: number; height: number } {
-  return withMeasuredHeight(node.id, estimateNodeSizeBase(node, mapOptions));
+  const baseSize = estimateNodeSizeBase(node, mapOptions);
+  if (node.customHeight && node.customHeight > 0) {
+    return baseSize;
+  }
+  return withMeasuredHeight(node.id, baseSize);
 }
 
 function estimateNodeSizeBase(
@@ -303,12 +307,12 @@ function estimateNodeSizeInner(
   let width = Math.round(Math.max(contentWidth + paddingX * 2 + extraWidth, tagMinWidth + paddingX * 2, linkMinWidth + paddingX * 2, imageMinWidth + paddingX * 2));
   let height = Math.round(Math.max(contentHeight + paddingY * 2 + extraHeight + iconExtraHeight + linkExtraHeight + imageExtraHeight, (isRoot ? 48 : 34) + extraHeight + iconExtraHeight + linkExtraHeight + imageExtraHeight));
 
-  // Custom User-Defined Width and Height
+  // Custom User-Defined Width and Height (manda el usuario incluso si reduce por debajo del tamaño natural)
   if (node.customWidth && node.customWidth > 0) {
-    width = Math.max(width, node.customWidth);
+    width = Math.max(48, node.customWidth);
   }
   if (node.customHeight && node.customHeight > 0) {
-    height = Math.max(height, node.customHeight);
+    height = Math.max(28, node.customHeight);
   }
 
   // Shape specific dimensions adjustments
@@ -335,7 +339,10 @@ function estimateNodeSizeInner(
         height = node.customHeight || baseH;
       }
     } else {
-      const dim = Math.max(width, height, node.customWidth || 0, node.customHeight || 0, 48);
+      const hasManualSide = Boolean((node.customWidth && node.customWidth > 0) || (node.customHeight && node.customHeight > 0));
+      const dim = hasManualSide
+        ? Math.max(node.customWidth || 0, node.customHeight || 0, 48)
+        : Math.max(width, height, 48);
       width = dim;
       height = dim;
     }
@@ -356,7 +363,7 @@ function estimateNodeSizeInner(
       width = node.customWidth || Math.max(width + 24, 60);
       height = node.customHeight || Math.max(height + 48, 56);
     } else {
-      width = node.customWidth || (width + 52);
+      width = node.customWidth || (width + Math.max(72, Math.round(height * 0.75)));
       height = node.customHeight || Math.max(height, 42);
     }
   }

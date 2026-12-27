@@ -6,6 +6,49 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.58] — 2026-12-26: Fix de Re-centrado de Cámara al Editar y Colas de Burbuja Más Expresivas
+
+### 🎯 Objetivo y Motivación
+1. Evitar que la cámara salte de vuelta al nodo raíz cada vez que se edita cualquier estilo o texto de un nodo hijo tras haber enfocado la raíz (por ejemplo, luego de *Auto-ordenar*).
+2. Dar presencia visual real a las opciones de cola de **Burbuja** (`Clásico`, `Cómic` y `Pensar`), que antes resultaban demasiado sutiles a escala normal.
+
+### 🚀 Cambios Realizados
+- **`src/components/MindMapCanvas.tsx`**: Añadida guardia `lastHandledFocusTimestampRef` en el `useEffect` de `focusTarget` para procesar cada solicitud de enfoque **una sola vez**, impidiendo que recalcular `layoutMap` por cambios en nodos hijos vuelva a recentrar la cámara.
+- **`src/components/__tests__/MindMapCanvas.test.tsx`**: Añadido test de regresión verificando que tras un paneo manual, editar el color de `'node-1'` con el mismo `focusTarget.timestamp` no mueve la cámara, mientras que un nuevo `timestamp` sí la vuelve a enfocar.
+- **`src/components/molecules/BubbleTailControl.tsx`**: Presets actualizados a tamaños visibles (**Clásico** `20×20`, **Cómic** `26×24`, **Pensar** `36×22`) y sliders ampliados (**Longitud de punta** `0–64px`, default `18px`; **Ancho de base** `8–54px`, default `18px`).
+- **`src/utils/bubbleTailUtils.ts`**: Defaults actualizados a `18×18`, círculos de **Pensar** más grandes y espaciados (`r1 >= 4.5`, `r2 >= 3.2`, `r3 >= 2.2` en arco exterior) y curva **Cómic** más pronunciada en los 4 lados (`left`, `right`, `bottom`, `top`).
+- **`src/utils/__tests__/bubbleTailUtils.test.ts`**: Actualizado test de valores por defecto (`18×18`) y verificados los radios mínimos de las burbujas de pensamiento.
+
+---
+
+## 📌 [Fase 4.57] — 2026-12-26: Padding Interior Dinámico en Forma Flecha
+
+### 🎯 Objetivo y Motivación
+Evitar que el texto, badges y barra de progreso en nodos con forma **`arrow`** sobresalgan sobre la muesca izquierda (V) o la punta derecha cuando el nodo es alto.
+
+### 🚀 Cambios Realizados
+- **`src/utils/arrowShapeUtils.ts`**: `computeArrowContentPadding(node, width?, height?)` ahora calcula `paddingLeft`/`paddingRight` (y `paddingTop`/`paddingBottom` en flechas verticales) a partir de las mismas fórmulas geométricas de `arrowTip` y `notch` que dibuja el polígono SVG, manteniendo el fallback fijo cuando no se pasan dimensiones.
+- **`src/components/NodeComponent.tsx`**: Aplica `computeArrowContentPadding(node, effectiveWidth, effectiveHeight)` en el contenedor cuando `shape === 'arrow'`.
+- **`src/utils/layoutEngine.ts`**: Amplía el margen horizontal automático de `arrow` a `Math.max(72, Math.round(height * 0.75))` para acomodar la muesca y la punta sin comprimir el texto.
+- **`src/utils/__tests__/arrowShapeUtils.test.ts`**: Añadido test verificando padding dinámico para una flecha de `320×200`.
+
+---
+
+## 📌 [Fase 4.56] — 2026-12-26: Fix de Dimensiones Personalizadas (`W` / `H`) en Formas de Nodos
+
+### 🎯 Objetivo y Motivación
+Corregir el bug por el que escribir un ancho (`W`) o alto (`H`) menor al tamaño natural del contenido en *Forma y Geometría* no surtía efecto en rectángulos, burbujas, óvalos, cuadrados ni círculos.
+
+### 🚀 Cambios Realizados
+- **`src/utils/layoutEngine.ts`**:
+  - `estimateNodeSize` ahora respeta `customHeight` manual sin dejar que `withMeasuredHeight` lo sobreescriba.
+  - `estimateNodeSizeInner` aplica `Math.max(48, customWidth)` y `Math.max(28, customHeight)` en vez de `Math.max(width, customWidth)` / `Math.max(height, customHeight)`.
+  - En `square` / `circle` no rotado, si hay medida manual (`customWidth` o `customHeight`), usa directamente `Math.max(customWidth || 0, customHeight || 0, 48)`.
+- **`src/components/NodeComponent.tsx`**: Aplica `height: layout.height` (en vez de solo `minHeight`) y fija `effectiveHeight = layout.height` cuando el usuario define `customHeight`.
+- **`src/utils/__tests__/layoutEngine.test.ts`**: Añadidos 2 tests de regresión para `customWidth` y `customHeight` en `rectangle`, `bubble`, `oval`, `square` y `circle`.
+
+---
+
 ## 📌 [Fase 4.55] — 2026-12-26: Tamaños Globales de Título, Cuerpo y Notas en Presentaciones
 
 ### 🎯 Objetivo y Motivación

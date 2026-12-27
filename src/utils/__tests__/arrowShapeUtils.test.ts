@@ -145,6 +145,13 @@ describe('arrowShapeUtils', () => {
       expect(padBidi.paddingLeft).toBe('36px');
       expect(padBidi.paddingRight).toBe('36px');
     });
+
+    it('calcula padding dinámico proporcional a las dimensiones reales de la flecha', () => {
+      const nodeRight = createNode({ arrowDirection: 'right', arrowTailStyle: 'notch' });
+      const pad = computeArrowContentPadding(nodeRight, 320, 200);
+      expect(parseInt(pad.paddingLeft, 10)).toBeGreaterThanOrEqual(60);
+      expect(parseInt(pad.paddingRight, 10)).toBeGreaterThanOrEqual(100);
+    });
   });
 
   describe('PRODUCT_RELEASE_TIMELINE_MAP', () => {

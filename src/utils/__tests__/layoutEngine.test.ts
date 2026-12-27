@@ -222,4 +222,27 @@ describe('layoutEngine', () => {
       expect(ribbon?.endsWith('Z')).toBe(true);
     });
   });
+
+  describe('customWidth / customHeight user overrides', () => {
+    it('respeta customWidth y customHeight incluso cuando son menores al tamaño natural en rectangle, bubble y oval', () => {
+      const longText = 'Texto suficientemente largo para exceder ciento sesenta píxeles de ancho natural';
+      const rect: MindNode = { id: 'r1', parentId: 'root', text: longText, children: [], shape: 'rectangle', customWidth: 160, customHeight: 70 };
+      expect(estimateNodeSize(rect)).toEqual({ width: 160, height: 70 });
+
+      const bubble: MindNode = { id: 'b1', parentId: 'root', text: longText, children: [], shape: 'bubble', customWidth: 150, customHeight: 60 };
+      expect(estimateNodeSize(bubble)).toEqual({ width: 150, height: 60 });
+
+      const oval: MindNode = { id: 'o1', parentId: 'root', text: longText, children: [], shape: 'oval', customWidth: 140, customHeight: 80 };
+      expect(estimateNodeSize(oval)).toEqual({ width: 140, height: 80 });
+    });
+
+    it('permite reducir y ampliar el lado de square y circle con customWidth/customHeight', () => {
+      const longText = 'Texto largo para probar reducción simétrica del cuadrado y círculo';
+      const sq: MindNode = { id: 's1', parentId: 'root', text: longText, children: [], shape: 'square', customWidth: 100 };
+      expect(estimateNodeSize(sq)).toEqual({ width: 100, height: 100 });
+
+      const ci: MindNode = { id: 'c1', parentId: 'root', text: 'Corto', children: [], shape: 'circle', customHeight: 180 };
+      expect(estimateNodeSize(ci)).toEqual({ width: 180, height: 180 });
+    });
+  });
 });

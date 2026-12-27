@@ -458,11 +458,16 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
     }
   }, []);
 
+  const lastHandledFocusTimestampRef = useRef<number | null>(null);
+
   // Center and Zoom on a specific target node (e.g. from Outline Panel click)
   useEffect(() => {
     if (!focusTarget || !containerRef.current) return;
+    if (lastHandledFocusTimestampRef.current === focusTarget.timestamp) return;
     const layout = layoutMap.get(focusTarget.nodeId);
     if (!layout) return;
+
+    lastHandledFocusTimestampRef.current = focusTarget.timestamp;
 
     const rect = containerRef.current.getBoundingClientRect();
     const nodeCenterX = layout.x + layout.width / 2;

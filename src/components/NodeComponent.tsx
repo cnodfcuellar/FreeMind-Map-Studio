@@ -15,6 +15,7 @@ import { NodeBadgesBar } from './molecules/node/NodeBadgesBar';
 import { NodeActionButtons } from './molecules/node/NodeActionButtons';
 import { isRectangleSvgShape, isSquareRotated, resolveRectangleCorners } from '../utils/rectangleCornerUtils';
 import { isOvalSvgShape } from '../utils/ovalShapeUtils';
+import { computeArrowContentPadding } from '../utils/arrowShapeUtils';
 
 export interface NodeComponentProps {
   node: MindNode;
@@ -103,8 +104,11 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
     return () => ro.disconnect();
   }, [node.id, layout.width, layout.height, node.imageUrl, node.imageWidth, node.imageHeight, node.text, node.body, node.tags]);
 
+  const hasCustomHeight = Boolean(node.customHeight && node.customHeight > 0);
   const effectiveWidth = Math.max(layout.width, measuredSize?.width || 0);
-  const effectiveHeight = Math.max(layout.height, measuredSize?.height || 0);
+  const effectiveHeight = hasCustomHeight
+    ? layout.height
+    : Math.max(layout.height, measuredSize?.height || 0);
   const effectiveLayout: CalculatedNodeLayout =
     effectiveWidth !== layout.width || effectiveHeight !== layout.height
       ? { ...layout, width: effectiveWidth, height: effectiveHeight }
@@ -160,6 +164,11 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
     ? (nodeShadowStyle.boxShadow ? { boxShadow: nodeShadowStyle.boxShadow } : {})
     : nodeShadowStyle;
 
+  const dynamicArrowPadding =
+    shape === 'arrow'
+      ? computeArrowContentPadding(node, effectiveWidth, effectiveHeight)
+      : undefined;
+
   return (
     <div
       ref={nodeRef}
@@ -168,8 +177,9 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         left: `${layout.x}px`,
         top: `${layout.y}px`,
         width: `${layout.width}px`,
-        minHeight: `${layout.height}px`,
+        ...(hasCustomHeight ? { height: `${layout.height}px` } : { minHeight: `${layout.height}px` }),
         ...shapeStyles,
+        ...(dynamicArrowPadding || {}),
         ...containerShadowStyle,
         ...(effectiveForkFilter ? { filter: effectiveForkFilter } : {}),
       }}

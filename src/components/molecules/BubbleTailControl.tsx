@@ -34,21 +34,21 @@ export const BubbleTailControl: React.FC<BubbleTailControlProps> = ({
             label: '▲ Clásico',
             sub: 'Recta',
             isActive: (node.tailStyle || 'straight') === 'straight',
-            apply: () => onUpdateNode(node.id, { tailLength: 12, tailWidth: 14, tailStyle: 'straight' }),
+            apply: () => onUpdateNode(node.id, { tailLength: 20, tailWidth: 20, tailStyle: 'straight' }),
           },
           {
             id: 'curved',
             label: '~ Cómic',
             sub: 'Curva',
             isActive: node.tailStyle === 'curved',
-            apply: () => onUpdateNode(node.id, { tailLength: 16, tailWidth: 18, tailStyle: 'curved' }),
+            apply: () => onUpdateNode(node.id, { tailLength: 26, tailWidth: 24, tailStyle: 'curved' }),
           },
           {
             id: 'thought',
             label: '○ Pensar',
             sub: 'Nube',
             isActive: node.tailStyle === 'thought',
-            apply: () => onUpdateNode(node.id, { tailLength: 16, tailWidth: 14, tailStyle: 'thought' }),
+            apply: () => onUpdateNode(node.id, { tailLength: 36, tailWidth: 22, tailStyle: 'thought' }),
           },
         ].map((preset) => (
           <button
@@ -123,24 +123,24 @@ export const BubbleTailControl: React.FC<BubbleTailControlProps> = ({
           <div className="mt-2 p-2.5 bg-[var(--sp-bg2)] rounded-xl border border-[var(--sp-border)] space-y-2.5 animate-in fade-in duration-150">
             <SliderInput
               label="Longitud de punta"
-              value={node.tailLength !== undefined ? node.tailLength : 12}
+              value={node.tailLength !== undefined ? node.tailLength : 18}
               min={0}
-              max={32}
+              max={64}
               step={2}
               unit="px"
-              badge={`${node.tailLength !== undefined ? node.tailLength : 12}px`}
+              badge={`${node.tailLength !== undefined ? node.tailLength : 18}px`}
               onChange={(val) => onUpdateNode(node.id, { tailLength: val })}
               onReset={() => onUpdateNode(node.id, { tailLength: undefined })}
             />
 
             <SliderInput
               label="Ancho de base"
-              value={node.tailWidth !== undefined ? node.tailWidth : 14}
-              min={6}
-              max={30}
+              value={node.tailWidth !== undefined ? node.tailWidth : 18}
+              min={8}
+              max={54}
               step={2}
               unit="px"
-              badge={`${node.tailWidth !== undefined ? node.tailWidth : 14}px`}
+              badge={`${node.tailWidth !== undefined ? node.tailWidth : 18}px`}
               onChange={(w) => onUpdateNode(node.id, { tailWidth: w })}
               onReset={() => onUpdateNode(node.id, { tailWidth: undefined })}
             />
