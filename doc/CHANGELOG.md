@@ -6,6 +6,17 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.65] — 2026-12-27: Fix de Sombra Fantasma de Nubes en `(0, 0)` (junto al nodo raíz)
+
+### 🎯 Objetivo y Motivación
+Corregir la mancha gris/sombra residual que aparecía junto al nodo raíz en la plantilla de tutorial (`TUTORIAL_MAP`) y en cualquier nube biselada, cóncava o rotada con `shadow: true`.
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/canvas/CanvasCloudsLayer.tsx`**: Combinado `translate(0 offsetY)` directamente dentro del atributo SVG `transform` en vez de asignar `style.transform = translateY(...)`. En SVG2/CSS Transforms, `style.transform` sobrescribía por completo el `transform="translate(x y)"` de la forma y teletransportaba la sombra difuminada al origen `(0, 0)` del lienzo.
+- **`src/components/organisms/canvas/__tests__/CanvasCloudsLayer.test.tsx`**: Añadido test de regresión verificando que la sombra conserva el desplazamiento `(x, y)` y no define `style.transform`.
+
+---
+
 ## 📌 [Fase 4.64] — 2026-12-27: Auto-ajuste Exacto del Menú Contextual al Viewport
 
 ### 🎯 Objetivo y Motivación

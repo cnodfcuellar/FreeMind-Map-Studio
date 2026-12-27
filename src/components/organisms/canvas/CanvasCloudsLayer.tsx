@@ -361,22 +361,27 @@ export const CanvasCloudsLayer: React.FC<CanvasCloudsLayerProps> = ({
                 )}
               </defs>
 
-              {cloudShadowConfig && (
-                <path
-                  d={shapePath}
-                  transform={shapeTransform}
-                  fill={cloudShadowConfig.color}
-                  mask={`url(#cloud-shadow-mask-${node.id})`}
-                  style={{
-                    opacity: cloudShadowConfig.opacity,
-                    filter: `blur(${Math.max(2, Math.round(cloudShadowConfig.blur / 2))}px)`,
-                    transform:
-                      cloudShadowConfig.offsetY > 0
-                        ? `translateY(${cloudShadowConfig.offsetY}px)`
-                        : undefined,
-                  }}
-                />
-              )}
+              {cloudShadowConfig && (() => {
+                const shadowTransform =
+                  [
+                    cloudShadowConfig.offsetY > 0 ? `translate(0 ${cloudShadowConfig.offsetY})` : '',
+                    shapeTransform || '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ') || undefined;
+                return (
+                  <path
+                    d={shapePath}
+                    transform={shadowTransform}
+                    fill={cloudShadowConfig.color}
+                    mask={`url(#cloud-shadow-mask-${node.id})`}
+                    style={{
+                      opacity: cloudShadowConfig.opacity,
+                      filter: `blur(${Math.max(2, Math.round(cloudShadowConfig.blur / 2))}px)`,
+                    }}
+                  />
+                );
+              })()}
 
               {bgType !== 'transparent' && (
                 <path
