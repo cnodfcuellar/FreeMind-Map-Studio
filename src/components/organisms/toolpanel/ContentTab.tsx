@@ -5,6 +5,7 @@ import { ColorPicker } from '../../atoms/ColorPicker';
 import { SliderInput } from '../../atoms/SliderInput';
 import { Switch } from '../../atoms/Switch';
 import { CompactTextToolbar } from '../../molecules/CompactTextToolbar';
+import { FontFamilySelector } from '../../molecules/FontFamilySelector';
 import { CompactTextShadowControl } from '../../molecules/CompactTextShadowControl';
 import { TagManager } from '../../molecules/TagManager';
 import {
@@ -128,6 +129,12 @@ export const ContentTab: React.FC<ContentTabProps> = ({
             onChangeFontSize={(s) => onUpdateNode(selectedNode.id, { fontSize: s })}
           />
 
+          <FontFamilySelector
+            label="Tipografía del Título"
+            value={selectedNode.fontFamily}
+            onChange={(fontFamily) => onUpdateNode(selectedNode.id, { fontFamily })}
+          />
+
           <ColorPicker
             label="Color del Título"
             value={selectedNode.textColor}
@@ -214,6 +221,12 @@ export const ContentTab: React.FC<ContentTabProps> = ({
               onToggleItalic={() => onUpdateNode(selectedNode.id, { bodyItalic: !selectedNode.bodyItalic })}
               onChangeAlign={(align) => onUpdateNode(selectedNode.id, { bodyAlign: align })}
               onChangeFontSize={(s) => onUpdateNode(selectedNode.id, { bodyFontSize: s })}
+            />
+
+            <FontFamilySelector
+              label="Tipografía del Cuerpo"
+              value={selectedNode.bodyFontFamily}
+              onChange={(bodyFontFamily) => onUpdateNode(selectedNode.id, { bodyFontFamily })}
             />
 
             <ColorPicker

@@ -6,6 +6,32 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.77] — 2026-12-27: Organización de `dist/assets/` por Subcarpetas y Fuentes Solo `latin`
+
+### 🎯 Objetivo y Motivación
+Ordenar la salida de producción en `dist/assets/` (antes plana) y reducir drásticamente los 133 archivos `.woff2` importando únicamente el subconjunto `latin` (100% compatible con español e inglés).
+
+### 🚀 Cambios Realizados
+- **`vite.config.ts`**: Añadida configuración `build.rollupOptions.output` para separar la salida en `assets/js/`, `assets/css/`, `assets/fonts/` y `assets/img/` (sin modificar el bloque `server`/`DISABLE_HMR`).
+- **`src/utils/fonts.ts`**: Cambiados los imports de `@fontsource/*/<peso>.css` a `@fontsource/*/latin-<peso>.css`.
+
+---
+
+## 📌 [Fase 4.76] — 2026-12-27: Integración 100% Offline de 13 Tipografías Libres (`@fontsource`) y Selector con Vista Previa
+
+### 🎯 Objetivo y Motivación
+Eliminar la dependencia externa de Google Fonts en `index.html` para que la aplicación sea 100% offline y ofrecer un catálogo variado de fuentes libres y gratuitas (`SIL OFL 1.1` / `Apache 2.0`) incluyendo familias oficiales de Adobe, estilo Times New Roman, máquina de escribir, cómic, cursiva corrida, manuscrita y LED/digital.
+
+### 🚀 Cambios Realizados
+- **`package.json` / `pnpm-lock.yaml`**: Instalados 13 paquetes `@fontsource/*` (`plus-jakarta-sans`, `jetbrains-mono`, `source-sans-3`, `source-serif-4`, `source-code-pro`, `tinos`, `special-elite`, `comic-neue`, `bangers`, `dancing-script`, `caveat`, `orbitron`, `vt323`).
+- **`index.html`**: Eliminados los enlaces externos a `fonts.googleapis.com` y `fonts.gstatic.com`.
+- **`src/utils/fonts.ts`** *(nuevo)* y **`src/main.tsx`**: Importados localmente los pesos esenciales `.css`/`.woff2` y exportado `FONT_CATALOG` con nombre, familia CSS, categoría y licencia libre.
+- **`src/components/molecules/FontFamilySelector.tsx`** *(nuevo)*: Selector desplegable compatible con claro/oscuro/sepia (`--sp-*`) con vista previa real en cada tipografía, etiqueta de categoría, cierre por clic externo/`Escape` y botón `Reset`.
+- **`src/components/organisms/toolpanel/ContentTab.tsx`**: Integrados `FontFamilySelector` para **Tipografía del Título** (`fontFamily`) y **Tipografía del Cuerpo** (`bodyFontFamily`).
+- **`src/utils/__tests__/fonts.test.ts`** *(nuevo)*: Pruebas unitarias validando cantidad, IDs únicos, presencia de las 13 familias y licencias libres.
+
+---
+
 ## 📌 [Fase 4.75] — 2026-12-27: Aumento del Historial Undo/Redo a 64 Pasos
 
 ### 🎯 Objetivo y Motivación
