@@ -6,6 +6,34 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.64] — 2026-12-27: Auto-ajuste Exacto del Menú Contextual al Viewport
+
+### 🎯 Objetivo y Motivación
+Evitar que la opción **Eliminar Nodo** (u otras inferiores) quede recortada en el borde inferior tras añadir las nuevas acciones de portapapeles (**Copiar/Cortar solo Nodo** y **Pegar como Hermano**).
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/canvas/CanvasContextMenu.tsx`**: Añadido `useLayoutEffect` con `getBoundingClientRect()` para medir el alto y ancho real renderizado del menú y acotarlo dentro de `window.innerWidth × window.innerHeight` con margen de `12px`.
+- **`src/components/MindMapCanvas.tsx`**: Actualizada la estimación inicial de `estimatedMenuHeight` de `360px` a `480px`.
+- **`src/components/__tests__/MindMapCanvas.test.tsx`**: Añadido test de regresión verificando que al hacer clic derecho cerca del borde inferior (`clientY: 580` en `600px`) el menú sube automáticamente sin recortar **Eliminar Nodo**.
+
+---
+
+## 📌 [Fase 4.63] — 2026-12-27: Copiar/Cortar solo Nodo y Pegar como Hermano en Menú Contextual
+
+### 🎯 Objetivo y Motivación
+Permitir copiar o cortar únicamente un nodo individual (sin llevarse sus hijos) y pegar como hermano, diferenciando dinámicamente **Nodo** vs. **Rama** en el menú contextual.
+
+### 🚀 Cambios Realizados
+- **`src/hooks/useMindMapStore.ts`**:
+  - Añadida `handleCopySingleNode` (copia el nodo con `children: []`).
+  - Añadida `handleCutSingleNode` (corta el nodo guardándolo sin hijos y promueve sus hijos directos al padre en la misma posición, limpiando conectores huérfanos).
+  - Añadida `handlePasteAsSibling` (pega el clon justo después del hermano seleccionado bajo el mismo padre; en raíz delega a `handlePasteNode`).
+- **`src/components/organisms/canvas/CanvasContextMenu.tsx`**: Etiquetas dinámicas **Copiar Nodo / Copiar Rama**, **Cortar Nodo / Cortar Rama** (ocultas en raíz), y opciones **Copiar solo Nodo**, **Cortar solo Nodo** (cuando tiene hijos) y **Pegar como Hermano** (cuando no es raíz).
+- **`src/App.tsx`** y **`src/components/MindMapCanvas.tsx`**: Cableados los 3 nuevos handlers al menú contextual.
+- **`src/hooks/__tests__/useMindMapStore.test.ts`**: Añadidos 3 tests unitarios para `handleCopySingleNode`, `handleCutSingleNode` y `handlePasteAsSibling`.
+
+---
+
 ## 📌 [Fase 4.62] — 2026-12-27: Barra Superior Unificada `UnifiedTopBar` (Alternativa 2)
 
 ### 🎯 Objetivo y Motivación

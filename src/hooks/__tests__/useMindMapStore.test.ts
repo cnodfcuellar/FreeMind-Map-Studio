@@ -285,4 +285,47 @@ describe('useMindMapStore', () => {
     state().deleteConnector('conn-1');
     expect(state().mindMap.connectors?.length).toBe(0);
   });
+
+  it('handleCopySingleNode copia solo el nodo sin sus hijos', () => {
+    // Crear un hijo dentro de node-1
+    state().handleAddChild('node-1');
+    expect(state().mindMap.nodes['node-1'].children.length).toBe(1);
+
+    state().handleCopySingleNode('node-1');
+    const clip = state().clipboard;
+    expect(clip).not.toBeNull();
+    expect(Object.keys(clip!.subNodes)).toEqual(['node-1']);
+    expect(clip!.node.children).toEqual([]);
+
+    state().handlePasteNode('node-2');
+    const pastedId = state().selectedNodeId!;
+    expect(state().mindMap.nodes[pastedId].text).toBe('Rama Principal 1');
+    expect(state().mindMap.nodes[pastedId].children).toEqual([]);
+    expect(state().mindMap.nodes['node-2'].children).toContain(pastedId);
+  });
+
+  it('handleCutSingleNode quita solo el nodo y promueve sus hijos al padre en la misma posición', () => {
+    state().handleAddChild('node-1');
+    const childId = state().mindMap.nodes['node-1'].children[0];
+    state().updateNode(childId, { text: 'Nieto Promovido' });
+
+    state().handleCutSingleNode('node-1');
+    const s = state();
+    expect(s.mindMap.nodes['node-1']).toBeUndefined();
+    expect(s.mindMap.nodes[childId].parentId).toBe('root');
+    expect(s.mindMap.nodes['root'].children).toEqual([childId, 'node-2']);
+    expect(s.clipboard?.node.text).toBe('Rama Principal 1');
+    expect(s.clipboard?.node.children).toEqual([]);
+    expect(s.clipboard?.isCut).toBe(true);
+  });
+
+  it('handlePasteAsSibling pega el nodo clonado justo después del hermano seleccionado', () => {
+    state().handleCopySingleNode('node-2');
+    state().handlePasteAsSibling('node-1');
+    const s = state();
+    const pastedId = s.selectedNodeId!;
+    expect(s.mindMap.nodes[pastedId].parentId).toBe('root');
+    expect(s.mindMap.nodes[pastedId].text).toBe('Rama Principal 2');
+    expect(s.mindMap.nodes['root'].children).toEqual(['node-1', pastedId, 'node-2']);
+  });
 });

@@ -65,8 +65,11 @@ interface MindMapStore {
 
   // Clipboard operations
   handleCopyNode: (nodeId?: string) => void;
+  handleCopySingleNode: (nodeId?: string) => void;
   handleCutNode: (nodeId?: string) => void;
+  handleCutSingleNode: (nodeId?: string) => void;
   handlePasteNode: (targetParentId?: string) => void;
+  handlePasteAsSibling: (targetSiblingId?: string) => void;
 
   // Propagación de estilos
   handleApplyStyleToChildren: (nodeId?: string) => void;
@@ -577,6 +580,24 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
       set({ clipboard: { node, subNodes, isCut: false } });
     },
 
+    handleCopySingleNode: (nodeId) => {
+      const { mindMap, selectedNodeId } = get();
+      const targetId = nodeId || selectedNodeId;
+      if (!targetId) return;
+
+      const node = mindMap.nodes[targetId];
+      if (!node) return;
+
+      const singleNode: MindNode = { ...node, children: [] };
+      set({
+        clipboard: {
+          node: singleNode,
+          subNodes: { [targetId]: singleNode },
+          isCut: false,
+        },
+      });
+    },
+
     handleCutNode: (nodeId) => {
       const { mindMap, selectedNodeId, handleCopyNode, handleDeleteNode } = get();
       const targetId = nodeId || selectedNodeId;
@@ -584,6 +605,64 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
 
       handleCopyNode(targetId);
       handleDeleteNode(targetId);
+    },
+
+    handleCutSingleNode: (nodeId) => {
+      const { mindMap, selectedNodeId, pushHistory } = get();
+      const targetId = nodeId || selectedNodeId;
+      if (!targetId || targetId === mindMap.rootId) return;
+
+      const node = mindMap.nodes[targetId];
+      if (!node || !node.parentId) return;
+      const parent = mindMap.nodes[node.parentId];
+      if (!parent) return;
+
+      const singleNode: MindNode = { ...node, children: [] };
+      pushHistory(mindMap);
+
+      const nextNodes: Record<string, MindNode> = { ...mindMap.nodes };
+      delete nextNodes[targetId];
+
+      // Promover los hijos directos al padre conservando su orden original
+      node.children.forEach((cid) => {
+        if (nextNodes[cid]) {
+          nextNodes[cid] = { ...nextNodes[cid], parentId: parent.id };
+        }
+      });
+
+      const idx = parent.children.indexOf(targetId);
+      const updatedParentChildren = [...parent.children];
+      if (idx !== -1) {
+        updatedParentChildren.splice(idx, 1, ...node.children);
+      } else {
+        updatedParentChildren.push(...node.children);
+      }
+      nextNodes[parent.id] = {
+        ...parent,
+        children: updatedParentChildren,
+      };
+
+      const nextConnectors = (mindMap.connectors || []).filter(
+        (c) => c.fromId !== targetId && c.toId !== targetId
+      );
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: Date.now(),
+        nodes: nextNodes,
+        connectors: nextConnectors,
+      };
+
+      set({
+        clipboard: {
+          node: singleNode,
+          subNodes: { [targetId]: singleNode },
+          isCut: true,
+        },
+        mindMap: nextMap,
+        selectedNodeId: node.children[0] || parent.id,
+      });
+      saveCurrentMap(nextMap);
     },
 
     handlePasteNode: (targetParentId) => {
@@ -627,6 +706,70 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
           [targetId]: {
             ...targetParent,
             children: [...targetParent.children, rootClonedId],
+          },
+        },
+      };
+
+      set({ mindMap: nextMap, selectedNodeId: rootClonedId });
+      saveCurrentMap(nextMap);
+    },
+
+    handlePasteAsSibling: (targetSiblingId) => {
+      const { clipboard, mindMap, selectedNodeId, pushHistory, handlePasteNode } = get();
+      if (!clipboard) return;
+      const targetId = targetSiblingId || selectedNodeId;
+      const targetNode = targetId ? mindMap.nodes[targetId] : null;
+
+      if (!targetNode || !targetNode.parentId) {
+        handlePasteNode(targetId || mindMap.rootId);
+        return;
+      }
+
+      const parent = mindMap.nodes[targetNode.parentId];
+      if (!parent) return;
+
+      pushHistory(mindMap);
+
+      const idMap = new Map<string, string>();
+      const newSubNodes: Record<string, MindNode> = {};
+
+      Object.keys(clipboard.subNodes).forEach((oldId) => {
+        idMap.set(oldId, `node-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`);
+      });
+
+      (Object.entries(clipboard.subNodes) as [string, MindNode][]).forEach(([oldId, origNode]) => {
+        const newId = idMap.get(oldId)!;
+        const newParentId =
+          oldId === clipboard.node.id ? parent.id : idMap.get(origNode.parentId!) || parent.id;
+        const newChildren = origNode.children.map((cid) => idMap.get(cid)!).filter(Boolean);
+
+        newSubNodes[newId] = {
+          ...origNode,
+          id: newId,
+          parentId: newParentId,
+          children: newChildren,
+          side: targetNode.side,
+        };
+      });
+
+      const rootClonedId = idMap.get(clipboard.node.id)!;
+      const idx = parent.children.indexOf(targetId);
+      const updatedParentChildren = [...parent.children];
+      if (idx !== -1) {
+        updatedParentChildren.splice(idx + 1, 0, rootClonedId);
+      } else {
+        updatedParentChildren.push(rootClonedId);
+      }
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: Date.now(),
+        nodes: {
+          ...mindMap.nodes,
+          ...newSubNodes,
+          [parent.id]: {
+            ...parent,
+            children: updatedParentChildren,
           },
         },
       };

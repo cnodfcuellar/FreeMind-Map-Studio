@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState, useLayoutEffect } from 'react';
 import {
   Plus,
   FolderPlus,
@@ -24,8 +24,11 @@ export interface CanvasContextMenuProps {
   onStartEditing: (nodeId: string) => void;
   onDeleteNode: (nodeId: string) => void;
   onCopyNode: (nodeId: string) => void;
+  onCopySingleNode?: (nodeId: string) => void;
   onCutNode: (nodeId: string) => void;
+  onCutSingleNode?: (nodeId: string) => void;
   onPasteNode: (nodeId: string) => void;
+  onPasteAsSibling?: (nodeId: string) => void;
   onOpenConnectorModal: (nodeId: string) => void;
   onToggleCloud: (nodeId: string) => void;
   onApplyStyleToChildren?: (nodeId: string) => void;
@@ -41,18 +44,46 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
   onStartEditing,
   onDeleteNode,
   onCopyNode,
+  onCopySingleNode,
   onCutNode,
+  onCutSingleNode,
   onPasteNode,
+  onPasteAsSibling,
   onOpenConnectorModal,
   onToggleCloud,
   onApplyStyleToChildren,
   onApplyStyleToSiblings,
 }) => {
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ x: contextMenu.x, y: contextMenu.y });
+
+  useLayoutEffect(() => {
+    if (!contextMenu.visible) return;
+    const el = menuRef.current;
+    if (!el) {
+      setPos({ x: contextMenu.x, y: contextMenu.y });
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    const margin = 12;
+    const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+    const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+    setPos({
+      x: Math.min(Math.max(margin, contextMenu.x), maxX),
+      y: Math.min(Math.max(margin, contextMenu.y), maxY),
+    });
+  }, [contextMenu.visible, contextMenu.x, contextMenu.y, contextMenu.nodeId]);
+
   if (!contextMenu.visible) return null;
+
+  const activeNode = contextMenu.nodeId ? mindMap.nodes[contextMenu.nodeId] : null;
+  const hasChildren = Boolean(activeNode && activeNode.children.length > 0);
+  const isRootNode = contextMenu.nodeId === mindMap.rootId;
 
   return (
     <div
-      style={{ top: `${contextMenu.y}px`, left: `${contextMenu.x}px` }}
+      ref={menuRef}
+      style={{ top: `${pos.y}px`, left: `${pos.x}px` }}
       className="fixed z-50 bg-white/98 backdrop-blur-md rounded-xl border border-slate-200/90 shadow-2xl py-1.5 min-w-56 max-h-[calc(100vh-24px)] overflow-y-auto text-xs text-slate-700 font-medium animate-in fade-in zoom-in-95 duration-100 select-none"
       onClick={(e) => e.stopPropagation()}
     >
@@ -117,28 +148,62 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
             className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2">
-              <Copy className="w-3.5 h-3.5 text-slate-500" /> Copiar Rama
+              <Copy className="w-3.5 h-3.5 text-slate-500" /> {hasChildren ? 'Copiar Rama' : 'Copiar Nodo'}
             </span>
             <kbd className="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-mono">
               Ctrl+C
             </kbd>
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              onCutNode(contextMenu.nodeId!);
-              onClose();
-            }}
-            className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
-          >
-            <span className="flex items-center gap-2">
-              <Scissors className="w-3.5 h-3.5 text-slate-500" /> Cortar Rama
-            </span>
-            <kbd className="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-mono">
-              Ctrl+X
-            </kbd>
-          </button>
+          {hasChildren && onCopySingleNode && (
+            <button
+              type="button"
+              onClick={() => {
+                onCopySingleNode(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2 pl-5 text-slate-600">
+                Copiar solo Nodo
+              </span>
+            </button>
+          )}
+
+          {!isRootNode && (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  onCutNode(contextMenu.nodeId!);
+                  onClose();
+                }}
+                className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <Scissors className="w-3.5 h-3.5 text-slate-500" /> {hasChildren ? 'Cortar Rama' : 'Cortar Nodo'}
+                </span>
+                <kbd className="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-mono">
+                  Ctrl+X
+                </kbd>
+              </button>
+
+              {hasChildren && onCutSingleNode && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onCutSingleNode(contextMenu.nodeId!);
+                    onClose();
+                  }}
+                  className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 pl-5 text-slate-600">
+                    Cortar solo Nodo
+                  </span>
+                </button>
+              )}
+            </>
+          )}
 
           <button
             type="button"
@@ -155,6 +220,21 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
               Ctrl+V
             </kbd>
           </button>
+
+          {!isRootNode && onPasteAsSibling && (
+            <button
+              type="button"
+              onClick={() => {
+                onPasteAsSibling(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2 pl-5 text-slate-600">
+                Pegar como Hermano
+              </span>
+            </button>
+          )}
 
           <div className="my-1 border-t border-slate-100" />
 

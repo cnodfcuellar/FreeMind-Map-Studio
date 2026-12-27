@@ -175,4 +175,22 @@ describe('MindMapCanvas Component Tests', () => {
     );
     expect(viewport.style.transform).not.toBe(transformAfterPan);
   });
+
+  it('reajusta la posición vertical del menú contextual cerca del borde inferior para no recortar opciones', () => {
+    const prevHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerHeight', { value: 600, configurable: true });
+    try {
+      render(<MindMapCanvas {...defaultProps} />);
+      const nodeEl = screen.getByText('Rama Principal 1');
+      fireEvent.contextMenu(nodeEl, { clientX: 200, clientY: 580 });
+
+      const deleteBtn = screen.getByText(/Eliminar Nodo/);
+      const menuContainer = deleteBtn.closest('div.fixed') as HTMLElement;
+      expect(menuContainer).not.toBeNull();
+      const topValue = parseFloat(menuContainer.style.top);
+      expect(topValue).toBeLessThanOrEqual(600 - 480 - 12);
+    } finally {
+      Object.defineProperty(window, 'innerHeight', { value: prevHeight, configurable: true });
+    }
+  });
 });

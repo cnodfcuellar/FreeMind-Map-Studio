@@ -48,8 +48,11 @@ interface MindMapCanvasProps {
   onOpenConnectorModal: (fromId: string) => void;
   onToggleCloud: (nodeId: string) => void;
   onCopyNode: (id: string) => void;
+  onCopySingleNode?: (id: string) => void;
   onCutNode: (id: string) => void;
+  onCutSingleNode?: (id: string) => void;
   onPasteNode: (targetParentId: string) => void;
+  onPasteAsSibling?: (targetSiblingId: string) => void;
   focusTarget?: { nodeId: string; timestamp: number } | null;
   onApplyStyleToChildren?: (nodeId: string) => void;
   onApplyStyleToSiblings?: (nodeId: string) => void;
@@ -83,8 +86,11 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
   onOpenConnectorModal,
   onToggleCloud,
   onCopyNode,
+  onCopySingleNode,
   onCutNode,
+  onCutSingleNode,
   onPasteNode,
+  onPasteAsSibling,
   focusTarget,
   onApplyStyleToChildren,
   onApplyStyleToSiblings,
@@ -724,7 +730,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
 
     // Auto-adjust position so menu never gets cut off at bottom or right screen edges
     const estimatedMenuWidth = 240;
-    const estimatedMenuHeight = 360;
+    const estimatedMenuHeight = 480;
     const padding = 12;
 
     let posX = e.clientX;
@@ -1448,8 +1454,11 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
         onStartEditing={onStartEditing}
         onDeleteNode={onDeleteNode}
         onCopyNode={onCopyNode}
+        onCopySingleNode={onCopySingleNode}
         onCutNode={onCutNode}
+        onCutSingleNode={onCutSingleNode}
         onPasteNode={onPasteNode}
+        onPasteAsSibling={onPasteAsSibling}
         onOpenConnectorModal={onOpenConnectorModal}
         onToggleCloud={onToggleCloud}
         onApplyStyleToChildren={onApplyStyleToChildren}

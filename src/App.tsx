@@ -78,8 +78,11 @@ export default function App() {
     handleUnfoldAll,
     handleReparentNode,
     handleCopyNode,
+    handleCopySingleNode,
     handleCutNode,
+    handleCutSingleNode,
     handlePasteNode,
+    handlePasteAsSibling,
     focusTarget,
     setFocusTarget,
     handleApplyStyleToChildren,
@@ -478,8 +481,11 @@ export default function App() {
                 });
               }}
               onCopyNode={handleCopyNode}
+              onCopySingleNode={handleCopySingleNode}
               onCutNode={handleCutNode}
+              onCutSingleNode={handleCutSingleNode}
               onPasteNode={handlePasteNode}
+              onPasteAsSibling={handlePasteAsSibling}
               onApplyStyleToChildren={handleApplyStyleToChildren}
               onApplyStyleToSiblings={handleApplyStyleToSiblings}
               isPresentationMode={isPresentationMode && presentationType === 'dynamic'}
