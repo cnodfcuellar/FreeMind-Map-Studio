@@ -257,4 +257,132 @@ describe('layoutEngine', () => {
       expect(ovalSize.height).toBeGreaterThan(baseSize.height);
     });
   });
+
+  describe('tree-down (árbol compacto) vs bottom (expansión ancha)', () => {
+    const buildDeepTreeMap = (layout: 'bottom' | 'tree-down'): MindMap => ({
+      id: `map-${layout}`,
+      title: 'Organigrama',
+      rootId: 'root',
+      themeId: 'default',
+      layout,
+      connectors: [],
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      nodes: {
+        root: { id: 'root', parentId: null, text: 'Proyecto 2026', children: ['b1', 'b2', 'b3'] },
+        b1: { id: 'b1', parentId: 'root', text: 'Diseño', children: ['b1c1', 'b1c2'] },
+        b1c1: { id: 'b1c1', parentId: 'b1', text: 'UX', children: [] },
+        b1c2: { id: 'b1c2', parentId: 'b1', text: 'UI Kit', children: ['b1g1', 'b1g2'] },
+        b1g1: { id: 'b1g1', parentId: 'b1c2', text: 'Tokens', children: [] },
+        b1g2: { id: 'b1g2', parentId: 'b1c2', text: 'Iconos', children: [] },
+        b2: { id: 'b2', parentId: 'root', text: 'Producto', children: ['b2c1', 'b2c2'] },
+        b2c1: { id: 'b2c1', parentId: 'b2', text: 'Backend', children: [] },
+        b2c2: { id: 'b2c2', parentId: 'b2', text: 'App Web', children: ['b2g1', 'b2g2'] },
+        b2g1: { id: 'b2g1', parentId: 'b2c2', text: 'Lienzo', children: [] },
+        b2g2: { id: 'b2g2', parentId: 'b2c2', text: 'Exportar', children: [] },
+        b3: { id: 'b3', parentId: 'root', text: 'Ventas', children: ['b3c1', 'b3c2'] },
+        b3c1: { id: 'b3c1', parentId: 'b3', text: 'Leads', children: [] },
+        b3c2: { id: 'b3c2', parentId: 'b3', text: 'Cierre', children: [] },
+      },
+    });
+
+    const getTotalWidth = (layoutMap: Map<string, CalculatedNodeLayout>) => {
+      let minX = Infinity;
+      let maxX = -Infinity;
+      layoutMap.forEach((n) => {
+        minX = Math.min(minX, n.x);
+        maxX = Math.max(maxX, n.x + n.width);
+      });
+      return maxX - minX;
+    };
+
+    it('produce un ancho total estrictamente menor que bottom en mapas de 3 niveles', () => {
+      const bottomLayout = computeMindMapLayout(buildDeepTreeMap('bottom'));
+      const treeLayout = computeMindMapLayout(buildDeepTreeMap('tree-down'));
+
+      expect(getTotalWidth(treeLayout)).toBeLessThan(getTotalWidth(bottomLayout));
+    });
+
+    it('dispone nivel 1 en fila horizontal y niveles 2+ en columna vertical con sangría', () => {
+      const treeLayout = computeMindMapLayout(buildDeepTreeMap('tree-down'));
+      const b1 = treeLayout.get('b1')!;
+      const b2 = treeLayout.get('b2')!;
+      const b3 = treeLayout.get('b3')!;
+
+      expect(b1.side).toBe('tree-down');
+      expect(b1.y).toBe(b2.y);
+      expect(b2.y).toBe(b3.y);
+      expect(b1.x).toBeLessThan(b2.x);
+      expect(b2.x).toBeLessThan(b3.x);
+
+      const b1c1 = treeLayout.get('b1c1')!;
+      const b1c2 = treeLayout.get('b1c2')!;
+      const b1g1 = treeLayout.get('b1g1')!;
+      const b1g2 = treeLayout.get('b1g2')!;
+
+      expect(b1c1.x).toBeGreaterThan(b1.x);
+      expect(b1c2.x).toBe(b1c1.x);
+      expect(b1c2.y).toBeGreaterThan(b1c1.y);
+      expect(b1g1.x).toBeGreaterThan(b1c2.x);
+      expect(b1g2.x).toBe(b1g1.x);
+      expect(b1g2.y).toBeGreaterThan(b1g1.y);
+    });
+
+    it('mantiene cero solapamientos entre todos los pares de nodos en tree-down', () => {
+      const treeLayout = computeMindMapLayout(buildDeepTreeMap('tree-down'));
+      const nodes = Array.from(treeLayout.values());
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i];
+          const b = nodes[j];
+          const overlapsX = a.x < b.x + b.width && a.x + a.width > b.x;
+          const overlapsY = a.y < b.y + b.height && a.y + a.height > b.y;
+          expect(overlapsX && overlapsY).toBe(false);
+        }
+      }
+    });
+
+    it('respeta todos los estilos globales de arista (bezier, linear, sharp, horizontal, bracket, bracket-square y hidden) en tree-down', () => {
+      const treeLayout = computeMindMapLayout(buildDeepTreeMap('tree-down'));
+      const root = treeLayout.get('root')!;
+      const b1 = treeLayout.get('b1')!;
+      const b1c1 = treeLayout.get('b1c1')!;
+      const spineX = Math.min(b1.x + 16, b1c1.x - 10);
+
+      // Nivel 0 → 1
+      const l0Bezier = generateEdgePath(root, b1, 'bezier');
+      const l0Linear = generateEdgePath(root, b1, 'linear');
+      const l0Sharp = generateEdgePath(root, b1, 'sharp');
+      const l0Horizontal = generateEdgePath(root, b1, 'horizontal');
+      const l0Bracket = generateEdgePath(root, b1, 'bracket');
+      const l0BracketSq = generateEdgePath(root, b1, 'bracket-square');
+
+      expect(l0Bezier).toContain(' C ');
+      expect(l0Linear).toMatch(/^M [\d.-]+ [\d.-]+ L [\d.-]+ [\d.-]+$/);
+      expect(l0Sharp).toMatch(/^M [\d.-]+ [\d.-]+ L [\d.-]+ [\d.-]+ L [\d.-]+ [\d.-]+ L [\d.-]+ [\d.-]+$/);
+      expect(l0BracketSq).toBe(l0Sharp);
+      expect(l0Horizontal).toMatch(/^M [\d.-]+ [\d.-]+ L [\d.-]+ [\d.-]+ L [\d.-]+ [\d.-]+ L [\d.-]+ [\d.-]+$/);
+      expect(l0Horizontal).not.toBe(l0Sharp);
+      expect(l0Bracket.split(' L ').length).toBeGreaterThanOrEqual(4);
+      expect(generateEdgePath(root, b1, 'hidden')).toBe('');
+
+      // Nivel 1 → 2
+      const l1Bezier = generateEdgePath(b1, b1c1, 'bezier');
+      const l1Linear = generateEdgePath(b1, b1c1, 'linear');
+      const l1Sharp = generateEdgePath(b1, b1c1, 'sharp');
+      const l1Horizontal = generateEdgePath(b1, b1c1, 'horizontal');
+      const l1Bracket = generateEdgePath(b1, b1c1, 'bracket');
+      const l1BracketSq = generateEdgePath(b1, b1c1, 'bracket-square');
+
+      expect(l1Bezier).toContain(' C ');
+      expect(l1Linear).toBe(`M ${spineX} ${b1.y + b1.height} L ${b1c1.x} ${b1c1.y + b1c1.height / 2}`);
+      expect(l1Sharp).toBe(`M ${spineX} ${b1.y + b1.height} L ${spineX} ${b1c1.y + b1c1.height / 2} L ${b1c1.x} ${b1c1.y + b1c1.height / 2}`);
+      expect(l1BracketSq).toBe(l1Sharp);
+      expect(l1Horizontal.split(' L ').length).toBe(4);
+      expect(l1Bracket.split(' L ').length).toBe(4);
+      expect(l1Bracket).not.toBe(l1Horizontal);
+      expect(generateEdgePath(b1, b1c1, 'hidden')).toBe('');
+    });
+  });
 });

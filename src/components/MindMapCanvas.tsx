@@ -1086,6 +1086,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
               const renderStyledEdgeContent = () => {
                 if (effectiveDash === 'double') {
                   const gap = childNode.edgeBorderGap ?? mindMap.edgeBorderGap ?? 4;
+                  const secondaryColor = childNode.edgeSecondaryColor || mindMap.edgeSecondaryColor || color;
                   const [pathA, pathB] = generateDoubleEdgePaths(edgePath, gap);
                   return (
                     <>
@@ -1099,7 +1100,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                       />
                       <path
                         d={pathB}
-                        stroke={color}
+                        stroke={secondaryColor}
                         strokeWidth={width}
                         fill="none"
                         strokeLinecap="round"

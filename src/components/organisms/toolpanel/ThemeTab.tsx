@@ -5,10 +5,12 @@ import type {
   LayoutType,
   EdgeStyle,
   EdgeBorderStyle,
+  EdgeDotShape,
   EdgeProfile,
   BackgroundPatternStyle,
   Connector,
 } from '../../../types/mindmap';
+import type { MapEdgeLineParamsUpdate } from '../../../hooks/useMindMapStore';
 import { THEMES } from '../../../utils/themes';
 import { CollapsibleSection } from '../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../atoms/ColorPicker';
@@ -45,6 +47,7 @@ interface ThemeTabProps {
   onUpdateMapEdgeWidth?: (width: number) => void;
   onUpdateMapEdgeColor?: (color: string | undefined) => void;
   onUpdateMapEdgeDash?: (dash: EdgeBorderStyle) => void;
+  onUpdateMapEdgeLineParams?: (updates: MapEdgeLineParamsUpdate) => void;
   onUpdateMapEdgeShadow?: (updates: {
     edgeShadow?: boolean;
     edgeShadowPreset?: 'soft' | 'deep' | 'glow';
@@ -93,6 +96,7 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
   onUpdateMapEdgeWidth,
   onUpdateMapEdgeColor,
   onUpdateMapEdgeDash,
+  onUpdateMapEdgeLineParams,
   onUpdateMapEdgeShadow,
   onApplyEdgeStyleToAllNodes,
   onApplyEdgeProfileToAllNodes,
@@ -405,7 +409,7 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
       >
         <div className="space-y-3">
           <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Forma de Conexión Global</span>
-          <div className="grid grid-cols-5 gap-1.5">
+          <div className="grid grid-cols-4 gap-1.5">
             {[
               {
                 id: 'bezier' as EdgeStyle,
@@ -449,6 +453,25 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                 icon: (
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 12 H7 L10 6 L14 6 H21 M7 12 L10 18 L14 18 H21 M7 12 H21" />
+                  </svg>
+                ),
+              },
+              {
+                id: 'bracket-square' as EdgeStyle,
+                label: 'Corch. 90°',
+                icon: (
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter">
+                    <path d="M3 12 H8 V6 H21 M8 12 V18 H21 M8 12 H21" />
+                  </svg>
+                ),
+              },
+              {
+                id: 'hidden' as EdgeStyle,
+                label: 'Oculta',
+                icon: (
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                    <line x1="4" y1="12" x2="20" y2="12" strokeDasharray="2 4" opacity="0.55" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
                 ),
               },
@@ -603,6 +626,146 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
                 );
               })}
             </div>
+
+            {(() => {
+              const activeLineStyle = mindMap?.edgeBorderStyle || mindMap?.edgeDash || 'solid';
+              if (activeLineStyle === 'solid') return null;
+
+              return (
+                <div className="mt-2 p-2.5 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-bg2)] space-y-2.5">
+                  {activeLineStyle === 'double' && (
+                    <>
+                      <SliderInput
+                        label="Separación entre líneas"
+                        value={mindMap?.edgeBorderGap ?? 4}
+                        min={2}
+                        max={14}
+                        step={0.5}
+                        unit="px"
+                        onChange={(edgeBorderGap) => onUpdateMapEdgeLineParams?.({ edgeBorderGap })}
+                      />
+                      <ColorPicker
+                        label="Color de la segunda línea"
+                        value={mindMap?.edgeSecondaryColor}
+                        onChange={(edgeSecondaryColor) => onUpdateMapEdgeLineParams?.({ edgeSecondaryColor })}
+                        onClear={() => onUpdateMapEdgeLineParams?.({ edgeSecondaryColor: undefined })}
+                      />
+                    </>
+                  )}
+
+                  {activeLineStyle === 'dashed' && (
+                    <>
+                      <SliderInput
+                        label="Largo del guion"
+                        value={mindMap?.edgeDashLength ?? 10}
+                        min={4}
+                        max={32}
+                        step={1}
+                        unit="px"
+                        onChange={(edgeDashLength) => onUpdateMapEdgeLineParams?.({ edgeDashLength })}
+                      />
+                      <SliderInput
+                        label="Espacio entre guiones"
+                        value={mindMap?.edgeDashSpace ?? 8}
+                        min={2}
+                        max={24}
+                        step={1}
+                        unit="px"
+                        onChange={(edgeDashSpace) => onUpdateMapEdgeLineParams?.({ edgeDashSpace })}
+                      />
+                    </>
+                  )}
+
+                  {activeLineStyle === 'dotted' && (
+                    <>
+                      <div className="space-y-1">
+                        <span className="text-[11px] font-medium text-[var(--sp-muted)] block">Forma del punto</span>
+                        <div className="grid grid-cols-3 gap-1.5">
+                          {(
+                            [
+                              { id: 'circle', label: 'Círculo' },
+                              { id: 'square', label: 'Cuadrado' },
+                              { id: 'diamond', label: 'Rombo' },
+                            ] as { id: EdgeDotShape; label: string }[]
+                          ).map((shape) => {
+                            const selected = (mindMap?.edgeDotShape || 'circle') === shape.id;
+                            return (
+                              <button
+                                key={shape.id}
+                                type="button"
+                                onClick={() => onUpdateMapEdgeLineParams?.({ edgeDotShape: shape.id })}
+                                className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-medium transition-all cursor-pointer ${
+                                  selected
+                                    ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold'
+                                    : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                                }`}
+                              >
+                                {shape.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <SliderInput
+                        label="Espaciado de puntos"
+                        value={mindMap?.edgeDotSpacing ?? 9}
+                        min={4}
+                        max={24}
+                        step={1}
+                        unit="px"
+                        onChange={(edgeDotSpacing) => onUpdateMapEdgeLineParams?.({ edgeDotSpacing })}
+                      />
+                    </>
+                  )}
+
+                  {activeLineStyle === 'zigzag' && (
+                    <>
+                      <SliderInput
+                        label="Altura de picos"
+                        value={mindMap?.edgeZigzagHeight ?? 8}
+                        min={3}
+                        max={20}
+                        step={0.5}
+                        unit="px"
+                        onChange={(edgeZigzagHeight) => onUpdateMapEdgeLineParams?.({ edgeZigzagHeight })}
+                      />
+                      <SliderInput
+                        label="Frecuencia (ancho)"
+                        value={mindMap?.edgeZigzagFreq ?? 16}
+                        min={8}
+                        max={40}
+                        step={1}
+                        unit="px"
+                        onChange={(edgeZigzagFreq) => onUpdateMapEdgeLineParams?.({ edgeZigzagFreq })}
+                      />
+                    </>
+                  )}
+
+                  {activeLineStyle === 'wavy' && (
+                    <>
+                      <SliderInput
+                        label="Altura de onda"
+                        value={mindMap?.edgeWaveHeight ?? 8}
+                        min={3}
+                        max={20}
+                        step={0.5}
+                        unit="px"
+                        onChange={(edgeWaveHeight) => onUpdateMapEdgeLineParams?.({ edgeWaveHeight })}
+                      />
+                      <SliderInput
+                        label="Ancho de onda"
+                        value={mindMap?.edgeWaveWidth ?? 24}
+                        min={10}
+                        max={50}
+                        step={1}
+                        unit="px"
+                        onChange={(edgeWaveWidth) => onUpdateMapEdgeLineParams?.({ edgeWaveWidth })}
+                      />
+                    </>
+                  )}
+                </div>
+              );
+            })()}
           </div>
 
           <SliderInput

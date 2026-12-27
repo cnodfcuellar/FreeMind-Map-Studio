@@ -16,7 +16,7 @@ import { NotesTab } from './NotesTab';
 import { IconsTab } from './IconsTab';
 import { CloudsTab } from './CloudsTab';
 import { ThemeTab } from './ThemeTab';
-import { useMindMapStore } from '../../../hooks/useMindMapStore';
+import { useMindMapStore, type MapEdgeLineParamsUpdate } from '../../../hooks/useMindMapStore';
 import { THEMES } from '../../../utils/themes';
 import {
   Sliders,
@@ -49,6 +49,7 @@ export interface ToolPanelProps {
   onUpdateMapEdgeWidth?: (width: number) => void;
   onUpdateMapEdgeColor?: (color: string | undefined) => void;
   onUpdateMapEdgeDash?: (dash: EdgeBorderStyle) => void;
+  onUpdateMapEdgeLineParams?: (updates: MapEdgeLineParamsUpdate) => void;
   onUpdateMapEdgeShadow?: (updates: {
     edgeShadow?: boolean;
     edgeShadowPreset?: 'soft' | 'deep' | 'glow';
@@ -134,6 +135,7 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
   const onUpdateMapEdgeWidth = props.onUpdateMapEdgeWidth ?? store.updateMapEdgeWidth;
   const onUpdateMapEdgeColor = props.onUpdateMapEdgeColor ?? store.updateMapEdgeColor;
   const onUpdateMapEdgeDash = props.onUpdateMapEdgeDash ?? store.updateMapEdgeDash;
+  const onUpdateMapEdgeLineParams = props.onUpdateMapEdgeLineParams ?? store.updateMapEdgeLineParams;
   const onUpdateMapEdgeShadow = props.onUpdateMapEdgeShadow ?? store.updateMapEdgeShadow;
   const onApplyEdgeStyleToAllNodes = props.onApplyEdgeStyleToAllNodes ?? store.applyEdgeStyleToAllNodes;
   const onApplyEdgeProfileToAllNodes = props.onApplyEdgeProfileToAllNodes ?? store.applyEdgeProfileToAllNodes;
@@ -299,6 +301,7 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
                 onUpdateMapEdgeWidth={onUpdateMapEdgeWidth}
                 onUpdateMapEdgeColor={onUpdateMapEdgeColor}
                 onUpdateMapEdgeDash={onUpdateMapEdgeDash}
+                onUpdateMapEdgeLineParams={onUpdateMapEdgeLineParams}
                 onUpdateMapEdgeShadow={onUpdateMapEdgeShadow}
                 onApplyEdgeStyleToAllNodes={onApplyEdgeStyleToAllNodes}
                 onApplyEdgeProfileToAllNodes={onApplyEdgeProfileToAllNodes}

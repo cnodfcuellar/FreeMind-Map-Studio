@@ -157,10 +157,10 @@ describe('useMindMapStore', () => {
     expect(state().historyFuture).toEqual([]);
   });
 
-  it('pushHistory topa en 41 snapshots', () => {
+  it('pushHistory topa en 64 snapshots', () => {
     const s = state();
-    for (let i = 0; i < 45; i++) s.pushHistory(s.mindMap);
-    expect(state().historyPast.length).toBe(41);
+    for (let i = 0; i < 70; i++) s.pushHistory(s.mindMap);
+    expect(state().historyPast.length).toBe(64);
   });
 
   it('updateNode fusiona sin tocar history si el nodo no existe', () => {
@@ -257,6 +257,28 @@ describe('useMindMapStore', () => {
     state().updateMapEdgeDash('zigzag');
     expect(state().mindMap.edgeBorderStyle).toBe('zigzag');
     expect(state().mindMap.nodes['root'].edgeBorderStyle).toBeUndefined();
+  });
+
+  it('updateMapEdgeLineParams aplica ajustes globales y limpia solo los overrides equivalentes en nodos', () => {
+    state().updateNode('root', {
+      edgeSecondaryColor: '#ff0000',
+      edgeBorderGap: 2,
+      edgeDotShape: 'square',
+      edgeWidth: 4,
+    });
+
+    state().updateMapEdgeLineParams({ edgeSecondaryColor: '#00ff88', edgeBorderGap: 8, edgeDotShape: 'diamond' });
+
+    expect(state().mindMap.edgeSecondaryColor).toBe('#00ff88');
+    expect(state().mindMap.edgeBorderGap).toBe(8);
+    expect(state().mindMap.edgeDotShape).toBe('diamond');
+    expect(state().mindMap.nodes['root'].edgeSecondaryColor).toBeUndefined();
+    expect(state().mindMap.nodes['root'].edgeBorderGap).toBeUndefined();
+    expect(state().mindMap.nodes['root'].edgeDotShape).toBeUndefined();
+    expect(state().mindMap.nodes['root'].edgeWidth).toBe(4);
+
+    state().updateMapEdgeLineParams({ edgeSecondaryColor: undefined });
+    expect(state().mindMap.edgeSecondaryColor).toBeUndefined();
   });
 
   it('updateMapBackground y resetMapBackground modifican y restauran fondo', () => {

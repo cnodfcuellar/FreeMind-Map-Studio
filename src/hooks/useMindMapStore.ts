@@ -5,6 +5,7 @@ import type {
   Connector,
   EdgeStyle,
   EdgeBorderStyle,
+  EdgeDotShape,
   EdgeProfile,
   LayoutType,
   BackgroundPatternStyle,
@@ -12,6 +13,21 @@ import type {
 } from '../types/mindmap';
 import { loadCurrentMap, saveCurrentMap } from '../utils/storage';
 import { applyThemeRestyle, applyBackgroundUpdate } from '../utils/mapTheme';
+
+export const MAX_HISTORY_STEPS = 64;
+
+export interface MapEdgeLineParamsUpdate {
+  edgeSecondaryColor?: string;
+  edgeBorderGap?: number;
+  edgeDashLength?: number;
+  edgeDashSpace?: number;
+  edgeDotShape?: EdgeDotShape;
+  edgeDotSpacing?: number;
+  edgeZigzagHeight?: number;
+  edgeZigzagFreq?: number;
+  edgeWaveHeight?: number;
+  edgeWaveWidth?: number;
+}
 
 interface MindMapStore {
   // Estado base
@@ -88,6 +104,7 @@ interface MindMapStore {
   updateMapEdgeProfile: (profile: EdgeProfile) => void;
   updateMapEdgeColor: (color?: string) => void;
   updateMapEdgeDash: (dash: EdgeBorderStyle) => void;
+  updateMapEdgeLineParams: (updates: MapEdgeLineParamsUpdate) => void;
   updateMapEdgeShadow: (updates: {
     edgeShadow?: boolean;
     edgeShadowPreset?: 'soft' | 'deep' | 'glow';
@@ -180,6 +197,7 @@ const extractNodeStyleBundle = (sourceNode: MindNode): Partial<MindNode> => {
     fontFamily: sourceNode.fontFamily,
     textAlign: sourceNode.textAlign,
     edgeColor: sourceNode.edgeColor,
+    edgeSecondaryColor: sourceNode.edgeSecondaryColor,
     edgeStyle: sourceNode.edgeStyle,
     edgeWidth: sourceNode.edgeWidth,
     edgeDash: sourceNode.edgeDash,
@@ -252,7 +270,7 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
 
     pushHistory: (current) => {
       set((state) => ({
-        historyPast: [...state.historyPast.slice(-40), current],
+        historyPast: [...state.historyPast.slice(-(MAX_HISTORY_STEPS - 1)), current],
         historyFuture: [],
       }));
     },
@@ -1050,6 +1068,28 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         ...mindMap,
         edgeDash,
         edgeBorderStyle: edgeDash,
+        nodes: updatedNodes,
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    updateMapEdgeLineParams: (updates: MapEdgeLineParamsUpdate) => {
+      const { mindMap, pushHistory } = get();
+      pushHistory(mindMap);
+      const keys = Object.keys(updates) as Array<keyof MapEdgeLineParamsUpdate>;
+      const updatedNodes: Record<string, MindNode> = {};
+      Object.entries(mindMap.nodes).forEach(([id, node]) => {
+        const cleaned = { ...node };
+        keys.forEach((k) => {
+          delete cleaned[k];
+        });
+        updatedNodes[id] = cleaned;
+      });
+      const nextMap: MindMap = {
+        ...mindMap,
+        ...updates,
         nodes: updatedNodes,
         updatedAt: Date.now(),
       };

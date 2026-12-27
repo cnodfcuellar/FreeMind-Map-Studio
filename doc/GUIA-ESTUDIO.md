@@ -382,7 +382,7 @@ interface MindMapStore {
 
 ### Detalles que debes notar (trampas típicas)
 
-- `pushHistory` guarda `[...past.slice(-40), current]` → tope real de **41** fotos. Cada mutación llama primero a `pushHistory(mindMap)` y limpia `future`.
+- `pushHistory` guarda `[...past.slice(-(MAX_HISTORY_STEPS - 1)), current]` (`MAX_HISTORY_STEPS = 64`) → tope exacto de **64** fotos. Cada mutación llama primero a `pushHistory(mindMap)` y limpia `future`.
 - `handleUndo` mueve `present` a `future` y restaura la última de `past`; `handleRedo` al revés. Ambas auto-guardan en `localStorage`.
 - `updateNode` IGNORA silenciosamente ids inexistentes (`if (!existing) return`).
 - `handleAddChild` usa `Date.now()` como id: dos clics en el mismo milisegundo colisionarían (en la práctica no ocurre por el ritmo humano).

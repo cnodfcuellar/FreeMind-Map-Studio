@@ -30,7 +30,7 @@
 
 ## ✨ ¿Qué puedes hacer?
 
-- **Capturar ideas sin soltar el teclado:** añade subtemas con `Tab`, ideas paralelas con `Enter`, mueve ramas completas arrastrando y deshaz cualquier cambio con hasta 40 pasos de historial.
+- **Capturar ideas sin soltar el teclado:** añade subtemas con `Tab`, ideas paralelas con `Enter`, mueve ramas completas arrastrando y deshaz cualquier cambio con hasta 64 pasos de historial.
 - **Dar identidad visual a cada tema:** elige entre 10 formas, bocadillos de diálogo o pensamiento, 6 sombras independientes, nubes para agrupar áreas, conectores cruzados y más de 520 iconos vectoriales.
 - **Enriquecer cada nodo más allá de un título:** escribe notas con formato (listas, negritas, tablas, código), adjunta imágenes, añade enlaces, etiquetas y barras de progreso del 0% al 100%.
 - **Dominar mapas grandes sin perderte:** cambia a vista de esquema tipo índice, filtra por texto, etiquetas o avance con resaltado automático y salta a cualquier idea desde la paleta rápida `⌘K`.
@@ -144,7 +144,7 @@ Cuando un mapa crece a decenas o cientos de ideas, tienes cuatro herramientas pa
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p><strong>Historial visual de 40 pasos (<code>Ctrl+Shift+H</code>)</strong></p>
+      <p><strong>Historial visual de 64 pasos (<code>Ctrl+Shift+H</code>)</strong></p>
       <img src="doc/img/screenshots/screenshot-12-linea-tiempo-historial.png" alt="Línea de tiempo del historial" width="100%" />
       <p>Revisa qué cambió en cada paso y vuelve con un clic a una versión anterior de tu sesión.</p>
     </td>
@@ -183,7 +183,7 @@ Sin rehacer nada en otra herramienta: tu mismo mapa se convierte en una presenta
 
 <p><img src="doc/img/screenshots/screenshot-16-presentacion-elaborada.png" alt="Presentación espacial 3D interactiva" width="100%" /></p>
 
-> 🎥 **Exporta tu presentación lista para compartir:** puedes **grabarla como video HD (`.webm` en 1080p o 720p a 30 FPS)** para demos, clases o redes, o exportarla directamente como diapositivas editables en **PowerPoint (`.pptx`)** y **LibreOffice Impress (`.odp`)**.
+> 🎥 **Exporta tu presentación lista para compartir:** puedes **grabarla como video HD (`.webm` / `.mp4` en 1080p o 720p a 30 FPS)** o exportarla a **LibreOffice Impress (`.odp`)** y **PowerPoint (`.pptx`)** — consulta la [tabla de exportación de presentaciones](#exportación-de-presentaciones-diapositivas-y-video).
 
 ---
 
@@ -191,16 +191,26 @@ Sin rehacer nada en otra herramienta: tu mismo mapa se convierte en una presenta
 
 <p><img src="doc/img/manual/manual-suite-exportacion.svg" alt="Opciones de exportación disponibles" width="100%" /></p>
 
+### Exportación de Mapas y Nodos
+
 | ¿Qué necesitas hacer? | Formato | Qué obtienes |
 | :--- | :--- | :--- |
 | **Imprimir en papel o armar un póster** | **PDF vectorial** | Una hoja perfecta o mural gigante (2×1, 2×2, 3×2, 3×3) con guías de corte y solapamiento para pegar. |
-| **Grabar una demo o clase en video** | **Video HD (`.webm`)** | Recorrido animado y fluido de tu presentación en **1080p o 720p a 30 FPS**, listo para compartir o subir a redes. |
 | **Compartir con alguien sin instalar nada** | **HTML interactivo** | Un único archivo que cualquiera abre en su navegador con zoom, búsqueda y minimapa incluidos. |
 | **Abrir o editar en Freeplane / FreeMind** | **`.mm` XML** | Intercambio completo de nodos, colores, notas, enlaces, iconos, nubes y conectores. |
-| **Llevarlo a una presentación de oficina** | **PowerPoint (`.pptx`) / Impress (`.odp`)** | Diapositivas panorámicas listas para proyectar o editar. |
 | **Insertarlo en un documento o red social** | **PNG / JPG / SVG** | Imágenes nítidas en 1x, 2x o 4x, con fondo transparente o copia directa al portapapeles. |
 | **Pasarlo a apuntes u otras apps de esquemas** | **Markdown / OPML** | Estructura jerárquica limpia lista para reutilizar. |
 | **Guardar una copia exacta de seguridad** | **JSON** | Respaldo íntegro del mapa para restaurarlo tal cual en cualquier momento. |
+
+### Exportación de Presentaciones (Diapositivas y Video)
+
+Funciona desde cualquiera de los 3 modos (**Clásica**, **Dinámica** y **Elaborada 3D**), respetando exactamente lo que editaste en ese modo:
+
+| Formato | Opciones principales | Qué obtienes |
+| :--- | :--- | :--- |
+| **Video Cinemático HD (`.webm` / `.mp4`, sin audio)** | `1080p` o `720p` a **30 FPS**, duración individual (`1–60 s`) por diapositiva, rango `Desde / Hasta` y vista previa en vivo | Recorrido listo para demos, clases o redes, con **vuelo continuo de cámara sin cortes** en los modos Dinámica y Elaborada 3D. Sin micrófono ni permisos extra. |
+| **LibreOffice Impress ODF (`.odp`)** *(Preferido)* | `16:9` o `4:3`, 3 estilos visuales (*Tema del mapa*, *Oscuro*, *Claro*), portada opcional y rango `Desde / Hasta` | Presentación abierta compatible con LibreOffice Impress, OpenOffice y Google Presentaciones, con imágenes incrustadas y notas del orador editables. |
+| **Microsoft PowerPoint (`.pptx`)** | `16:9` o `4:3`, 3 estilos visuales (*Tema del mapa*, *Oscuro*, *Claro*), portada opcional y rango `Desde / Hasta` | Diapositivas nativas compatibles con PowerPoint y Apple Keynote, conservando capturas fieles de marcos dinámicos y tarjetas 3D, imágenes adjuntas y notas del orador. |
 
 <table>
   <tr>

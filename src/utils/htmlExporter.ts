@@ -1110,10 +1110,14 @@ export function exportToStandaloneHTML(mindMap: MindMap): string {
       else if (layoutType === 'circular') {
         layoutCircularTree(rootLayout, validChildren, mapData.nodes, layoutMap, { x: 0, y: 0 }, hGap, vGap);
       }
-      // 3 & 4. TOP / BOTTOM (Tree Vertical)
-      else if (layoutType === 'bottom' || layoutType === 'tree-down' || layoutType === 'top') {
+      // 3 & 4. TOP / BOTTOM (Expansión ancha vertical)
+      else if (layoutType === 'bottom' || layoutType === 'top') {
         var dir = (layoutType === 'top') ? 'top' : 'bottom';
         layoutVerticalBranch(validChildren, dir, rootLayout, mapData.nodes, layoutMap, vertRootVGap, vertSiblingHGap, vertLevelVGap);
+      }
+      // 3B. TREE-DOWN (Árbol compacto: nivel 1 horizontal + niveles 2+ en columna con sangría)
+      else if (layoutType === 'tree-down') {
+        layoutCompactTreeDown(validChildren, rootLayout, mapData.nodes, layoutMap, vertRootVGap, vertSiblingHGap, vGap);
       }
       // 5. BALANCED HORIZONTAL
       else if (layoutType === 'balanced-horizontal') {
@@ -1272,6 +1276,80 @@ export function exportToStandaloneHTML(mindMap: MindMap): string {
           layoutChildrenVertical(metric.childrenLayouts, dir, calculated, nodes, layoutMap, hGap, vGap);
         }
         startX += metric.subtreeWidth + hGap;
+      });
+    }
+
+    var TREE_INDENT = 34;
+
+    function calculateCompactTreeMetrics(nodeId, nodes, indent, vGap) {
+      var node = nodes[nodeId];
+      if (!node) return { id: nodeId, width: 60, height: 30, subtreeWidth: 60, subtreeHeight: 30, childrenLayouts: [] };
+      var size = estimateNodeSize(node);
+      if (node.folded || !node.children || node.children.length === 0) {
+        return { id: nodeId, width: size.width, height: size.height, subtreeWidth: size.width, subtreeHeight: size.height, childrenLayouts: [] };
+      }
+      var validChildren = node.children.filter(function(cid) { return Boolean(nodes[cid]); });
+      var childrenLayouts = validChildren.map(function(cid) { return calculateCompactTreeMetrics(cid, nodes, indent, vGap); });
+      var maxChildWidth = 0;
+      var totalChildrenHeight = 0;
+      for (var i = 0; i < childrenLayouts.length; i++) {
+        maxChildWidth = Math.max(maxChildWidth, indent + childrenLayouts[i].subtreeWidth);
+        totalChildrenHeight += childrenLayouts[i].subtreeHeight;
+        if (i < childrenLayouts.length - 1) totalChildrenHeight += vGap;
+      }
+      return {
+        id: nodeId,
+        width: size.width,
+        height: size.height,
+        subtreeWidth: Math.max(size.width, maxChildWidth),
+        subtreeHeight: size.height + vGap + totalChildrenHeight,
+        childrenLayouts: childrenLayouts
+      };
+    }
+
+    function layoutCompactTreeDown(childIds, parentLayout, nodes, layoutMap, rootVGap, hGap, vGap) {
+      if (childIds.length === 0) return;
+      var metricsList = childIds.map(function(id) { return calculateCompactTreeMetrics(id, nodes, TREE_INDENT, vGap); });
+      var totalWidth = 0;
+      for (var i = 0; i < metricsList.length; i++) {
+        totalWidth += metricsList[i].subtreeWidth;
+        if (i < metricsList.length - 1) totalWidth += hGap;
+      }
+      var colStartX = parentLayout.x + parentLayout.width / 2 - totalWidth / 2;
+
+      metricsList.forEach(function(metric, branchIdx) {
+        var node = nodes[metric.id];
+        var nodeY = parentLayout.y + parentLayout.height + rootVGap;
+        var calculated = {
+          id: metric.id, x: colStartX, y: nodeY, width: metric.width, height: metric.height,
+          side: 'tree-down', depth: parentLayout.depth + 1, branchIndex: branchIdx
+        };
+        layoutMap.set(metric.id, calculated);
+
+        if (!node.folded && metric.childrenLayouts.length > 0) {
+          layoutCompactTreeDescendants(metric.childrenLayouts, calculated, nodes, layoutMap, branchIdx, vGap);
+        }
+        colStartX += metric.subtreeWidth + hGap;
+      });
+    }
+
+    function layoutCompactTreeDescendants(childrenMetrics, parentLayout, nodes, layoutMap, branchIdx, vGap) {
+      var cursorY = parentLayout.y + parentLayout.height + vGap;
+      var childX = parentLayout.x + TREE_INDENT;
+
+      childrenMetrics.forEach(function(metric) {
+        var node = nodes[metric.id];
+        var nodeY = cursorY;
+        var calculated = {
+          id: metric.id, x: childX, y: nodeY, width: metric.width, height: metric.height,
+          side: 'tree-down', depth: parentLayout.depth + 1, branchIndex: branchIdx
+        };
+        layoutMap.set(metric.id, calculated);
+
+        if (!node.folded && metric.childrenLayouts.length > 0) {
+          layoutCompactTreeDescendants(metric.childrenLayouts, calculated, nodes, layoutMap, branchIdx, vGap);
+        }
+        cursorY = nodeY + metric.subtreeHeight + vGap;
       });
     }
 
@@ -1563,7 +1641,17 @@ export function exportToStandaloneHTML(mindMap: MindMap): string {
                 var signY = aCenterY <= bCenterY ? -1 : 1;
                 shiftSubtree(a.id, 0, signY * pushY, layoutMap, getDescendantIds);
                 shiftSubtree(b.id, 0, -signY * pushY, layoutMap, getDescendantIds);
-              } else if (layoutType === 'top' || layoutType === 'bottom' || layoutType === 'balanced-horizontal' || layoutType === 'tree-down') {
+              } else if (layoutType === 'tree-down') {
+                if (a.branchIndex === b.branchIndex) {
+                  var lower = aCenterY >= bCenterY ? a : b;
+                  shiftSubtree(lower.id, 0, overlapY + 4, layoutMap, getDescendantIds);
+                } else {
+                  var pushX_t = (overlapX / 2) + 3;
+                  var signX_t = aCenterX <= bCenterX ? -1 : 1;
+                  shiftSubtree(a.id, signX_t * pushX_t, 0, layoutMap, getDescendantIds);
+                  shiftSubtree(b.id, -signX_t * pushX_t, 0, layoutMap, getDescendantIds);
+                }
+              } else if (layoutType === 'top' || layoutType === 'bottom' || layoutType === 'balanced-horizontal') {
                 var pushX = (overlapX / 2) + 3;
                 var signX = aCenterX <= bCenterX ? -1 : 1;
                 shiftSubtree(a.id, signX * pushX, 0, layoutMap, getDescendantIds);
@@ -1628,6 +1716,71 @@ export function exportToStandaloneHTML(mindMap: MindMap): string {
         var cx2 = start.x + edx * 0.6;
         var cy2 = start.y + edy * 0.6;
         return 'M ' + start.x + ' ' + start.y + ' C ' + cx1 + ' ' + cy1 + ', ' + cx2 + ' ' + cy2 + ', ' + end.x + ' ' + end.y;
+      }
+
+      if (child.side === 'tree-down') {
+        if (parent.depth === 0) {
+          var tx1 = parentCenterX;
+          var ty1 = parent.y + parent.height;
+          var tx2 = childCenterX;
+          var ty2 = child.y;
+          if (edgeStyle === 'linear') {
+            return 'M ' + tx1 + ' ' + ty1 + ' L ' + tx2 + ' ' + ty2;
+          }
+          if (edgeStyle === 'sharp' || edgeStyle === 'bracket-square') {
+            var tMidY = (ty1 + ty2) / 2;
+            return 'M ' + tx1 + ' ' + ty1 + ' L ' + tx1 + ' ' + tMidY + ' L ' + tx2 + ' ' + tMidY + ' L ' + tx2 + ' ' + ty2;
+          }
+          if (edgeStyle === 'horizontal') {
+            var tStepY = ty1 + Math.min(24, Math.abs(ty2 - ty1) * 0.4);
+            return 'M ' + tx1 + ' ' + ty1 + ' L ' + tx1 + ' ' + tStepY + ' L ' + tx2 + ' ' + tStepY + ' L ' + tx2 + ' ' + ty2;
+          }
+          if (edgeStyle === 'bracket' || edgeStyle === 'bracket-bevel-45') {
+            var tDx = Math.abs(tx2 - tx1);
+            var tDy = Math.abs(ty2 - ty1);
+            if (tDx <= 3) {
+              return 'M ' + tx1 + ' ' + ty1 + ' L ' + tx2 + ' ' + ty2;
+            }
+            var tTrunk = Math.min(24, Math.max(8, tDy * 0.25));
+            var tMaxDelta = Math.min(16, (tDy - tTrunk) / 2.5, tDx / 2);
+            var tDelta = Math.max(4, tMaxDelta);
+            var tSignX = tx2 > tx1 ? 1 : -1;
+            var tySplit = ty1 + tTrunk;
+            var tyBus = tySplit + tDelta;
+            var tyEntry = tyBus + tDelta;
+            if (tDx < 2 * tDelta) {
+              var tMidX = (tx1 + tx2) / 2;
+              return 'M ' + tx1 + ' ' + ty1 + ' L ' + tx1 + ' ' + tySplit + ' L ' + tMidX + ' ' + tyBus + ' L ' + tx2 + ' ' + tyEntry + ' L ' + tx2 + ' ' + ty2;
+            }
+            var txCh1 = tx1 + tSignX * tDelta;
+            var txCh2 = tx2 - tSignX * tDelta;
+            return 'M ' + tx1 + ' ' + ty1 + ' L ' + tx1 + ' ' + tySplit + ' L ' + txCh1 + ' ' + tyBus + ' L ' + txCh2 + ' ' + tyBus + ' L ' + tx2 + ' ' + tyEntry + ' L ' + tx2 + ' ' + ty2;
+          }
+          var tDyCurve = Math.max(Math.abs(ty2 - ty1), 20);
+          var tCy1 = ty1 + tDyCurve * 0.45;
+          var tCy2 = ty2 - tDyCurve * 0.45;
+          return 'M ' + tx1 + ' ' + ty1 + ' C ' + tx1 + ' ' + tCy1 + ', ' + tx2 + ' ' + tCy2 + ', ' + tx2 + ' ' + ty2;
+        }
+        var spineX = Math.min(parent.x + 16, child.x - 10);
+        var sy1 = parent.y + parent.height;
+        var sx2 = child.x;
+        var sy2 = child.y + child.height / 2;
+        if (edgeStyle === 'linear') {
+          return 'M ' + spineX + ' ' + sy1 + ' L ' + sx2 + ' ' + sy2;
+        }
+        if (edgeStyle === 'sharp' || edgeStyle === 'bracket-square') {
+          return 'M ' + spineX + ' ' + sy1 + ' L ' + spineX + ' ' + sy2 + ' L ' + sx2 + ' ' + sy2;
+        }
+        if (edgeStyle === 'horizontal') {
+          var sMidX = (spineX + sx2) / 2;
+          return 'M ' + spineX + ' ' + sy1 + ' L ' + sMidX + ' ' + sy1 + ' L ' + sMidX + ' ' + sy2 + ' L ' + sx2 + ' ' + sy2;
+        }
+        if (edgeStyle === 'bracket' || edgeStyle === 'bracket-bevel-45') {
+          var sDelta = Math.max(0, Math.min(10, Math.abs(sx2 - spineX) * 0.6, Math.abs(sy2 - sy1) * 0.4));
+          return 'M ' + spineX + ' ' + sy1 + ' L ' + spineX + ' ' + (sy2 - sDelta) + ' L ' + (spineX + sDelta) + ' ' + sy2 + ' L ' + sx2 + ' ' + sy2;
+        }
+        var sRad = Math.max(0, Math.min(18, Math.abs(sx2 - spineX), Math.abs(sy2 - sy1) * 0.5));
+        return 'M ' + spineX + ' ' + sy1 + ' L ' + spineX + ' ' + (sy2 - sRad) + ' C ' + spineX + ' ' + sy2 + ', ' + (spineX + sRad * 0.4) + ' ' + sy2 + ', ' + sx2 + ' ' + sy2;
       }
 
       var isVertical = child.side === 'top' || child.side === 'bottom';
@@ -2250,10 +2403,10 @@ export function exportToStandaloneHTML(mindMap: MindMap): string {
           foldBtn.className = 'fold-btn';
           foldBtn.textContent = node.folded ? '+' : '\\u2212';
           foldBtn.title = node.folded ? 'Desplegar ramas' : 'Plegar ramas';
-          var isVert = layout.side === 'top' || layout.side === 'bottom';
+          var isVert = layout.side === 'top' || layout.side === 'bottom' || layout.side === 'tree-down';
           if (isVert) {
             foldBtn.style.left = (layout.x + layout.width / 2 - 11) + 'px';
-            foldBtn.style.top = (layout.side === 'bottom')
+            foldBtn.style.top = (layout.side === 'bottom' || layout.side === 'tree-down')
               ? (layout.y + layout.height - 11) + 'px'
               : (layout.y - 11) + 'px';
           } else {

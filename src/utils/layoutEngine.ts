@@ -608,10 +608,16 @@ export function computeMindMapLayout(
     layoutCircularTree(rootLayout, validChildren, mindMap.nodes, layoutMap, canvasCenter, hGap, vGap);
   }
   // ------------------------------------------------------------------
-  // MODE 3: HACIA ABAJO (Organigrama descendente / Tree Down)
+  // MODE 3: HACIA ABAJO (Expansión ancha descendente)
   // ------------------------------------------------------------------
-  else if (layoutType === 'bottom' || layoutType === 'tree-down') {
+  else if (layoutType === 'bottom') {
     layoutVerticalBranch(validChildren, 'bottom', rootLayout, mindMap.nodes, layoutMap, vertRootVGap, vertSiblingHGap, vertLevelVGap);
+  }
+  // ------------------------------------------------------------------
+  // MODE 3B: ÁRBOL COMPACTO ↓ (Nivel 1 horizontal + niveles 2+ en columna con sangría)
+  // ------------------------------------------------------------------
+  else if (layoutType === 'tree-down') {
+    layoutCompactTreeDown(validChildren, rootLayout, mindMap.nodes, layoutMap, vertRootVGap, vertSiblingHGap, vGap);
   }
   // ------------------------------------------------------------------
   // MODE 4: HACIA ARRIBA (Organigrama ascendente / Tree Up)
@@ -1019,6 +1025,202 @@ function layoutVerticalDescendants(
       ? horizontalGap + 24
       : horizontalGap;
     startX += metric.subtreeWidth + gap;
+  });
+}
+
+// ----------------------------------------------------
+// 3B. COMPACT TREE-DOWN LAYOUT (Nivel 1 en fila + niveles 2+ apilados con sangría)
+// ----------------------------------------------------
+const TREE_INDENT = 34;
+
+interface CompactTreeMetrics {
+  id: string;
+  width: number;
+  height: number;
+  subtreeWidth: number;
+  subtreeHeight: number;
+  childrenLayouts: CompactTreeMetrics[];
+}
+
+function calculateCompactTreeMetrics(
+  nodeId: string,
+  nodes: Record<string, MindNode>,
+  indent: number,
+  verticalGap: number
+): CompactTreeMetrics {
+  const node = nodes[nodeId];
+  if (!node) {
+    return { id: nodeId, width: 60, height: 30, subtreeWidth: 60, subtreeHeight: 30, childrenLayouts: [] };
+  }
+
+  const { width, height } = estimateNodeSize(node);
+  const hasCloud = Boolean(node.cloud?.enabled);
+  const cloudPad = hasCloud ? 36 : 0;
+  const nodeW = width + cloudPad;
+  const nodeH = height + cloudPad;
+
+  if (node.folded || !node.children || node.children.length === 0) {
+    return {
+      id: nodeId,
+      width: nodeW,
+      height: nodeH,
+      subtreeWidth: nodeW,
+      subtreeHeight: nodeH,
+      childrenLayouts: [],
+    };
+  }
+
+  const childrenLayouts = node.children
+    .filter(childId => Boolean(nodes[childId]))
+    .map(childId => calculateCompactTreeMetrics(childId, nodes, indent, verticalGap));
+
+  let maxChildWidth = 0;
+  let totalChildrenHeight = 0;
+  for (let i = 0; i < childrenLayouts.length; i++) {
+    maxChildWidth = Math.max(maxChildWidth, indent + childrenLayouts[i].subtreeWidth);
+    totalChildrenHeight += childrenLayouts[i].subtreeHeight;
+    if (i < childrenLayouts.length - 1) {
+      const currHasCloud = nodeOrDescendantHasCloud(childrenLayouts[i].id, nodes);
+      const nextHasCloud = nodeOrDescendantHasCloud(childrenLayouts[i + 1].id, nodes);
+      const siblingGap = (currHasCloud && nextHasCloud)
+        ? verticalGap + 36
+        : (currHasCloud || nextHasCloud)
+        ? verticalGap + 24
+        : verticalGap;
+      totalChildrenHeight += siblingGap;
+    }
+  }
+
+  return {
+    id: nodeId,
+    width: nodeW,
+    height: nodeH,
+    subtreeWidth: Math.max(nodeW, maxChildWidth),
+    subtreeHeight: nodeH + verticalGap + totalChildrenHeight,
+    childrenLayouts,
+  };
+}
+
+function layoutCompactTreeDown(
+  childIds: string[],
+  parentLayout: CalculatedNodeLayout,
+  nodes: Record<string, MindNode>,
+  layoutMap: Map<string, CalculatedNodeLayout>,
+  rootVerticalGap: number,
+  horizontalGap: number,
+  verticalGap: number
+) {
+  if (childIds.length === 0) return;
+
+  const metricsList = childIds.map(id => calculateCompactTreeMetrics(id, nodes, TREE_INDENT, verticalGap));
+
+  let totalWidth = 0;
+  for (let i = 0; i < metricsList.length; i++) {
+    totalWidth += metricsList[i].subtreeWidth;
+    if (i < metricsList.length - 1) {
+      const currHasCloud = nodeOrDescendantHasCloud(metricsList[i].id, nodes);
+      const nextHasCloud = nodeOrDescendantHasCloud(metricsList[i + 1].id, nodes);
+      const gap = (currHasCloud && nextHasCloud)
+        ? horizontalGap + 36
+        : (currHasCloud || nextHasCloud)
+        ? horizontalGap + 24
+        : horizontalGap;
+      totalWidth += gap;
+    }
+  }
+
+  let colStartX = parentLayout.x + parentLayout.width / 2 - totalWidth / 2;
+
+  metricsList.forEach((metric, branchIdx) => {
+    const node = nodes[metric.id];
+    const hasCloud = Boolean(node.cloud?.enabled);
+    const extraVGap = hasCloud ? 16 : 0;
+    const nodeY = parentLayout.y + parentLayout.height + rootVerticalGap + extraVGap;
+
+    const calculatedLayout: CalculatedNodeLayout = {
+      id: metric.id,
+      x: colStartX,
+      y: nodeY,
+      width: metric.width,
+      height: metric.height,
+      side: 'tree-down',
+      depth: parentLayout.depth + 1,
+      branchIndex: branchIdx,
+      bounds: {
+        minX: colStartX,
+        maxX: colStartX + metric.subtreeWidth,
+        minY: nodeY,
+        maxY: nodeY + metric.subtreeHeight,
+      },
+    };
+
+    layoutMap.set(metric.id, calculatedLayout);
+
+    if (!node.folded && metric.childrenLayouts.length > 0) {
+      layoutCompactTreeDescendants(metric.childrenLayouts, calculatedLayout, nodes, layoutMap, branchIdx, verticalGap);
+    }
+
+    const nextMetric = metricsList[branchIdx + 1];
+    const currHasCloud = nodeOrDescendantHasCloud(metric.id, nodes);
+    const nextHasCloud = nextMetric ? nodeOrDescendantHasCloud(nextMetric.id, nodes) : false;
+    const gap = (currHasCloud && nextHasCloud)
+      ? horizontalGap + 36
+      : (currHasCloud || nextHasCloud)
+      ? horizontalGap + 24
+      : horizontalGap;
+    colStartX += metric.subtreeWidth + gap;
+  });
+}
+
+function layoutCompactTreeDescendants(
+  childrenMetrics: CompactTreeMetrics[],
+  parentLayout: CalculatedNodeLayout,
+  nodes: Record<string, MindNode>,
+  layoutMap: Map<string, CalculatedNodeLayout>,
+  branchIdx: number,
+  verticalGap: number
+) {
+  let cursorY = parentLayout.y + parentLayout.height + verticalGap;
+  const childX = parentLayout.x + TREE_INDENT;
+
+  childrenMetrics.forEach((metric, idx) => {
+    const node = nodes[metric.id];
+    const hasCloud = Boolean(node.cloud?.enabled);
+    const extraVGap = hasCloud ? 14 : 0;
+    const nodeY = cursorY + extraVGap;
+
+    const calculatedLayout: CalculatedNodeLayout = {
+      id: metric.id,
+      x: childX,
+      y: nodeY,
+      width: metric.width,
+      height: metric.height,
+      side: 'tree-down',
+      depth: parentLayout.depth + 1,
+      branchIndex: branchIdx,
+      bounds: {
+        minX: childX,
+        maxX: childX + metric.subtreeWidth,
+        minY: nodeY,
+        maxY: nodeY + metric.subtreeHeight,
+      },
+    };
+
+    layoutMap.set(metric.id, calculatedLayout);
+
+    if (!node.folded && metric.childrenLayouts.length > 0) {
+      layoutCompactTreeDescendants(metric.childrenLayouts, calculatedLayout, nodes, layoutMap, branchIdx, verticalGap);
+    }
+
+    const nextMetric = childrenMetrics[idx + 1];
+    const currHasCloud = nodeOrDescendantHasCloud(metric.id, nodes);
+    const nextHasCloud = nextMetric ? nodeOrDescendantHasCloud(nextMetric.id, nodes) : false;
+    const siblingGap = (currHasCloud && nextHasCloud)
+      ? verticalGap + 36
+      : (currHasCloud || nextHasCloud)
+      ? verticalGap + 24
+      : verticalGap;
+    cursorY = nodeY + metric.subtreeHeight + siblingGap;
   });
 }
 
@@ -1546,11 +1748,22 @@ function resolveLayoutCollisions(
             const sign = aCenter.y <= bCenter.y ? -1 : 1;
             shiftSubtree(a.id, 0, sign * pushY, layoutMap, getDescendantIds);
             shiftSubtree(b.id, 0, -sign * pushY, layoutMap, getDescendantIds);
+          } else if (layoutType === 'tree-down') {
+            if (a.branchIndex === b.branchIndex) {
+              // Same column: push the lower node (and its subtree) down along Y
+              const lower = aCenter.y >= bCenter.y ? a : b;
+              shiftSubtree(lower.id, 0, overlapY + 4, layoutMap, getDescendantIds);
+            } else {
+              // Different columns: push apart along X
+              const pushX = (overlapX / 2) + 3;
+              const sign = aCenter.x <= bCenter.x ? -1 : 1;
+              shiftSubtree(a.id, sign * pushX, 0, layoutMap, getDescendantIds);
+              shiftSubtree(b.id, -sign * pushX, 0, layoutMap, getDescendantIds);
+            }
           } else if (
             layoutType === 'top' ||
             layoutType === 'bottom' ||
-            layoutType === 'balanced-horizontal' ||
-            layoutType === 'tree-down'
+            layoutType === 'balanced-horizontal'
           ) {
             // Vertical trees: push apart along X
             const pushX = (overlapX / 2) + 3;
@@ -1770,6 +1983,83 @@ export function generateEdgePath(
     const cy2 = start.y + dy * 0.6;
 
     return `M ${start.x} ${start.y} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${end.x} ${end.y}`;
+  }
+
+  // Case B0: Compact tree-down (soporta todos los estilos globales de arista)
+  if (childLayout.side === 'tree-down') {
+    if (parentLayout.depth === 0) {
+      const x1 = parentCenterX;
+      const y1 = parentLayout.y + parentLayout.height;
+      const x2 = childCenterX;
+      const y2 = childShape === 'fork' ? childLayout.y + childLayout.height - 2 : childLayout.y;
+
+      if (edgeStyle === 'linear') {
+        return `M ${x1} ${y1} L ${x2} ${y2}`;
+      }
+
+      if (edgeStyle === 'sharp' || edgeStyle === 'bracket-square') {
+        const midY = (y1 + y2) / 2;
+        return `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`;
+      }
+
+      if (edgeStyle === 'horizontal') {
+        const stepY = y1 + Math.min(24, Math.abs(y2 - y1) * 0.4);
+        return `M ${x1} ${y1} L ${x1} ${stepY} L ${x2} ${stepY} L ${x2} ${y2}`;
+      }
+
+      if (edgeStyle === 'bracket' || edgeStyle === 'bracket-bevel-45') {
+        const dx = Math.abs(x2 - x1);
+        const dy = Math.abs(y2 - y1);
+        if (dx <= 3) {
+          return `M ${x1} ${y1} L ${x2} ${y2}`;
+        }
+        const trunkLen = Math.min(24, Math.max(8, dy * 0.25));
+        const maxDelta = Math.min(16, (dy - trunkLen) / 2.5, dx / 2);
+        const delta = Math.max(4, maxDelta);
+        const signX = x2 > x1 ? 1 : -1;
+        const ySplit = y1 + trunkLen;
+        const yBus = ySplit + delta;
+        const yEntry = yBus + delta;
+        const xChamfer1 = x1 + signX * delta;
+        const xChamfer2 = x2 - signX * delta;
+        if (dx < 2 * delta) {
+          const midX = (x1 + x2) / 2;
+          return `M ${x1} ${y1} L ${x1} ${ySplit} L ${midX} ${yBus} L ${x2} ${yEntry} L ${x2} ${y2}`;
+        }
+        return `M ${x1} ${y1} L ${x1} ${ySplit} L ${xChamfer1} ${yBus} L ${xChamfer2} ${yBus} L ${x2} ${yEntry} L ${x2} ${y2}`;
+      }
+
+      const dy = Math.max(Math.abs(y2 - y1), 20);
+      const cy1 = y1 + dy * 0.45;
+      const cy2 = y2 - dy * 0.45;
+      return `M ${x1} ${y1} C ${x1} ${cy1}, ${x2} ${cy2}, ${x2} ${y2}`;
+    }
+
+    const spineX = Math.min(parentLayout.x + 16, childLayout.x - 10);
+    const y1 = parentLayout.y + parentLayout.height;
+    const x2 = childLayout.x;
+    const y2 = childShape === 'fork' ? childLayout.y + childLayout.height - 2 : childLayout.y + childLayout.height / 2;
+
+    if (edgeStyle === 'linear') {
+      return `M ${spineX} ${y1} L ${x2} ${y2}`;
+    }
+
+    if (edgeStyle === 'sharp' || edgeStyle === 'bracket-square') {
+      return `M ${spineX} ${y1} L ${spineX} ${y2} L ${x2} ${y2}`;
+    }
+
+    if (edgeStyle === 'horizontal') {
+      const midX = (spineX + x2) / 2;
+      return `M ${spineX} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`;
+    }
+
+    if (edgeStyle === 'bracket' || edgeStyle === 'bracket-bevel-45') {
+      const delta = Math.max(0, Math.min(10, Math.abs(x2 - spineX) * 0.6, Math.abs(y2 - y1) * 0.4));
+      return `M ${spineX} ${y1} L ${spineX} ${y2 - delta} L ${spineX + delta} ${y2} L ${x2} ${y2}`;
+    }
+
+    const r = Math.max(0, Math.min(18, Math.abs(x2 - spineX), Math.abs(y2 - y1) * 0.5));
+    return `M ${spineX} ${y1} L ${spineX} ${y2 - r} C ${spineX} ${y2}, ${spineX + r * 0.4} ${y2}, ${x2} ${y2}`;
   }
 
   // Case B: Vertical layout (top or bottom)

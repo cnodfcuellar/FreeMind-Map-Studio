@@ -41,7 +41,7 @@ FreeMind Map Studio es una suite de mapas mentales y presentaciones interactivas
 ### Principios Rectores de Diseño:
 1. **100% Offline y Privacidad Absoluta**: Toda la información reside en la máquina del usuario (`localStorage` y descargas de archivos locales).
 2. **Cero Dependencias Externas en Exportables**: El exportador HTML genera un visor interactivo autónomo operable sin conexión.
-3. **Inmutabilidad y Robustez Funcional**: Cada operación genera nuevas referencias inmutables; historial de Deshacer/Rehacer de **40 estados**.
+3. **Inmutabilidad y Robustez Funcional**: Cada operación genera nuevas referencias inmutables; historial de Deshacer/Rehacer de **64 estados**.
 4. **Desacoplamiento Estricto (Atomic Design)**: Átomos, Moléculas, Organismos y Templates, sin componentes monolíticos (ver §2.3: `NodeComponent` orquesta 5 sub-moléculas incluyendo `NodeBubbleTail`).
 5. **Tipado Estricto de Extremo a Extremo**: Cero errores en `tsc --noEmit` con React 19 y TypeScript 5.8.
 
@@ -292,7 +292,7 @@ interface MindMapStore {
 Los setters aceptan valor o updater. `presentationType` **no** está en el store: es estado local de `App`.
 
 ### 3.2. Historial Inmutable Undo/Redo
-`pushHistory` guarda snapshot en `past.slice(-40)` y limpia `future`; undo/redo mueven `present` entre pilas + `saveCurrentMap`. Atajos `Ctrl+Z / Ctrl+Shift+Z, Ctrl+Y`.
+`pushHistory` guarda snapshot en `past.slice(-(MAX_HISTORY_STEPS - 1))` (`MAX_HISTORY_STEPS = 64`) y limpia `future`; undo/redo mueven `present` entre pilas + `saveCurrentMap`. Atajos `Ctrl+Z / Ctrl+Shift+Z, Ctrl+Y`.
 
 ### 3.3. Propagación de Estilos vs Iconos
 `extractNodeStyleBundle` (forma, colores, degradados, tramas, imagen, bordes, tipografía) → cascada sin tocar textos/notas/tags/links. Los iconos van por vía separada para no pisar geometría. ⚠️ Al añadir campos visuales a `MindNode`, incluirlos en `extractNodeStyleBundle` o no se propagarán (ver Cookbook T1).
@@ -389,7 +389,7 @@ Vitest (`vite.config.ts`: `globals:true`, `jsdom`, setup `src/test/setup.ts` con
 - `utils/__tests__/borderPathUtils.test.ts` — Generador de trazados perimetrales SVG avanzados.
 - `utils/__tests__/arrowShapeUtils.test.ts`, `ovalShapeUtils.test.ts`, `rectangleCornerUtils.test.ts` — Geometría de formas avanzadas.
 - `utils/__tests__/freeplaneConverter.test.ts` — parseo `.mm` y round-trip sin pérdida.
-- `hooks/__tests__/useMindMapStore.test.ts` — 17 pruebas de CRUD, inmutabilidad, salto no destructivo en el timeline y 40 pasos de historial.
+- `hooks/__tests__/useMindMapStore.test.ts` — 17 pruebas de CRUD, inmutabilidad, salto no destructivo en el timeline y 64 pasos de historial.
 - `hooks/__tests__/useKeyboardShortcuts.test.ts` — 8 pruebas de atajos de teclado, navegación, apertura de paleta rápida (`Ctrl+K`) y timeline (`Ctrl+Shift+H`).
 - `hooks/__tests__/useSearchFilter.test.ts` — 10 pruebas de filtrado multi-tag AND/OR, modos de progreso, presencia de contenido y árbol contextual.
 

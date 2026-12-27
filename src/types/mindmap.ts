@@ -52,7 +52,7 @@ export type LayoutType =
   | 'radial'
   | 'circular';
 
-export type NodeSide = 'left' | 'right' | 'root' | 'bottom' | 'top' | 'radial' | 'circular';
+export type NodeSide = 'left' | 'right' | 'root' | 'bottom' | 'top' | 'radial' | 'circular' | 'tree-down';
 
 export type CloudShape =
   | 'arc'
@@ -309,6 +309,7 @@ export interface NodeBodyTypographyConfig {
 
 export interface NodeEdgeConfig {
   edgeColor?: string;
+  edgeSecondaryColor?: string; // Color de la segunda línea en modo doble
   edgeStyle?: EdgeStyle;
   edgeWidth?: number;
   edgeDash?: EdgeBorderStyle | 'solid' | 'dashed' | 'dotted';
@@ -451,6 +452,7 @@ export interface MindMap {
   edgeStyle?: EdgeStyle;
   edgeWidth?: number;
   edgeColor?: string;
+  edgeSecondaryColor?: string;
   edgeDash?: EdgeBorderStyle | 'solid' | 'dashed' | 'dotted';
   edgeBorderStyle?: EdgeBorderStyle;
   edgeBorderGap?: number;

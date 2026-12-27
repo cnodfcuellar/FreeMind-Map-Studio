@@ -27,7 +27,7 @@ Offline mindmap editor. React 19 + TS 5.8 + Vite 6 + Tailwind v4 + Zustand 5. No
 ## Architecture (Atomic Design, strict)
 
 - `src/types/mindmap.ts` — centralized types (`MindMap`, `MindNode`, `SlideFrame`, …). Import from here; don't redefine.
-- `src/hooks/` — business logic: `useMindMapStore.ts` (Zustand CRUD, 40-step immutable undo/redo, clipboard clones with new IDs on paste, persistence), `useSearchFilter.ts`, `useKeyboardShortcuts.ts`.
+- `src/hooks/` — business logic: `useMindMapStore.ts` (Zustand CRUD, 64-step immutable undo/redo, clipboard clones with new IDs on paste, persistence), `useSearchFilter.ts`, `useKeyboardShortcuts.ts`.
 - `src/components/atoms/` → `molecules/` (`node/` subgroup) → `organisms/` (`canvas/`, `toolpanel/`, `presentation/`) + top-level organisms (`MenuBar`, `ToolBar`, `MindMapCanvas`, `ToolPanel`, …) → `templates/MainEditorLayout.tsx`.
 - `src/components/Modals/` — all modals share `ModalBackdrop` + `ModalHeader`.
 - `src/utils/` — pure logic: `layoutEngine.ts` (9 layouts), `themes.ts` (8 map themes + 12 canvas backgrounds), `mapTheme.ts` (`applyThemeRestyle`/`applyBackgroundUpdate`, used by `App`), `freeplaneConverter.ts` (`.mm` XML), `htmlExporter.ts` (self-contained HTML), `storage.ts` (localStorage keys below), `uiTheme.ts` (UI theme claro/oscuro/sepia).

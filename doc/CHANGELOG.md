@@ -6,6 +6,81 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.75] — 2026-12-27: Aumento del Historial Undo/Redo a 64 Pasos
+
+### 🎯 Objetivo y Motivación
+Ampliar la profundidad de deshacer/rehacer y de la línea de tiempo de versiones de 40 (41 reales) a un tope exacto de **64 snapshots**.
+
+### 🚀 Cambios Realizados
+- **`src/hooks/useMindMapStore.ts`**: Exportada constante `MAX_HISTORY_STEPS = 64`; `pushHistory` usa `slice(-(MAX_HISTORY_STEPS - 1))` para un tope exacto de 64 estados.
+- **`src/hooks/__tests__/useMindMapStore.test.ts`**: Actualizada prueba de tope (`70` llamadas → `historyPast.length === 64`).
+- **UI y plantilla de manual:** actualizados `HistoryTimelineModal.tsx`, `CommandPaletteModal.tsx` y `userManualTemplate.ts` a **64 niveles / pasos**.
+- **Documentación vigente:** actualizados `README.md`, `AGENTS.md`, `doc/MANUAL_DE_USUARIO.md`, `doc/PROJECT_ARCHITECTURE.md`, `doc/INTERFACE_SPEC.md` y `doc/GUIA-ESTUDIO.md`.
+
+---
+
+## 📌 [Fase 4.74] — 2026-12-27: Color Independiente para la Segunda Línea en Aristas Globales `Doble`
+
+### 🎯 Objetivo y Motivación
+Permitir configurar un segundo color independiente en aristas con estilo **`Doble`** (`double`), con selector contextual en la pestaña **Mapa** y respaldo automático al color principal.
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`**: Añadido `edgeSecondaryColor?: string` en `NodeEdgeConfig` (heredado por `MindNode`) y `MindMap`.
+- **`src/hooks/useMindMapStore.ts`**: Añadido `edgeSecondaryColor` a `MapEdgeLineParamsUpdate` y a la propagación de estilo de nodos.
+- **`src/components/MindMapCanvas.tsx`**: La segunda línea (`pathB`) de `effectiveDash === 'double'` usa `childNode.edgeSecondaryColor || mindMap.edgeSecondaryColor || color`.
+- **`src/components/organisms/toolpanel/ThemeTab.tsx`**: Añadido `ColorPicker` **"Color de la segunda línea"** dentro del bloque contextual `double` (con `onClear` para volver al color principal).
+- **`src/hooks/__tests__/useMindMapStore.test.ts`**: Ampliado el test de `updateMapEdgeLineParams` cubriendo asignación, limpieza de overrides y borrado con `undefined` de `edgeSecondaryColor`.
+
+---
+
+## 📌 [Fase 4.73] — 2026-12-27: Controles Contextuales de Estilo de Línea Global y `Corch. 90°` / `Oculta` en `ThemeTab`
+
+### 🎯 Objetivo y Motivación
+Exponer en la pestaña **Mapa** los controles de ajuste fino para los estilos de línea global (`Doble`, `Guiones`, `Puntos`, `Zigzag`, `Ondulado`) que el motor de renderizado ya soportaba, además de los botones de arista global faltantes (`Corch. 90°` y `Oculta`).
+
+### 🚀 Cambios Realizados
+- **`src/hooks/useMindMapStore.ts`**: Añadido tipo `MapEdgeLineParamsUpdate` y acción `updateMapEdgeLineParams` (guarda valores globales, registra historial y limpia únicamente los overrides equivalentes en nodos).
+- **`src/components/organisms/toolpanel/ToolPanel.tsx`**: Cableada la prop `onUpdateMapEdgeLineParams` hacia `ThemeTab`.
+- **`src/components/organisms/toolpanel/ThemeTab.tsx`**: Añadidos botones **`Corch. 90°`** (`bracket-square`) y **`Oculta`** (`hidden`) en rejilla `grid-cols-4`, y controles contextuales bajo **Estilo de Línea Global** según el trazo activo: `Separación entre líneas` (`double`), `Largo del guion`/`Espacio entre guiones` (`dashed`), `Forma del punto` + `Espaciado de puntos` (`dotted`), `Altura de picos`/`Frecuencia` (`zigzag`) y `Altura de onda`/`Ancho de onda` (`wavy`).
+- **`src/hooks/__tests__/useMindMapStore.test.ts`**: Añadido test de `updateMapEdgeLineParams` validando limpieza selectiva de overrides y persistencia global.
+
+---
+
+## 📌 [Fase 4.72] — 2026-12-27: Soporte Completo de Aristas Globales en Layout `Árbol ↓` (`tree-down`)
+
+### 🎯 Objetivo y Motivación
+Corregir el modo `Árbol ↓` (`tree-down`), que forzaba un trazado ortogonal fijo e ignoraba la mayoría de los estilos globales de arista (`bezier`, `horizontal`, `bracket`).
+
+### 🚀 Cambios Realizados
+- **`src/utils/layoutEngine.ts`**: Actualizado el bloque `childLayout.side === 'tree-down'` de `generateEdgePath` para respetar todos los estilos (`bezier`, `linear`, `sharp`, `horizontal`, `bracket`/`bracket-bevel-45`, `bracket-square` y `hidden`) tanto en nivel `0 → 1` como en nivel `1 → 2+`.
+- **`src/utils/htmlExporter.ts`**: Replicados exactamente los mismos estilos de arista para `tree-down` en la exportación HTML autónoma.
+- **`src/utils/__tests__/layoutEngine.test.ts`**: Actualizado el test de `generateEdgePath` en `tree-down` para validar cada uno de los 6 estilos + `hidden` en nivel `0 → 1` y `1 → 2`.
+
+---
+
+## 📌 [Fase 4.71] — 2026-12-27: Implementación Real de Layout `Árbol ↓` (`tree-down`) Compacto
+
+### 🎯 Objetivo y Motivación
+Diferenciar el layout **`Árbol ↓` (`tree-down`)** de **`Abajo` (`bottom`)**, ya que ambos ejecutaban exactamente la misma función (`layoutVerticalBranch`) y se veían idénticos.
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`**: Añadido `'tree-down'` al tipo `NodeSide`.
+- **`src/utils/layoutEngine.ts`**: Separado `tree-down` de `bottom` con `calculateCompactTreeMetrics`, `layoutCompactTreeDown` y `layoutCompactTreeDescendants` (`TREE_INDENT = 34`): nivel 1 repartido en fila horizontal bajo la raíz y niveles 2+ apilados en columnas verticales con sangría; `resolveLayoutCollisions` empuja en **Y** dentro de la misma columna (`branchIndex`) y en **X** entre columnas distintas; `generateEdgePath` traza bus horizontal ortogonal (`0 → 1`) y tronco vertical `├` / `└` (`1 → 2+`).
+- **`src/utils/htmlExporter.ts`**: Replicada la distribución `tree-down`, resolución de colisiones, aristas ortogonales `├` / `└` y posición vertical del botón plegar en la exportación HTML autónoma.
+- **`src/utils/__tests__/layoutEngine.test.ts`**: Añadidas 4 pruebas verificando menor ancho que `bottom`, estructura fila + columna con sangría, cero solapamientos y trazado exacto de `generateEdgePath`.
+
+---
+
+## 📌 [Fase 4.70] — 2026-12-27: Tabla Separada de Exportación de Presentaciones en `README.md`
+
+### 🎯 Objetivo y Motivación
+Separar claramente los formatos de exportación de **Mapas y Nodos** de los formatos de **Presentaciones (Diapositivas y Video)** en `README.md`.
+
+### 🚀 Cambios Realizados
+- **`README.md`**: Dividida la sección *Exporta, imprime y comparte* en dos subsecciones y tablas independientes: **Exportación de Mapas y Nodos** (PDF vectorial/mural, HTML interactivo, `.mm` XML, PNG/JPG/SVG, Markdown/OPML, JSON) y **Exportación de Presentaciones (Diapositivas y Video)** (**Video Cinemático HD `.webm`/`.mp4` sin audio**, **LibreOffice Impress ODF `.odp`**, **Microsoft PowerPoint `.pptx`**) con sus opciones reales y compatibilidad con los 3 modos (*Clásica*, *Dinámica*, *Elaborada 3D*). Añadido enlace directo desde la sección de presentaciones.
+
+---
+
 ## 📌 [Fase 4.69] — 2026-12-27: Guía Clara de Exportación de Presentaciones y Video en `MANUAL_DE_USUARIO.md`
 
 ### 🎯 Objetivo y Motivación

@@ -554,7 +554,7 @@ El hook devuelve también `availableTags` (tags únicos del mapa, para el desple
 
 ### 10.9. Historial de Deshacer / Rehacer
 - Gestionado dentro del store Zustand (useMindMapStore)
-- Profundidad de historial: 40 estados
+- Profundidad de historial: 64 estados
 - Cada mutacion (anadir, borrar, mover, editar, formatear) es una entrada independiente
 - Ctrl+Z (deshacer) / Ctrl+Y (rehacer)
 

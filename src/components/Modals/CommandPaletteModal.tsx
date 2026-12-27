@@ -937,7 +937,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'history-timeline',
         title: 'Línea de Tiempo del Historial de Versiones',
-        description: 'Explora y restaura cualquiera de los 40 niveles de cambios del mapa',
+        description: 'Explora y restaura cualquiera de los 64 niveles de cambios del mapa',
         category: 'historial',
         categoryLabel: 'Historial',
         icon: <History className="w-4 h-4 text-indigo-500" />,

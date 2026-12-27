@@ -634,7 +634,7 @@ Presiona <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> para abrir el modal c
 
 ### Motor de Auditoría Semántica ([historyDiff.ts](../src/utils/historyDiff.ts))
 
-* Registra hasta **40 estados completos e inmutables** del mapa mental.
+* Registra hasta **64 estados completos e inmutables** del mapa mental.
 * En cada paso, el motor calcula la mutación exacta y redacta una explicación en español:
   * *Nodo añadido*, *Texto modificado*, *Color/Tema cambiado*, *Rama reubicada*, *Sombra activada*, *Nube creada*, etc.
 * **Viaje en el Tiempo No Destructivo:** Puedes saltar al Paso #5 para inspeccionar el mapa de hace 20 minutos. Las versiones posteriores no se pierden; pasan a la pila de rehacer (`Redo`), permitiéndote volver al presente en cualquier momento.

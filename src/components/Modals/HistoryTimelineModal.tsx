@@ -217,7 +217,7 @@ export const HistoryTimelineModal: React.FC<HistoryTimelineModalProps> = ({
     <ModalBackdrop isOpen={isOpen} onClose={onClose} maxWidth="5xl">
       <ModalHeader
         title="Línea de Tiempo del Historial"
-        subtitle="Explora cronológicamente los 40 niveles de cambios, compara modificaciones y restaura cualquier versión con un clic"
+        subtitle="Explora cronológicamente los 64 niveles de cambios, compara modificaciones y restaura cualquier versión con un clic"
         icon={<History className="w-5 h-5 text-indigo-500" />}
         onClose={onClose}
       />

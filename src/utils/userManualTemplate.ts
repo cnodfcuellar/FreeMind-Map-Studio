@@ -941,7 +941,7 @@ export const USER_MANUAL_MAP: MindMap = {
       bold: true,
       tags: ['Atajos', 'CheatSheet'],
       showNoteInline: true,
-      note: '| Atajo | Acción |\n|---|---|\n| `Tab` / `Insert` | Nuevo nodo hijo |\n| `Enter` | Nuevo nodo hermano |\n| `F2` / Doble clic | Editar texto en línea |\n| `Espacio` | Plegar / desplegar rama |\n| `Supr` / `Delete` | Eliminar nodo y subárbol |\n| `Ctrl+C / X / V` | Copiar / cortar / pegar rama |\n| `Ctrl+B / I` | Negrita / cursiva |\n| `Ctrl+K` | Paleta de comandos |\n| `Ctrl+F` | Filtros y Spotlight |\n| `Ctrl+Shift+H` | Línea de tiempo (40 pasos) |\n| `Ctrl+Z / Y` | Deshacer / rehacer |\n| `Alt+P` / `Alt+O` | Panel Propiedades / Esquema |\n| `F5` / `Esc` | Presentación / cerrar modal |',
+      note: '| Atajo | Acción |\n|---|---|\n| `Tab` / `Insert` | Nuevo nodo hijo |\n| `Enter` | Nuevo nodo hermano |\n| `F2` / Doble clic | Editar texto en línea |\n| `Espacio` | Plegar / desplegar rama |\n| `Supr` / `Delete` | Eliminar nodo y subárbol |\n| `Ctrl+C / X / V` | Copiar / cortar / pegar rama |\n| `Ctrl+B / I` | Negrita / cursiva |\n| `Ctrl+K` | Paleta de comandos |\n| `Ctrl+F` | Filtros y Spotlight |\n| `Ctrl+Shift+H` | Línea de tiempo (64 pasos) |\n| `Ctrl+Z / Y` | Deshacer / rehacer |\n| `Alt+P` / `Alt+O` | Panel Propiedades / Esquema |\n| `F5` / `Esc` | Presentación / cerrar modal |',
     },
 
     // 16. PREGUNTAS FRECUENTES
