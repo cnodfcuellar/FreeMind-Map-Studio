@@ -131,11 +131,11 @@ graph TD
     subgraph Nivel3["NIVEL 3 — ORGANISMOS"]
         O1["MindMapCanvas.tsx"]
         O2["ToolPanel.tsx (6 Tabs)"]
-        O3["MenuBar.tsx & ToolBar.tsx & FilterBar.tsx & StatusBar.tsx & OutlineView.tsx & MiniMap.tsx"]
+        O3["UnifiedTopBar.tsx · FilterBar · StatusBar · OutlineView · MiniMap"]
         O4["PresentationMode.tsx"]
         O5["ElaboratePresentationSystem.tsx"]
         O6["7 Modales Estandarizados"]
-        O7["CanvasBackgroundLayer.tsx"]
+        O7["CanvasBackgroundLayer.tsx & CanvasCloudsLayer.tsx"]
         O8["CanvasDrawingOverlay.tsx"]
         O9["CanvasPresentationHUD.tsx"]
         O10["CanvasContextMenu.tsx"]
@@ -149,6 +149,7 @@ graph TD
         M5["FontFormatToolbar.tsx"]
         M6["ShapeSelector.tsx"]
         M7["TagManager.tsx"]
+        M13["ExportMenuItems.tsx · PresentationThemeGrid.tsx · PresentationTypographyControls.tsx"]
         subgraph NodeMolecules["Moléculas de NodeComponent"]
             M8["NodeBackgroundRenderer.tsx"]
             M9["NodeHeaderRow.tsx"]
@@ -189,7 +190,7 @@ graph TD
 ### 2.1. Nivel 4 — Templates (`MainEditorLayout.tsx`)
 
 Orquesta la disposición espacial en slots declarativos:
-- **Barra Superior**: `menuBar` y `toolBar`.
+- **Barra Superior**: `menuBar` (desde Fase 4.62 aloja **`UnifiedTopBar.tsx`**, dejando `toolBar` vacío).
 - **Barra de Búsqueda Desplegable**: `filterBar` (condicional a `isFilterBarOpen`).
 - **Área Central**: panel izquierdo `outlineView` (`isOutlineOpen`), lienzo central `canvas`, panel derecho `toolPanel` (`isToolPanelOpen`).
 - **Barra de Estado Inferior**: `statusBar`. **Modales**: `modals`. **Overlay de Presentación**: `presentationOverlay` (oculta barras).
@@ -210,8 +211,8 @@ Vista detallada del editor con contenido real (nodos, aristas, minimapa e inspec
 2. `CanvasCloudsLayer.tsx`: renderizado SVG desacoplado de las nubes envolventes (6 formas canónicas, Convex Hull, 5 modos de relleno con teselación real `SvgPatternDef`, 6 estilos de borde con Zigzag/Ondulado/Rombos reales vía `pathOutlineUtils`).
 2. `CanvasDrawingOverlay.tsx`: recuadro punteado azul en vivo con dimensiones (`Ancho × Alto`), etiquetas de diapositivas, `pointer-events-none` para no bloquear clics a nodos.
 3. `CanvasPresentationHUD.tsx`: barras flotantes de Presentación Dinámica (Editor de Marcos / Presentar, `1. Seleccionar Nodo`, `2. Dibujar Recuadro`, Empezar de Cero, Filmstrip).
-4. `CanvasContextMenu.tsx`: clic derecho sobre nodo (11 acciones en 5 grupos: hijo/hermano/editar, copiar/cortar/pegar, conector/nube, aplicar estilo a hijos/hermanos, eliminar — oculto en raíz) o fondo del lienzo (item único "Agregar Rama Principal"). Contrato: `doc/DESIGN.md` §9.
-5. Shell: `MenuBar` (Archivo/Editar/Insertar/Formato/Ver/Ayuda; contratos y gotchas en `doc/DESIGN.md` §7), `ToolBar` (accesos rápidos + popovers Vista/Presentar), `FilterBar` (`Ctrl+F`, filtros query/tag/minProgress), `StatusBar` (nodos, selección, modo, **zoom/posición reales** vía `onViewportChange` de `MindMapCanvas` — fix 2026-10-17), `OutlineView` (árbol lateral editable `Alt+O`), `MiniMap` (radar `bottom-2 right-5` = **inferior derecha**, 3 tamaños S/M/L, viewport arrastrable + `ZoomControls`).
+4. `CanvasContextMenu.tsx`: clic derecho sobre nodo con etiquetas dinámicas (**Nodo** vs. **Rama**), **Copiar/Cortar solo Nodo**, **Pegar como Hermano**, conector/nube, aplicar estilo a hijos/hermanos, eliminar (oculto en raíz) y **auto-ajuste exacto al viewport vía `useLayoutEffect`**. Contrato: `doc/DESIGN.md` §9.
+5. Shell: **`UnifiedTopBar`** (`Menú ▾` con `100% Offline`, Archivo, 8 temas dinámicos y Ver/Ayuda; píldora central de edición; `Auto-ordenar ▾`, `Vista ▾`, `Presentar ▾`, **`Exportar ▾`** unificado con `ExportMenuItems` y cambio de Tema UI; sin botones de Esquema/Propiedades, accesibles como pills flotantes sobre el lienzo y atajos `Alt+O`/`Alt+P`), `FilterBar` (`Ctrl+F`), `StatusBar` (`onViewportChange`), `OutlineView` (`Alt+O`), `MiniMap` (`bottom-2 right-5`, 3 tamaños S/M/L + `ZoomControls`).
 
 #### B. Inspector (`ToolPanel.tsx`, `aside w-84`)
 6 pestañas en `src/components/organisms/toolpanel/`:
@@ -226,7 +227,7 @@ Vista detallada del editor con contenido real (nodos, aristas, minimapa e inspec
 `ExportImportModal` (xl), `ShortcutsModal` (lg), `TemplatesModal` (4xl, ~20 plantillas), `SavedMapsModal` (lg, galería `localStorage`), `ConnectorModal` (md), `IconPackModal` (5xl `h-[90vh]`). (`ComingSoonModal` **eliminado** 2026-10-17, ver `doc/DESIGN.md` §8.5.7.) Base común: `ModalBackdrop` (`fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs`) + `ModalHeader` (`px-6 py-4`, icono `w-10 h-10 rounded-xl`, cierre con `Escape`).
 
 ### 2.3. Nivel 2 — Moléculas
-- **Controles de UI e inspector (18):** `ModalHeader`, `ZoomControls`, `CompactTextToolbar`, `CompactTextShadowControl`, `ShapeSelector`, `TagManager`, y las moléculas de estilo **compartidas entre Nodos y Nubes** (`BackgroundModeSelector`, `GradientControls`, `ImageBackgroundControls`, `PatternControls`, `SvgPatternDef`, `LineStyleSelector`, `BorderStyleControls`, `RectangleCornerControl`, `BubbleTailControl`, `OvalQualitiesControl`, `ArrowQualitiesControl`, `CloudQualitiesControl`).
+- **Controles de UI e inspector (21):** `ModalHeader`, `ZoomControls`, `CompactTextToolbar`, `CompactTextShadowControl`, `ShapeSelector`, `TagManager`, **`ExportMenuItems`** (menú unificado de las 5 exportaciones), **`PresentationThemeGrid`** y **`PresentationTypographyControls`** (compartidos entre Clásico y Prezi), y las moléculas de estilo **compartidas entre Nodos y Nubes** (`BackgroundModeSelector`, `GradientControls`, `ImageBackgroundControls`, `PatternControls`, `SvgPatternDef`, `LineStyleSelector`, `BorderStyleControls`, `RectangleCornerControl`, `BubbleTailControl`, `OvalQualitiesControl`, `ArrowQualitiesControl`, `CloudQualitiesControl`).
 - `NodeComponent.tsx` = orquestador que delega en 4 sub-moléculas:
 1. `NodeBackgroundRenderer.tsx`: polígonos SVG (hexágono, flecha, estrella 5 puntas), cola de burbuja, detección de luminancia (contraste auto blanco/negro), tramas de fondo.
 2. `NodeHeaderRow.tsx`: imagen (140px top/between/bottom, 100px left/right), iconos, progreso, título editable inline (`F2`/doble clic).

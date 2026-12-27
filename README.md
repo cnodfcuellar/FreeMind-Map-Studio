@@ -29,47 +29,15 @@ Inspirado en [Freeplane](https://www.freeplane.org/) y [Mindomo](https://www.min
 
 ---
 
-## 🗺️ Diagrama de la Aplicación
+## 🗺️ Vista General de la Aplicación
 
-```
-╔══════════════════════════════════════════════════════════════════════════════════╗
-║                        FREEMIND MAP STUDIO — ARQUITECTURA                        ║
-╠══════════════════════════════════════════════════════════════════════════════════╣
-║  ┌─────────────────────────────────────────────────────────────────────────┐    ║
-║  │  MENUBAR  [Archivo][Editar][Insertar][Formato][Ver][Ayuda]   [Título]   │    ║
-║  ├─────────────────────────────────────────────────────────────────────────┤    ║
-║  │  TOOLBAR  [+Hijo][+Herm][✂][📋] | [Forma][Nube][🔗] | [↺↻] | [Zoom]   │    ║
-║  ├─────────────────────────────────────────────────────────────────────────┤    ║
-║  │  FILTERBAR (Ctrl+F)  [🔍 Buscar...] [Tags] [Progreso] [✕ Limpiar]      │    ║
-║  ╠══════════════════════════════════════════╦══════════════════════════════╣    ║
-║  ║                                          ║  TOOLPANEL (Inspector)       ║    ║
-║  ║      LIENZO INFINITO (MindMapCanvas)     ║  ┌──────────────────────┐   ║    ║
-║  ║                                          ║  │ 📝 Contenido         │   ║    ║
-║  ║    ╭──────────────────────╮              ║  │ 🎨 Formato           │   ║    ║
-║  ║    │      NODO RAÍZ       │              ║  │ 📋 Notas             │   ║    ║
-║  ║    │  (texto + imagen)    │              ║  │ 😀 Iconos            │   ║    ║
-║  ║    ╰──────┬───────────────╯              ║  │ ☁️ Nubes             │   ║    ║
-║  ║           │                             ║  │ 🎭 Tema              │   ║    ║
-║  ║    ┌──────┴──────┐                      ║  └──────────────────────┘   ║    ║
-║  ║    │             │                      ║                             ║    ║
-║  ║  ╭───╮         ╭───╮                    ║  ┌──────────────────────┐   ║    ║
-║  ║  │ A │         │ B │                    ║  │ ⚙️ Config del Mapa   │   ║    ║
-║  ║  ╰───╯         ╰───╯                    ║  │   Tema / Layout      │   ║    ║
-║  ║                                          ║  │   Fondo del lienzo   │   ║    ║
-║  ║  [MINIMAP RADAR ▢]                       ║  └──────────────────────┘   ║    ║
-║  ╚══════════════════════════════════════════╩══════════════════════════════╣    ║
-║  │  STATUSBAR  Nodos: 28 | Selec.: "Raíz" | Zoom: 100% | Modo: Listo     │    ║
-║  └─────────────────────────────────────────────────────────────────────────┘    ║
-╚══════════════════════════════════════════════════════════════════════════════════╝
-```
+Vista real del editor actualizado (`UnifiedTopBar`, menú unificado **`Exportar ▾`**, lienzo vectorial e inspector de 6 pestañas):
 
-> El diagrama anterior resume la disposición. Estas son las zonas exactas del `MainEditorLayout` (cada slot con su título):
->
-> ![Áreas de la interfaz](doc/img/diagramas/wireframe-areas.svg)
->
-> Y así se ve el editor con contenido real — barras, nodos, minimapa e inspector con la sección de color:
->
-> ![Wireframe detallado de la interfaz](doc/img/diagramas/wireframe-interfaz.svg)
+![Vista real de FreeMind Map Studio](doc/img/screenshots/screenshot-01-editor-principal.png)
+
+Distribución y medidas exactas de las áreas del `MainEditorLayout` (`h-12 = 48px` para `UnifiedTopBar`, `+36px` de lienzo):
+
+![Áreas y medidas de la interfaz](doc/img/medidas/medidas-areas.svg)
 
 ---
 
@@ -105,6 +73,10 @@ Operaciones sobre el árbol
 └── Historial Undo/Redo (Ctrl+Z/Y) ← 40 estados inmutables
 ```
 
+| Vista Esquema (`Alt+O`) | Línea de Tiempo (`Ctrl+Shift+H`) | Paleta de Comandos (`⌘K`) |
+| :---: | :---: | :---: |
+| ![Vista de Esquema](doc/img/screenshots/screenshot-07-outline-arbol.png) | ![Línea de Tiempo del Historial](doc/img/screenshots/screenshot-12-linea-tiempo-historial.png) | ![Paleta de Comandos](doc/img/screenshots/screenshot-13-paleta-comandos.png) |
+
 ### 🎨 Temas y Algoritmos de Layout
 
 **8 Temas Visuales:**
@@ -129,6 +101,10 @@ Operaciones sobre el árbol
   Malla Neón      Grafito con Rayas     Brisa de Menta
 ```
 
+| Panel Tema y Lienzo | Interfaz Clara | Interfaz Sepia |
+| :---: | :---: | :---: |
+| ![Panel de Tema y Lienzo](doc/img/screenshots/screenshot-06-panel-tema-lienzo.png) | ![Tema de Interfaz Claro](doc/img/screenshots/screenshot-17-tema-claro.png) | ![Tema de Interfaz Sepia](doc/img/screenshots/screenshot-18-tema-sepia.png) |
+
 ---
 
 ## 🎬 3 Modos de Presentación Profesionales
@@ -141,6 +117,9 @@ Convierte el mapa mental en una secuencia de diapositivas automáticas sin scrol
 - **Fase 2 — Notas del Presentador:** Markdown formateado (~9 líneas por slide con paginación limpia).
 - **Fase 3 — Subtemas e Hijos:** Grid de tarjetas interactivas (máximo 6 por diapositiva) con salto directo y tecla `Backspace` para volver.
 - **8 Temas Visuales:** los mismos del mapa (Clásico Azul, Arcoíris, Oscuro, Bosque, Atardecer, Minimalista, Blueprint, Panal).
+- **Tipografía Global Compartida:** tamaños en píxeles para título, cuerpo y notas sincronizados con el modo Elaborado.
+
+![Presentación Clásica](doc/img/screenshots/screenshot-15-presentacion-clasica.png)
 
 ### 2. ✨ Modo Presentación Dinámica (Lienzo Cinematográfico Prezi-Style)
 Presentación continua con vuelo de cámara suave sobre el lienzo infinito:
@@ -150,11 +129,16 @@ Presentación continua con vuelo de cámara suave sobre el lienzo infinito:
 - **Tira Inferior (Filmstrip):** Navegación visual por chips con el orden de cada marco; en el editor, eliminar un marco con el icono al pasar el cursor.
 - **Cero Bloqueo de Puntero:** Capas desacopladas con `pointer-events-none` en los marcos para permitir interacción libre con los nodos.
 
+![Presentación Dinámica](doc/img/screenshots/screenshot-14-presentacion-dinamica.png)
+
 ### 3. 🪐 Modo Presentación Espacial 3D (`ElaboratePresentationSystem.tsx`)
 Experiencia tridimensional inmersiva:
 - Vista isométrica/espacial con tarjetas 3D flotantes renderizadas con Motion.
 - Rotación cinemática de cámara y manipulación en vivo de tarjetas (arrastre, rotación, escala) con compensación angular continua.
 - Modal de detalle para inspección profunda de nodos y notas.
+- **Menú `Acomodar ▾` y Ajustes Globales:** selector desplegable con iconos (Espiral, Constelación, Matriz, Aleatorio, En Pila), 8 temas y tipografía global compartida.
+
+![Presentación Espacial Prezi](doc/img/screenshots/screenshot-16-presentacion-elaborada.png)
 
 ---
 
@@ -183,7 +167,7 @@ Cada objeto visual posee su propio interruptor `<Switch>` desacoplado (desactiva
 ## 💬 Anatomía de la Colita de Bocadillo (`NodeBubbleTail`)
 
 Evolución de la forma `bubble` a un sistema anatómico vectorial totalmente configurable:
-- **Tamaño:** Longitud (`tailLength`) de 0 a 32px (0 = sin colita / tarjeta redondeada limpia; presets: Corta 6px, Media 12px, Larga 20px) y ancho de base (`tailWidth`).
+- **Tamaño:** Longitud (`tailLength`) de 0 a 64px (0 = sin colita; presets: Clásico `20×20px`, Cómic `26×24px`, Pensar `36×22px`) y ancho de base (`tailWidth`) de 8 a 54px.
 - **Orientación Cardinal:** Selector de salida: `Auto (Padre)`, `↓ Abajo`, `↑ Arriba`, `← Izq`, `→ Der`.
 - **Desplazamiento en el Borde:** Posición porcentual (`15%` a `85%`) con presets Inicio (20%), Centro (50%), Fin (80%).
 - **Estilo Anatómico:** `▲ Recta` (diálogo clásico), `~ Curva` (dinámica estilo cómic) y `○ Nube` (3 burbujas decrecientes de pensamiento).
@@ -193,9 +177,11 @@ Evolución de la forma `bubble` a un sistema anatómico vectorial totalmente con
 
 ## ☁️ Nubes de Agrupación Visual
 
-- Agrupación visual sobre cualquier nodo y todos sus descendientes con 8 formas geométricas (`cloud-scallop`, `arc`, `rectangle`, `round-rectangle`, `star`, `bubble`, `hexagon`, `oval`).
-- Rellenos sólidos, degradados, tramas y colores translúcidos con opacidad configurable.
+- Agrupación visual sobre cualquier nodo y todos sus descendientes con 6 formas canónicas (`cloud-scallop` en modo Caja/Hull, `rectangle`, `bubble`, `oval`, `hexagon`, `star`) y controles compartidos con los nodos.
+- Rellenos sólidos, degradados, tramas con teselación real y colores translúcidos con opacidad configurable.
 - Sombra envolvente de alta definición con slider de opacidad dedicado.
+
+![Panel de Nubes de Agrupación](doc/img/screenshots/screenshot-05-panel-nubes.png)
 
 ## 🔍 Búsqueda y Filtrado Avanzado con Spotlight
 
@@ -207,6 +193,8 @@ Filtros reactivos en tiempo real (`Ctrl+F`):
 - Filtros por fecha: creados o editados hoy, en los últimos 7 días o en el último mes.
 - Modo **Árbol Contextual**: mantiene visible la ruta de ramas padre hasta la raíz.
 - **Efecto Spotlight en el lienzo**: atenuación automática al 20% de opacidad para nodos y aristas no coincidentes.
+
+![Buscador Spotlight y Filtros](doc/img/screenshots/screenshot-08-buscador-spotlight.png)
 
 ## 📤 Exportar e Importar
 
@@ -221,6 +209,10 @@ FreeMind Map Studio cuenta con una suite integral de exportación multipropósit
 | **Freeplane XML (`.mm`)** | Compatibilidad bidireccional total con Freeplane 1.x / FreeMind (nodos, colores, notas, enlaces, iconos, conectores y nubes). |
 | **HTML Autónomo (`.html`)** | Página web interactiva single-file portable — **sin dependencias externas ni conexión a internet** (incluye visor completo, minimapa, búsqueda y botón "Imprimir / PDF"). |
 | **Respaldo JSON (`.json`)** | Copia de seguridad integral del estado interno del mapa para restauración exacta. |
+
+| Exportación `.mm / HTML / JSON` | Impresión PDF Vectorial y Mosaico Mural |
+| :---: | :---: |
+| ![Exportación de Formatos](doc/img/screenshots/screenshot-10-exportacion-formatos.png) | ![Impresión PDF Mural](doc/img/screenshots/screenshot-11-impresion-pdf-mural.png) |
 
 ---
 
@@ -280,6 +272,9 @@ freemind-map-studio/
 │   │   │   ├── ZoomControls.tsx       # Controles unificados de zoom (+, -, 100%, encuadrar)
 │   │   │   ├── FontFormatToolbar.tsx  # Barra de tipografía (negrita, cursiva, fuente, tamaño, color)
 │   │   │   ├── ShapeSelector.tsx      # Selector visual de las 10 formas de nodo
+│   │   │   ├── ExportMenuItems.tsx    # Menú unificado de las 5 exportaciones (3 categorías)
+│   │   │   ├── PresentationThemeGrid.tsx         # Selector compartido de los 8 temas de presentación
+│   │   │   ├── PresentationTypographyControls.tsx # Sliders globales Título/Cuerpo/Notas (Clásico y Prezi)
 │   │   │   ├── TagManager.tsx         # Gestor de etiquetas con chips interactivos
 │   │   │   └── 📂 node/               # Sub-moléculas especializadas de NodeComponent
 │   │   │       ├── NodeBackgroundRenderer.tsx # Formas SVG (hexágonos, estrellas, colas de burbuja)
@@ -291,9 +286,10 @@ freemind-map-studio/
 │   │   ├── 📂 organisms/
 │   │   │   ├── 📂 canvas/
 │   │   │   │   ├── CanvasBackgroundLayer.tsx  # Renderizado de los 12 fondos de lienzo
+│   │   │   │   ├── CanvasCloudsLayer.tsx      # Renderizado de nubes envolventes (box/hull, sombras, tramas)
 │   │   │   │   ├── CanvasDrawingOverlay.tsx   # Marcos de diapositivas y dibujo de áreas
 │   │   │   │   ├── CanvasPresentationHUD.tsx  # Barra flotante de control de presentaciones dinámicas
-│   │   │   │   └── CanvasContextMenu.tsx      # Menú contextual al hacer clic derecho
+│   │   │   │   └── CanvasContextMenu.tsx      # Menú contextual auto-ajustado (incl. Copiar/Cortar solo Nodo)
 │   │   │   ├── 📂 toolpanel/                  # Pestañas del Inspector
 │   │   │   │   ├── ContentTab.tsx             # Edición de título, cuerpo y tipografía
 │   │   │   │   ├── FormatTab.tsx              # Formas, bordes, fondos, imágenes y aristas
@@ -307,8 +303,7 @@ freemind-map-studio/
 │   │   │       └── SlideDetailModal.tsx            # Modal de detalle de diapositiva
 │   │   │
 │   │   │  ── COMPONENTES PRINCIPALES ──
-│   │   ├── MenuBar.tsx                # Barra superior de menús desplegables
-│   │   ├── ToolBar.tsx                # Barra de herramientas rápidas
+│   │   ├── UnifiedTopBar.tsx          # Barra superior unificada (Menú ▾, píldora de edición y salida)
 │   │   ├── FilterBar.tsx              # Barra colapsable de filtrado y búsqueda
 │   │   ├── MindMapCanvas.tsx          # Lienzo infinito orquestador de capas
 │   │   ├── NodeComponent.tsx          # Renderizador de nodo modularizado

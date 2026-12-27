@@ -207,8 +207,8 @@ export const USER_MANUAL_MAP: MindMap = {
     },
     'um-s2-menubar': {
       id: 'um-s2-menubar',
-      text: '2.1 Menú Superior (MenuBar)',
-      body: 'Archivo, Editar, Insertar, Formato, Ver y Ayuda + selector de tema UI.',
+      text: '2.1 Barra Unificada (UnifiedTopBar)',
+      body: 'Una sola franja de 48px: Menú ▾ (8 temas + 100% Offline), título editable, píldora central, Auto-ordenar ▾, Vista ▾, Presentar ▾, Exportar ▾ y tema UI.',
       parentId: 'um-s2',
       children: [],
       shape: 'rectangle', rectCornerStyle: 'rounded',
@@ -217,8 +217,8 @@ export const USER_MANUAL_MAP: MindMap = {
     },
     'um-s2-toolbar': {
       id: 'um-s2-toolbar',
-      text: '2.2 Barra Rápida (ToolBar)',
-      body: '+Hijo, +Hermano, Eliminar, Plegar, B/I, Forma, Conector, Nube, Comandos, Presentar y Exportar.',
+      text: '2.2 Menú Contextual Inteligente',
+      body: 'Clic derecho auto-ajustado: Copiar/Cortar solo Nodo, Pegar como Hermano, Conector, Nube y propagar estilos.',
       parentId: 'um-s2',
       children: [],
       shape: 'rectangle', rectCornerStyle: 'rounded',
@@ -300,7 +300,7 @@ export const USER_MANUAL_MAP: MindMap = {
     'um-s2-ui-themes': {
       id: 'um-s2-ui-themes',
       text: '2.9 Temas UI: Claro / Oscuro / Sepia',
-      body: 'Botón Sol/Luna/Café en MenuBar. El lienzo es independiente (usa el tema del mapa).',
+      body: 'Botón Sol/Luna/Café en UnifiedTopBar. El lienzo es independiente (usa el tema del mapa).',
       parentId: 'um-s2',
       children: [],
       shape: 'rectangle', rectCornerStyle: 'rounded',
@@ -794,7 +794,7 @@ export const USER_MANUAL_MAP: MindMap = {
     'um-s12-modes': {
       id: 'um-s12-modes',
       text: 'Dinámica y Elaborada 3D (HUD Unificado)',
-      body: 'Dinámica (marcos + filmstrip) y Elaborada 3D (tarjetas Prezi + SlideDetailModal), con cabecera unificada estilo Clásica, pantalla completa y tema UI claro/oscuro/sepia (--sp-*).',
+      body: 'Dinámica (marcos + filmstrip) y Elaborada 3D (tarjetas Prezi con Acomodar ▾, Ajustes globales y tipografía Título/Cuerpo/Notas compartida).',
       parentId: 'um-s12',
       children: [],
       shape: 'rectangle', rectCornerStyle: 'rounded',

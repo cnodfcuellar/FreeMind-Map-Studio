@@ -6,6 +6,32 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.67] — 2026-12-27: Actualización de Medidas (`MEASURES.md` + SVGs) y Eliminación de Legacy `MenuBar`/`ToolBar`
+
+### 🎯 Objetivo y Motivación
+Eliminar el código muerto tras consolidar la barra superior en `UnifiedTopBar` y poner al día la hoja técnica de medidas y sus gráficos vectoriales.
+
+### 🚀 Cambios Realizados
+- **Archivos legacy eliminados:** `src/components/MenuBar.tsx`, `src/components/ToolBar.tsx`, `src/components/__tests__/MenuBar.test.tsx`, `src/components/__tests__/ToolBar.test.tsx`, `doc/img/medidas/medidas-menubar.svg` y `doc/img/medidas/medidas-toolbar.svg`.
+- **`doc/img/medidas/medidas-areas.svg`** y **`doc/img/medidas/medidas-unified-topbar.svg`** *(nuevo)*: Actualizadas cotas exactas (`h-12 = 48px`, `48+40+24 = 112px` totales de barras, `+36px` de área de trabajo) y nuevo esquema de las 3 zonas y 5 popovers de `UnifiedTopBar`.
+- **`doc/MEASURES.md`**: Actualizada fecha (`2026-12-27`), reemplazadas §3 (`MenuBar`) y §4 (`ToolBar`) por `UnifiedTopBar` + pills flotantes `Esquema`/`Propiedades`.
+- **`README.md`**, **`doc/PROJECT_ARCHITECTURE.md`** y **`doc/DESIGN.md`**: Eliminadas todas las menciones residuales a `MenuBar`/`ToolBar` legacy, retirado el diagrama ASCII de `README.md` e incorporadas las capturas reales actualizadas en las secciones principales de `README.md` (`screenshot-01`, `05`, `06`, `07`, `08`, `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`) junto con `medidas-areas.svg`.
+
+---
+
+## 📌 [Fase 4.66] — 2026-12-27: Actualización Completa de Documentación, Manuales, SVGs y 18 Capturas Reales
+
+### 🎯 Objetivo y Motivación
+Sincronizar toda la documentación escrita, los gráficos vectoriales del manual, el mapa guía interactivo y las 18 capturas reales de pantalla con la interfaz actual (Fases 4.53–4.65: `UnifiedTopBar`, menú `Exportar ▾` unificado, ajustes globales Prezi, colas de burbuja vectoriales, padding dinámico `arrow`/`pill`/`oval`, menú contextual con *Copiar/Cortar solo Nodo* y fix de sombra fantasma en nubes).
+
+### 🚀 Cambios Realizados
+- **`.py/capture_screenshots.py`**: Corregida la ruta de salida a `doc/img/screenshots/` y regeneradas **18/18 capturas reales** (`screenshot-01`..`screenshot-18.png`).
+- **`doc/img/manual/`**: Actualizados `manual-tour-interfaz.svg` (`UnifiedTopBar` + píldora central + pills flotantes `Esquema`/`Propiedades`), `manual-suite-exportacion.svg` (menú unificado `Exportar ▾`) y `manual-presentaciones-3-modos.svg` (`Acomodar ▾`, Ajustes globales y tipografía compartida en Prezi).
+- **`README.md`**, **`doc/MANUAL_DE_USUARIO.md`**, **`doc/PROJECT_ARCHITECTURE.md`** y **`doc/DESIGN.md`**: Actualizados diagramas, contratos de layout, árbol de archivos y descripciones de `UnifiedTopBar`, `ExportMenuItems`, `PresentationThemeGrid`, `PresentationTypographyControls`, `CanvasCloudsLayer` y `CanvasContextMenu`.
+- **`src/utils/userManualTemplate.ts`**: Sincronizados los nodos `2.1`, `2.2`, `2.9` y presentaciones del manual interactivo integrado.
+
+---
+
 ## 📌 [Fase 4.65] — 2026-12-27: Fix de Sombra Fantasma de Nubes en `(0, 0)` (junto al nodo raíz)
 
 ### 🎯 Objetivo y Motivación

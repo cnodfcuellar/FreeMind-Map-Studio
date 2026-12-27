@@ -207,49 +207,15 @@ Formato: fondo / patrón / color / tamaño / opacidad. Categorías: light, dark,
 - Raíz: `flex flex-col h-screen w-screen bg-slate-100 overflow-hidden font-sans text-slate-900 select-none`; centro `flex-1 flex overflow-hidden relative`; canvas `flex-1 relative overflow-hidden flex flex-col`.
 - Slots: menuBar / toolBar / filterBar / canvas / toolPanel / outlineView / statusBar / presentationOverlay / modals. En presentación se ocultan barras.
 
-### MenuBar (`h-10 bg-[var(--chrome-bar)] text-white`)
-- `header h-10 bg-[var(--chrome-bar)] text-white px-3 flex items-center justify-between z-50 relative shrink-0 select-none border-b border-slate-800 text-xs`. Fondo por token (claro/oscuro `#0f172a`, sepia `#433422`, `index.css:10,35`).
-- Botón `px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800`; abierto `bg-slate-800 text-blue-400 font-semibold`.
-- Dropdown `absolute top-full left-0 mt-1 w-56/w-52 bg-[var(--sp-bg)] text-[var(--sp-text)] rounded-xl shadow-2xl border border-slate-200 py-1.5 z-50` (son 6, `MenuBar.tsx:158,213,253,312,430,495`; **solo el de Archivo** añade `animate-in fade-in zoom-in-95 duration-100`, los otros 5 se pintan sin animación).
-- Título editable `bg-slate-800 border border-blue-500 rounded px-2 py-0.5 text-xs text-white text-center`.
-- Badge offline `px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800/60 text-emerald-400 text-[11px]`.
+### UnifiedTopBar (`h-12 min-h-[46px] bg-[var(--chrome-toolbar)]`) — barra activa desde Fase 4.62
+Reemplaza `MenuBar` + `ToolBar` en `MainEditorLayout` (`menuBar` slot, dejando `toolBar` vacío) recuperando ~40 px verticales de lienzo. Usa tokens `--chrome-toolbar`, `--chrome-bar` y `--sp-*` para paridad Claro / Oscuro / Sepia:
+- **Zona izquierda:** logotipo SVG vectorial (22×22, sin emoji), botón **`Menú ▾`** (`bg-[var(--chrome-bar)] text-white`, desplegable único con badge `100% Offline`, **Archivo**, **Insertar y Formato** con los 8/8 temas generados desde `THEMES`, y **Ver y Ayuda**) y **título editable** inline (doble clic).
+- **Píldora central oscura** (`rounded-full bg-[var(--chrome-bar)] text-white`): `Deshacer`, `Rehacer`, `Historial` (con contador), `+ Hijo`, `Hermano`, `Eliminar`, `Plegar/Desplegar`, `⌘K` y `Buscar`.
+- **Zona derecha:** `Auto-ordenar | ▾`, `Vista ▾` (5 toggles globales), `Presentar ▾` (3 modos sin badges `Activo` estáticos), **`Exportar ▾`** (`ExportMenuItems` categorizado) y selector de **Tema UI** (`claro` / `oscuro` / `sepia`).
+- **Esquema y Propiedades** no ocupan la barra superior: se invocan desde las **pills flotantes** en el lienzo (`top-3 left-3` / `top-3 right-3`), atajos `Alt+O` / `Alt+P` o `Menú ▾`.
 
-### Contrato funcional de MenuBar (6 menús + título + indicadores)
-
-Verificado en `MenuBar.tsx` completo (558 líneas).
-
-- **Estado**: `openMenu: string | null` (toggle por clic en el botón del menú), cierre con click-outside (`mousedown` en `document` comprobando el `menuRef` del `<header>`).
-- **Menús** (dropdown `bg-[var(--sp-bg)] text-[var(--sp-text)]`; hovers fijos `hover:bg-blue-50 hover:text-blue-600`, salvo la fila "Modo Oscuro" con `hover:bg-slate-800 hover:text-white`):
-  1. **Archivo** (w-56): *Nuevo Mapa* · *Plantillas de Ejemplo* · *Mis Mapas Guardados* ─ *Guardar Ahora* `Ctrl+S` ─ **Exportar (.mm / HTML)** (azul `font-semibold`; etiqueta corregida 2026-10-17 — antes decía ".mm / HTML / PNG" sin existir PNG) · *Importar Freeplane (.mm)*.
-  2. **Editar** (w-52): *Deshacer* `Ctrl+Z` (disabled sin `canUndo`) · *Rehacer* `Ctrl+Y` (disabled sin `canRedo`) ─ *Eliminar Rama* `Supr` (rojo; **no se deshabilita en la raíz** — el veto está en el store).
-  3. **Insertar** (w-56): *Nodo Hijo* `Tab` · *Nodo Hermano* `Enter` ─ *Conector de Relación* · *Nube de Rama* ─ *Pack Iconos Vectoriales* + badge `500+` (solo si `onOpenIconPack`).
-  4. **Formato** (w-56): bloque "TEMAS VISUALES" con **solo 5 de los 8 temas** — Clásico Freeplane (`default`), Bosque Esmeralda (`forest`), Arcoiris Vibrante (`rainbow`, dot degradado), Atardecer Cálido (`sunset`), Modo Oscuro (`dark`) —; bloque "FORMA DEL NODO" con las **10 formas** (previews con divs/iconos Lucide, **sin `disabled`**: sin nodo, `App:227-229` hace no-op silencioso); *Restablecer Formato* (rojo, `Eraser`).
-     - **🐛→✅ Bug corregido 2026-10-17**: estos 2 items enviaban `'purple'`/`'warm'` (**ids inexistentes** en `THEMES`: `default rainbow dark forest sunset minimal blueprint honeycomb`) → clic sin efecto visual (fallback `THEMES[themeId] || THEMES.default`, `App:135`) + `themeId` inválido persistido en el mapa. Fix: `MenuBar.tsx` ahora mapea a `rainbow` (item renombrado "Creativo Púrpura" → **"Arcoiris Vibrante"**) y `sunset` (etiqueta "Atardecer Cálido" ya coincidía). Tests: `__tests__/MenuBar.test.tsx` (2 tests que exigen ids ∈ `THEMES` y la ausencia del label viejo). Siguen sin acceso por menú: `minimal`, `blueprint`, `honeycomb` (solo en ThemeTab).
-  5. **Ver** (w-56): *Panel Lateral de Esquema* `Alt+O` · *Presentación Clásica* [badge verde **"Activo"**] · *Presentación Dinámica (Lienzo)* `F5` · *Presentación Elaborada (Espacial)* [badge verde **"Activo"**] ─ *Desplegar Todo el Mapa* · *Plegar Todas las Ramas* ─ *Pantalla Completa* `F11`.
-     - **Gotcha**: los badges "Activo" son **estáticos** (siempre visibles en Clásico y Elaborado; no reflejan el modo en curso; el Dinámico muestra el kbd `F5`). Las 3 presentaciones arrancan directo (`App:176-185`).
-  6. **Ayuda** (w-56): *Atajos de Teclado* `?` → ShortcutsModal · *Guía Tutorial Freeplane* → **el mismo modal** que "Plantillas de Ejemplo" (`onOpenTemplates`).
-- **Centro — título editable**: doble clic → `input`; confirma con Enter o blur, aplica `trim()`, **título vacío = no cambia** (`handleTitleSubmit`); tooltip "Doble clic para cambiar el título del mapa".
-- **Derecha**: badge **"100% Offline"** (punto `bg-emerald-400 animate-pulse`, texto oculto < `md`) + botón de **ciclar tema UI** Sol/Luna/Café (solo si `onCycleTheme`; ver §7 "Temas de interfaz UI").
-- **Props muertas**: ✅ `isOutlineMode` y `onShowComingSoon` **eliminadas** el 2026-10-17 (la segunda era el único escritor de `comingSoonModalData` → con ella y el `ComingSoonModal` borrados, ya no queda rastro del modal huérfano, §8.5.7).
-
-### ToolBar (`h-11 bg-[var(--chrome-toolbar)]`)
-- `h-11 bg-[var(--chrome-toolbar)] border-b border-slate-200 px-2 sm:px-3 flex items-center justify-between gap-1 sm:gap-2 z-40 shrink-0 select-none relative`. Fondo por token (claro `#ffffff`, oscuro `#1e293b`, sepia `#efe3c8`, `index.css:11,23,36`).
-- Botón `p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 min-w-[30px] min-h-[30px]`.
-- Acción primaria (Hijo) `px-2 sm:px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 font-semibold text-xs`.
-- Export `px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold text-xs shadow-xs`.
-- Popovers de acción `absolute right-0 top-full mt-1.5 w-64/w-72 bg-[var(--sp-pop)] backdrop-blur-md rounded-2xl border border-slate-200 shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 select-none` (`ToolBar.tsx:407,526`); menú móvil "Más" `w-52 bg-[var(--sp-bg)] text-slate-800 rounded-xl shadow-xl py-1.5` (:285); separador `w-px h-5 bg-slate-200` (×4).
-
-### Contrato funcional de ToolBar
-
-Verificado en `ToolBar.tsx` completo (643 líneas).
-
-- **Grupo izquierdo** (historial + nodo): *Deshacer* `Ctrl+Z` / *Rehacer* `Ctrl+Y` (disabled `!canUndo/!canRedo`) ─ **Hijo** `Tab|Insert` (primario `bg-blue-50`) · **Hermano** `Enter` · *Eliminar* `Supr` (disabled sin nodo **o nodo raíz** `parentId === null`) · *Plegar/Desplegar* `Espacio` (disabled sin hijos; icono `Maximize2` si `folded`, si no `Minimize2`) ─ *Negrita*/*Cursiva* (grupo `hidden sm:flex`, toggle según `bold`/`italic`) · select de **Forma** (`hidden sm:block`, **solo 6 de 10 formas**: bubble/fork/rectangle/oval/hexagon/pill) ─ *Conector* (`hidden md:flex`, abajo de `lg` queda icono solo) · *Nube* (hidden < md; ámbar `bg-amber-100 text-amber-800` si `cloud.enabled`) · **Iconos SVG** badge `500+` → IconPackModal.
-  - **🐛→✅ Bug corregido 2026-10-17**: el grupo usaba `hidden xs:flex`, pero **no existe el breakpoint `xs`** (cero `--breakpoint-xs` en `index.css`) → `xs:flex` no generaba CSS y **Negrita/Cursiva nunca se veía**. Fix: `hidden sm:flex` (`ToolBar.tsx:192`), coherente con el select de Forma (`hidden sm:block`; por debajo de `sm` siguen disponibles en el menú móvil "Más"). Test: `__tests__/ToolBar.test.tsx` (assert de clase, regresión).
-  - **Gotcha select 6 vs 10**: el select de escritorio expone **6 formas**; las 10 completas están en el menú móvil "Más", en MenuBar → Formato y en FormatTab.
-- **Menú móvil "Más"** (`md:hidden`, popover `w-52`, cierra al elegir): label "Formato & Enlaces" · select con las **10 formas** · *Negrita*/*Cursiva* · *Crear Conector flotante* · *Alternar Nube de agrupación* (mismos handlers, `disabled` sin nodo).
-- **Grupo derecho**: *Buscar y Filtrar* `Ctrl+F` (toggle FilterBar; activo `bg-blue-100 text-blue-700`) · **ojo "Vista"** → popover `w-64` "Visibilidad Global (Modo Enfoque)" con **5 filas conmutables** — `hideAllBodies` Cuerpos/Explicación (`FileText` verde), `hideAllImages` Imágenes adjuntas (`ImageIcon` violeta), `hideAllTags` Etiquetas #Tags (`Tag` ámbar), `hideAllIcons` Iconos temáticos (`Sparkles` azul), `hideAllLinks` Insignias de enlace (`Link` cian — cada una con badge `Oculto` (rosa) / `Visible` (verde) — el botón ámbar con `EyeOff` si **algún** flag activo (`hasAnyHiddenGlobal`), si no `Eye` · **Esquema** `Alt+O` (indigo; activo `bg-indigo-100`) · **Presentar** → popover `w-72` "Tipos de Presentación" + chip `F5` con **3 tarjetas** (Clásico `Presentation` / Elaborado (Espacial Prezi) `Map` / Dinámico (Estilo Mindomo) `Zap`; icono-cuadrático + descripción + **badge verde "Activo" estático**, siempre presente, no refleja estado) · **Exportar** (azul primario, oculta su label < `sm`) ─ *Panel de Propiedades* `Alt+P` (toggle, activo `bg-blue-100 text-blue-700`).
-- **3 popovers** cierran con click-outside (`mousedown` + refs), mismo patrón que MenuBar.
-- **Props muertas (15)**: ✅ **eliminadas** el 2026-10-17 — `isOutlineOpen`, `onSave`, `onOpenTemplates`, `onOpenSavedMaps`, `onChangeLayout`, `onChangeTheme`, `onChangeColor`, `onChangeEdgeStyle`, `onChangeEdgeProfile`, `onChangeEdgeWidth`, `onChangeEdgeColor`, `onChangeEdgeDash`, `onResetEdges`, `onOpenIconPack`, `onShowComingSoon` se declaraban en la interfaz sin uso en JSX; se borraron de `ToolBarProps` y de los args que `App` inyectaba. `onChangeShape`, `onOpenExportModal`, `onOpenConnectorModal`, `onToggleCloud`, `onOpenIconPackModal` **sí se usan y se conservan**.
+### MenuBar / ToolBar (eliminadas en Fase 4.67)
+`src/components/MenuBar.tsx`, `src/components/ToolBar.tsx` y sus tests legacy fueron retirados tras consolidarse en **`UnifiedTopBar.tsx`** (Fase 4.62). Todas sus medidas vigentes viven en [MEASURES.md](MEASURES.md) §3 y `doc/img/medidas/medidas-unified-topbar.svg`.
 
 ### FilterBar / StatusBar (fondo por token `bg-[var(--chrome-bar)]`)
 - FilterBar `h-10 bg-[var(--chrome-bar)] text-white px-4 flex items-center justify-between z-30 relative shrink-0 text-xs shadow-md border-b border-slate-800 animate-in slide-in-from-top-2 duration-150 select-none`; input `bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white focus:border-blue-500`; contador `px-2 py-0.5 rounded-md bg-blue-900/60 text-blue-300 text-[11px]`.

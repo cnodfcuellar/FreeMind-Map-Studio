@@ -16,7 +16,7 @@ import sys
 PORT = 3335
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DIST_DIR = os.path.join(ROOT_DIR, 'dist')
-IMG_DIR = os.path.join(ROOT_DIR, 'doc', 'img')
+IMG_DIR = os.path.join(ROOT_DIR, 'doc', 'img', 'screenshots')
 
 if not os.path.exists(DIST_DIR):
     print(f"Error: {DIST_DIR} no existe. Ejecuta 'pnpm build' primero.")

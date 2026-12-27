@@ -13,8 +13,8 @@ Este manual ofrece una descripción didáctica, visual y completa de cada funcio
 
 1. [Visión General, Filosofía Offline y Almacenamiento Local](#1-visión-general-filosofía-offline-y-almacenamiento-local)
 2. [Estructura Ergonómica de la Interfaz y Áreas de Trabajo](#2-estructura-ergonómica-de-la-interfaz-y-áreas-de-trabajo)
-   * [2.1 Menú Superior (MenuBar)](#21-menú-superior-menubar)
-   * [2.2 Barra de Acceso Rápido (ToolBar)](#22-barra-de-acceso-rápido-toolbar)
+   * [2.1 Barra Superior Unificada (UnifiedTopBar)](#21-barra-superior-unificada-unifiedtopbar)
+   * [2.2 Menú Contextual Inteligente (Clic Derecho)](#22-menú-contextual-inteligente-clic-derecho)
    * [2.3 Barra de Búsqueda y Filtros (FilterBar)](#23-barra-de-búsqueda-y-filtros-filterbar)
    * [2.4 Lienzo Infinito Vectorial (MindMapCanvas)](#24-lienzo-infinito-vectorial-mindmapcanvas)
    * [2.5 Inspector Lateral de Propiedades (ToolPanel: 6 Pestañas Reales)](#25-inspector-lateral-de-propiedades-toolpanel-6-pestañas-reales)
@@ -78,13 +78,12 @@ La interfaz de usuario ha sido concebida siguiendo una arquitectura modular de *
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│ ① MENUBAR   [Archivo] [Editar] [Insertar] [Formato] [Ver] [Ayuda]     │
+│ ① UNIFIED TOPBAR  [Logo][Menú ▾][Título] | [↩↪ Hist +Hijo Herm 🗑 ⇕ ⌘K]│
+│                   [Auto-ordenar ▾][Vista ▾][Presentar ▾][Exportar ▾][☀]│
 ├────────────────────────────────────────────────────────────────────────┤
-│ ② TOOLBAR   [+Hijo] [+Herm] [Supr] | [Forma] [Nube] [🔗] | [↺ ↻ ⏳] │
-├────────────────────────────────────────────────────────────────────────┤
-│ ③ FILTERBAR (Ctrl+F) [🔍 Buscar...] [#Tags] [Progreso] [+Metadatos]  │
+│ ② FILTERBAR (Ctrl+F) [🔍 Buscar...] [#Tags] [Progreso] [+Metadatos]  │
 ├────────────────────────────────────────┬───────────────────────────────┤
-│                                        │ ⑤ TOOLPANEL (Inspector)      │
+│ [≡ Esquema]              [Propiedades] │ ⑤ TOOLPANEL (Inspector)      │
 │                                        │ ┌───────────────────────────┐ │
 │         ④ LIENZO INFINITO              │ │ 📝 Contenido              │ │
 │         (MindMapCanvas)                │ │ 🎨 Estilos & Sombras      │ │
@@ -94,7 +93,7 @@ La interfaz de usuario ha sido concebida siguiendo una arquitectura modular de *
 │      [Rama A]        [Rama B]          │ │ 🎭 Temas & Fondo          │ │
 │                                        │ └───────────────────────────┘ │
 │                                        │                               │
-│ [MINIMAPA RADAR ▢]   [Zoom +/- 100%]   │ [Propagar a Hijos/Hermanos]   │
+│                  [MINIMAPA RADAR ▢]    │ [Propagar a Hijos/Hermanos]   │
 ├────────────────────────────────────────┴───────────────────────────────┤
 │ ⑥ STATUSBAR  Nodos: 53 | Selec: "FreeMind" | Zoom: 100% | Listo        │
 └────────────────────────────────────────────────────────────────────────┘
@@ -105,62 +104,29 @@ La interfaz de usuario ha sido concebida siguiendo una arquitectura modular de *
 
 ---
 
-### 2.1 Menú Superior (MenuBar)
+### 2.1 Barra Superior Unificada (UnifiedTopBar)
 
-El componente [MenuBar.tsx](../src/components/MenuBar.tsx) proporciona acceso estructurado a todas las capacidades de la plataforma:
+Desde la **Fase 4.62**, [UnifiedTopBar.tsx](../src/components/UnifiedTopBar.tsx) fusiona el menú clásico y la barra de herramientas en **una sola franja de 48 px** (+40 px extra de lienzo vertical) organizada en 3 zonas:
 
-1. **Menú Archivo:**
-   * **Nuevo Mapa (<kbd>Ctrl</kbd> + <kbd>N</kbd>):** Inicializa un mapa limpio con un nodo raíz predeterminado.
-   * **Abrir Mapa Guardado... (<kbd>Ctrl</kbd> + <kbd>O</kbd>):** Despliega el gestor `SavedMapsModal` con la biblioteca local.
-   * **Guardar Mapa (<kbd>Ctrl</kbd> + <kbd>S</kbd>):** Consolida el mapa activo en el almacenamiento local persistente.
-   * **Galería de Plantillas...:** Abre el catálogo interactivo con más de 20 estructuras prediseñadas.
-   * **Importar (.mm, .json):** Carga archivos generados en Freeplane clásico o copias de seguridad JSON.
-   * **Exportar a PDF...:** Abre el motor de impresión vectorial con soporte póster y mosaico.
-   * **Exportar como HTML Autónomo (.html):** Genera un archivo web single-file autocontenido con visor interactivo.
-   * **Exportar Diapositivas (.odp / .pptx):** Genera presentaciones en formato LibreOffice u Office PowerPoint.
-   * **Exportar como Freeplane (.mm):** Exporta el árbol en sintaxis XML estándar de Freeplane.
-   * **Exportar como Markdown (.md):** Exporta la jerarquía en texto estructurado con encabezados o viñetas.
-2. **Menú Editar:**
-   * **Deshacer (<kbd>Ctrl</kbd> + <kbd>Z</kbd>):** Retrocede un paso en la historia de cambios.
-   * **Rehacer (<kbd>Ctrl</kbd> + <kbd>Y</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>):** Avanza un paso en la historia de rehacer.
-   * **Línea de Tiempo del Historial (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd>):** Abre el modal cronológico de snapshots.
-   * **Cortar (<kbd>Ctrl</kbd> + <kbd>X</kbd>), Copiar (<kbd>Ctrl</kbd> + <kbd>C</kbd>), Pegar (<kbd>Ctrl</kbd> + <kbd>V</kbd>):** Gestión profunda de subárboles con reasignación de IDs.
-   * **Eliminar Nodo (<kbd>Supr</kbd> / <kbd>Delete</kbd>):** Remueve el nodo activo y todos sus descendientes.
-3. **Menú Insertar:**
-   * **Añadir Nodo Hijo (<kbd>Tab</kbd> / <kbd>Insert</kbd>):** Añade un descendiente balanceado.
-   * **Añadir Nodo Hermano (<kbd>Enter</kbd>):** Inserta un nodo colateral en el mismo nivel.
-   * **Insertar Enlace Web... (<kbd>Ctrl</kbd> + <kbd>K</kbd> en modo link):** Abre el cuadro de asignación de URL.
-   * **Añadir Imagen...:** Incorpora una ilustración con tamaño y posición configurable.
-   * **Crear Conector Libre:** Inicia el modo de enlace transversal entre dos nodos distantes.
-   * **Añadir Nube de Agrupación:** Envuelve el subárbol en una nube conceptual.
-4. **Menú Formato:**
-   * **Texto en Negrita (<kbd>Ctrl</kbd> + <kbd>B</kbd>), Cursiva (<kbd>Ctrl</kbd> + <kbd>I</kbd>):** Formato tipográfico rápido.
-   * **Formas Geométricas:** Acceso directo a las 10 formas de nodo (incluyendo flechas y chevrons).
-   * **Colitas de Bocadillo:** Configuración rápida del estilo de diálogo.
-   * **Propagar Estilos:** Clonar estética a descendientes o nodos hermanos.
-5. **Menú Ver:**
-   * **Acercar Zoom (<kbd>Ctrl</kbd> + <kbd>+</kbd>), Alejar Zoom (<kbd>Ctrl</kbd> + <kbd>-</kbd>), Zoom 100% (<kbd>Ctrl</kbd> + <kbd>0</kbd>):** Ajustes ópticos.
-   * **Ajustar al Lienzo (Fit View):** Reubica y centra el mapa completo en la pantalla.
-   * **Modo Presentación (<kbd>F5</kbd>):** Despliega el selector de presentaciones cinemáticas.
-   * **Alternar Inspector Lateral (<kbd>Alt</kbd> + <kbd>P</kbd>):** Abre o cierra el ToolPanel.
-   * **Alternar Vista de Esquema (<kbd>Alt</kbd> + <kbd>O</kbd>):** Abre o cierra el árbol jerárquico textual.
-   * **Alternar Filtros (<kbd>Ctrl</kbd> + <kbd>F</kbd>):** Despliega la barra de búsqueda y Spotlight.
-   * **Tema de Interfaz (Claro / Oscuro / Sepia):** Conmuta la paleta global de la aplicación.
-6. **Menú Ayuda:**
-   * **Manual de Usuario:** Abre este documento interactivo.
-   * **Tabla de Atajos de Teclado:** Modal sintético con los comandos de uso frecuente.
-   * **Acerca de FreeMind Map Studio:** Versión del motor, licencias y créditos técnicos.
+1. **Zona izquierda:** Logotipo vectorial SVG, botón **`Menú ▾`** (que agrupa la insignia **100% Offline**, **Archivo** —Nuevo, Plantillas, Mis Mapas, Guardar `Ctrl+S`, Importar `.mm`—, **Insertar y Formato** —Conector, Nube, Iconos 500+, los **8/8 Temas del Mapa** dinámicos y Restablecer Formato— y **Ver y Ayuda** —Esquema `Alt+O`, Propiedades `Alt+P`, Buscar `Ctrl+F`, Plegar/Desplegar Todo, Pantalla Completa `F11` y Atajos `?`—) y el **título editable** inline del mapa (doble clic).
+2. **Píldora central oscura:** `Deshacer` (`Ctrl+Z`), `Rehacer` (`Ctrl+Y`), `Historial` con contador (`Ctrl+Shift+H`), **`+ Hijo`** (`Tab`), **`Hermano`** (`Enter`), `Eliminar` (`Supr`), `Plegar/Desplegar` (`Espacio`), **`⌘K`** (Paleta de Comandos) y `Buscar` (`Ctrl+F`).
+3. **Zona derecha:** **`Auto-ordenar | ▾`** (anti-colisión: Equilibrado / Compacto / Amplio / Solo separar y centrar), **`Vista ▾`** (5 interruptores globales de modo enfoque), **`Presentar ▾`** (3 modos: Clásico, Elaborado Prezi con **`Acomodar ▾`** + **Ajustes Globales** y tipografía px, y Dinámico Mindomo), **`Exportar ▾`** (menú unificado con las 5 exportaciones en 3 categorías: *Visual/Impresión*, *Documento/Mapa* y *Presentación*) y selector de **Tema de Interfaz** (`Claro` / `Oscuro` / `Sepia`).
+
+> [!TIP]
+> Los botones de **Esquema** (`Alt+O`) y **Propiedades** (`Alt+P`) se mantienen como **pills flotantes** en las esquinas superiores del lienzo cuando están cerrados, y también dentro de **`Menú ▾`**.
 
 ---
 
-### 2.2 Barra de Acceso Rápido (ToolBar)
+### 2.2 Menú Contextual Inteligente (Clic Derecho)
 
-Ubicada en la franja superior debajo del menú, la [ToolBar.tsx](../src/components/ToolBar.tsx) reúne los controles de más alta frecuencia:
+Al hacer clic derecho sobre cualquier nodo, [CanvasContextMenu.tsx](../src/components/organisms/canvas/CanvasContextMenu.tsx) se auto-ajusta al viewport para nunca recortar opciones e incluye etiquetas dinámicas:
 
-* **Grupo Estructural:** Botones directos para crear nodo hijo (`+Hijo`), hermano (`+Hermano`) y eliminar (`Eliminar`).
-* **Grupo de Modificación Rápida:** Selector visual de forma geométrica desplegable, conmutador de nube envolvente y herramienta de trazado de conectores transversales (`🔗 Conector`).
-* **Grupo Historial:** Deshacer (`↺`), Rehacer (`↻`) y acceso directo a la Línea de Tiempo de Versiones (`⏳`).
-* **Grupo de Productividad:** Botón de la Paleta de Comandos (`⌘K` / `Ctrl+K`), botón de Presentación (`F5`), alternador de Vista de Esquema (`Outline`) y botón para plegar/desplegar el panel de propiedades.
+* **Estructura:** `Agregar Nodo Hijo` (`Tab`), `Agregar Nodo Hermano` (`Enter`) y `Editar Texto` (`F2`).
+* **Portapapeles inteligente:**
+  * En nodos **hoja**: `Copiar Nodo` (`Ctrl+C`) y `Cortar Nodo` (`Ctrl+X`).
+  * En nodos **con hijos**: `Copiar Rama` (`Ctrl+C`), **`Copiar solo Nodo`** (sin hijos), `Cortar Rama` (`Ctrl+X`) y **`Cortar solo Nodo`** (promueve los hijos directos al padre).
+  * En pegar: `Pegar como Hijo` (`Ctrl+V`) y **`Pegar como Hermano`** *(oculto en la raíz)*.
+* **Enlaces y estilos:** `Crear Conector a otro nodo`, `Alternar Nube de Rama`, `Aplicar Estilo a Hijos`, `Aplicar Estilo a Hermanos` y `Eliminar Nodo` (`Supr`).
 
 ---
 

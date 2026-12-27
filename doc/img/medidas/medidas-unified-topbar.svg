@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
+  <defs>
+    <marker id="capU" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M1,1 L4,4 L1,7" fill="none" stroke="#f59e0b" stroke-width="1.4"/>
+    </marker>
+    <style>
+      .cota { stroke:#f59e0b; stroke-width:1.1; }
+      .cota-txt { font-size:11px; fill:#fbbf24; font-weight:700; }
+      .lbl { font-size:11.5px; fill:#e2e8f0; font-weight:700; }
+      .lbl-sm { font-size:10px; fill:#94a3b8; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="420" rx="16" fill="#0f172a"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#ffffff">UnifiedTopBar — Cotas exactas en px (Fase 4.62)</text>
+  <text x="32" y="59" font-size="12" fill="#93c5fd">src/components/UnifiedTopBar.tsx · h-12 (48px, min-h-[46px]) · px-2 sm:px-3 (8/12px) · z-50</text>
+
+  <!-- Barra simulada a escala -->
+  <rect x="64" y="102" width="1020" height="48" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+
+  <!-- Zona 1: Izquierda -->
+  <rect x="76" y="112" width="234" height="28" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <rect x="82" y="115" width="22" height="22" rx="6" fill="#2563eb"/>
+  <circle cx="89" cy="126" r="2.2" fill="#ffffff"/>
+  <circle cx="98" cy="122" r="1.8" fill="#bfdbfe"/>
+  <circle cx="98" cy="130" r="1.8" fill="#bfdbfe"/>
+  <rect x="110" y="115" width="68" height="22" rx="5" fill="#1e293b"/>
+  <text x="144" y="130" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">≡ Menú ▾</text>
+  <text x="188" y="130" fill="#e2e8f0" font-size="10.5" font-weight="600">Título max-w-260</text>
+
+  <!-- Zona 2: Píldora central oscura -->
+  <rect x="330" y="110" width="386" height="32" rx="16" fill="#090d16" stroke="#818cf8" stroke-width="1.2"/>
+  <g font-size="10.5" font-weight="700" text-anchor="middle">
+    <text x="352" y="130" fill="#e2e8f0">↺</text>
+    <text x="374" y="130" fill="#64748b">↻</text>
+    <text x="398" y="130" fill="#a5b4fc">Hist</text>
+    <line x1="418" y1="117" x2="418" y2="135" stroke="#334155"/>
+    <rect x="426" y="114" width="58" height="24" rx="12" fill="#2563eb"/>
+    <text x="455" y="130" fill="#ffffff">+ Hijo</text>
+    <text x="518" y="130" fill="#6ee7b7">Hermano</text>
+    <text x="562" y="130" fill="#fca5a5">🗑</text>
+    <text x="586" y="130" fill="#e2e8f0">⇕</text>
+    <line x1="604" y1="117" x2="604" y2="135" stroke="#334155"/>
+    <text x="642" y="130" fill="#93c5fd">⌘K</text>
+    <text x="684" y="130" fill="#e2e8f0">🔍</text>
+  </g>
+
+  <!-- Zona 3: Derecha -->
+  <rect x="734" y="112" width="338" height="28" rx="7" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+  <g font-size="10" font-weight="700" text-anchor="middle">
+    <rect x="740" y="115" width="84" height="22" rx="5" fill="#172554"/>
+    <text x="782" y="130" fill="#93c5fd">Auto-ord. | ▾</text>
+    <rect x="830" y="115" width="56" height="22" rx="5" fill="#1e293b"/>
+    <text x="858" y="130" fill="#fde68a">Vista ▾</text>
+    <rect x="892" y="115" width="74" height="22" rx="5" fill="#2e1065"/>
+    <text x="929" y="130" fill="#ddd6fe">Presentar ▾</text>
+    <rect x="972" y="115" width="66" height="22" rx="5" fill="#2563eb"/>
+    <text x="1005" y="130" fill="#ffffff">Exportar ▾</text>
+    <rect x="1044" y="115" width="22" height="22" rx="5" fill="#1e293b"/>
+    <text x="1055" y="130" fill="#fbbf24">☀</text>
+  </g>
+
+  <!-- Cota vertical altura 48px -->
+  <line x1="48" y1="102" x2="48" y2="150" class="cota" marker-start="url(#capU)" marker-end="url(#capU)"/>
+  <text x="42" y="130" class="cota-txt" text-anchor="end">48px</text>
+
+  <!-- Cotas horizontales -->
+  <line x1="76" y1="88" x2="310" y2="88" class="cota" marker-start="url(#capU)" marker-end="url(#capU)"/>
+  <text x="193" y="83" class="cota-txt" text-anchor="middle">Zona 1 · Izquierda</text>
+
+  <line x1="330" y1="88" x2="716" y2="88" class="cota" marker-start="url(#capU)" marker-end="url(#capU)"/>
+  <text x="523" y="83" class="cota-txt" text-anchor="middle">Zona 2 · Píldora central (rounded-full)</text>
+
+  <line x1="734" y1="88" x2="1072" y2="88" class="cota" marker-start="url(#capU)" marker-end="url(#capU)"/>
+  <text x="903" y="83" class="cota-txt" text-anchor="middle">Zona 3 · Derecha</text>
+
+  <!-- Popovers y sus medidas -->
+  <text x="64" y="190" class="lbl" fill="#38bdf8">Popovers desplegables (mt-1.5 = 6px · rounded-2xl · shadow-2xl · z-50)</text>
+
+  <g transform="translate(64, 206)">
+    <rect width="192" height="148" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="14" y="24" class="lbl">Menú ▾</text>
+    <text x="14" y="42" class="cota-txt">w-72 = 288px</text>
+    <text x="14" y="64" class="lbl-sm">• Badge 100% Offline</text>
+    <text x="14" y="82" class="lbl-sm">• Archivo (5 acciones)</text>
+    <text x="14" y="100" class="lbl-sm">• Insertar y 8 Temas</text>
+    <text x="14" y="118" class="lbl-sm">• Ver / Paneles / Atajos</text>
+    <text x="14" y="136" class="lbl-sm">max-h: calc(100vh - 64px)</text>
+  </g>
+
+  <g transform="translate(272, 206)">
+    <rect width="192" height="148" rx="12" fill="#1e293b" stroke="#60a5fa" stroke-width="1"/>
+    <text x="14" y="24" class="lbl">Auto-ordenar ▾</text>
+    <text x="14" y="42" class="cota-txt">w-64 = 256px</text>
+    <text x="14" y="66" class="lbl-sm">• Equilibrado (clic ppal.)</text>
+    <text x="14" y="86" class="lbl-sm">• Compacto</text>
+    <text x="14" y="106" class="lbl-sm">• Amplio</text>
+    <text x="14" y="126" class="lbl-sm">• Solo separar y centrar</text>
+  </g>
+
+  <g transform="translate(480, 206)">
+    <rect width="192" height="148" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+    <text x="14" y="24" class="lbl">Vista ▾</text>
+    <text x="14" y="42" class="cota-txt">w-64 = 256px</text>
+    <text x="14" y="66" class="lbl-sm">• Cuerpos / Explicación</text>
+    <text x="14" y="86" class="lbl-sm">• Imágenes adjuntas</text>
+    <text x="14" y="106" class="lbl-sm">• Etiquetas (#Tags)</text>
+    <text x="14" y="126" class="lbl-sm">• Iconos y Enlaces</text>
+  </g>
+
+  <g transform="translate(688, 206)">
+    <rect width="192" height="148" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
+    <text x="14" y="24" class="lbl">Presentar ▾</text>
+    <text x="14" y="42" class="cota-txt">w-72 = 288px</text>
+    <text x="14" y="68" class="lbl-sm">• Clásico (Slides 2×3)</text>
+    <text x="14" y="92" class="lbl-sm">• Elaborado (Prezi 3D)</text>
+    <text x="14" y="116" class="lbl-sm">• Dinámico (Mindomo)</text>
+  </g>
+
+  <g transform="translate(896, 206)">
+    <rect width="188" height="148" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="1"/>
+    <text x="14" y="24" class="lbl">Exportar ▾</text>
+    <text x="14" y="42" class="cota-txt">w-72 = 288px</text>
+    <text x="14" y="66" class="lbl-sm">• PDF Vectorial (Póster)</text>
+    <text x="14" y="86" class="lbl-sm">• Imagen HD (PNG/JPG)</text>
+    <text x="14" y="106" class="lbl-sm">• Esquema (MD / OPML)</text>
+    <text x="14" y="126" class="lbl-sm">• .mm/HTML · ODF/PPTX</text>
+  </g>
+
+  <!-- Nota inferior -->
+  <text x="64" y="388" class="lbl-sm">Nota: Los botones Esquema (Alt+O) y Propiedades (Alt+P) no ocupan la barra superior; flotan sobre el lienzo en top-3 left-3 / top-3 right-3.</text>
+</svg>

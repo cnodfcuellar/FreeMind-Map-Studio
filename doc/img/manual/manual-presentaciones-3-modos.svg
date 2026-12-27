@@ -162,9 +162,9 @@
     <!-- Puntos Clave Explicativos -->
     <g transform="translate(20, 260)" font-size="11" fill="#cbd5e1">
       <text x="0" y="16" fill="#f59e0b" font-weight="bold">Características Principales:</text>
-      <text x="0" y="38">• Disposición de tarjetas en <tspan fill="#ffffff" font-weight="bold">Espiral, Constelación o Grid</tspan>.</text>
-      <text x="0" y="58">• Rotación angular y profundidad con aceleración física.</text>
-      <text x="0" y="78">• Arrastre con compensación angular y zoom infinito.</text>
+      <text x="0" y="38">• Menú desplegable <tspan fill="#ffffff" font-weight="bold">Acomodar ▾</tspan> con iconos (5 modos).</text>
+      <text x="0" y="58">• Modal global <tspan fill="#fbbf24" font-weight="bold">Ajustes</tspan> (8 temas + tipografía px).</text>
+      <text x="0" y="78">• Sliders compartidos: Título, Cuerpo y Notas.</text>
       <text x="0" y="98">• Modal de inspección detallada de tarjeta.</text>
       <text x="0" y="118">• Persiste automáticamente en el mapa mental.</text>
 

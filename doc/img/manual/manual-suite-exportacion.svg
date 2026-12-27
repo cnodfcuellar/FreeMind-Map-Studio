@@ -27,7 +27,7 @@
   <!-- Encabezado -->
   <g transform="translate(40, 24)">
     <text x="0" y="24" fill="#38bdf8" font-size="20" font-weight="800">📤 Suite de Exportación e Interoperabilidad Profesional</text>
-    <text x="0" y="44" fill="#94a3b8" font-size="12">Genera entregables editoriales de alta fidelidad, diapositivas de oficina y esquemas estructurados</text>
+    <text x="0" y="44" fill="#94a3b8" font-size="12">Menú unificado Exportar ▾ (Visual/Impresión · Documento/Mapa · Presentación) en UnifiedTopBar y Menú Archivo</text>
   </g>
 
   <!-- 4 PILARES DE EXPORTACIÓN (2x2 CARDS) -->

@@ -1,11 +1,11 @@
 # 📏 Hoja de Medidas — FreeMind Map Studio
 
-> **Actualizado**: 2026-10-17 · **Estado**: verificado leyendo las clases Tailwind directamente de `src/`.
+> **Actualizado**: 2026-12-27 · **Estado**: verificado leyendo las clases Tailwind directamente de `src/`.
 > **Alcance**: por ahora solo las **áreas grandes** (contenedores principales de la interfaz). Los controles
 > internos (botones, sliders, tarjetas, iconos) se documentarán en una segunda fase.
 >
 > **Convención de medida**: Tailwind usa un espaciado base de 4px → `1 unidad = 4px`.
-> `h-10` = 40px · `w-80` = 320px · `w-84` = 336px · `w-88` = 352px. Los tamaños `sm:` (640px) y `md:` (768px)
+> `h-12` = 48px · `h-10` = 40px · `w-80` = 320px · `w-84` = 336px · `w-88` = 352px. Los tamaños `sm:` (640px) y `md:` (768px)
 > son *breakpoints* de ancho de viewport, no medidas fijas.
 
 > 🖼 **Diagrama de las áreas grandes** (escala 1:1 con cotas en px):
@@ -24,7 +24,7 @@
 | Ancho raíz | **100vw** (`w-screen`) | MainEditorLayout:37 |
 | Disposición | **columna** vertical (`flex flex-col`), `overflow-hidden` | MainEditorLayout:37 |
 
-El layout es una columna de altura completa que apila, de arriba a abajo: MenuBar → ToolBar → FilterBar (opcional) → **zona de trabajo** (`flex-1`) → StatusBar. La zona de trabajo (`MainEditorLayout:48`) es una fila `flex-1 flex` que distribuye: Outline (izq) · Canvas (`flex-1`, centro) · ToolPanel (der). En modo presentación desaparecen las barras y paneles, y el overlay ocupa toda la pantalla (`MainEditorLayout:65`).
+El layout es una columna de altura completa que apila, de arriba a abajo: **UnifiedTopBar** (`48px`) → FilterBar (opcional, `40px`) → **zona de trabajo** (`flex-1`) → StatusBar (`24px`). La zona de trabajo (`MainEditorLayout:48`) es una fila `flex-1 flex` que distribuye: Outline (izq) · Canvas (`flex-1`, centro) · ToolPanel (der). En modo presentación desaparecen las barras y paneles, y el overlay ocupa toda la pantalla (`MainEditorLayout:65`).
 
 ---
 
@@ -37,152 +37,63 @@ El layout es una columna de altura completa que apila, de arriba a abajo: MenuBa
 | **Canvas (centro)** | **`flex-1`** (absorbe todo el ancho sobrante) · `relative overflow-hidden flex flex-col` | MainEditorLayout:53 |
 | ToolPanel (derecha) | Ancho fijo (ver §6) · oculta en `isOutlineFullscreen` | MainEditorLayout:58 |
 
-El canvas no tiene ancho fijo: **se adapta al espacio que dejan** el Outline y el ToolPanel. Su alto = alto de la fila = `100vh − (MenuBar + ToolBar + FilterBar + StatusBar)`.
+El canvas no tiene ancho fijo: **se adapta al espacio que dejan** el Outline y el ToolPanel. Su alto = alto de la fila = `100vh − (48 + 40 + 24) = 100vh − 112px` (o `100vh − 72px` con FilterBar cerrada).
 
 ---
 
-## 3. MenuBar (barra superior) — detallada
+## 3. UnifiedTopBar (barra superior unificada) — detallada
 
-`src/components/MenuBar.tsx:137-556`
+`src/components/UnifiedTopBar.tsx` *(reemplaza las antiguas `MenuBar` + `ToolBar` desde Fase 4.62; eliminadas en Fase 4.67)*
 
-![Medidas del MenuBar](img/medidas/medidas-menubar.svg)
+![Medidas de UnifiedTopBar](img/medidas/medidas-unified-topbar.svg)
 
 ### 3.1 Contenedor raíz
 
-| Propiedad | Medida | Origen |
-|-----------|--------|--------|
-| **Altura** | **40px** (`h-10`) | MenuBar:137 |
-| Ancho | 100% del layout (`justify-between`) | MenuBar:137 |
-| Padding lateral | **12px** (`px-3`) | MenuBar:137 |
-| Bordes | `border-b border-slate-800` (1px inferior) | MenuBar:137 |
-| Base de texto | `text-xs` (12px) | MenuBar:137 |
-| z-index | `z-50` | MenuBar:137 |
+| Propiedad | Medida |
+|-----------|--------|
+| **Altura** | **48px** (`h-12 min-h-[46px]`) — antes 40+44 = **84px** (+36px de lienzo) |
+| Ancho | 100% del layout (`flex items-center justify-between gap-2`) |
+| Padding lateral | `px-2 sm:px-3` → **8px** / **12px** (≥640px) |
+| Bordes | `border-b border-[var(--sp-border)]` (1px inferior) |
+| Base de texto | `text-xs` (12px) |
+| z-index | `z-50` |
 
-El layout es `flex items-center justify-between` con 3 grupos: **izquierda** (marca + 6 menús), **centro** (título editable, `flex-1`), **derecha** (badge offline + botón de tema).
+### 3.2 Las 3 zonas
 
-### 3.2 Grupo izquierdo — marca y botones de menú
+| Zona | Contenido | Medidas clave |
+|------|-----------|---------------|
+| **1. Izquierda** | Logo SVG (`22×22`), botón **`Menú ▾`**, título editable | `Menú`: `px-2.5 py-1.5 rounded-lg bg-[var(--chrome-bar)]` · Título: `max-w-[140px] lg:max-w-[210px] xl:max-w-[260px]` |
+| **2. Centro (píldora oscura)** | `Deshacer`, `Rehacer`, `Historial` (+contador), `+ Hijo`, `Hermano`, `Eliminar`, `Plegar`, `⌘K`, `Buscar` | `rounded-full px-1.5 py-1 bg-[var(--chrome-bar)]` · Iconos `w-3.5 h-3.5` (14px) · Separadores `w-px h-4` |
+| **3. Derecha** | `Auto-ordenar | ▾`, `Vista ▾`, `Presentar ▾`, `Exportar ▾`, Tema UI (`Sun/Moon/Coffee`) | Gap `gap-1 sm:gap-1.5` · Botones `px-2 py-1.5 rounded-lg` · `Exportar`: `px-2.5 py-1.5 bg-blue-600` |
 
-| Elemento | Medida | Origen |
-|----------|--------|--------|
-| Contenedor grupo | `gap-2` → **8px** entre elementos | MenuBar:140 |
-| Logo 🧠 | `text-base` (16px) | MenuBar:143 |
-| Texto marca | `gap-1.5` (6px) + `mr-2` (8px) · oculto bajo `sm` (640px) | MenuBar:142-144 |
-| **Botón de menú** | `px-2.5 py-1` → **10px** lateral / **4px** vertical, `rounded-md` | MenuBar:151 |
+> **Esquema** (`Alt+O`) y **Propiedades** (`Alt+P`) no ocupan espacio en la barra superior: se muestran como **pills flotantes** en el lienzo (`top-3 left-3` y `top-3 right-3`) cuando están cerrados y también dentro de **`Menú ▾`**.
 
-Anchos reales de cada botón (10px de padding por lado + el texto, según el label):
+### 3.3 Popovers desplegables
 
-| Menú | Ancho | Origen |
-|------|-------|--------|
-| Archivo | **56px** | MenuBar:155 |
-| Editar | **52px** | MenuBar:210 |
-| Insertar | **58px** | MenuBar:250 |
-| Formato | **58px** | MenuBar:309 |
-| Ver | **42px** | MenuBar:427 |
-| Ayuda | **50px** | MenuBar:492 |
+Todos comparten `absolute top-full mt-1.5` (**6px** de separación), `rounded-2xl`, `shadow-2xl`, `border border-[var(--sp-border)]`, `bg-[var(--sp-pop)] backdrop-blur-md`, `z-50`.
 
-Estado abierto: `bg-slate-800 text-blue-400 font-semibold`; cerrado/hover: `text-slate-300 hover:bg-slate-800`.
+| Popover | Ancho | Contenido |
+|---------|-------|-----------|
+| **Menú ▾** | **288px** (`w-72`), `max-h-[calc(100vh-64px)] overflow-y-auto` | Cabecera `100% Offline` · Archivo (5 acciones) · Insertar y Formato + acordeón dinámico **Temas del Mapa (8)** · Ver y Ayuda (7 acciones) |
+| **Auto-ordenar ▾** | **256px** (`w-64`) | Equilibrado · Compacto · Amplio · Solo separar y centrar vista |
+| **Vista ▾** | **256px** (`w-64`) | 5 interruptores globales (Cuerpos, Imágenes, Etiquetas, Iconos, Insignias) |
+| **Presentar ▾** | **288px** (`w-72`) | 3 tarjetas limpias (Clásico / Elaborado Prezi / Dinámico Mindomo) |
+| **Exportar ▾** | **288px** (`w-72`) | Molécula `ExportMenuItems` (3 categorías · 5 exportadores) |
 
-### 3.3 Dropdowns (paneles desplegables)
-
-Todos comparten: `absolute top-full left-0 mt-1` (**4px** de separación), `rounded-xl`, `shadow-2xl`, `border`, `py-1.5` (**6px**), `z-50`. **Ítem base**: `px-3 py-1.5` → **12px** lateral / **6px** vertical → **alto ~30px**; iconos `w-3.5 h-3.5` (14px); atajos en `kbd` `text-[10px] font-mono`.
-
-| Dropdown | Ancho | Ítems | Origen |
-|----------|-------|-------|--------|
-| **Archivo** | **224px** (`w-56`) | Nuevo Mapa · Plantillas · Mis Mapas Guardados · ─ · Guardar Ahora (Ctrl+S) · ─ · Exportar · Importar | MenuBar:158 |
-| **Editar** | **208px** (`w-52`) | Deshacer (Ctrl+Z, disabled sin historial) · Rehacer (Ctrl+Y) · ─ · Eliminar Rama (Supr, rojo) | MenuBar:213 |
-| **Insertar** | **224px** (`w-56`) | Nodo Hijo (Tab) · Nodo Hermano (Enter) · ─ · Conector · Nube · ─ · Pack Iconos (badge 500+) | MenuBar:253 |
-| **Formato** | **224px** (`w-56`) | Encabezado "Temas Visuales" + 5 temas · ─ · "Forma del Nodo" + 10 formas · ─ · Restablecer Formato | MenuBar:312 |
-| **Ver** | **224px** (`w-56`) | Panel Esquema (Alt+O) · 3 presentaciones · ─ · Desplegar/Plegar · ─ · Pantalla Completa (F11) | MenuBar:430 |
-| **Ayuda** | **224px** (`w-56`) | Atajos de Teclado (?) · Guía Tutorial | MenuBar:495 |
-
-Encabezados de sección (Formato): `px-3 py-1 text-[10px] font-bold uppercase tracking-wider`. Badges "500+"/"Activo": `text-[10px]`/`text-[9px]`, `px-1.5`, `rounded-full`.
-
-### 3.4 Centro — título editable
-
-| Propiedad | Medida | Origen |
-|-----------|--------|--------|
-| Contenedor | `flex-1 max-w-sm mx-4 text-center` → crece, tope **384px**, margen **16px** | MenuBar:515 |
-| Modo vista | `px-2 py-0.5 rounded text-xs` | MenuBar:530 |
-| Modo edición (input) | `px-2 py-0.5 text-xs`, borde azul | MenuBar:524 |
-
-### 3.5 Derecha — indicador offline y tema de UI
-
-| Elemento | Medida | Origen |
-|----------|--------|--------|
-| Contenedor | `gap-2` (8px), `shrink-0` | MenuBar:538 |
-| Badge "100% Offline" | `px-2 py-0.5 rounded-full` · punto `w-1.5 h-1.5` · texto `text-[11px]`, oculto bajo `md` (768px) | MenuBar:539-541 |
-| Botón tema UI | `p-1.5` (6px), icono `w-4 h-4` (16px), cicla Sol/Luna/Café | MenuBar:548-552 |
-
----
-
-## 4. ToolBar (barra de herramientas) — detallada
-
-`src/components/ToolBar.tsx:124-640`
-
-![Medidas del ToolBar](img/medidas/medidas-toolbar.svg)
-
-### 4.1 Contenedor raíz
-
-| Propiedad | Medida | Origen |
-|-----------|--------|--------|
-| **Altura** | **44px** (`h-11`) — 4px más que MenuBar | ToolBar:124 |
-| Padding lateral | `px-2 sm:px-3` → **8px** / **12px** (≥640px) | ToolBar:124 |
-| Gap entre grupos | `gap-1 sm:gap-2` → **4px** / **8px** | ToolBar:124 |
-| Bordes | `border-b border-slate-200` | ToolBar:124 |
-| z-index | `z-40` | ToolBar:124 |
-
-Layout `flex items-center justify-between` con 2 grupos: **izquierda** (historial, acciones de nodo, formato, enlaces) y **derecha** (búsqueda, vistas, presentar, exportar, panel).
-
-### 4.2 Botones de icono (base repetida)
-
-| Propiedad | Medida | Origen |
-|-----------|--------|--------|
-| **Tamaño mínimo** | **30×30px** (`min-w-[30px] min-h-[30px]`) | ToolBar:133 |
-| Padding | `p-1.5` → **6px** | ToolBar:133 |
-| Icono | `w-4 h-4` = **16px** (Deshacer/Rehacer/Eliminar/Fold/Buscar/Panel) · `w-3.5 h-3.5` = **14px** (Bold/Italic/Conector/Nube/Iconos/Esquema/Presentar/Exportar) | ToolBar:135, 201 |
-| Gap grupos internos | `gap-0.5 sm:gap-1` → **2px** / **4px** | ToolBar:126 |
-
-### 4.3 Botones con texto
-
-| Botón | Medida | Origen |
-|-------|--------|--------|
-| Hijo / Hermano | `px-2 sm:px-2.5 py-1.5` → **8px/10px** lateral, **6px** vertical · alto ~**26px** | ToolBar:153, 163 |
-| Conector / Nube / Iconos / Vista / Esquema / Presentar | `px-2 sm:px-2.5 py-1.5` | ToolBar:240, 251, 264, 393, 501, 514 |
-| **Exportar** (primario) | `px-2.5 sm:px-3 py-1.5`, `bg-blue-600` | ToolBar:621 |
-
-### 4.4 Separadores
-
-`w-px h-5 bg-slate-200 mx-0.5 sm:mx-1` → **1px × 20px**, margen **2px** / **4px**. Hay 4 (líneas 147, 189, 233 `md:block`, 627); el de la 233 solo ≥768px.
-
-### 4.5 Select Forma (≥640px)
-
-| Propiedad | Medida | Origen |
-|-----------|--------|--------|
-| Padding | `px-2 py-1` → 8px / 4px | ToolBar:222 |
-| **Ancho tope** | `max-w-[105px]` → **105px**; `md:max-w-none` (sin tope ≥768px) | ToolBar:222 |
-| Opciones | 6 (Burbuja, Horquilla, Rectángulo, Óvalo, Hexágono, Cápsula) —≠ a las 10 del menú Formato | ToolBar:224-229 |
-
-### 4.6 Popovers flotantes
-
-| Popover | Ancho | Anclaje | Contenido |
-|---------|-------|---------|-----------|
-| **Visibilidad Global** (ojo Vista) | **256px** (`w-64`) | `right-0 top-full mt-1.5` (6px), `p-2` | 5 filas conmutables (Cuerpos, Imágenes, Etiquetas, Iconos, Insignias) · ítem `px-2.5 py-2` (~34px), badge `text-[10px]` | ToolBar:407 |
-| **Tipos de Presentación** | **288px** (`w-72`) | `right-0 top-full mt-1.5`, `p-2` | 3 tarjetas (Clásico/Elaborado/Dinámico) · tarjeta `p-2 rounded-xl`, icono `w-8 h-8` (32px), desc `text-[11px]`, badge "Activo" `text-[9px]` | ToolBar:526 |
-
-### 4.7 Menú móvil "Más" (oculto ≥768px)
-
-**208px** (`w-52`), `py-1.5` (Tool Bar:285). Contiene: select Forma (10 opciones, ≠ al de escritorio), Negrita/Cursiva (`flex-1 py-1`), Crear Conector, Alternar Nube. Encabezado `text-[10px] uppercase`.
-
-### 4.8 Visibilidad responsive (labels y grupos)
+### 3.4 Visibilidad responsive
 
 | Elemento | Se oculta bajo |
 |----------|----------------|
-| Labels "Hijo"/"Hermano"/"Exportar" | `sm` (640px) |
-| Negrita/Cursiva + select Forma | `sm` (640px) |
-| Conector / Nube / Iconos SVG / Esquema | `md` (768px) |
-| Menú móvil "Más" | visible solo `< md` |
-| Labels "Vista" / "Presentar" | `lg` (1024px) |
-| Badge "500+" (Iconos) | `xl` (1280px) |
+| Label `Menú`, `Hijo`, `⌘K`, `Exportar` | `sm` (640px) |
+| Label `Hermano`, `Vista`, `Presentar` | `lg` (1024px) |
+| Label `Auto-ordenar` | `xl` (1280px) |
+
+---
+
+## 4. Pills flotantes de revelación (`App.tsx`)
+
+- **Esquema**: `absolute top-3 left-3 z-20 px-3 py-1.5 rounded-xl` (visible cuando `!isOutlineOpen && !isOutlineFullscreen`).
+- **Propiedades**: `absolute top-3 right-3 z-20 px-3 py-1.5 rounded-xl` (visible cuando `!isToolPanelOpen && !isOutlineFullscreen`).
 
 ---
 
