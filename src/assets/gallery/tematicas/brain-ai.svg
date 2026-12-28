@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="g-ai" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#eff6ff"/>
+  <circle cx="60" cy="60" r="38" fill="url(#g-ai)" opacity="0.15"/>
+  <path d="M42 42 C34 48 34 62 42 70 C42 78 52 84 60 84 C68 84 78 78 78 70 C86 62 86 48 78 42 C76 34 66 32 60 32 C54 32 44 34 42 42 Z" fill="url(#g-ai)"/>
+  <circle cx="50" cy="50" r="3.5" fill="#ffffff"/>
+  <circle cx="70" cy="50" r="3.5" fill="#ffffff"/>
+  <circle cx="60" cy="64" r="4" fill="#ffffff"/>
+  <line x1="50" y1="50" x2="60" y2="64" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <line x1="70" y1="50" x2="60" y2="64" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <line x1="50" y1="50" x2="70" y2="50" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2 2"/>
+  <circle cx="34" cy="56" r="3" fill="#3b82f6"/>
+  <circle cx="86" cy="56" r="3" fill="#8b5cf6"/>
+  <line x1="34" y1="56" x2="44" y2="56" stroke="#3b82f6" stroke-width="1.5"/>
+  <line x1="86" y1="56" x2="76" y2="56" stroke="#8b5cf6" stroke-width="1.5"/>
+</svg>

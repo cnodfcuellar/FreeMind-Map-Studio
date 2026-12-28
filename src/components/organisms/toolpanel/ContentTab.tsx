@@ -8,6 +8,10 @@ import { CompactTextToolbar } from '../../molecules/CompactTextToolbar';
 import { FontFamilySelector } from '../../molecules/FontFamilySelector';
 import { CompactTextShadowControl } from '../../molecules/CompactTextShadowControl';
 import { TagManager } from '../../molecules/TagManager';
+import { VectorGalleryModal } from '../../Modals/VectorGalleryModal';
+import { FontGalleryModal, type FontGalleryTarget } from '../../Modals/FontGalleryModal';
+import { VECTOR_GALLERY } from '../../../utils/vectorGallery';
+import { FONT_CATALOG } from '../../../utils/fonts';
 import {
   Type,
   FileText,
@@ -31,12 +35,16 @@ interface ContentTabProps {
   selectedNode: MindNode;
   onUpdateNode: (nodeId: string, updates: Partial<MindNode>) => void;
   onOpenIconPackModal?: () => void;
+  onOpenVectorGalleryModal?: () => void;
+  onOpenFontGalleryModal?: (target?: FontGalleryTarget) => void;
 }
 
 export const ContentTab: React.FC<ContentTabProps> = ({
   selectedNode,
   onUpdateNode,
   onOpenIconPackModal,
+  onOpenVectorGalleryModal,
+  onOpenFontGalleryModal,
 }) => {
   const [sectionsOpen, setSectionsOpen] = React.useState<Record<string, boolean>>({
     title: true,
@@ -44,6 +52,9 @@ export const ContentTab: React.FC<ContentTabProps> = ({
     image: false,
     metadata: false,
   });
+
+  const [isVectorGalleryOpen, setIsVectorGalleryOpen] = React.useState(false);
+  const [localFontGalleryTarget, setLocalFontGalleryTarget] = React.useState<FontGalleryTarget | null>(null);
 
   const toggleSection = (s: string) => {
     setSectionsOpen((prev) => ({ ...prev, [s]: !prev[s] }));
@@ -134,6 +145,18 @@ export const ContentTab: React.FC<ContentTabProps> = ({
             value={selectedNode.fontFamily}
             onChange={(fontFamily) => onUpdateNode(selectedNode.id, { fontFamily })}
           />
+
+          <button
+            type="button"
+            onClick={() => {
+              if (onOpenFontGalleryModal) onOpenFontGalleryModal('title');
+              else setLocalFontGalleryTarget('title');
+            }}
+            className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-bg2)] hover:bg-[var(--sp-hover)] text-[var(--sp-text)] text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
+          >
+            <Type className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+            <span>Explorar Catálogo de Tipografías ({FONT_CATALOG.length})</span>
+          </button>
 
           <ColorPicker
             label="Color del Título"
@@ -229,6 +252,18 @@ export const ContentTab: React.FC<ContentTabProps> = ({
               onChange={(bodyFontFamily) => onUpdateNode(selectedNode.id, { bodyFontFamily })}
             />
 
+            <button
+              type="button"
+              onClick={() => {
+                if (onOpenFontGalleryModal) onOpenFontGalleryModal('body');
+                else setLocalFontGalleryTarget('body');
+              }}
+              className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-bg2)] hover:bg-[var(--sp-hover)] text-[var(--sp-text)] text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
+            >
+              <Type className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+              <span>Explorar Catálogo de Tipografías ({FONT_CATALOG.length})</span>
+            </button>
+
             <ColorPicker
               label="Color del Cuerpo"
               value={selectedNode.bodyColor}
@@ -322,6 +357,31 @@ export const ContentTab: React.FC<ContentTabProps> = ({
               </button>
             )}
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (onOpenVectorGalleryModal) onOpenVectorGalleryModal();
+              else setIsVectorGalleryOpen(true);
+            }}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-bg2)] hover:bg-[var(--sp-hover)] text-[var(--sp-text)] text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
+          >
+            <ImageIcon className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+            <span>Abrir Galería Vectorial ({VECTOR_GALLERY.length})</span>
+          </button>
+
+          {!onOpenVectorGalleryModal && (
+            <VectorGalleryModal
+              isOpen={isVectorGalleryOpen}
+              onClose={() => setIsVectorGalleryOpen(false)}
+              onSelect={(dataUri) =>
+                onUpdateNode(selectedNode.id, {
+                  imageUrl: dataUri,
+                  imagePosition: selectedNode.imagePosition || 'top',
+                })
+              }
+            />
+          )}
 
           {selectedNode.imageUrl && (
             <div className="space-y-2.5 pt-1">
@@ -586,6 +646,23 @@ export const ContentTab: React.FC<ContentTabProps> = ({
           )}
         </div>
       </CollapsibleSection>
+
+      {!onOpenFontGalleryModal && (
+        <FontGalleryModal
+          isOpen={localFontGalleryTarget !== null}
+          onClose={() => setLocalFontGalleryTarget(null)}
+          currentFontFamily={selectedNode.fontFamily}
+          currentBodyFontFamily={selectedNode.bodyFontFamily}
+          initialTarget={localFontGalleryTarget || 'title'}
+          nodeText={selectedNode.text}
+          onApply={(fontFamily, target) => {
+            onUpdateNode(
+              selectedNode.id,
+              target === 'body' ? { bodyFontFamily: fontFamily } : { fontFamily }
+            );
+          }}
+        />
+      )}
     </div>
   );
 };

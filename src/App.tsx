@@ -35,6 +35,12 @@ import { TemplatesModal } from './components/Modals/TemplatesModal';
 import { SavedMapsModal } from './components/Modals/SavedMapsModal';
 import { ConnectorModal } from './components/Modals/ConnectorModal';
 import { IconPackModal } from './components/Modals/IconPackModal';
+import { VectorGalleryModal } from './components/Modals/VectorGalleryModal';
+import {
+  FontGalleryModal,
+  type FontGalleryTarget,
+  type FontGalleryScope,
+} from './components/Modals/FontGalleryModal';
 import { CommandPaletteModal } from './components/Modals/CommandPaletteModal';
 import { PdfExportModal } from './components/Modals/PdfExportModal';
 import { HistoryTimelineModal } from './components/Modals/HistoryTimelineModal';
@@ -96,6 +102,9 @@ export default function App() {
   const [isTemplatesModalOpen, setIsTemplatesModalOpen] = useState(false);
   const [isSavedMapsModalOpen, setIsSavedMapsModalOpen] = useState(false);
   const [isIconPackModalOpen, setIsIconPackModalOpen] = useState(false);
+  const [isVectorGalleryOpen, setIsVectorGalleryOpen] = useState(false);
+  const [isFontGalleryOpen, setIsFontGalleryOpen] = useState(false);
+  const [fontGalleryTarget, setFontGalleryTarget] = useState<FontGalleryTarget>('title');
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [isImageExportModalOpen, setIsImageExportModalOpen] = useState(false);
@@ -127,6 +136,7 @@ export default function App() {
     else if (modal === 'command') setIsCommandPaletteOpen(true);
     else if (modal === 'shortcuts') setIsShortcutsModalOpen(true);
     else if (modal === 'icons') setIsIconPackModalOpen(true);
+    else if (modal === 'fonts') setIsFontGalleryOpen(true);
     else if (modal === 'saved') setIsSavedMapsModalOpen(true);
 
     if (params.get('outline') === 'true') setIsOutlineOpen(true);
@@ -158,6 +168,8 @@ export default function App() {
       isTemplatesModalOpen ||
       isSavedMapsModalOpen ||
       isIconPackModalOpen ||
+      isVectorGalleryOpen ||
+      isFontGalleryOpen ||
       isCommandPaletteOpen ||
       connectorSourceId ||
       editingConnector
@@ -173,6 +185,8 @@ export default function App() {
     setIsTemplatesModalOpen(false);
     setIsSavedMapsModalOpen(false);
     setIsIconPackModalOpen(false);
+    setIsVectorGalleryOpen(false);
+    setIsFontGalleryOpen(false);
     setIsCommandPaletteOpen(false);
     setConnectorSourceId(null);
     setEditingConnector(null);
@@ -193,6 +207,51 @@ export default function App() {
 
   const { searchMatches, availableTags } = useSearchFilter(mindMap, filterOptions);
   const selectedNode = selectedNodeId ? mindMap.nodes[selectedNodeId] || null : null;
+
+  const handleOpenFontGallery = (target: FontGalleryTarget = 'title') => {
+    setFontGalleryTarget(target);
+    setIsFontGalleryOpen(true);
+  };
+
+  const handleApplyFontFromGallery = (
+    fontFamily: string | undefined,
+    target: FontGalleryTarget,
+    scope: FontGalleryScope
+  ) => {
+    const targetId = selectedNodeId || mindMap.rootId;
+    if (!targetId || !mindMap.nodes[targetId]) return;
+    const field = target === 'body' ? 'bodyFontFamily' : 'fontFamily';
+
+    if (scope === 'node') {
+      updateNode(targetId, { [field]: fontFamily });
+      return;
+    }
+
+    const idsToUpdate: string[] = [];
+    const visited = new Set<string>();
+    const collect = (id: string) => {
+      if (visited.has(id)) return;
+      const node = mindMap.nodes[id];
+      if (!node) return;
+      visited.add(id);
+      idsToUpdate.push(id);
+      for (const childId of node.children || []) {
+        collect(childId);
+      }
+    };
+    collect(targetId);
+
+    pushHistory(mindMap);
+    setMindMap((m) => {
+      const nextNodes = { ...m.nodes };
+      for (const id of idsToUpdate) {
+        if (nextNodes[id]) {
+          nextNodes[id] = { ...nextNodes[id], [field]: fontFamily };
+        }
+      }
+      return { ...m, nodes: nextNodes, updatedAt: Date.now() };
+    });
+  };
 
   const handleResetNodeFormat = () => {
     if (selectedNode) {
@@ -315,6 +374,8 @@ export default function App() {
             }
           }}
           onOpenIconPackModal={() => setIsIconPackModalOpen(true)}
+          onOpenVectorGalleryModal={() => setIsVectorGalleryOpen(true)}
+          onOpenFontGalleryModal={() => handleOpenFontGallery('title')}
           onChangeTheme={(themeId) => {
             pushHistory(mindMap);
             setMindMap((m) => ({ ...m, themeId, updatedAt: Date.now() }));
@@ -513,6 +574,8 @@ export default function App() {
           onOpenConnectorModal={(fromId) => setConnectorSourceId(fromId || mindMap.rootId)}
           onEditConnector={(conn) => setEditingConnector(conn)}
           onOpenIconPackModal={() => setIsIconPackModalOpen(true)}
+          onOpenVectorGalleryModal={() => setIsVectorGalleryOpen(true)}
+          onOpenFontGalleryModal={(target) => handleOpenFontGallery(target || 'title')}
         />
       }
       statusBar={
@@ -562,6 +625,30 @@ export default function App() {
                 : [...current, iconId];
               updateNode(selectedNodeId, { icons: updated });
             }}
+          />
+
+          <VectorGalleryModal
+            isOpen={isVectorGalleryOpen}
+            onClose={() => setIsVectorGalleryOpen(false)}
+            onSelect={(dataUri) => {
+              const targetId = selectedNodeId || mindMap.rootId;
+              const targetNode = mindMap.nodes[targetId];
+              if (!targetId || !targetNode) return;
+              updateNode(targetId, {
+                imageUrl: dataUri,
+                imagePosition: targetNode.imagePosition || 'top',
+              });
+            }}
+          />
+
+          <FontGalleryModal
+            isOpen={isFontGalleryOpen}
+            onClose={() => setIsFontGalleryOpen(false)}
+            currentFontFamily={mindMap.nodes[selectedNodeId || mindMap.rootId]?.fontFamily}
+            currentBodyFontFamily={mindMap.nodes[selectedNodeId || mindMap.rootId]?.bodyFontFamily}
+            initialTarget={fontGalleryTarget}
+            nodeText={mindMap.nodes[selectedNodeId || mindMap.rootId]?.text}
+            onApply={handleApplyFontFromGallery}
           />
 
           <ExportImportModal
@@ -697,6 +784,8 @@ export default function App() {
             onOpenShortcuts={() => setIsShortcutsModalOpen(true)}
             onOpenConnectorModal={() => setConnectorSourceId(selectedNodeId || mindMap.rootId)}
             onOpenIconPackModal={() => setIsIconPackModalOpen(true)}
+            onOpenVectorGalleryModal={() => setIsVectorGalleryOpen(true)}
+            onOpenFontGalleryModal={() => handleOpenFontGallery('title')}
             onUpdateMapTheme={(themeId) => {
               pushHistory(mindMap);
               setMindMap((m) => ({ ...m, themeId, updatedAt: Date.now() }));

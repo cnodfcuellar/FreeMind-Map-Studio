@@ -20,10 +20,19 @@ importers:
       '@fontsource/dancing-script':
         specifier: ^6.0.0
         version: 6.0.0
+      '@fontsource/ibm-plex-mono':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/inconsolata':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/jetbrains-mono':
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource/orbitron':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/pirata-one':
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource/plus-jakarta-sans':
@@ -44,6 +53,9 @@ importers:
       '@fontsource/tinos':
         specifier: ^6.0.0
         version: 6.0.0
+      '@fontsource/unifrakturmaguntia':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/vt323':
         specifier: ^6.0.0
         version: 6.0.0
@@ -56,6 +68,9 @@ importers:
       dotenv:
         specifier: ^17.2.3
         version: 17.4.2
+      dseg:
+        specifier: ^0.46.0
+        version: 0.46.0
       express:
         specifier: ^4.21.2
         version: 4.22.2
@@ -609,11 +624,20 @@ packages:
   '@fontsource/dancing-script@6.0.0':
     resolution: {integrity: sha512-FFKoxr7F3opEDsgxKnQrm/Dcw3xjRDj0ACICZcadr/H1aeZka/NQDiULI6JFh09vyj8sLULVts5r12VvSXB8Aw==}
 
+  '@fontsource/ibm-plex-mono@6.0.0':
+    resolution: {integrity: sha512-tx9ksbWJzCJLroqro+mscU1O82pkhY1EnMmzToY6GPJ+wmVPYiQfgykYzzk/XX59PP0PexpbpDZANHbidMAsQw==}
+
+  '@fontsource/inconsolata@6.0.0':
+    resolution: {integrity: sha512-oQCKeAWXAUm4RErS3H5rl6SIfbSeL3+9R/9xk3AF50jnQKpvGYw11Sxa4cEU8PUHbyPnvCS4eIhWfVIbhDNt8g==}
+
   '@fontsource/jetbrains-mono@6.0.0':
     resolution: {integrity: sha512-S4DbTHiYD4Vt6i84EbC9TJPpk2WdanSxkNYrMvNhV0HW/mR3MWftWpsMNe2/7zwutbDrcsRuOfsl5ZSgnE/Olw==}
 
   '@fontsource/orbitron@6.0.0':
     resolution: {integrity: sha512-qoNugjQwOriIAuvUVwBblw3xaxKCUHbLDGVVubLgc284pJxye74LJDR8dZ6tnIV2jSMDtTUhFT4zDlU37GHizg==}
+
+  '@fontsource/pirata-one@6.0.0':
+    resolution: {integrity: sha512-Q0zXcaxY6USjjbieVzVB29FrPaD50xQPZFd+0mFh5PrWglNYgTvn9Fgyc6lO1Vcr/AB/NuE7GJn2wsuQF3Hiyw==}
 
   '@fontsource/plus-jakarta-sans@6.0.0':
     resolution: {integrity: sha512-wvclWJ8jEtJmGTOdk2bh+VuZuihrk2ziyr+bHupgzIfiHloP5gSuSCs/fwNAMkYx6HOWb9eC0GaWi4vvyCI/Tw==}
@@ -632,6 +656,9 @@ packages:
 
   '@fontsource/tinos@6.0.0':
     resolution: {integrity: sha512-EfN59V7YT2ItDRanSmYqyic4rQu3vX1gM02sEj8Bkuqp+LnPXaxXvGIGnxs7lu2mCzELdj+QGrg7XIYRGS9ZUg==}
+
+  '@fontsource/unifrakturmaguntia@6.0.0':
+    resolution: {integrity: sha512-YL06pWoKLsjr/WVX/JuGfh4JpTxkVWLwDHt38tiHQD96AG/q5k+sycuR3Udwhi+iWkcPKD8w8i7o3ObVk33yKw==}
 
   '@fontsource/vt323@6.0.0':
     resolution: {integrity: sha512-PXx7lCjBSjVHvZcPi8UbTrfTVDRLbpR9g+lvx0BgxWl+ilU4/lgQj+MB7vwK68Gdn21WE5ZDOFjY8zjAhXRgdw==}
@@ -1274,6 +1301,10 @@ packages:
   dotenv@17.4.2:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
     engines: {node: '>=12'}
+
+  dseg@0.46.0:
+    resolution: {integrity: sha512-+wigrEmU4uJ75jtg26BFRoQdPXn8IVltzwI1ZDNsSoNdeO4vLpOssS/XNZNo8e3x5tBUBZd2aU0XeGhWniH8FA==}
+    engines: {node: '>=0.10.3'}
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -2479,9 +2510,15 @@ snapshots:
 
   '@fontsource/dancing-script@6.0.0': {}
 
+  '@fontsource/ibm-plex-mono@6.0.0': {}
+
+  '@fontsource/inconsolata@6.0.0': {}
+
   '@fontsource/jetbrains-mono@6.0.0': {}
 
   '@fontsource/orbitron@6.0.0': {}
+
+  '@fontsource/pirata-one@6.0.0': {}
 
   '@fontsource/plus-jakarta-sans@6.0.0': {}
 
@@ -2494,6 +2531,8 @@ snapshots:
   '@fontsource/special-elite@6.0.0': {}
 
   '@fontsource/tinos@6.0.0': {}
+
+  '@fontsource/unifrakturmaguntia@6.0.0': {}
 
   '@fontsource/vt323@6.0.0': {}
 
@@ -3061,6 +3100,8 @@ snapshots:
     optional: true
 
   dotenv@17.4.2: {}
+
+  dseg@0.46.0: {}
 
   dunder-proto@1.0.1:
     dependencies:

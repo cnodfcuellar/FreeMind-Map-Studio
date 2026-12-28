@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="g-chess" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#fffbeb"/>
+  <path d="M56 26 L64 26 L64 34 L72 34 L72 42 L64 42 L64 50 L56 50 L56 42 L48 42 L48 34 L56 34 Z" fill="url(#g-chess)"/>
+  <path d="M48 54 C48 54 44 70 42 86 L78 86 C76 70 72 54 72 54 Z" fill="url(#g-chess)"/>
+  <rect x="36" y="86" width="48" height="8" rx="3" fill="#b45309"/>
+  <circle cx="60" cy="66" r="4" fill="#ffffff" opacity="0.8"/>
+</svg>

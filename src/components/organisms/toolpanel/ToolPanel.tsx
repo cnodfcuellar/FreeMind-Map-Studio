@@ -35,6 +35,8 @@ export interface ToolPanelProps {
   onOpenConnectorModal?: (fromId?: string) => void;
   onEditConnector?: (connector: Connector) => void;
   onOpenIconPackModal?: () => void;
+  onOpenVectorGalleryModal?: () => void;
+  onOpenFontGalleryModal?: (target?: 'title' | 'body') => void;
 
   // Propiedades opcionales para testing o inyección externa (retrocompatibilidad)
   selectedNode?: MindNode | null;
@@ -259,6 +261,8 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
                 selectedNode={selectedNode}
                 onUpdateNode={onUpdateNode}
                 onOpenIconPackModal={props.onOpenIconPackModal}
+                onOpenVectorGalleryModal={props.onOpenVectorGalleryModal}
+                onOpenFontGalleryModal={props.onOpenFontGalleryModal}
               />
             )}
 

@@ -51,6 +51,7 @@ import {
   ArrowRight,
   Star,
   Image as ImageIcon,
+  Type,
 } from 'lucide-react';
 
 export type CommandCategory =
@@ -112,6 +113,8 @@ export interface CommandPaletteModalProps {
   onOpenShortcuts: () => void;
   onOpenConnectorModal: () => void;
   onOpenIconPackModal?: () => void;
+  onOpenVectorGalleryModal?: () => void;
+  onOpenFontGalleryModal?: () => void;
   onUpdateMapTheme: (themeId: string) => void;
   onUpdateMapLayout: (layout: LayoutType) => void;
   onChangeShape?: (shape: NodeShape) => void;
@@ -178,6 +181,8 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   onOpenShortcuts,
   onOpenConnectorModal,
   onOpenIconPackModal,
+  onOpenVectorGalleryModal,
+  onOpenFontGalleryModal,
   onUpdateMapTheme,
   onUpdateMapLayout,
   onChangeShape,
@@ -372,6 +377,26 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         icon: <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400" />,
         keywords: ['icono', 'emoticono', 'emoji', 'badge', 'pack'],
         action: () => onOpenIconPackModal?.(),
+      },
+      {
+        id: 'action-vector-gallery',
+        title: 'Galería de Imágenes Vectoriales',
+        description: 'Insertar ilustraciones temáticas, bocetos, personajes, marcas (SVGL) y RPG Awesome',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <ImageIcon className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />,
+        keywords: ['galeria', 'imagenes', 'ilustraciones', 'svg', 'marcas', 'svgl', 'rpg', 'videojuegos', 'bocetos'],
+        action: () => onOpenVectorGalleryModal?.(),
+      },
+      {
+        id: 'action-font-gallery',
+        title: 'Catálogo de Tipografías',
+        description: 'Explorar y previsualizar las 18 fuentes libres offline',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <Type className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
+        keywords: ['fuentes', 'tipografia', 'letras', 'fonts', 'gotica', 'casio', 'consolas', 'catalogo'],
+        action: () => onOpenFontGalleryModal?.(),
       },
       {
         id: 'action-reset-format',
@@ -985,6 +1010,8 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     onOpenConnectorModal,
     onToggleCloud,
     onOpenIconPackModal,
+    onOpenVectorGalleryModal,
+  onOpenFontGalleryModal,
     onResetFormat,
     onRandomizeColors,
     onApplyStyleToChildren,

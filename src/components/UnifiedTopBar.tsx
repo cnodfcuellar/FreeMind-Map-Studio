@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import type { MindMap, MindNode } from '../types/mindmap';
 import type { UiTheme } from '../utils/uiTheme';
 import { THEMES } from '../utils/themes';
+import { VECTOR_GALLERY } from '../utils/vectorGallery';
+import { FONT_CATALOG } from '../utils/fonts';
 import { ExportMenuItems } from './molecules/ExportMenuItems';
 import {
   Menu,
@@ -41,6 +43,7 @@ import {
   Moon,
   Coffee,
   Palette,
+  Type,
   ChevronsDownUp,
   ChevronsUpDown,
 } from 'lucide-react';
@@ -79,6 +82,8 @@ export interface UnifiedTopBarProps {
   onOpenConnectorModal: () => void;
   onToggleCloud: () => void;
   onOpenIconPackModal?: () => void;
+  onOpenVectorGalleryModal?: () => void;
+  onOpenFontGalleryModal?: () => void;
   onChangeTheme?: (themeId: string) => void;
   onResetFormat?: () => void;
 
@@ -131,6 +136,8 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
   onOpenConnectorModal,
   onToggleCloud,
   onOpenIconPackModal,
+  onOpenVectorGalleryModal,
+  onOpenFontGalleryModal,
   onChangeTheme,
   onResetFormat,
   onOpenCommandPalette,
@@ -329,6 +336,34 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
                   </span>
                   <span className="text-[9.5px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 px-1.5 py-0.5 rounded-full">
                     500+
+                  </span>
+                </button>
+              )}
+              {onOpenVectorGalleryModal && (
+                <button
+                  type="button"
+                  onClick={() => { onOpenVectorGalleryModal(); closeAll(); }}
+                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <ImageIcon className="w-3.5 h-3.5 text-emerald-500" /> Galería de Imágenes Vectoriales
+                  </span>
+                  <span className="text-[9.5px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 px-1.5 py-0.5 rounded-full">
+                    {VECTOR_GALLERY.length}
+                  </span>
+                </button>
+              )}
+              {onOpenFontGalleryModal && (
+                <button
+                  type="button"
+                  onClick={() => { onOpenFontGalleryModal(); closeAll(); }}
+                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <Type className="w-3.5 h-3.5 text-blue-500" /> Catálogo de Tipografías
+                  </span>
+                  <span className="text-[9.5px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 px-1.5 py-0.5 rounded-full">
+                    {FONT_CATALOG.length}
                   </span>
                 </button>
               )}

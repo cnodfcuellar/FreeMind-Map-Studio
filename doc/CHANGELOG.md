@@ -6,6 +6,112 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.86] — 2026-12-27: Ventana de Catálogo de Tipografías (`FontGalleryModal`) y Accesos en Menú / Panel / `⌘K`
+
+### 🎯 Objetivo y Motivación
+Con **18 tipografías libres offline**, el desplegable lineal resultaba limitado para comparar estilos. Se añade un modal interactivo de galería de fuentes con vista previa editable en vivo, filtros por categoría y aplicación individual o a toda la rama.
+
+### 🚀 Cambios Realizados
+- **`src/components/Modals/FontGalleryModal.tsx`** *(nuevo)*: Modal reutilizando `ModalBackdrop` + `ModalHeader` con texto de vista previa editable (precargado del nodo), buscador, selector `Título`/`Cuerpo`, toggle negrita `B`, control de tamaño (`12–30px`), 7 pestañas de categoría (`Todas`, `Modernas / Adobe`, `Código / Consolas`, `Clásicas / Máquina`, `Cómic / Cursiva`, `Gótica`, `LED / Reloj LCD`), alcance `Solo nodo` / `Rama`, doble clic para aplicar y botón `Restablecer (Por defecto del tema)`.
+- **`src/components/UnifiedTopBar.tsx`**: Añadido **`Catálogo de Tipografías`** con badge dinámico (`18`) en **`☰ Menú ▾ → Insertar y Formato`**.
+- **`src/components/organisms/toolpanel/ToolPanel.tsx`** y **`ContentTab.tsx`**: Añadido botón **`Explorar Catálogo de Tipografías (18)`** debajo de `FontFamilySelector` en Título y Cuerpo (con fallback local para tests aislados).
+- **`src/components/Modals/CommandPaletteModal.tsx`**: Añadido comando **`Catálogo de Tipografías`** (`action-font-gallery`).
+- **`src/App.tsx`**: Estado `isFontGalleryOpen` / `fontGalleryTarget` (con soporte `?modal=fonts`), incluido en `isAnyModalOpen` y `handleCloseModals`, más `handleApplyFontFromGallery` con soporte recursivo para `Rama` en un solo paso de undo.
+- **`src/components/Modals/__tests__/FontGalleryModal.test.tsx`** *(nuevo)*: 5 pruebas cubriendo conteo de 18 fuentes, filtros por categoría, búsqueda, alcance `Rama` y restablecimiento.
+
+---
+
+## 📌 [Fase 4.85] — 2026-12-27: Integración de 5 Nuevas Tipografías Libres Offline (13 → 18)
+
+### 🎯 Objetivo y Motivación
+Ampliar el catálogo de tipografías offline gratuitas (`SIL OFL 1.1`) con alternativas de consola, estilo gótico y reloj digital LCD de 14 segmentos tipo Casio sin inflar el bundle.
+
+### 🚀 Cambios Realizados
+- **`package.json` / `pnpm-lock.yaml`**: Instalados `dseg`, `@fontsource/inconsolata`, `@fontsource/ibm-plex-mono`, `@fontsource/unifrakturmaguntia` y `@fontsource/pirata-one`.
+- **`src/utils/fonts.ts`**: Importados únicamente los subconjuntos `latin` (`400` y `700` cuando aplica) y añadidas las 5 entradas a `FONT_CATALOG` (total **18 fuentes**).
+- **`src/index.css`**: Declarados únicamente los `@font-face` `Regular` (`400`) y `Bold` (`700`) en `.woff2` de `DSEG14 Classic` para evitar empaquetar las decenas de variantes no usadas de `dseg`.
+- **`src/utils/__tests__/fonts.test.ts`**: Actualizadas aserciones para validar las **18** familias, IDs únicos, `family` no vacío y licencias libres.
+
+---
+
+## 📌 [Fase 4.84] — 2026-12-27: Acceso a la Galería de Imágenes Vectoriales en Menú Principal y Paleta `⌘K`
+
+### 🎯 Objetivo y Motivación
+La **Galería Vectorial** (`VectorGalleryModal`) solo podía abrirse desde el panel lateral (*Texto → Imagen Adjunta*). Ahora también está disponible desde **`☰ Menú ▾ → Insertar y Formato`** y desde la **Paleta de Comandos (`⌘K`)**, igual que `Pack Iconos Vectoriales`.
+
+### 🚀 Cambios Realizados
+- **`src/App.tsx`**: Elevado el estado `isVectorGalleryOpen` (incluido en `isAnyModalOpen` y `closeAllModals`), renderizado `VectorGalleryModal` a nivel raíz e inyectado `onOpenVectorGalleryModal` en `UnifiedTopBar`, `ToolPanel` y `CommandPaletteModal`.
+- **`src/components/UnifiedTopBar.tsx`**: Añadido botón **`Galería de Imágenes Vectoriales`** con badge dinámico (`146`) en **`☰ Menú ▾ → Insertar y Formato`**.
+- **`src/components/organisms/toolpanel/ToolPanel.tsx`** y **`ContentTab.tsx`**: Conectada la prop `onOpenVectorGalleryModal` con fallback local para tests aislados.
+- **`src/components/Modals/CommandPaletteModal.tsx`**: Añadido el comando **`Galería de Imágenes Vectoriales`**.
+
+---
+
+## 📌 [Fase 4.83] — 2026-12-27: Integración de 48 Gráficos Vectoriales de RPG Awesome (63.3 KB)
+
+### 🎯 Objetivo y Motivación
+Añadir una colección ligera de videojuegos / RPG y fantasía desde **RPG Awesome** (`https://github.com/nagoshiashumari/Rpg-Awesome`) como archivos `.svg` reales tintables en vivo con los 8 colores de acento oficiales.
+
+### 🚀 Cambios Realizados
+- **`src/assets/gallery/videojuegos/`** *(nueva carpeta)*: Extraídos **48 archivos `.svg`** limpios desde `fonts/rpgawesome-webfont.svg` (**63.3 KB** en total; `0` faltantes) con corrección de coordenadas Y-up → Y-down y acento base `#2563eb`, más `LICENSE.txt`.
+- **`src/utils/vectorGallery.ts`**: Añadida colección `'videojuegos'` con `supportsAccent: true` y búsqueda en español (total **146 ilustraciones**).
+- **`src/components/Modals/VectorGalleryModal.tsx`**: Añadida pestaña **`Videojuegos (RPG)`**, selector de acento activo en esta pestaña y etiqueta `'RPG'` en cada tarjeta.
+- **`src/components/organisms/toolpanel/ContentTab.tsx`**: El botón ahora muestra el conteo dinámico `Abrir Galería Vectorial (${VECTOR_GALLERY.length})`.
+- **`src/utils/__tests__/vectorGallery.test.ts`**: Actualizadas aserciones para `146` ilustraciones totales (`34 / 10 / 6 / 48 / 48`) y `64` con acento dinámico.
+
+---
+
+## 📌 [Fase 4.82] — 2026-12-27: Fix de Recorte en `FontFamilySelector` mediante Portal `fixed`
+
+### 🎯 Objetivo y Motivación
+Corregir el recorte superior/inferior del desplegable de tipografías dentro de `CollapsibleSection` (`overflow-hidden`), que impedía ver y desplazarse cómodamente por las 13 fuentes.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/FontFamilySelector.tsx`**: Renderizado del menú `role="listbox"` vía `createPortal(..., document.body)` con posicionamiento `fixed` calculado con `useLayoutEffect` (abre hacia abajo o arriba según espacio disponible en pantalla, `maxHeight` hasta `380px`, `zIndex: 9999`), actualización en `resize`/`scroll` y cierre por clic fuera comprobando tanto `triggerRef` como `menuRef`.
+
+---
+
+## 📌 [Fase 4.81] — 2026-12-27: Integración de 48 Logos de Marcas de SVGL (`MIT`, 107.3 KB)
+
+### 🎯 Objetivo y Motivación
+Ampliar la Galería Vectorial Interna con una colección ultraligera de logotipos oficiales a color de marcas tecnológicas, IA, redes, desarrollo y pagos desde **SVGL** (`https://github.com/pheralb/svgl`, licencia MIT).
+
+### 🚀 Cambios Realizados
+- **`src/assets/gallery/marcas/`** *(nueva carpeta)*: Descargados **48 logos `.svg` oficiales** (**107.3 KB** en total; `0` faltantes) junto con `LICENSE.txt` (atribución MIT de `pheralb/svgl`).
+- **`src/utils/vectorGallery.ts`**: Añadida colección `'marcas'` con las 48 entradas etiquetadas en español (total **98 ilustraciones**).
+- **`src/components/Modals/VectorGalleryModal.tsx`**: Añadida pestaña **`Marcas (SVGL)`**, etiqueta `'Marca'` en cada tarjeta y subtítulo con conteo dinámico.
+- **`src/components/organisms/toolpanel/ContentTab.tsx`**: Botón actualizado a **`Abrir Galería Vectorial (98)`**.
+- **`src/utils/__tests__/vectorGallery.test.ts`**: Actualizadas aserciones para validar `34` temáticas, `10` bocetos, `6` personajes y `48` marcas (`>= 40`, IDs únicos y SVGs válidos).
+
+---
+
+## 📌 [Fase 4.80] — 2026-12-27: Separación de las 50 Ilustraciones SVG en `src/assets/gallery/`
+
+### 🎯 Objetivo y Motivación
+Almacenar las 50 ilustraciones de la galería como archivos `.svg` reales y organizados en su propia carpeta para poder abrirlas, editarlas o añadir nuevas fácilmente desde disco.
+
+### 🚀 Cambios Realizados
+- **`src/assets/gallery/`** *(nueva carpeta con 50 `.svg`)*:
+  - `tematicas/`: **34** archivos `.svg` extraídos de `templateIllustrations.ts`.
+  - `bocetos/`: **10** archivos `.svg` con acento base `#2563eb`.
+  - `personajes/`: **6** archivos `.svg` con acento base `#2563eb`.
+- **`src/utils/vectorGallery.ts`**: Refactorizado para cargar automáticamente los 50 archivos con `import.meta.glob('../assets/gallery/**/*.svg', { query: '?raw', import: 'default', eager: true })`, conservando el reemplazo dinámico de acento `#2563eb` en vivo y la compatibilidad total con `templateIllustrations.ts`.
+
+---
+
+## 📌 [Fase 4.79] — 2026-12-27: Galería Vectorial Interna 100% Offline (50 Ilustraciones SVG)
+
+### 🎯 Objetivo y Motivación
+Ofrecer ilustraciones vectoriales listas para insertar en nodos sin depender de internet ni de paquetes pesados (descartando Fluent Emoji de Microsoft), combinando el set temático propio con escenas estilo boceto y personajes con color de acento personalizable.
+
+### 🚀 Cambios Realizados
+- **`src/utils/vectorGallery.ts`** *(nuevo)*: Catálogo `VECTOR_GALLERY` con **50 ilustraciones SVG** (`data:image/svg+xml;utf8,`): **34 Temáticas** reutilizadas de `TEMPLATE_SVGS`, **10 Bocetos** y **6 Personajes** con soporte dinámico de color de acento (`VECTOR_GALLERY_ACCENTS`, los 8 tonos oficiales de énfasis).
+- **`src/components/Modals/VectorGalleryModal.tsx`** *(nuevo)*: Modal con pestañas de colección (`Todas`, `Temáticas`, `Bocetos`, `Personajes`), buscador en español, filtros de categoría, selector de color de acento en vivo y rejilla adaptable a claro/oscuro/sepia (`--sp-*`).
+- **`src/components/organisms/toolpanel/ContentTab.tsx`**: Añadido botón **`Abrir Galería Vectorial (50)`** en *Imagen Adjunta* conectado a `VectorGalleryModal`.
+- **`src/utils/__tests__/vectorGallery.test.ts`** *(nuevo)*: Pruebas validando las 50 ilustraciones, IDs únicos, reparto `34/10/6`, SVGs válidos y aplicación real del color de acento.
+
+---
+
 ## 📌 [Fase 4.78] — 2026-12-27: Selector Explícito de Formato de Video (`.mp4` / `.webm`) con Detección Real
 
 ### 🎯 Objetivo y Motivación

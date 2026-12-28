@@ -27,6 +27,12 @@ import '@fontsource/caveat/latin-700.css';
 import '@fontsource/orbitron/latin-400.css';
 import '@fontsource/orbitron/latin-700.css';
 import '@fontsource/vt323/latin-400.css';
+import '@fontsource/inconsolata/latin-400.css';
+import '@fontsource/inconsolata/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-700.css';
+import '@fontsource/unifrakturmaguntia/latin-400.css';
+import '@fontsource/pirata-one/latin-400.css';
 
 export interface FontOption {
   id: string;
@@ -50,4 +56,9 @@ export const FONT_CATALOG: FontOption[] = [
   { id: 'caveat', name: 'Caveat', family: "'Caveat', cursive", category: 'Manuscrita', license: 'SIL OFL 1.1' },
   { id: 'orbitron', name: 'Orbitron', family: "'Orbitron', sans-serif", category: 'LED', license: 'SIL OFL 1.1' },
   { id: 'vt323', name: 'VT323', family: "'VT323', monospace", category: 'Digital', license: 'SIL OFL 1.1' },
+  { id: 'inconsolata', name: 'Inconsolata', family: "'Inconsolata', monospace", category: 'Consolas', license: 'SIL OFL 1.1' },
+  { id: 'ibm-plex-mono', name: 'IBM Plex Mono', family: "'IBM Plex Mono', monospace", category: 'Mono', license: 'SIL OFL 1.1' },
+  { id: 'unifraktur-maguntia', name: 'UnifrakturMaguntia', family: "'UnifrakturMaguntia', serif", category: 'Gótica', license: 'SIL OFL 1.1' },
+  { id: 'pirata-one', name: 'Pirata One', family: "'Pirata One', serif", category: 'Gótica Mod.', license: 'SIL OFL 1.1' },
+  { id: 'dseg14-classic', name: 'DSEG14 Classic', family: "'DSEG14 Classic', monospace", category: 'Reloj LCD', license: 'SIL OFL 1.1' },
 ];

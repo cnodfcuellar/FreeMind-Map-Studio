@@ -2,13 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { FONT_CATALOG } from '../fonts';
 
 describe('FONT_CATALOG', () => {
-  it('incluye al menos las 12 familias libres propuestas con IDs únicos', () => {
-    expect(FONT_CATALOG.length).toBeGreaterThanOrEqual(12);
+  it('incluye las 18 familias libres propuestas con IDs únicos', () => {
+    expect(FONT_CATALOG.length).toBe(18);
     const ids = FONT_CATALOG.map((f) => f.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('contiene las familias Adobe, Times, máquina de escribir, cómic, cursiva, manuscrita y LED', () => {
+  it('contiene las familias Adobe, Times, máquina de escribir, cómic, cursiva, manuscrita, consola, gótica y reloj LCD/LED', () => {
     const names = FONT_CATALOG.map((f) => f.name);
     for (const expected of [
       'Plus Jakarta Sans',
@@ -24,6 +24,11 @@ describe('FONT_CATALOG', () => {
       'Caveat',
       'Orbitron',
       'VT323',
+      'Inconsolata',
+      'IBM Plex Mono',
+      'UnifrakturMaguntia',
+      'Pirata One',
+      'DSEG14 Classic',
     ]) {
       expect(names).toContain(expected);
     }
