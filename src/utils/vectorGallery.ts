@@ -1,4 +1,4 @@
-export type VectorCollection = 'all' | 'tematicas' | 'bocetos' | 'personajes' | 'marcas' | 'videojuegos';
+export type VectorCollection = 'all' | 'tematicas' | 'bocetos' | 'personajes' | 'marcas' | 'videojuegos' | 'doodles';
 export type VectorCategory =
   | 'todas'
   | 'negocios'
@@ -8,6 +8,32 @@ export type VectorCategory =
   | 'personas'
   | 'metas';
 
+export interface VectorCollectionSource {
+  name: string;
+  repo?: string;
+  url?: string;
+  license: string;
+}
+
+export const VECTOR_COLLECTION_SOURCES: Record<Exclude<VectorCollection, 'all'>, VectorCollectionSource> = {
+  tematicas: { name: 'FreeMind Map Studio (Interno)', license: 'MIT' },
+  bocetos: { name: 'FreeMind Map Studio (Interno)', license: 'MIT' },
+  personajes: { name: 'FreeMind Map Studio (Interno)', license: 'MIT' },
+  marcas: { name: 'SVGL', repo: 'pheralb/svgl', url: 'https://github.com/pheralb/svgl', license: 'MIT' },
+  videojuegos: {
+    name: 'RPG Awesome',
+    repo: 'nagoshiashumari/Rpg-Awesome',
+    url: 'https://github.com/nagoshiashumari/Rpg-Awesome',
+    license: 'BSD-2-Clause / CC BY 3.0',
+  },
+  doodles: {
+    name: 'Mega Doodles Pack',
+    repo: 'MariaLetta/mega-doodles-pack',
+    url: 'https://github.com/MariaLetta/mega-doodles-pack',
+    license: 'CC BY-SA 4.0',
+  },
+};
+
 export interface VectorIllustration {
   id: string;
   title: string;
@@ -15,6 +41,7 @@ export interface VectorIllustration {
   category: Exclude<VectorCategory, 'todas'>;
   tags: string[];
   supportsAccent?: boolean;
+  source: VectorCollectionSource;
   getDataUri: (accentColor?: string) => string;
 }
 
@@ -42,7 +69,7 @@ export const VECTOR_CATEGORIES: { id: VectorCategory; label: string }[] = [
 
 const DEFAULT_ACCENT = '#2563eb';
 
-// Carga automática de los 50 archivos .svg reales desde src/assets/gallery/
+// Carga automática de todos los archivos .svg reales desde src/assets/gallery/
 const RAW_SVGS = import.meta.glob<string>('../assets/gallery/**/*.svg', {
   query: '?raw',
   import: 'default',
@@ -73,6 +100,7 @@ const buildItem = (meta: GalleryMeta): VectorIllustration => {
     category: meta.category,
     tags: meta.tags,
     supportsAccent: meta.supportsAccent,
+    source: VECTOR_COLLECTION_SOURCES[meta.collection],
     getDataUri: (accentColor?: string) => {
       if (!meta.supportsAccent || !accentColor) {
         return toSvgDataUri(rawSvg);
@@ -241,4 +269,30 @@ const GALLERY_METADATA: GalleryMeta[] = [
   { id: 'rpg-aura', file: 'aura.svg', title: 'Aura / Energía', collection: 'videojuegos', category: 'tecnologia', tags: ['aura', 'energia', 'magia', 'rpg'], supportsAccent: true },
 ];
 
-export const VECTOR_GALLERY: VectorIllustration[] = GALLERY_METADATA.map(buildItem);
+// 6. 151 Doodles dibujados a mano (MariaLetta/mega-doodles-pack, CC BY-SA 4.0)
+const DOODLE_ITEMS: VectorIllustration[] = Object.keys(RAW_SVGS)
+  .filter((key) => key.startsWith('../assets/gallery/doodles/') && key.endsWith('.svg'))
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  .map((key) => {
+    const file = key.slice(key.lastIndexOf('/') + 1);
+    const stem = file.replace(/\.svg$/i, '');
+    const numMatch = stem.match(/(\d+)$/);
+    const num = numMatch ? numMatch[1] : stem;
+    const rawSvg = RAW_SVGS[key] || '';
+
+    return {
+      id: `ddl-${stem}`,
+      title: `Doodle #${num}`,
+      collection: 'doodles',
+      category: 'creatividad',
+      tags: ['doodle', 'dibujo', 'mano', 'ilustracion', 'sticker', 'creatividad', 'mega-doodles', num],
+      supportsAccent: false,
+      source: VECTOR_COLLECTION_SOURCES.doodles,
+      getDataUri: () => toSvgDataUri(rawSvg),
+    };
+  });
+
+export const VECTOR_GALLERY: VectorIllustration[] = [
+  ...GALLERY_METADATA.map(buildItem),
+  ...DOODLE_ITEMS,
+];

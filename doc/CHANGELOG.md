@@ -6,6 +6,32 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.88] — 2026-12-27: Atribución de Origen (GitHub y Licencia) en Galería Vectorial, Fuentes e Iconos
+
+### 🎯 Objetivo y Motivación
+Asegurar trazabilidad legal y transparencia mostrando directamente en cada modal la **licencia** y el **repositorio oficial en GitHub** de cada recurso gráfico y tipográfico integrado.
+
+### 🚀 Cambios Realizados
+- **`src/utils/vectorGallery.ts`** y **`VectorGalleryModal.tsx`**: Añadido `VECTOR_COLLECTION_SOURCES` y `item.source` (`FreeMind Map Studio · MIT`, `pheralb/svgl · MIT`, `nagoshiashumari/Rpg-Awesome · BSD-2-Clause / CC BY 3.0`, `MariaLetta/mega-doodles-pack · CC BY-SA 4.0`). Se muestra en cada tarjeta y en una barra inferior de atribución con enlaces clicables a GitHub (tarjetas convertidas a `<div role="button">` para evitar `<a>` dentro de `<button>`).
+- **`src/utils/fonts.ts`** y **`FontGalleryModal.tsx`**: Añadidos `sourceRepo` y `sourceUrl` de GitHub a las **18 fuentes**, habilitada la búsqueda por repositorio y mostrado enlace clicable en cada tarjeta (también con `<div role="button">`).
+- **`src/utils/vectorIconPack.tsx`** y **`IconPackModal.tsx`**: Exportado `VECTOR_ICON_PACK_SOURCE` (`lucide-icons/lucide · ISC`), corregido el subtítulo del modal (`MIT` → `ISC`) y añadida píldora clicable al repo en el pie del modal.
+- **Pruebas**: Actualizados `fonts.test.ts`, `vectorGallery.test.ts` y `FontGalleryModal.test.tsx` para validar los metadatos y enlaces de origen.
+
+---
+
+## 📌 [Fase 4.87] — 2026-12-27: Integración de 151 Doodles Vectoriales de `Mega Doodles Pack` (146 → 297)
+
+### 🎯 Objetivo y Motivación
+Incorporar únicamente los archivos vectoriales `.svg` de **MariaLetta/mega-doodles-pack** (`https://github.com/MariaLetta/mega-doodles-pack`, licencia **CC BY-SA 4.0**), evitando los `85.9 MB` de imágenes `.png` rasterizadas para mantener la galería ligera y 100% offline.
+
+### 🚀 Cambios Realizados
+- **`src/assets/gallery/doodles/`** *(nueva carpeta)*: Importados los **151 archivos `.svg`** desde `doodles/svg/` (**1.86 MB** / `1,945,112 bytes`, `0` fallos; ya venían minificados sin encabezados XML ni comentarios) junto con `LICENSE.txt` con la atribución oficial a Maria Letta (**CC BY-SA 4.0**).
+- **`src/utils/vectorGallery.ts`**: Añadida la colección `'doodles'` y generados dinámicamente `DOODLE_ITEMS` ordenados numéricamente (`ddl-doodle-*`, categoría `'creatividad'`), llevando el total a **297 ilustraciones**.
+- **`src/components/Modals/VectorGalleryModal.tsx`**: Añadida la pestaña **`Doodles`** (`151`), actualizado el subtítulo del modal y la etiqueta `'Doodle'` en cada tarjeta.
+- **`src/utils/__tests__/vectorGallery.test.ts`**: Actualizadas las aserciones para `297` ilustraciones totales (`34 / 10 / 6 / 48 / 48 / 151`) y validación de SVG para los 297 elementos.
+
+---
+
 ## 📌 [Fase 4.86] — 2026-12-27: Ventana de Catálogo de Tipografías (`FontGalleryModal`) y Accesos en Menú / Panel / `⌘K`
 
 ### 🎯 Objetivo y Motivación

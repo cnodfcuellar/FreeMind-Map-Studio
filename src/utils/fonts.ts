@@ -40,25 +40,27 @@ export interface FontOption {
   family: string;
   category: string;
   license: 'SIL OFL 1.1' | 'Apache 2.0';
+  sourceRepo: string;
+  sourceUrl: string;
 }
 
 export const FONT_CATALOG: FontOption[] = [
-  { id: 'plus-jakarta-sans', name: 'Plus Jakarta Sans', family: "'Plus Jakarta Sans', sans-serif", category: 'Moderna', license: 'SIL OFL 1.1' },
-  { id: 'source-sans-3', name: 'Source Sans 3', family: "'Source Sans 3', sans-serif", category: 'Adobe Sans', license: 'SIL OFL 1.1' },
-  { id: 'source-serif-4', name: 'Source Serif 4', family: "'Source Serif 4', serif", category: 'Adobe Serif', license: 'SIL OFL 1.1' },
-  { id: 'source-code-pro', name: 'Source Code Pro', family: "'Source Code Pro', monospace", category: 'Adobe Código', license: 'SIL OFL 1.1' },
-  { id: 'jetbrains-mono', name: 'JetBrains Mono', family: "'JetBrains Mono', monospace", category: 'Código', license: 'SIL OFL 1.1' },
-  { id: 'tinos', name: 'Tinos', family: "'Tinos', serif", category: 'Times', license: 'Apache 2.0' },
-  { id: 'special-elite', name: 'Special Elite', family: "'Special Elite', monospace", category: 'Máquina', license: 'Apache 2.0' },
-  { id: 'comic-neue', name: 'Comic Neue', family: "'Comic Neue', cursive, sans-serif", category: 'Cómic', license: 'SIL OFL 1.1' },
-  { id: 'bangers', name: 'Bangers', family: "'Bangers', display, sans-serif", category: 'Cómic Título', license: 'SIL OFL 1.1' },
-  { id: 'dancing-script', name: 'Dancing Script', family: "'Dancing Script', cursive", category: 'Cursiva', license: 'SIL OFL 1.1' },
-  { id: 'caveat', name: 'Caveat', family: "'Caveat', cursive", category: 'Manuscrita', license: 'SIL OFL 1.1' },
-  { id: 'orbitron', name: 'Orbitron', family: "'Orbitron', sans-serif", category: 'LED', license: 'SIL OFL 1.1' },
-  { id: 'vt323', name: 'VT323', family: "'VT323', monospace", category: 'Digital', license: 'SIL OFL 1.1' },
-  { id: 'inconsolata', name: 'Inconsolata', family: "'Inconsolata', monospace", category: 'Consolas', license: 'SIL OFL 1.1' },
-  { id: 'ibm-plex-mono', name: 'IBM Plex Mono', family: "'IBM Plex Mono', monospace", category: 'Mono', license: 'SIL OFL 1.1' },
-  { id: 'unifraktur-maguntia', name: 'UnifrakturMaguntia', family: "'UnifrakturMaguntia', serif", category: 'Gótica', license: 'SIL OFL 1.1' },
-  { id: 'pirata-one', name: 'Pirata One', family: "'Pirata One', serif", category: 'Gótica Mod.', license: 'SIL OFL 1.1' },
-  { id: 'dseg14-classic', name: 'DSEG14 Classic', family: "'DSEG14 Classic', monospace", category: 'Reloj LCD', license: 'SIL OFL 1.1' },
+  { id: 'plus-jakarta-sans', name: 'Plus Jakarta Sans', family: "'Plus Jakarta Sans', sans-serif", category: 'Moderna', license: 'SIL OFL 1.1', sourceRepo: 'tokotype/PlusJakartaSans', sourceUrl: 'https://github.com/tokotype/PlusJakartaSans' },
+  { id: 'source-sans-3', name: 'Source Sans 3', family: "'Source Sans 3', sans-serif", category: 'Adobe Sans', license: 'SIL OFL 1.1', sourceRepo: 'adobe-fonts/source-sans', sourceUrl: 'https://github.com/adobe-fonts/source-sans' },
+  { id: 'source-serif-4', name: 'Source Serif 4', family: "'Source Serif 4', serif", category: 'Adobe Serif', license: 'SIL OFL 1.1', sourceRepo: 'adobe-fonts/source-serif', sourceUrl: 'https://github.com/adobe-fonts/source-serif' },
+  { id: 'source-code-pro', name: 'Source Code Pro', family: "'Source Code Pro', monospace", category: 'Adobe Código', license: 'SIL OFL 1.1', sourceRepo: 'adobe-fonts/source-code-pro', sourceUrl: 'https://github.com/adobe-fonts/source-code-pro' },
+  { id: 'jetbrains-mono', name: 'JetBrains Mono', family: "'JetBrains Mono', monospace", category: 'Código', license: 'SIL OFL 1.1', sourceRepo: 'JetBrains/JetBrainsMono', sourceUrl: 'https://github.com/JetBrains/JetBrainsMono' },
+  { id: 'tinos', name: 'Tinos', family: "'Tinos', serif", category: 'Times', license: 'Apache 2.0', sourceRepo: 'google/fonts', sourceUrl: 'https://github.com/google/fonts/tree/main/apache/tinos' },
+  { id: 'special-elite', name: 'Special Elite', family: "'Special Elite', monospace", category: 'Máquina', license: 'Apache 2.0', sourceRepo: 'google/fonts', sourceUrl: 'https://github.com/google/fonts/tree/main/apache/specialelite' },
+  { id: 'comic-neue', name: 'Comic Neue', family: "'Comic Neue', cursive, sans-serif", category: 'Cómic', license: 'SIL OFL 1.1', sourceRepo: 'crozynski/comicneue', sourceUrl: 'https://github.com/crozynski/comicneue' },
+  { id: 'bangers', name: 'Bangers', family: "'Bangers', display, sans-serif", category: 'Cómic Título', license: 'SIL OFL 1.1', sourceRepo: 'google/fonts', sourceUrl: 'https://github.com/google/fonts/tree/main/ofl/bangers' },
+  { id: 'dancing-script', name: 'Dancing Script', family: "'Dancing Script', cursive", category: 'Cursiva', license: 'SIL OFL 1.1', sourceRepo: 'impallari/DancingScript', sourceUrl: 'https://github.com/impallari/DancingScript' },
+  { id: 'caveat', name: 'Caveat', family: "'Caveat', cursive", category: 'Manuscrita', license: 'SIL OFL 1.1', sourceRepo: 'impallari/Caveat', sourceUrl: 'https://github.com/impallari/Caveat' },
+  { id: 'orbitron', name: 'Orbitron', family: "'Orbitron', sans-serif", category: 'LED', license: 'SIL OFL 1.1', sourceRepo: 'theleagueof/orbitron', sourceUrl: 'https://github.com/theleagueof/orbitron' },
+  { id: 'vt323', name: 'VT323', family: "'VT323', monospace", category: 'Digital', license: 'SIL OFL 1.1', sourceRepo: 'phoikoi/VT323', sourceUrl: 'https://github.com/phoikoi/VT323' },
+  { id: 'inconsolata', name: 'Inconsolata', family: "'Inconsolata', monospace", category: 'Consolas', license: 'SIL OFL 1.1', sourceRepo: 'googlefonts/Inconsolata', sourceUrl: 'https://github.com/googlefonts/Inconsolata' },
+  { id: 'ibm-plex-mono', name: 'IBM Plex Mono', family: "'IBM Plex Mono', monospace", category: 'Mono', license: 'SIL OFL 1.1', sourceRepo: 'IBM/plex', sourceUrl: 'https://github.com/IBM/plex' },
+  { id: 'unifraktur-maguntia', name: 'UnifrakturMaguntia', family: "'UnifrakturMaguntia', serif", category: 'Gótica', license: 'SIL OFL 1.1', sourceRepo: 'google/fonts', sourceUrl: 'https://github.com/google/fonts/tree/main/ofl/unifrakturmaguntia' },
+  { id: 'pirata-one', name: 'Pirata One', family: "'Pirata One', serif", category: 'Gótica Mod.', license: 'SIL OFL 1.1', sourceRepo: 'rfuenzalida/Pirata', sourceUrl: 'https://github.com/rfuenzalida/Pirata' },
+  { id: 'dseg14-classic', name: 'DSEG14 Classic', family: "'DSEG14 Classic', monospace", category: 'Reloj LCD', license: 'SIL OFL 1.1', sourceRepo: 'keshikan/DSEG', sourceUrl: 'https://github.com/keshikan/DSEG' },
 ];

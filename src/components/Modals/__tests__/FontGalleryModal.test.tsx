@@ -93,4 +93,17 @@ describe('FontGalleryModal', () => {
     expect(onApply).toHaveBeenCalledWith(undefined, 'body', 'node');
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it('muestra el repositorio de origen en GitHub de cada fuente', () => {
+    render(
+      <FontGalleryModal
+        isOpen={true}
+        onClose={vi.fn()}
+        onApply={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText('keshikan/DSEG')).toBeInTheDocument();
+    expect(screen.getByText('IBM/plex')).toBeInTheDocument();
+  });
 });

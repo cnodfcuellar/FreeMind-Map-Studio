@@ -34,10 +34,12 @@ describe('FONT_CATALOG', () => {
     }
   });
 
-  it('todas las fuentes tienen family no vacío y licencia libre (SIL OFL 1.1 o Apache 2.0)', () => {
+  it('todas las fuentes tienen family no vacío, licencia libre (SIL OFL 1.1 o Apache 2.0) y origen en GitHub', () => {
     for (const font of FONT_CATALOG) {
       expect(font.family.trim().length).toBeGreaterThan(0);
       expect(['SIL OFL 1.1', 'Apache 2.0']).toContain(font.license);
+      expect(font.sourceRepo.trim().length).toBeGreaterThan(0);
+      expect(font.sourceUrl.startsWith('https://github.com/')).toBe(true);
     }
   });
 });

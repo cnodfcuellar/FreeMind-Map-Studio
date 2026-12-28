@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, RotateCcw, Search, Type } from 'lucide-react';
+import { Check, ExternalLink, RotateCcw, Search, Type } from 'lucide-react';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
 import { FONT_CATALOG, type FontOption } from '../../utils/fonts';
@@ -97,7 +97,7 @@ export const FontGalleryModal: React.FC<FontGalleryModalProps> = ({
     return FONT_CATALOG.filter((font) => {
       if (!matchesGroup(font, group)) return false;
       if (q) {
-        const hay = `${font.name} ${font.category} ${font.license} ${font.id}`.toLowerCase();
+        const hay = `${font.name} ${font.category} ${font.license} ${font.id} ${font.sourceRepo}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -254,16 +254,23 @@ export const FontGalleryModal: React.FC<FontGalleryModalProps> = ({
             {filteredFonts.map((font) => {
               const isSelected = selectedFamily === font.family;
               return (
-                <button
+                <div
                   key={font.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   data-testid={`font-card-${font.id}`}
                   onClick={() => setSelectedFamily(font.family)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedFamily(font.family);
+                    }
+                  }}
                   onDoubleClick={() => {
                     onApply(font.family, target, scope);
                     onClose();
                   }}
-                  className={`group relative flex flex-col justify-between text-left rounded-xl p-3.5 border transition-all cursor-pointer min-h-[118px] ${
+                  className={`group relative flex flex-col justify-between text-left rounded-xl p-3.5 border transition-all cursor-pointer min-h-[126px] ${
                     isSelected
                       ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 ring-2 ring-blue-500/30 shadow-xs'
                       : 'border-[var(--sp-border)] bg-[var(--sp-input)] hover:border-blue-400 hover:bg-[var(--sp-hover)]'
@@ -296,15 +303,29 @@ export const FontGalleryModal: React.FC<FontGalleryModalProps> = ({
                     {effectivePreview}
                   </div>
 
-                  <div className="mt-2 pt-2 border-t border-[var(--sp-border)] flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[var(--sp-text)] truncate">
-                      {font.name}
-                    </span>
-                    <span className="text-[10px] font-medium text-[var(--sp-muted)] shrink-0">
-                      {isSelected ? 'Seleccionada' : 'Doble clic aplica'}
-                    </span>
+                  <div className="mt-2 pt-2 border-t border-[var(--sp-border)] space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-[var(--sp-text)] truncate">
+                        {font.name}
+                      </span>
+                      <span className="text-[10px] font-medium text-[var(--sp-muted)] shrink-0">
+                        {isSelected ? 'Seleccionada' : 'Doble clic aplica'}
+                      </span>
+                    </div>
+                    <a
+                      href={font.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      onDoubleClick={(e) => e.stopPropagation()}
+                      title={`Ver ${font.name} en GitHub (${font.sourceRepo})`}
+                      className="inline-flex items-center gap-1 text-[10px] font-mono text-[var(--sp-muted)] hover:text-blue-600 dark:hover:text-blue-400 hover:underline max-w-full"
+                    >
+                      <span className="truncate">{font.sourceRepo}</span>
+                      <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+                    </a>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import {
   VECTOR_ICON_PACK,
   VECTOR_ICON_CATEGORIES,
+  VECTOR_ICON_PACK_SOURCE,
   VectorIconCategory,
   searchVectorIcons,
   VectorIconItem,
@@ -14,6 +15,7 @@ import {
   Sparkles,
   Info,
   LayoutGrid,
+  ExternalLink,
 } from 'lucide-react';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
@@ -87,7 +89,7 @@ export const IconPackModal: React.FC<IconPackModalProps> = ({
     <ModalBackdrop isOpen={isOpen} onClose={onClose} maxWidth="5xl" className="h-[90vh]">
       <ModalHeader
         title="Explorador de Iconos SVG Vectoriales"
-        subtitle="100% vectoriales, libre uso (MIT), ultraligeros y escalables para nodos y mapas mentales"
+        subtitle={`100% vectoriales, licencia ${VECTOR_ICON_PACK_SOURCE.license} (${VECTOR_ICON_PACK_SOURCE.repo}), ultraligeros y escalables para nodos y mapas mentales`}
         icon={<Sparkles className="w-5 h-5 text-blue-600" />}
         badge={
           <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-semibold">
@@ -361,7 +363,19 @@ export const IconPackModal: React.FC<IconPackModalProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+          <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end flex-wrap">
+            <a
+              href={VECTOR_ICON_PACK_SOURCE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`Ver ${VECTOR_ICON_PACK_SOURCE.name} en GitHub`}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[var(--sp-border)] bg-[var(--sp-bg)] text-[10.5px] text-[var(--sp-text)] hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >
+              <span className="font-mono">{VECTOR_ICON_PACK_SOURCE.repo}</span>
+              <span className="text-[var(--sp-muted)]">· {VECTOR_ICON_PACK_SOURCE.license}</span>
+              <ExternalLink className="w-2.5 h-2.5 text-[var(--sp-muted)]" />
+            </a>
+
             {previewIcon && (
               <button
                 onClick={() => handleCopySvgCode(previewIcon)}

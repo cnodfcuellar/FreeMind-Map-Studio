@@ -1,6 +1,13 @@
 import React from 'react';
 import * as LucideIcons from 'lucide-react';
 
+export const VECTOR_ICON_PACK_SOURCE = {
+  name: 'Lucide Icons',
+  repo: 'lucide-icons/lucide',
+  url: 'https://github.com/lucide-icons/lucide',
+  license: 'ISC',
+} as const;
+
 export interface VectorIconItem {
   id: string;
   name: string;
