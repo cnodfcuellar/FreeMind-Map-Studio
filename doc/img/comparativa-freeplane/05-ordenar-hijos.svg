@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect width="960" height="82" fill="#0f172a"/>
+  <rect x="0" y="80" width="960" height="2" fill="#1e293b"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#2563eb"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">#05</text>
+  <text x="100" y="38" fill="#ffffff" font-size="22" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Ordenar hijos (Sort children)</text>
+  <text x="100" y="60" fill="#94a3b8" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Reorganiza una rama por A→Z · Z→A · Progreso % · Fecha</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#1e3a8a" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="796" cy="41" r="3.5" fill="#60a5fa"/>
+  <text x="862" y="45" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="0.8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">PRIORIDAD ALTA</text>
+
+  <!-- LEFT CARD: Desordenada -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="102" width="322" height="360" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="46" y="118" width="58" height="22" rx="6" fill="#f1f5f9"/>
+  <text x="75" y="133" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="800" letter-spacing="0.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">ANTES</text>
+  <text x="114" y="134" fill="#0f172a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Desordenada</text>
+  <line x1="46" y1="152" x2="332" y2="152" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Left tree canvas -->
+  <rect x="44" y="166" width="290" height="242" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <path d="M 126,287 C 142,287 142,213 158,213" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M 126,287 L 158,287" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M 126,287 C 142,287 142,361 158,361" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+
+  <!-- Root -->
+  <rect x="54" y="266" width="72" height="42" rx="9" fill="#334155"/>
+  <text x="90" y="291" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Entregas</text>
+
+  <!-- Child 1: Proyecto Z (20%) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="158" y="185" width="162" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  </g>
+  <text x="172" y="207" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Proyecto Z</text>
+  <text x="308" y="207" text-anchor="end" fill="#d97706" font-size="11" font-weight="800" font-family="ui-monospace, Consolas, monospace">20%</text>
+  <rect x="172" y="217" width="102" height="6" rx="3" fill="#fef3c7"/>
+  <rect x="172" y="217" width="21" height="6" rx="3" fill="#f59e0b"/>
+  <text x="308" y="229" text-anchor="end" fill="#94a3b8" font-size="9.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">24 mar</text>
+
+  <!-- Child 2: Análisis A (100%) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="158" y="259" width="162" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  </g>
+  <text x="172" y="281" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Análisis A</text>
+  <text x="308" y="281" text-anchor="end" fill="#059669" font-size="11" font-weight="800" font-family="ui-monospace, Consolas, monospace">100%</text>
+  <rect x="172" y="291" width="102" height="6" rx="3" fill="#d1fae5"/>
+  <rect x="172" y="291" width="102" height="6" rx="3" fill="#10b981"/>
+  <text x="308" y="303" text-anchor="end" fill="#94a3b8" font-size="9.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">03 mar</text>
+
+  <!-- Child 3: Diseño M (55%) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="158" y="333" width="162" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  </g>
+  <text x="172" y="355" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Diseño M</text>
+  <text x="308" y="355" text-anchor="end" fill="#2563eb" font-size="11" font-weight="800" font-family="ui-monospace, Consolas, monospace">55%</text>
+  <rect x="172" y="365" width="102" height="6" rx="3" fill="#dbeafe"/>
+  <rect x="172" y="365" width="56" height="6" rx="3" fill="#3b82f6"/>
+  <text x="308" y="377" text-anchor="end" fill="#94a3b8" font-size="9.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">15 mar</text>
+
+  <rect x="76" y="422" width="226" height="24" rx="12" fill="#f1f5f9"/>
+  <text x="189" y="438" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Secuencia sin criterio: Z · A · M</text>
+
+  <!-- CENTER: Flow + Sort Menu -->
+  <line x1="350" y1="282" x2="378" y2="282" stroke="#2563eb" stroke-width="2.4"/>
+  <line x1="582" y1="282" x2="603" y2="282" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="602,276 610,282 602,288" fill="#2563eb"/>
+
+  <g filter="url(#shadow)">
+    <rect x="378" y="160" width="204" height="244" rx="14" fill="#0f172a"/>
+  </g>
+  <text x="480" y="187" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="800" letter-spacing="0.9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">CRITERIO DE ORDEN</text>
+  <line x1="394" y1="199" x2="566" y2="199" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Option 1: Active A→Z -->
+  <rect x="394" y="212" width="172" height="38" rx="8" fill="#2563eb"/>
+  <text x="410" y="236" fill="#ffffff" font-size="12.5" font-weight="800" font-family="ui-monospace, Consolas, monospace">A→Z</text>
+  <text x="498" y="235" text-anchor="middle" fill="#dbeafe" font-size="10.5" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Alfabético</text>
+  <path d="M 544,231 L 548,235 L 555,227" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Option 2: Z→A -->
+  <rect x="394" y="258" width="172" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="410" y="282" fill="#e2e8f0" font-size="12.5" font-weight="700" font-family="ui-monospace, Consolas, monospace">Z→A</text>
+  <text x="514" y="281" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Inverso</text>
+
+  <!-- Option 3: Progreso % -->
+  <rect x="394" y="304" width="172" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="410" y="328" fill="#e2e8f0" font-size="12" font-weight="700" font-family="ui-monospace, Consolas, monospace">Progreso %</text>
+  <text x="530" y="327" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">0–100</text>
+
+  <!-- Option 4: Fecha -->
+  <rect x="394" y="350" width="172" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="410" y="374" fill="#e2e8f0" font-size="12" font-weight="700" font-family="ui-monospace, Consolas, monospace">Fecha</text>
+  <text x="520" y="373" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Vencimiento</text>
+
+  <rect x="414" y="420" width="132" height="24" rx="12" fill="#dbeafe"/>
+  <text x="480" y="436" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1 clic por rama</text>
+
+  <!-- RIGHT CARD: Ordenada A→Z -->
+  <g filter="url(#shadow)">
+    <rect x="610" y="102" width="322" height="360" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  </g>
+  <rect x="628" y="118" width="76" height="22" rx="6" fill="#dcfce7"/>
+  <text x="666" y="133" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800" letter-spacing="0.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">ORDENADA</text>
+  <text x="714" y="134" fill="#0f172a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Ordenada A→Z</text>
+  <line x1="628" y1="152" x2="914" y2="152" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Right tree canvas -->
+  <rect x="626" y="166" width="290" height="242" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <path d="M 708,287 C 724,287 724,213 740,213" fill="none" stroke="#3b82f6" stroke-width="2"/>
+  <path d="M 708,287 L 740,287" fill="none" stroke="#3b82f6" stroke-width="2"/>
+  <path d="M 708,287 C 724,287 724,361 740,361" fill="none" stroke="#3b82f6" stroke-width="2"/>
+
+  <!-- Root -->
+  <g filter="url(#shadow-sm)">
+    <rect x="636" y="266" width="72" height="42" rx="9" fill="#0f172a"/>
+  </g>
+  <text x="672" y="291" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Entregas</text>
+
+  <!-- Child 1: Análisis A (100%) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="740" y="185" width="162" height="56" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  </g>
+  <circle cx="756" cy="203" r="9" fill="#dbeafe"/>
+  <text x="756" y="207" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="800" font-family="ui-monospace, Consolas, monospace">1</text>
+  <text x="772" y="207" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Análisis A</text>
+  <text x="890" y="207" text-anchor="end" fill="#059669" font-size="11" font-weight="800" font-family="ui-monospace, Consolas, monospace">100%</text>
+  <rect x="754" y="218" width="96" height="6" rx="3" fill="#d1fae5"/>
+  <rect x="754" y="218" width="96" height="6" rx="3" fill="#10b981"/>
+  <text x="890" y="229" text-anchor="end" fill="#64748b" font-size="9.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">03 mar</text>
+
+  <!-- Child 2: Diseño M (55%) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="740" y="259" width="162" height="56" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  </g>
+  <circle cx="756" cy="277" r="9" fill="#dbeafe"/>
+  <text x="756" y="281" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="800" font-family="ui-monospace, Consolas, monospace">2</text>
+  <text x="772" y="281" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Diseño M</text>
+  <text x="890" y="281" text-anchor="end" fill="#2563eb" font-size="11" font-weight="800" font-family="ui-monospace, Consolas, monospace">55%</text>
+  <rect x="754" y="292" width="96" height="6" rx="3" fill="#dbeafe"/>
+  <rect x="754" y="292" width="53" height="6" rx="3" fill="#3b82f6"/>
+  <text x="890" y="303" text-anchor="end" fill="#64748b" font-size="9.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">15 mar</text>
+
+  <!-- Child 3: Proyecto Z (20%) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="740" y="333" width="162" height="56" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  </g>
+  <circle cx="756" cy="351" r="9" fill="#dbeafe"/>
+  <text x="756" y="355" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="800" font-family="ui-monospace, Consolas, monospace">3</text>
+  <text x="772" y="355" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Proyecto Z</text>
+  <text x="890" y="355" text-anchor="end" fill="#d97706" font-size="11" font-weight="800" font-family="ui-monospace, Consolas, monospace">20%</text>
+  <rect x="754" y="366" width="96" height="6" rx="3" fill="#fef3c7"/>
+  <rect x="754" y="366" width="20" height="6" rx="3" fill="#f59e0b"/>
+  <text x="890" y="377" text-anchor="end" fill="#64748b" font-size="9.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">24 mar</text>
+
+  <rect x="658" y="422" width="226" height="24" rx="12" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="771" y="438" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Secuencia ordenada: A · D · P</text>
+
+  <!-- Footer -->
+  <g filter="url(#shadow-sm)">
+    <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="40" y="492" width="4" height="20" rx="2" fill="#2563eb"/>
+  <text x="54" y="507" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <tspan fill="#2563eb" font-weight="800" letter-spacing="0.4">RESULTADO:</tspan>
+    <tspan fill="#334155" font-weight="500"> Mantén ramas extensas ordenadas en un clic sin arrastrar cada nodo manualmente.</tspan>
+  </text>
+</svg>

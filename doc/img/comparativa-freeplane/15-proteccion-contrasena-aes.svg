@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+    <filter id="shadow-sm" x="-10%" y="-12%" width="120%" height="132%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <filter id="redact-blur" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="82" fill="#0f172a"/>
+  <rect x="0" y="80" width="960" height="2" fill="#d97706" opacity="0.8"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#d97706"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800">#15</text>
+  <text x="100" y="38" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Protección con contraseña (AES-GCM)</text>
+  <text x="100" y="60" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Cifrado local de ramas sensibles o mapa completo con Web Crypto API</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#78350f"/>
+  <text x="855" y="45" text-anchor="middle" fill="#fcd34d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRIORIDAD MEDIA</text>
+
+  <!-- LEFT PANEL: Encrypted branch -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="98" width="474" height="366" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="28" y="98" width="474" height="38" rx="12" fill="#f1f5f9"/>
+  <rect x="28" y="122" width="474" height="14" fill="#f1f5f9"/>
+  <line x1="28" y1="136" x2="502" y2="136" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Small shield icon -->
+  <path d="M48 109 l8 3 v5 c0 5 -3.5 8.5 -8 10 c-4.5 -1.5 -8 -5 -8 -10 v-5 z" fill="#d97706" opacity="0.9"/>
+  <text x="64" y="121" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Rama protegida en el mapa</text>
+  <rect x="374" y="107" width="114" height="20" rx="10" fill="#fef3c7"/>
+  <text x="431" y="121" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">Solo en navegador</text>
+
+  <!-- Subtle halo around encrypted zone -->
+  <rect x="160" y="218" width="330" height="186" rx="12" fill="#fffbeb" fill-opacity="0.55" stroke="#fcd34d" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="325" y="234" text-anchor="middle" fill="#b45309" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.6">ZONA CIFRADA CON AES-GCM</text>
+
+  <!-- Tree Connectors -->
+  <path d="M138 286 C154 286, 152 178, 174 178" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M138 286 C154 286, 154 308, 174 308" fill="none" stroke="#d97706" stroke-width="2.2"/>
+  <path d="M308 308 C320 308, 320 264, 332 264" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <path d="M308 308 L332 316" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <path d="M308 308 C320 308, 320 368, 332 368" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- Root node -->
+  <g filter="url(#shadow-sm)">
+    <rect x="44" y="262" width="94" height="48" rx="9" fill="#0f172a"/>
+    <text x="91" y="284" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">Plan</text>
+    <text x="91" y="299" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Empresa</text>
+  </g>
+
+  <!-- Normal unlocked sibling -->
+  <g filter="url(#shadow-sm)">
+    <rect x="174" y="156" width="134" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+    <text x="241" y="176" text-anchor="middle" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Operaciones</text>
+    <text x="241" y="191" text-anchor="middle" fill="#3b82f6" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5">visible · sin bloqueo</text>
+  </g>
+
+  <!-- Locked parent node -->
+  <g filter="url(#shadow)">
+    <rect x="174" y="268" width="134" height="80" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <!-- Lock circle badge -->
+    <circle cx="241" cy="292" r="14" fill="#d97706"/>
+    <!-- Padlock icon -->
+    <path d="M236 291 v-3 a5 5 0 0 1 10 0 v3" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <rect x="234" y="291" width="14" height="10" rx="2.5" fill="#ffffff"/>
+    <circle cx="241" cy="296" r="1.4" fill="#d97706"/>
+    <text x="241" y="322" text-anchor="middle" fill="#78350f" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800">Finanzas Privadas</text>
+    <text x="241" y="337" text-anchor="middle" fill="#b45309" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">Bloqueado · 3 hijos</text>
+  </g>
+
+  <!-- 3 Redacted / blurred children -->
+  <!-- Child 1 -->
+  <rect x="332" y="244" width="148" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+  <g filter="url(#redact-blur)">
+    <rect x="348" y="255" width="76" height="8" rx="4" fill="#64748b"/>
+    <rect x="348" y="267" width="110" height="6" rx="3" fill="#94a3b8"/>
+  </g>
+  <rect x="336" y="254" width="140" height="20" rx="5" fill="#f8fafc" fill-opacity="0.78"/>
+  <text x="406" y="267.5" text-anchor="middle" fill="#475569" font-family="ui-monospace, Consolas, monospace" font-size="8.8" font-weight="700">•• contenido cifrado ••</text>
+
+  <!-- Child 2 -->
+  <rect x="332" y="296" width="148" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+  <g filter="url(#redact-blur)">
+    <rect x="348" y="307" width="94" height="8" rx="4" fill="#64748b"/>
+    <rect x="348" y="319" width="82" height="6" rx="3" fill="#94a3b8"/>
+  </g>
+  <rect x="336" y="306" width="140" height="20" rx="5" fill="#f8fafc" fill-opacity="0.78"/>
+  <text x="406" y="319.5" text-anchor="middle" fill="#475569" font-family="ui-monospace, Consolas, monospace" font-size="8.8" font-weight="700">•• contenido cifrado ••</text>
+
+  <!-- Child 3 -->
+  <rect x="332" y="348" width="148" height="40" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+  <g filter="url(#redact-blur)">
+    <rect x="348" y="359" width="68" height="8" rx="4" fill="#64748b"/>
+    <rect x="348" y="371" width="114" height="6" rx="3" fill="#94a3b8"/>
+  </g>
+  <rect x="336" y="358" width="140" height="20" rx="5" fill="#f8fafc" fill-opacity="0.78"/>
+  <text x="406" y="371.5" text-anchor="middle" fill="#475569" font-family="ui-monospace, Consolas, monospace" font-size="8.8" font-weight="700">•• contenido cifrado ••</text>
+
+  <!-- Bottom note inside left panel -->
+  <rect x="44" y="422" width="442" height="28" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="265" y="440" text-anchor="middle" fill="#475569" font-family="ui-monospace, Consolas, monospace" font-size="10.5">localStorage: { ciphertext, salt, iv } — nunca texto plano</text>
+
+  <!-- Center Arrow -->
+  <circle cx="524" cy="272" r="16" fill="#d97706" filter="url(#shadow-sm)"/>
+  <line x1="516" y1="272" x2="530" y2="272" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <polyline points="525,266 531,272 525,278" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- RIGHT PANEL: Unlock Branch Modal -->
+  <g filter="url(#shadow)">
+    <rect x="546" y="106" width="386" height="296" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  </g>
+  <!-- Modal Header -->
+  <rect x="546" y="106" width="386" height="58" rx="12" fill="#0f172a"/>
+  <rect x="546" y="148" width="386" height="16" fill="#0f172a"/>
+  <!-- Amber lock icon badge -->
+  <rect x="564" y="119" width="34" height="34" rx="8" fill="#d97706"/>
+  <path d="M576 135 v-3 a5 5 0 0 1 10 0 v3" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="574" y="135" width="14" height="11" rx="2.5" fill="#ffffff"/>
+  <circle cx="581" cy="140.5" r="1.4" fill="#d97706"/>
+  <text x="610" y="133" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700">Desbloquear rama</text>
+  <text x="610" y="151" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Finanzas Privadas · 3 nodos cifrados</text>
+  <text x="912" y="136" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16">×</text>
+
+  <!-- Crypto Badge -->
+  <rect x="572" y="182" width="334" height="30" rx="15" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2"/>
+  <path d="M634 191 l6 2.2 v4 c0 3.8 -2.6 6.4 -6 7.5 c-3.4 -1.1 -6 -3.7 -6 -7.5 v-4 z" fill="#10b981"/>
+  <text x="748" y="201" text-anchor="middle" fill="#047857" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">AES-GCM 256-bit · 100% local</text>
+
+  <!-- Password input -->
+  <text x="572" y="236" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Contraseña:</text>
+  <rect x="572" y="246" width="334" height="42" rx="8" fill="#f8fafc" stroke="#d97706" stroke-width="1.8"/>
+  <text x="590" y="272" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" letter-spacing="3">••••••••</text>
+  <!-- Eye icon -->
+  <path d="M874 267 q10 -10 20 0 q-10 10 -20 0 z" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="884" cy="267" r="3" fill="#64748b"/>
+
+  <!-- Checkbox & KDF info -->
+  <rect x="572" y="301" width="15" height="15" rx="3.5" fill="#d97706"/>
+  <polyline points="575.5,308.5 578.5,311.5 583.5,305.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="595" y="313" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Recordar en memoria esta sesión</text>
+
+  <line x1="572" y1="330" x2="906" y2="330" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Buttons -->
+  <rect x="572" y="346" width="104" height="38" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="624" y="369" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Cancelar</text>
+
+  <rect x="688" y="346" width="218" height="38" rx="8" fill="#d97706"/>
+  <!-- Small unlock icon -->
+  <path d="M736 364 v-3 a4.5 4.5 0 0 1 8.5 -1.8" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="734" y="364" width="11" height="8.5" rx="2" fill="#ffffff"/>
+  <text x="802" y="369" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Desbloquear</text>
+
+  <!-- Bottom security pipeline chips -->
+  <g filter="url(#shadow-sm)">
+    <rect x="546" y="418" width="386" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+  <rect x="560" y="429" width="84" height="24" rx="6" fill="#f1f5f9"/>
+  <text x="602" y="445" text-anchor="middle" fill="#334155" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">PBKDF2</text>
+  <text x="655" y="445" text-anchor="middle" fill="#d97706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">→</text>
+  <rect x="668" y="429" width="106" height="24" rx="6" fill="#fef3c7"/>
+  <text x="721" y="445" text-anchor="middle" fill="#92400e" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">AES-GCM 256</text>
+  <text x="786" y="445" text-anchor="middle" fill="#d97706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">→</text>
+  <rect x="798" y="429" width="118" height="24" rx="6" fill="#ecfdf5"/>
+  <text x="857" y="445" text-anchor="middle" fill="#065f46" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">Mapa o Rama</text>
+
+  <!-- Footer -->
+  <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="507" fill="#d97706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="800">RESULTADO:</text>
+  <text x="142" y="507" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Privacidad real sin salir del navegador: nadie sin la contraseña lee los datos guardados.</text>
+</svg>

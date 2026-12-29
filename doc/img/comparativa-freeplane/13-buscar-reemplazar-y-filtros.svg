@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow-sm" x="-10%" y="-12%" width="120%" height="132%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="82" fill="#0f172a"/>
+  <rect x="0" y="80" width="960" height="2" fill="#d97706" opacity="0.8"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#d97706"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800">#13</text>
+  <text x="100" y="38" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Buscar/Reemplazar y Filtros compuestos</text>
+  <text x="100" y="60" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Ctrl+H · Reglas AND/OR guardables · Atenuar 22% vs. Ocultar</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#78350f"/>
+  <text x="855" y="45" text-anchor="middle" fill="#fcd34d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRIORIDAD MEDIA</text>
+
+  <!-- Top Bar Card: Find/Replace + Filter Composer -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="98" width="904" height="106" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+
+  <!-- Row 1: Ctrl+H Find & Replace -->
+  <rect x="44" y="112" width="58" height="28" rx="6" fill="#0f172a"/>
+  <text x="73" y="130" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">Ctrl+H</text>
+
+  <!-- Search Input -->
+  <rect x="114" y="110" width="212" height="32" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <circle cx="131" cy="125" r="5" fill="none" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="135" y1="129" x2="139" y2="133" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="147" y="130" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">Buscar:</text>
+  <rect x="196" y="116" width="44" height="20" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="218" y="130" text-anchor="middle" fill="#92400e" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">&quot;Q1&quot;</text>
+  <text x="315" y="130" text-anchor="end" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">4/4</text>
+
+  <!-- Arrow -->
+  <line x1="336" y1="126" x2="354" y2="126" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="349,121 355,126 349,131" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Replace Input -->
+  <rect x="364" y="110" width="234" height="32" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="378" y="130" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">Reemplazar:</text>
+  <rect x="454" y="116" width="44" height="20" rx="4" fill="#d1fae5" stroke="#10b981" stroke-width="0.9"/>
+  <text x="476" y="130" text-anchor="middle" fill="#065f46" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">&quot;Q2&quot;</text>
+
+  <!-- Match Case pill -->
+  <rect x="610" y="112" width="38" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="629" y="130" text-anchor="middle" fill="#475569" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">Aa</text>
+  <rect x="654" y="112" width="42" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="675" y="130" text-anchor="middle" fill="#475569" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">.*</text>
+
+  <!-- Replace all button -->
+  <rect x="710" y="110" width="206" height="32" rx="8" fill="#d97706"/>
+  <text x="813" y="130" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Reemplazar todo (4)</text>
+
+  <!-- Divider -->
+  <line x1="44" y1="152" x2="916" y2="152" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Row 2: Compound Filter Pills -->
+  <text x="46" y="182" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Reglas:</text>
+
+  <text x="100" y="182" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">(</text>
+  <rect x="112" y="164" width="96" height="26" rx="13" fill="#fff1f2" stroke="#fda4af" stroke-width="1.1"/>
+  <circle cx="127" cy="177" r="4" fill="#e11d48"/>
+  <text x="166" y="181" text-anchor="middle" fill="#9f1239" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">#urgente</text>
+
+  <rect x="218" y="165" width="44" height="24" rx="5" fill="#0f172a"/>
+  <text x="240" y="181" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="800">AND</text>
+
+  <rect x="272" y="164" width="148" height="26" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="346" y="181" text-anchor="middle" fill="#1d4ed8" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">progreso &lt; 100%</text>
+  <text x="426" y="182" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">)</text>
+
+  <rect x="444" y="164" width="104" height="26" rx="13" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="496" y="181" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">+ regla OR</text>
+
+  <!-- Presets chip -->
+  <rect x="646" y="163" width="118" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="705" y="181" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Mis filtros ▾</text>
+
+  <!-- Save preset button -->
+  <rect x="774" y="163" width="142" height="28" rx="7" fill="#0f172a"/>
+  <path d="M786 171 h9 l3 3 v9 h-12 z" fill="none" stroke="#fcd34d" stroke-width="1.3" stroke-linejoin="round"/>
+  <rect x="789" y="177" width="6" height="5" fill="#fcd34d" opacity="0.6"/>
+  <text x="855" y="181" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600">Guardar preset</text>
+
+  <!-- LEFT PANEL: Today Dim 22% -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="218" width="430" height="246" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="28" y="218" width="430" height="36" rx="12" fill="#f1f5f9"/>
+  <rect x="28" y="240" width="430" height="14" fill="#f1f5f9"/>
+  <line x1="28" y1="254" x2="458" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="48" cy="236" r="5" fill="#94a3b8"/>
+  <text x="61" y="240" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Hoy: Atenuar (22%)</text>
+  <rect x="316" y="226" width="128" height="20" rx="10" fill="#fee2e2"/>
+  <text x="380" y="240" text-anchor="middle" fill="#b91c1c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">Espacio desperdiciado</text>
+
+  <!-- Left panel dimmed tree -->
+  <g opacity="0.22">
+    <!-- Connectors -->
+    <path d="M138 354 C168 354, 168 292, 198 292" fill="none" stroke="#64748b" stroke-width="1.8"/>
+    <path d="M138 354 C168 354, 168 354, 198 354" fill="none" stroke="#64748b" stroke-width="1.8"/>
+    <path d="M138 354 C168 354, 168 416, 198 416" fill="none" stroke="#64748b" stroke-width="1.8"/>
+    <path d="M294 292 C314 292, 314 278, 332 278" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M294 292 C314 292, 314 312, 332 312" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M294 354 C314 354, 314 344, 332 344" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M294 354 C314 354, 314 374, 332 374" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M294 416 C314 416, 314 406, 332 406" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M294 416 C314 416, 314 434, 332 434" fill="none" stroke="#64748b" stroke-width="1.5"/>
+
+    <!-- Dimmed nodes -->
+    <rect x="48" y="338" width="90" height="32" rx="7" fill="#334155"/>
+    <text x="93" y="358" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Plan Anual</text>
+
+    <rect x="198" y="340" width="96" height="28" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="246" y="358" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Logística</text>
+
+    <rect x="198" y="402" width="96" height="28" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="246" y="420" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Equipo</text>
+
+    <rect x="332" y="300" width="98" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="381" y="316" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Borrador</text>
+
+    <rect x="332" y="332" width="98" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="381" y="348" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Envíos</text>
+
+    <rect x="332" y="362" width="98" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="381" y="378" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Aduanas</text>
+
+    <rect x="332" y="394" width="98" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="381" y="410" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Contratación</text>
+  </g>
+
+  <!-- Highlighted sparse matches inside left panel -->
+  <g filter="url(#shadow-sm)">
+    <rect x="198" y="276" width="96" height="32" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <text x="246" y="296" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">Meta Q1</text>
+
+    <rect x="332" y="265" width="98" height="26" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="381" y="282" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Cierre Q1</text>
+
+    <rect x="332" y="422" width="98" height="26" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="381" y="439" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Revisión Q1</text>
+  </g>
+
+  <!-- Dashed gap indicator -->
+  <rect x="186" y="328" width="256" height="86" rx="8" fill="#fef2f2" fill-opacity="0.32" stroke="#ef4444" stroke-width="1" stroke-dasharray="5 4"/>
+  <rect x="197" y="361" width="234" height="22" rx="11" fill="#fef2f2" fill-opacity="0.95" stroke="#fca5a5" stroke-width="0.9"/>
+  <text x="314" y="375.5" text-anchor="middle" fill="#b91c1c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.2" font-weight="700">Hueco ocupado por nodos atenuados</text>
+
+  <!-- Center Transition Arrow -->
+  <circle cx="480" cy="341" r="16" fill="#d97706" filter="url(#shadow-sm)"/>
+  <line x1="472" y1="341" x2="486" y2="341" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <polyline points="481,335 487,341 481,347" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- RIGHT PANEL: New Hide non-matching -->
+  <g filter="url(#shadow)">
+    <rect x="502" y="218" width="430" height="246" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.4"/>
+  </g>
+  <rect x="502" y="218" width="430" height="36" rx="12" fill="#ecfdf5"/>
+  <rect x="502" y="240" width="430" height="14" fill="#ecfdf5"/>
+  <line x1="502" y1="254" x2="932" y2="254" stroke="#a7f3d0" stroke-width="1"/>
+  <circle cx="522" cy="236" r="5" fill="#10b981"/>
+  <text x="535" y="240" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Nuevo: Ocultar no coincidentes</text>
+  <rect x="794" y="226" width="124" height="20" rx="10" fill="#d1fae5"/>
+  <text x="856" y="240" text-anchor="middle" fill="#047857" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">Compacto y limpio</text>
+
+  <!-- Right panel clean tree connectors -->
+  <path d="M618 341 C646 341, 646 302, 672 302" fill="none" stroke="#10b981" stroke-width="2"/>
+  <path d="M618 341 C646 341, 646 380, 672 380" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <path d="M780 302 C798 302, 798 302, 808 302" fill="none" stroke="#10b981" stroke-width="2"/>
+  <path d="M780 380 C798 380, 798 380, 808 380" fill="none" stroke="#10b981" stroke-width="2"/>
+
+  <!-- Root node (ancestor) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="524" y="321" width="94" height="40" rx="8" fill="#0f172a"/>
+    <text x="571" y="340" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">Plan Anual</text>
+    <text x="571" y="354" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5">ancestro</text>
+  </g>
+
+  <!-- Matching branch 1 -->
+  <g filter="url(#shadow-sm)">
+    <rect x="672" y="278" width="108" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+    <text x="726" y="299" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Meta Q2</text>
+    <text x="726" y="316" text-anchor="middle" fill="#059669" font-family="ui-monospace, Consolas, monospace" font-size="9.5">#urgente · 60%</text>
+
+    <rect x="808" y="278" width="108" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+    <text x="862" y="299" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Cierre Q2</text>
+    <text x="862" y="316" text-anchor="middle" fill="#059669" font-family="ui-monospace, Consolas, monospace" font-size="9.5">#urgente · 40%</text>
+  </g>
+
+  <!-- Matching branch 2 -->
+  <g filter="url(#shadow-sm)">
+    <rect x="672" y="358" width="108" height="44" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="726" y="378" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Equipo</text>
+    <text x="726" y="393" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5">ancestro</text>
+
+    <rect x="808" y="356" width="108" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+    <text x="862" y="377" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Revisión Q2</text>
+    <text x="862" y="394" text-anchor="middle" fill="#059669" font-family="ui-monospace, Consolas, monospace" font-size="9.5">#urgente · 75%</text>
+  </g>
+
+  <!-- Bottom pills in right panel -->
+  <rect x="522" y="424" width="208" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="626" y="441" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600">4 ramas ocultas · Undo/Redo filtro</text>
+
+  <rect x="742" y="424" width="174" height="26" rx="13" fill="#d1fae5"/>
+  <text x="829" y="441" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">✓ Q1 → Q2 (4 cambios)</text>
+
+  <!-- Footer -->
+  <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="507" fill="#d97706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="800">RESULTADO:</text>
+  <text x="142" y="507" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Edición masiva segura y filtros reutilizables que despejan mapas grandes al instante.</text>
+</svg>

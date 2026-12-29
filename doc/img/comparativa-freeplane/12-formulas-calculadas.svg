@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-6%" y="-8%" width="114%" height="124%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow-sm" x="-6%" y="-10%" width="114%" height="130%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header (Prioridad Media: #d97706 / #78350f / #fcd34d) -->
+  <rect x="0" y="0" width="960" height="82" fill="#0f172a"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#d97706"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800">12</text>
+  <text x="100" y="38" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Fórmulas calculadas tipo hoja de cálculo</text>
+  <text x="100" y="60" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">=SUM(hijos) · =AVG · =COUNT con flechas de dependencia</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#78350f"/>
+  <text x="855" y="45" text-anchor="middle" fill="#fcd34d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRIORIDAD MEDIA</text>
+
+  <!-- Main Canvas Card -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="100" width="904" height="364" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  </g>
+  <rect x="29" y="139" width="902" height="324" fill="url(#dots)" opacity="0.5"/>
+
+  <!-- Top bar inside card -->
+  <path d="M 28 114 Q 28 100 42 100 L 918 100 Q 932 100 932 114 L 932 139 L 28 139 Z" fill="#f8fafc"/>
+  <line x1="28" y1="139" x2="932" y2="139" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="46" y="108" width="194" height="22" rx="11" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="143" y="123" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5">HOJA DE CÁLCULO EN NODOS</text>
+  <line x1="696" y1="119" x2="728" y2="119" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="736" y="123" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Trazado de precedentes</text>
+
+  <!-- Parent Node: Presupuesto Total -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="182" width="322" height="222" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
+  </g>
+  <path d="M 58 196 Q 58 182 72 182 L 366 182 Q 380 182 380 196 L 380 226 L 58 226 Z" fill="#fffbeb"/>
+  <line x1="58" y1="226" x2="380" y2="226" stroke="#fde68a" stroke-width="1"/>
+  <rect x="76" y="194" width="20" height="20" rx="5" fill="#d97706"/>
+  <text x="86" y="208" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-style="italic" font-weight="700">fx</text>
+  <text x="106" y="209" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="800">Presupuesto Total</text>
+  <rect x="308" y="194" width="54" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="0.8"/>
+  <text x="335" y="208" text-anchor="middle" fill="#047857" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="700">✓ Auto</text>
+
+  <!-- Formula Bar Chip -->
+  <rect x="78" y="238" width="282" height="32" rx="8" fill="#0f172a"/>
+  <text x="94" y="259" fill="#f59e0b" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-style="italic" font-weight="700">fx</text>
+  <line x1="114" y1="245" x2="114" y2="263" stroke="#334155" stroke-width="1"/>
+  <text x="126" y="258" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="13.5" font-weight="700">=SUM(hijos)</text>
+
+  <!-- Giant Total Value -->
+  <text x="219" y="328" text-anchor="middle" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="800" letter-spacing="-1">$8,200</text>
+
+  <!-- Mini Metrics Box: AVG & COUNT -->
+  <rect x="78" y="346" width="282" height="42" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="219" y1="354" x2="219" y2="380" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="148" y="362" text-anchor="middle" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.5">AVG</text>
+  <text x="148" y="380" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="800">$2,733</text>
+  <text x="290" y="362" text-anchor="middle" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.5">COUNT</text>
+  <text x="290" y="380" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="800">3</text>
+
+  <!-- Precedent / Dependency Arrows (from Children back to Parent Total) -->
+  <path d="M 594 193 C 514 193, 476 266, 386 266" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrow-amber)"/>
+  <path d="M 594 293 L 386 293" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrow-amber)"/>
+  <path d="M 594 393 C 514 393, 476 320, 386 320" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrow-amber)"/>
+
+  <!-- Contribution pills centered on arrows -->
+  <g filter="url(#shadow-sm)">
+    <rect x="458" y="218" width="76" height="22" rx="11" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  </g>
+  <text x="496" y="233" text-anchor="middle" fill="#b45309" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">+$2,500</text>
+
+  <g filter="url(#shadow-sm)">
+    <rect x="458" y="282" width="76" height="22" rx="11" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  </g>
+  <text x="496" y="297" text-anchor="middle" fill="#b45309" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">+$4,200</text>
+
+  <g filter="url(#shadow-sm)">
+    <rect x="458" y="346" width="76" height="22" rx="11" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  </g>
+  <text x="496" y="361" text-anchor="middle" fill="#b45309" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">+$1,500</text>
+
+  <!-- Child Node 1: Diseño · $2,500 -->
+  <g filter="url(#shadow)">
+    <rect x="594" y="158" width="306" height="70" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  </g>
+  <rect x="594" y="158" width="6" height="70" rx="3" fill="#3b82f6"/>
+  <circle cx="594" cy="193" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="616" y="189" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="800">Diseño</text>
+  <text x="616" y="209" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">UX/UI y prototipos</text>
+  <rect x="794" y="175" width="90" height="34" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="839" y="198" text-anchor="middle" fill="#1d4ed8" font-family="ui-monospace, Consolas, monospace" font-size="15.5" font-weight="800">$2,500</text>
+
+  <!-- Child Node 2: Desarrollo · $4,200 -->
+  <g filter="url(#shadow)">
+    <rect x="594" y="258" width="306" height="70" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  </g>
+  <rect x="594" y="258" width="6" height="70" rx="3" fill="#10b981"/>
+  <circle cx="594" cy="293" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="616" y="289" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="800">Desarrollo</text>
+  <text x="616" y="309" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Implementación y arquitectura</text>
+  <rect x="794" y="275" width="90" height="34" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="839" y="298" text-anchor="middle" fill="#047857" font-family="ui-monospace, Consolas, monospace" font-size="15.5" font-weight="800">$4,200</text>
+
+  <!-- Child Node 3: Pruebas · $1,500 -->
+  <g filter="url(#shadow)">
+    <rect x="594" y="358" width="306" height="70" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  </g>
+  <rect x="594" y="358" width="6" height="70" rx="3" fill="#8b5cf6"/>
+  <circle cx="594" cy="393" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="616" y="389" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="800">Pruebas</text>
+  <text x="616" y="409" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">QA, accesibilidad y carga</text>
+  <rect x="794" y="375" width="90" height="34" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="839" y="398" text-anchor="middle" fill="#6d28d9" font-family="ui-monospace, Consolas, monospace" font-size="15.5" font-weight="800">$1,500</text>
+
+  <!-- Formula verification caption -->
+  <text x="480" y="446" text-anchor="middle" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="11">2,500 + 4,200 + 1,500 = 8,200  ·  Se recalcula al editar cualquier hijo</text>
+
+  <!-- Footer -->
+  <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="48" y="507" fill="#d97706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="800">RESULTADO:</text>
+  <text x="132" y="507" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Convierte presupuestos, horas y métricas en modelos vivos que se recalculan solos sin hojas externas.</text>
+</svg>

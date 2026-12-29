@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-6%" y="-8%" width="114%" height="124%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+    <filter id="shadow-sm" x="-6%" y="-10%" width="114%" height="130%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header (Prioridad Media: #d97706 / #78350f / #fcd34d) -->
+  <rect x="0" y="0" width="960" height="82" fill="#0f172a"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#d97706"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800">11</text>
+  <text x="100" y="38" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Fórmulas matemáticas LaTeX (KaTeX)</text>
+  <text x="100" y="60" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Render tipográfico nítido en nodos y notas Markdown</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#78350f"/>
+  <text x="855" y="45" text-anchor="middle" fill="#fcd34d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRIORIDAD MEDIA</text>
+
+  <!-- Left Block: Dark Markdown / LaTeX Code Editor -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="100" width="408" height="364" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
+  </g>
+  <path d="M 28 114 Q 28 100 42 100 L 422 100 Q 436 100 436 114 L 436 140 L 28 140 Z" fill="#1e293b"/>
+  <line x1="28" y1="140" x2="436" y2="140" stroke="#334155" stroke-width="1"/>
+  <circle cx="48" cy="120" r="5" fill="#ef4444"/>
+  <circle cx="65" cy="120" r="5" fill="#f59e0b"/>
+  <circle cx="82" cy="120" r="5" fill="#22c55e"/>
+  <text x="100" y="124" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.5">ENTRADA MARKDOWN / LATEX</text>
+  <rect x="372" y="110" width="48" height="20" rx="6" fill="#334155"/>
+  <text x="396" y="124" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700">RAW</text>
+
+  <!-- Code Block 1: $E = mc^2$ -->
+  <rect x="48" y="160" width="368" height="76" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="64" y="182" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="11">% Energía relativista (inline)</text>
+  <text x="64" y="213" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="600">
+    <tspan fill="#f59e0b">$</tspan><tspan fill="#e2e8f0">E = mc</tspan><tspan fill="#38bdf8">^2</tspan><tspan fill="#f59e0b">$</tspan>
+  </text>
+
+  <!-- Code Block 2: $\sum_{i=1}^{n} x_i$ -->
+  <rect x="48" y="252" width="368" height="82" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="64" y="274" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="11">% Sumatoria indexada</text>
+  <text x="64" y="309" font-family="ui-monospace, Consolas, monospace" font-size="15.5" font-weight="600">
+    <tspan fill="#f59e0b">$</tspan><tspan fill="#fcd34d">\sum</tspan><tspan fill="#38bdf8">_{i=1}^{n}</tspan><tspan fill="#e2e8f0"> x</tspan><tspan fill="#38bdf8">_i</tspan><tspan fill="#f59e0b">$</tspan>
+  </text>
+
+  <!-- Code Block 3: Quadratic formula -->
+  <rect x="48" y="350" width="368" height="94" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="64" y="372" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="11">% Fórmula cuadrática</text>
+  <text x="64" y="410" font-family="ui-monospace, Consolas, monospace" font-size="13.5" font-weight="600">
+    <tspan fill="#f59e0b">$</tspan><tspan fill="#fcd34d">\frac</tspan><tspan fill="#e2e8f0">{-b </tspan><tspan fill="#fcd34d">\pm</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#fcd34d">\sqrt</tspan><tspan fill="#e2e8f0">{b</tspan><tspan fill="#38bdf8">^2</tspan><tspan fill="#e2e8f0">-4ac}}{2a}</tspan><tspan fill="#f59e0b">$</tspan>
+  </text>
+
+  <!-- Center Transition Arrow -->
+  <g filter="url(#shadow-sm)">
+    <circle cx="468" cy="282" r="20" fill="#d97706"/>
+  </g>
+  <path d="M 460 282 L 474 282 M 469 276 L 475 282 L 469 288" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="444" y="310" width="48" height="19" rx="9" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="468" y="323" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="800">KaTeX</text>
+
+  <!-- Right Block: Rendered Node -->
+  <g filter="url(#shadow)">
+    <rect x="500" y="100" width="432" height="364" rx="14" fill="#ffffff" stroke="#fcd34d" stroke-width="1.8"/>
+  </g>
+  <path d="M 500 114 Q 500 100 514 100 L 918 100 Q 932 100 932 114 L 932 140 L 500 140 Z" fill="#fffbeb"/>
+  <line x1="500" y1="140" x2="932" y2="140" stroke="#fde68a" stroke-width="1"/>
+  <rect x="518" y="109" width="136" height="22" rx="11" fill="#fef3c7"/>
+  <text x="586" y="124" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5">NODO RENDERIZADO</text>
+  <rect x="802" y="109" width="112" height="22" rx="11" fill="#f1f5f9"/>
+  <text x="858" y="124" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="700">Vectorial · Offline</text>
+
+  <!-- Rendered Card 1: E = mc² -->
+  <rect x="522" y="160" width="388" height="76" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+  <text x="538" y="179" fill="#b45309" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">Energía</text>
+  <text x="716" y="213" text-anchor="middle" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-style="italic">E <tspan font-style="normal" dx="2">=</tspan> mc<tspan dy="-12" font-size="19" font-style="normal">2</tspan></text>
+
+  <!-- Rendered Card 2: Summation -->
+  <rect x="522" y="252" width="388" height="82" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+  <text x="538" y="271" fill="#b45309" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">Sumatoria</text>
+  <!-- Upper limit n -->
+  <text x="698" y="273" text-anchor="middle" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-style="italic">n</text>
+  <!-- Crisp geometric Sigma SVG path -->
+  <path d="M 712 280 L 684 280 L 700 296 L 684 312 L 712 312" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <line x1="712" y1="280" x2="712" y2="285" stroke="#0f172a" stroke-width="2.4"/>
+  <line x1="712" y1="307" x2="712" y2="312" stroke="#0f172a" stroke-width="2.4"/>
+  <!-- Lower limit i=1 -->
+  <text x="698" y="326" text-anchor="middle" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-size="13"><tspan font-style="italic">i</tspan> = 1</text>
+  <!-- x_i -->
+  <text x="726" y="303" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-style="italic">x<tspan dy="6" font-size="15">i</tspan></text>
+
+  <!-- Rendered Card 3: Quadratic Formula -->
+  <rect x="522" y="350" width="388" height="94" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+  <text x="538" y="369" fill="#b45309" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">Fórmula cuadrática</text>
+
+  <!-- x = -->
+  <text x="614" y="408" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">x</text>
+  <text x="633" y="407" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-size="21">=</text>
+
+  <!-- Fraction bar -->
+  <line x1="654" y1="400" x2="824" y2="400" stroke="#0f172a" stroke-width="1.8"/>
+
+  <!-- Numerator: −b ± -->
+  <text x="662" y="391" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-size="20">−<tspan font-style="italic">b</tspan> ±</text>
+
+  <!-- Crisp SVG Square Root Radical wrapping b² − 4ac -->
+  <path d="M 714 385 L 718 385 L 724 396 L 732 368 L 818 368" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="774" y="391" text-anchor="middle" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-style="italic">b<tspan dy="-7" font-size="12" font-style="normal">2</tspan><tspan dy="7" font-style="normal"> − 4</tspan>ac</text>
+
+  <!-- Denominator: 2a -->
+  <text x="739" y="425" text-anchor="middle" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-size="21">2<tspan font-style="italic">a</tspan></text>
+
+  <!-- Footer -->
+  <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="48" y="507" fill="#d97706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="800">RESULTADO:</text>
+  <text x="132" y="507" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Muestra ecuaciones científicas con calidad editorial tanto en el texto del nodo como en las notas Markdown.</text>
+</svg>

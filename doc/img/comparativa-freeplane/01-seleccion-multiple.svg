@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <filter id="halo-blue" x="-15%" y="-25%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#2563eb" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect width="960" height="82" fill="#0f172a"/>
+  <rect x="0" y="80" width="960" height="2" fill="#1e293b"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#2563eb"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">#01</text>
+  <text x="100" y="38" fill="#ffffff" font-size="22" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Selección múltiple de nodos</text>
+  <text x="100" y="60" fill="#94a3b8" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Ctrl+clic · Shift+clic · Ctrl+A · Caja de selección por arrastre</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#1e3a8a" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="796" cy="41" r="3.5" fill="#60a5fa"/>
+  <text x="862" y="45" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="0.8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">PRIORIDAD ALTA</text>
+
+  <!-- Left Card: HOY -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="102" width="276" height="360" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="46" y="118" width="46" height="22" rx="6" fill="#f1f5f9"/>
+  <text x="69" y="133" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="800" letter-spacing="0.6" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">HOY</text>
+  <text x="102" y="134" fill="#0f172a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1 nodo a la vez</text>
+  <line x1="46" y1="152" x2="286" y2="152" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Left mini mindmap -->
+  <rect x="46" y="168" width="240" height="214" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Connectors -->
+  <path d="M 122,268 C 144,268 144,210 164,210" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M 122,268 C 142,268 144,268 164,268" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+  <path d="M 122,268 C 144,268 144,326 164,326" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+
+  <!-- Root -->
+  <rect x="58" y="250" width="64" height="36" rx="8" fill="#334155"/>
+  <text x="90" y="272" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Proyecto</text>
+
+  <!-- Node 1: Selected -->
+  <g filter="url(#halo-blue)">
+    <rect x="164" y="192" width="108" height="36" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  </g>
+  <text x="218" y="214" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Investigación</text>
+  <circle cx="272" cy="192" r="9" fill="#2563eb"/>
+  <text x="272" y="196" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1</text>
+
+  <!-- Node 2: Unselected -->
+  <rect x="164" y="250" width="108" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="218" y="272" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="500" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Diseño UX</text>
+
+  <!-- Node 3: Unselected -->
+  <rect x="164" y="308" width="108" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="218" y="330" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="500" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Prototipo</text>
+
+  <!-- Small pointer on Diseño UX -->
+  <g transform="translate(248, 276)">
+    <path d="M 0,0 L 0,15 L 4,11 L 7,17 L 10,16 L 7,10 L 12,10 Z" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+  </g>
+
+  <!-- Explanatory note -->
+  <text x="166" y="405" text-anchor="middle" fill="#64748b" font-size="11.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Al hacer clic en otro nodo,</text>
+  <text x="166" y="421" text-anchor="middle" fill="#64748b" font-size="11.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">se pierde la selección anterior.</text>
+  <rect x="58" y="431" width="216" height="20" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="166" y="445" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Sin acciones en lote</text>
+
+  <!-- Transition Arrow -->
+  <g filter="url(#shadow-sm)">
+    <circle cx="333" cy="282" r="19" fill="#2563eb"/>
+  </g>
+  <path d="M 325,282 L 340,282 M 334,276 L 340,282 L 334,288" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Card: PROPUESTO -->
+  <g filter="url(#shadow)">
+    <rect x="362" y="102" width="570" height="360" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  </g>
+  <rect x="380" y="118" width="84" height="22" rx="6" fill="#dbeafe"/>
+  <text x="422" y="133" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800" letter-spacing="0.6" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">PROPUESTO</text>
+  <text x="474" y="134" fill="#0f172a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Selección múltiple + barra de acciones</text>
+
+  <!-- Shortcut badges top right -->
+  <rect x="758" y="118" width="52" height="22" rx="5" fill="#0f172a"/>
+  <text x="784" y="133" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="700" font-family="ui-monospace, Consolas, monospace">Ctrl+A</text>
+  <rect x="816" y="118" width="96" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="864" y="133" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600" font-family="ui-monospace, Consolas, monospace">Ctrl/Shift+clic</text>
+
+  <line x1="380" y1="152" x2="914" y2="152" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Canvas mockup inside right card -->
+  <rect x="382" y="166" width="530" height="206" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Branches from root -->
+  <path d="M 504,264 C 532,264 534,205 566,205" fill="none" stroke="#60a5fa" stroke-width="2"/>
+  <path d="M 504,264 C 532,264 534,249 566,249" fill="none" stroke="#60a5fa" stroke-width="2"/>
+  <path d="M 504,264 C 532,264 534,293 566,293" fill="none" stroke="#60a5fa" stroke-width="2"/>
+  <path d="M 504,264 C 532,264 534,342 566,342" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+  <!-- Root Node -->
+  <g filter="url(#shadow-sm)">
+    <rect x="398" y="242" width="106" height="44" rx="10" fill="#0f172a"/>
+  </g>
+  <text x="451" y="268" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Roadmap Q3</text>
+
+  <!-- Marquee Selection Box -->
+  <rect x="548" y="178" width="214" height="140" rx="10" fill="#3b82f6" fill-opacity="0.09" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <!-- Corner resize/drag dots -->
+  <rect x="544" y="174" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="758" y="174" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="544" y="314" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="758" y="314" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+
+  <!-- Marquee top tag -->
+  <rect x="688" y="168" width="66" height="18" rx="5" fill="#2563eb"/>
+  <text x="721" y="180" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Marquee</text>
+
+  <!-- Selected Node 1 -->
+  <g filter="url(#halo-blue)">
+    <rect x="566" y="188" width="160" height="34" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  </g>
+  <circle cx="582" cy="205" r="5" fill="#2563eb"/>
+  <path d="M 579.5,205 L 581.5,207 L 585,203" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="596" y="209" fill="#0f172a" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Investigación</text>
+
+  <!-- Selected Node 2 -->
+  <g filter="url(#halo-blue)">
+    <rect x="566" y="232" width="160" height="34" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  </g>
+  <circle cx="582" cy="249" r="5" fill="#2563eb"/>
+  <path d="M 579.5,249 L 581.5,251 L 585,247" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="596" y="253" fill="#0f172a" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Diseño UX</text>
+
+  <!-- Selected Node 3 -->
+  <g filter="url(#halo-blue)">
+    <rect x="566" y="276" width="160" height="34" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  </g>
+  <circle cx="582" cy="293" r="5" fill="#2563eb"/>
+  <path d="M 579.5,293 L 581.5,295 L 585,291" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="596" y="297" fill="#0f172a" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Prototipo</text>
+
+  <!-- Drag cursor at marquee corner -->
+  <g transform="translate(762, 316)">
+    <path d="M 0,0 L 0,16 L 4.5,12 L 8,19 L 11,17.5 L 7.5,11 L 13,11 Z" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- Unselected Node 4 outside marquee -->
+  <rect x="566" y="328" width="160" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" opacity="0.8"/>
+  <text x="596" y="347" fill="#94a3b8" font-size="11.5" font-weight="500" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Archivo (excluido)</text>
+
+  <!-- Right mini legend inside canvas -->
+  <rect x="782" y="186" width="118" height="114" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="794" y="205" fill="#475569" font-size="9.5" font-weight="800" letter-spacing="0.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">GESTOS</text>
+  <rect x="794" y="216" width="14" height="12" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="814" y="226" fill="#334155" font-size="10.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Halo activo</text>
+  <rect x="794" y="239" width="14" height="12" rx="3" fill="#3b82f6" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="814" y="249" fill="#334155" font-size="10.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Arrastre caja</text>
+  <rect x="794" y="262" width="14" height="12" rx="3" fill="#0f172a"/>
+  <text x="814" y="272" fill="#334155" font-size="10.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Ctrl+clic +/-</text>
+  <rect x="794" y="282" width="14" height="10" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="814" y="291" fill="#64748b" font-size="10" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Sin selección</text>
+
+  <!-- Floating Batch Toolbar -->
+  <g filter="url(#shadow)">
+    <rect x="382" y="388" width="530" height="54" rx="12" fill="#0f172a"/>
+  </g>
+  <rect x="394" y="400" width="116" height="30" rx="8" fill="#2563eb"/>
+  <text x="452" y="419" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">3 seleccionados:</text>
+  <line x1="520" y1="399" x2="520" y2="431" stroke="#334155" stroke-width="1"/>
+
+  <!-- Buttons -->
+  <rect x="530" y="400" width="68" height="30" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <circle cx="545" cy="415" r="4.5" fill="#60a5fa"/>
+  <text x="571" y="419" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Color</text>
+
+  <rect x="605" y="400" width="68" height="30" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <polygon points="620,410 621.8,413.6 625.8,414.2 622.9,417 623.6,421 620,419 616.4,421 617.1,417 614.2,414.2 618.2,413.6" fill="#fbbf24"/>
+  <text x="647" y="419" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Icono</text>
+
+  <rect x="680" y="400" width="72" height="30" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <path d="M 692,415 L 700,415 M 696,411 L 696,419" stroke="#34d399" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="724" y="419" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Mover</text>
+
+  <rect x="759" y="400" width="62" height="30" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="790" y="419" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Unir</text>
+
+  <rect x="828" y="400" width="72" height="30" rx="7" fill="#450a0a" stroke="#991b1b" stroke-width="1"/>
+  <text x="864" y="419" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Borrar</text>
+
+  <!-- Footer -->
+  <g filter="url(#shadow-sm)">
+    <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="40" y="492" width="4" height="20" rx="2" fill="#2563eb"/>
+  <text x="54" y="507" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <tspan fill="#2563eb" font-weight="800" letter-spacing="0.4">RESULTADO:</tspan>
+    <tspan fill="#334155" font-weight="500"> Aplica color, iconos, movimiento, unión o borrado en lote sobre múltiples nodos en un solo paso.</tspan>
+  </text>
+</svg>

@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+    <filter id="shadow-sm" x="-10%" y="-12%" width="120%" height="132%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="82" fill="#0f172a"/>
+  <rect x="0" y="80" width="960" height="2" fill="#d97706" opacity="0.8"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#d97706"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800">#14</text>
+  <text x="100" y="38" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Fechas límite y gestor de tareas</text>
+  <text x="100" y="60" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Recordatorios con reloj visual y vista consolidada de pendientes</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#78350f"/>
+  <text x="855" y="45" text-anchor="middle" fill="#fcd34d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRIORIDAD MEDIA</text>
+
+  <!-- LEFT PANEL: Nodes with clock badges -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="98" width="424" height="366" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="28" y="98" width="424" height="38" rx="12" fill="#f1f5f9"/>
+  <rect x="28" y="122" width="424" height="14" fill="#f1f5f9"/>
+  <line x1="28" y1="136" x2="452" y2="136" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Clock icon -->
+  <circle cx="49" cy="117" r="7" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <polyline points="49,113 49,117 52,119" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="64" y="121" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Nodos con reloj visual en el mapa</text>
+  <rect x="372" y="107" width="64" height="20" rx="10" fill="#fef3c7"/>
+  <text x="404" y="121" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">Nuevo</text>
+
+  <!-- Connectors from root to 3 task nodes -->
+  <path d="M150 280 C180 280, 178 190, 206 190" fill="none" stroke="#ef4444" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M150 280 L206 280" fill="none" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.8"/>
+  <path d="M150 280 C180 280, 178 370, 206 370" fill="none" stroke="#10b981" stroke-width="2" stroke-opacity="0.7"/>
+
+  <!-- Root node -->
+  <g filter="url(#shadow-sm)">
+    <rect x="44" y="252" width="106" height="56" rx="10" fill="#0f172a"/>
+    <text x="97" y="277" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Lanzamiento</text>
+    <text x="97" y="294" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="10.5">v2.0 · 3 tareas</text>
+  </g>
+
+  <!-- Node 1: Overdue (Red) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="206" y="156" width="228" height="68" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+    <rect x="206" y="156" width="6" height="68" rx="3" fill="#ef4444"/>
+    <!-- Red clock badge -->
+    <rect x="222" y="166" width="128" height="22" rx="11" fill="#fee2e2"/>
+    <circle cx="235" cy="177" r="6" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+    <polyline points="235,173.5 235,177 238,179" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="294" y="181" text-anchor="middle" fill="#b91c1c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Vencida · 20 Dic</text>
+    <text x="222" y="208" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Auditoría legal</text>
+    <rect x="372" y="196" width="48" height="17" rx="4" fill="#fff1f2"/>
+    <text x="396" y="208" text-anchor="middle" fill="#be123c" font-family="ui-monospace, Consolas, monospace" font-size="10">80%</text>
+  </g>
+
+  <!-- Node 2: Upcoming (Amber) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="206" y="246" width="228" height="68" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+    <rect x="206" y="246" width="6" height="68" rx="3" fill="#f59e0b"/>
+    <!-- Amber clock badge -->
+    <rect x="222" y="256" width="128" height="22" rx="11" fill="#fef3c7"/>
+    <circle cx="235" cy="267" r="6" fill="none" stroke="#b45309" stroke-width="1.6"/>
+    <polyline points="235,263.5 235,267 238,269" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="294" y="271" text-anchor="middle" fill="#b45309" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Próxima · 3 Ene</text>
+    <text x="222" y="298" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">QA en dispositivos</text>
+    <rect x="372" y="286" width="48" height="17" rx="4" fill="#fffbeb"/>
+    <text x="396" y="298" text-anchor="middle" fill="#b45309" font-family="ui-monospace, Consolas, monospace" font-size="10">45%</text>
+  </g>
+
+  <!-- Node 3: Done (Green) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="206" y="336" width="228" height="68" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+    <rect x="206" y="336" width="6" height="68" rx="3" fill="#10b981"/>
+    <!-- Green badge -->
+    <rect x="222" y="346" width="122" height="22" rx="11" fill="#d1fae5"/>
+    <circle cx="235" cy="357" r="6" fill="#10b981"/>
+    <polyline points="232.2,357 234.4,359.3 238.2,354.8" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="291" y="361" text-anchor="middle" fill="#047857" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Listo · 15 Dic</text>
+    <text x="222" y="388" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Guía de usuario</text>
+    <rect x="372" y="376" width="48" height="17" rx="4" fill="#ecfdf5"/>
+    <text x="396" y="388" text-anchor="middle" fill="#047857" font-family="ui-monospace, Consolas, monospace" font-size="10">100%</text>
+  </g>
+
+  <!-- Helper strip at bottom of left panel -->
+  <rect x="44" y="422" width="392" height="28" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="240" y="440" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Hoy: sin vencimientos ni alarmas · Nuevo: icono y alerta visual</text>
+
+  <!-- Center Arrow -->
+  <circle cx="477" cy="281" r="16" fill="#d97706" filter="url(#shadow-sm)"/>
+  <line x1="469" y1="281" x2="483" y2="281" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <polyline points="478,275 484,281 478,287" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- RIGHT PANEL: Modal Task Manager -->
+  <g filter="url(#shadow)">
+    <rect x="502" y="98" width="430" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  </g>
+  <!-- Modal Dark Header -->
+  <rect x="502" y="98" width="430" height="50" rx="12" fill="#0f172a"/>
+  <rect x="502" y="132" width="430" height="16" fill="#0f172a"/>
+  <!-- Calendar check icon -->
+  <rect x="520" y="114" width="18" height="17" rx="3" fill="none" stroke="#fcd34d" stroke-width="1.6"/>
+  <line x1="520" y1="120" x2="538" y2="120" stroke="#fcd34d" stroke-width="1.4"/>
+  <line x1="525" y1="111" x2="525" y2="115" stroke="#fcd34d" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="533" y1="111" x2="533" y2="115" stroke="#fcd34d" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="548" y="128" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Gestor de Tareas (3)</text>
+
+  <!-- Filter chips in header -->
+  <rect x="752" y="111" width="142" height="24" rx="12" fill="#1e293b"/>
+  <rect x="754" y="113" width="48" height="20" rx="10" fill="#d97706"/>
+  <text x="778" y="127" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="700">Todas</text>
+  <text x="824" y="127" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">Pend.</text>
+  <text x="870" y="127" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">Venc.</text>
+  <text x="912" y="128" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15">×</text>
+
+  <!-- Summary counters -->
+  <rect x="520" y="160" width="124" height="28" rx="7" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
+  <circle cx="536" cy="174" r="4" fill="#ef4444"/>
+  <text x="588" y="178" text-anchor="middle" fill="#9f1239" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">1 Vencida</text>
+
+  <rect x="655" y="160" width="124" height="28" rx="7" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <circle cx="671" cy="174" r="4" fill="#f59e0b"/>
+  <text x="723" y="178" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">1 Próxima</text>
+
+  <rect x="790" y="160" width="124" height="28" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <circle cx="806" cy="174" r="4" fill="#10b981"/>
+  <text x="858" y="178" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">1 Lista</text>
+
+  <!-- Table headers -->
+  <text x="524" y="211" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.6">FECHA</text>
+  <text x="598" y="211" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.6">TAREA / NODO</text>
+  <text x="748" y="211" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.6">PROGRESO</text>
+  <text x="862" y="211" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.6">ACCIÓN</text>
+  <line x1="518" y1="219" x2="916" y2="219" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Row 1 -->
+  <rect x="518" y="227" width="398" height="58" rx="9" fill="#fff1f2" fill-opacity="0.55" stroke="#fecaca" stroke-width="1"/>
+  <text x="528" y="253" fill="#b91c1c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="800">20 Dic</text>
+  <text x="528" y="270" fill="#e11d48" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600">Vencida</text>
+  <text x="598" y="252" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Auditoría legal</text>
+  <text x="598" y="270" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Lanzamiento · #legal</text>
+  <rect x="748" y="250" width="60" height="7" rx="3.5" fill="#e2e8f0"/>
+  <rect x="748" y="250" width="48" height="7" rx="3.5" fill="#ef4444"/>
+  <text x="748" y="271" fill="#b91c1c" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">80%</text>
+  <rect x="822" y="242" width="82" height="28" rx="7" fill="#0f172a"/>
+  <text x="863" y="260" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Ir al nodo</text>
+
+  <!-- Row 2 -->
+  <rect x="518" y="295" width="398" height="58" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="528" y="321" fill="#b45309" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="800">3 Ene</text>
+  <text x="528" y="338" fill="#d97706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600">En 5 días</text>
+  <text x="598" y="320" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">QA en dispositivos</text>
+  <text x="598" y="338" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Lanzamiento · #qa</text>
+  <rect x="748" y="318" width="60" height="7" rx="3.5" fill="#e2e8f0"/>
+  <rect x="748" y="318" width="27" height="7" rx="3.5" fill="#f59e0b"/>
+  <text x="748" y="339" fill="#b45309" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">45%</text>
+  <rect x="822" y="310" width="82" height="28" rx="7" fill="#0f172a"/>
+  <text x="863" y="328" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Ir al nodo</text>
+
+  <!-- Row 3 -->
+  <rect x="518" y="363" width="398" height="58" rx="9" fill="#ecfdf5" fill-opacity="0.55" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="528" y="389" fill="#047857" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="800">15 Dic</text>
+  <text x="528" y="406" fill="#059669" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="600">Completada</text>
+  <text x="598" y="388" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Guía de usuario</text>
+  <text x="598" y="406" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Lanzamiento · #docs</text>
+  <rect x="748" y="386" width="60" height="7" rx="3.5" fill="#e2e8f0"/>
+  <rect x="748" y="386" width="60" height="7" rx="3.5" fill="#10b981"/>
+  <text x="748" y="407" fill="#047857" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">100%</text>
+  <rect x="822" y="378" width="82" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="863" y="396" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Ir al nodo</text>
+
+  <!-- Modal footer bar -->
+  <line x1="502" y1="430" x2="932" y2="430" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="520" y="451" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Ordenar: <tspan font-weight="700" fill="#334155">Fecha límite ▾</tspan></text>
+  <text x="914" y="451" text-anchor="end" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Centra y resalta el nodo elegido</text>
+
+  <!-- Footer -->
+  <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="507" fill="#d97706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="800">RESULTADO:</text>
+  <text x="142" y="507" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Control visual de vencimientos sobre el lienzo y salto inmediato a cada pendiente.</text>
+</svg>

@@ -254,3 +254,12 @@ Se extrajeron **9 moléculas compartidas** en `src/components/molecules/` para e
 ### 3.3. 🧪 Fix de Prueba de Regresión
 * Actualizada aserción `fillText` en `src/utils/__tests__/presentationVideoRecorder.test.ts` para aceptar el 4.º argumento `maxWidth`.
 
+---
+
+## 🗺️ 4. Siguiente Etapa — Plan de Mejoras v3
+
+El plan arquitectónico detallado para la siguiente evolución del proyecto (**6 releases incrementales `v3.0` → `v3.5`** cubriendo los 19 apartados comparados frente a Freeplane 1.7 y los hallazgos reales de auditoría) vive en:
+
+* **[PLAN_MEJORAS_V3.md](PLAN_MEJORAS_V3.md)** — Roadmap técnico detallado (modelos de datos, archivos exactos, riesgos, criterios de aceptación, matriz de priorización y protocolo de verificación).
+* **[COMPARATIVA_FREEPLANE.md](COMPARATIVA_FREEPLANE.md)** — Análisis comparativo y galería de **20 infografías SVG** (`doc/img/comparativa-freeplane/`).
+

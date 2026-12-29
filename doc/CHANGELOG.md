@@ -6,6 +6,50 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.105] — 2026-12-29: Plan Maestro de Mejoras v3 (`doc/PLAN_MEJORAS_V3.md`)
+
+### 🎯 Objetivo y Motivación
+Convertir el análisis comparativo frente a Freeplane 1.7 y los hallazgos de auditoría del manual en una hoja de ruta técnica ejecutable por fases (`v3.0` → `v3.5`).
+
+### 🚀 Cambios Realizados
+- **`doc/PLAN_MEJORAS_V3.md`**: Nuevo plan detallado en **6 releases** (`v3.0` pulido/deuda técnica, `v3.1` edición masiva y productividad, `v3.2` layouts híbridos y estructuras pro, `v3.3` estilos/atributos/enlaces internos, `v3.4` búsqueda/fórmulas/tareas, `v3.5` cifrado/pestañas/atajos) con diagrama Mermaid de dependencias, modelos TypeScript, archivos exactos, riesgos, matriz de priorización, enlaces a las 20 infografías SVG y protocolo de verificación.
+- **`doc/mejoras.md`**: Añadida sección `4. Siguiente Etapa — Plan de Mejoras v3` enlazando `PLAN_MEJORAS_V3.md` y `COMPARATIVA_FREEPLANE.md`.
+
+---
+
+## 📌 [Fase 4.104] — 2026-12-29: Layout por Rama y Global (`#19`) en Comparativa Freeplane
+
+### 🎯 Objetivo y Motivación
+Incorporar el **Selector de Disposición de Nodos Hijos (`Child Nodes Layout`)** identificado por el usuario como brecha de **Prioridad Alta** (mapas híbridos: layout global + override por rama, dirección y alineación, herencia automática y `Restablecer`).
+
+### 🚀 Cambios Realizados
+- **`doc/img/comparativa-freeplane/19-layout-por-rama-hibrido.svg`**: Nueva infografía SVG (`960×540`, paleta azul `PRIORIDAD ALTA`) mostrando el selector por rama/global y un mapa híbrido real con 3 layouts conviviendo a la vez.
+- **`doc/img/comparativa-freeplane/19b-layout-por-rama-diseno-detallado.svg`**: Copiada desde artifacts (`1200×820`) con el diseño técnico detallado del selector `ChildLayoutSelector`, el motor recursivo en 2 pasadas (`measureSubtree` + `placeSubtree`) y el resultado híbrido de 4 disposiciones sin colisiones.
+- **`doc/COMPARATIVA_FREEPLANE.md`**: Añadido el ítem **#11** en **Prioridad Alta** (`11 ítems`, total **19 apartados / 20 SVGs**), enlazado `19b`, renumerada **Prioridad Media** (`12–19`), actualizada la matriz §2 y añadido en la Hoja de Ruta §5.
+
+---
+
+## 📌 [Fase 4.103] — 2026-12-29: Galería de 18 Infografías SVG para `doc/COMPARATIVA_FREEPLANE.md`
+
+### 🎯 Objetivo y Motivación
+Ilustrar visualmente cada uno de los **18 apartados del punto 4** (10 de Prioridad Alta y 8 de Prioridad Media) de [COMPARATIVA_FREEPLANE.md](COMPARATIVA_FREEPLANE.md) con infografías editoriales coherentes y verificadas como XML válido.
+
+### 🚀 Cambios Realizados
+- **`doc/img/comparativa-freeplane/`**: Creada carpeta con **18 archivos SVG (`960×540`)** (`01-seleccion-multiple.svg` a `18-atajos-personalizables.svg`) validados **`18/18 XML OK`**.
+- **`doc/COMPARATIVA_FREEPLANE.md`**: Enlazada la infografía SVG correspondiente debajo de cada uno de los 18 apartados del punto 4.
+
+---
+
+## 📌 [Fase 4.102] — 2026-12-29: Documento Comparativo y Roadmap (`doc/COMPARATIVA_FREEPLANE.md`)
+
+### 🎯 Objetivo y Motivación
+Registrar el análisis comparativo completo entre **Freeplane 1.7** y **FreeMind Map Studio** como documento de referencia para priorizar futuras mejoras sin saturar la interfaz.
+
+### 🚀 Cambios Realizados
+- **`doc/COMPARATIVA_FREEPLANE.md`**: Nuevo documento con matriz comparativa de 10 dominios, fortalezas actuales de FreeMind Map Studio, brechas priorizadas (**10 Alta**, **8 Media**, **Baja / No aplica**) y **Top 5** recomendado de hoja de ruta.
+
+---
+
 ## 📌 [Fase 4.101] — 2026-12-29: Manual Exhaustivo Completo — Tanda 3 Final (`08`, `09`, `README.md`)
 
 ### 🎯 Objetivo y Motivación

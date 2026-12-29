@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect width="960" height="82" fill="#0f172a"/>
+  <rect x="0" y="80" width="960" height="2" fill="#1e293b"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#2563eb"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">#04</text>
+  <text x="100" y="38" fill="#ffffff" font-size="22" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Unir (Join) y Dividir (Split) nodos</text>
+  <text x="100" y="60" fill="#94a3b8" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Fusiona múltiples nodos o convierte texto multilínea en hijos</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#1e3a8a" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="796" cy="41" r="3.5" fill="#60a5fa"/>
+  <text x="862" y="45" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="0.8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">PRIORIDAD ALTA</text>
+
+  <!-- LEFT PANEL: Unir nodos (Join) -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="102" width="440" height="360" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  </g>
+  <rect x="48" y="118" width="54" height="22" rx="6" fill="#dbeafe"/>
+  <text x="75" y="133" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800" font-family="ui-monospace, Consolas, monospace">JOIN</text>
+  <text x="112" y="134" fill="#0f172a" font-size="15.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Unir nodos</text>
+  <text x="448" y="134" text-anchor="end" fill="#64748b" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">3 → 1 fusionado</text>
+  <line x1="48" y1="152" x2="448" y2="152" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Stage area -->
+  <rect x="46" y="166" width="404" height="202" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Converging Bezier arrows -->
+  <path d="M 176,208 C 216,208 214,267 254,267" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+  <path d="M 176,267 L 254,267" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+  <path d="M 176,326 C 216,326 214,267 254,267" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+
+  <!-- 3 source nodes -->
+  <g filter="url(#shadow-sm)">
+    <rect x="64" y="188" width="112" height="40" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  </g>
+  <circle cx="82" cy="208" r="10" fill="#dbeafe"/>
+  <text x="82" y="212" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800" font-family="ui-monospace, Consolas, monospace">A</text>
+  <text x="102" y="212" fill="#0f172a" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Nodo A</text>
+
+  <g filter="url(#shadow-sm)">
+    <rect x="64" y="247" width="112" height="40" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  </g>
+  <circle cx="82" cy="267" r="10" fill="#dbeafe"/>
+  <text x="82" y="271" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800" font-family="ui-monospace, Consolas, monospace">B</text>
+  <text x="102" y="271" fill="#0f172a" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Nodo B</text>
+
+  <g filter="url(#shadow-sm)">
+    <rect x="64" y="306" width="112" height="40" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  </g>
+  <circle cx="82" cy="326" r="10" fill="#dbeafe"/>
+  <text x="82" y="330" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800" font-family="ui-monospace, Consolas, monospace">C</text>
+  <text x="102" y="330" fill="#0f172a" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Nodo C</text>
+
+  <!-- Center Arrow Badge -->
+  <g filter="url(#shadow-sm)">
+    <circle cx="226" cy="267" r="18" fill="#2563eb"/>
+  </g>
+  <path d="M 219,267 L 233,267 M 227,261 L 233,267 L 227,273" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Merged Target Node -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="210" width="170" height="114" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+  </g>
+  <rect x="274" y="222" width="84" height="17" rx="4" fill="#2563eb"/>
+  <text x="316" y="234" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" letter-spacing="0.4" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">FUSIONADO</text>
+  <text x="276" y="259" fill="#0f172a" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Nodo A</text>
+  <line x1="276" y1="268" x2="412" y2="268" stroke="#bfdbfe" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="276" y="286" fill="#0f172a" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Nodo B</text>
+  <line x1="276" y1="295" x2="412" y2="295" stroke="#bfdbfe" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="276" y="313" fill="#0f172a" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Nodo C</text>
+
+  <!-- Separator Selector bar -->
+  <rect x="46" y="382" width="404" height="60" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="416" fill="#475569" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Separador:</text>
+
+  <rect x="140" y="395" width="98" height="34" rx="8" fill="#2563eb"/>
+  <text x="189" y="416" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="ui-monospace, Consolas, monospace">\n salto</text>
+
+  <rect x="246" y="395" width="94" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="293" y="416" text-anchor="middle" fill="#334155" font-size="11" font-weight="600" font-family="ui-monospace, Consolas, monospace">espacio</text>
+
+  <rect x="348" y="395" width="88" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="392" y="416" text-anchor="middle" fill="#334155" font-size="11" font-weight="600" font-family="ui-monospace, Consolas, monospace">, coma</text>
+
+  <!-- RIGHT PANEL: Dividir nodo (Split) -->
+  <g filter="url(#shadow)">
+    <rect x="492" y="102" width="440" height="360" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  </g>
+  <rect x="512" y="118" width="58" height="22" rx="6" fill="#e0e7ff"/>
+  <text x="541" y="133" text-anchor="middle" fill="#4338ca" font-size="10.5" font-weight="800" font-family="ui-monospace, Consolas, monospace">SPLIT</text>
+  <text x="580" y="134" fill="#0f172a" font-size="15.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Dividir nodo</text>
+  <text x="912" y="134" text-anchor="end" fill="#64748b" font-size="11" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1 → 3 hijos</text>
+  <line x1="512" y1="152" x2="912" y2="152" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Stage area -->
+  <rect x="510" y="166" width="404" height="202" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Source Multiline Node -->
+  <g filter="url(#shadow)">
+    <rect x="526" y="210" width="136" height="114" rx="12" fill="#ffffff" stroke="#6366f1" stroke-width="2.2"/>
+  </g>
+  <rect x="540" y="222" width="84" height="17" rx="4" fill="#4f46e5"/>
+  <text x="582" y="234" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" letter-spacing="0.4" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">MULTILÍNEA</text>
+  <text x="542" y="259" fill="#0f172a" font-size="13" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Idea 1</text>
+  <text x="642" y="259" text-anchor="end" fill="#a5b4fc" font-size="11" font-family="ui-monospace, Consolas, monospace">↵</text>
+  <line x1="542" y1="268" x2="646" y2="268" stroke="#e0e7ff" stroke-width="1"/>
+  <text x="542" y="286" fill="#0f172a" font-size="13" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Idea 2</text>
+  <text x="642" y="286" text-anchor="end" fill="#a5b4fc" font-size="11" font-family="ui-monospace, Consolas, monospace">↵</text>
+  <line x1="542" y1="295" x2="646" y2="295" stroke="#e0e7ff" stroke-width="1"/>
+  <text x="542" y="313" fill="#0f172a" font-size="13" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Idea 3</text>
+
+  <!-- Diverging Bezier arrows -->
+  <path d="M 662,267 C 718,267 720,208 756,208" fill="none" stroke="#6366f1" stroke-width="2.2"/>
+  <path d="M 662,267 L 756,267" fill="none" stroke="#6366f1" stroke-width="2.2"/>
+  <path d="M 662,267 C 718,267 720,326 756,326" fill="none" stroke="#6366f1" stroke-width="2.2"/>
+
+  <!-- Shortcut badge in center -->
+  <g filter="url(#shadow-sm)">
+    <rect x="676" y="249" width="66" height="36" rx="9" fill="#0f172a"/>
+  </g>
+  <text x="709" y="271" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="800" font-family="ui-monospace, Consolas, monospace">Alt+S</text>
+
+  <!-- 3 Resulting child nodes -->
+  <g filter="url(#shadow-sm)">
+    <rect x="756" y="188" width="142" height="40" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  </g>
+  <text x="772" y="212" fill="#1e1b4b" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Idea 1</text>
+  <rect x="844" y="199" width="42" height="18" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="865" y="212" text-anchor="middle" fill="#4338ca" font-size="9.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Hijo 1</text>
+
+  <g filter="url(#shadow-sm)">
+    <rect x="756" y="247" width="142" height="40" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  </g>
+  <text x="772" y="271" fill="#1e1b4b" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Idea 2</text>
+  <rect x="844" y="258" width="42" height="18" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="865" y="271" text-anchor="middle" fill="#4338ca" font-size="9.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Hijo 2</text>
+
+  <g filter="url(#shadow-sm)">
+    <rect x="756" y="306" width="142" height="40" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  </g>
+  <text x="772" y="330" fill="#1e1b4b" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Idea 3</text>
+  <rect x="844" y="317" width="42" height="18" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="865" y="330" text-anchor="middle" fill="#4338ca" font-size="9.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Hijo 3</text>
+
+  <!-- Bottom info strip -->
+  <rect x="510" y="382" width="404" height="60" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="526" y="396" width="44" height="32" rx="6" fill="#0f172a"/>
+  <text x="548" y="416" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700" font-family="ui-monospace, Consolas, monospace">Alt</text>
+  <text x="578" y="416" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">+</text>
+  <rect x="586" y="396" width="32" height="32" rx="6" fill="#4f46e5"/>
+  <text x="602" y="416" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="ui-monospace, Consolas, monospace">S</text>
+  <text x="632" y="408" fill="#1e293b" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Divide por saltos de línea</text>
+  <text x="632" y="425" fill="#64748b" font-size="10.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Pega una lista y desglósala en 1 tecla.</text>
+
+  <!-- Footer -->
+  <g filter="url(#shadow-sm)">
+    <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="40" y="492" width="4" height="20" rx="2" fill="#2563eb"/>
+  <text x="54" y="507" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <tspan fill="#2563eb" font-weight="800" letter-spacing="0.4">RESULTADO:</tspan>
+    <tspan fill="#334155" font-weight="500"> Reorganiza lluvias de ideas al instante combinando fragmentos o desglosando listas en ramas limpias.</tspan>
+  </text>
+</svg>

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect width="960" height="82" fill="#0f172a"/>
+  <rect x="0" y="80" width="960" height="2" fill="#1e293b"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#2563eb"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">#03</text>
+  <text x="100" y="38" fill="#ffffff" font-size="22" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Plegado progresivo por nivel</text>
+  <text x="100" y="60" fill="#94a3b8" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Desplegar +1 nivel · Plegar −1 nivel · Bandera &quot;Siempre desplegado&quot;</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#1e3a8a" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="796" cy="41" r="3.5" fill="#60a5fa"/>
+  <text x="862" y="45" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="0.8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">PRIORIDAD ALTA</text>
+
+  <!-- Left Card: HOY -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="102" width="258" height="360" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="46" y="118" width="46" height="22" rx="6" fill="#f1f5f9"/>
+  <text x="69" y="133" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="800" letter-spacing="0.6" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">HOY</text>
+  <text x="102" y="134" fill="#0f172a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Todo o nada</text>
+  <line x1="46" y1="152" x2="268" y2="152" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Option 1: Plegar nodo -->
+  <rect x="46" y="168" width="222" height="106" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="189" fill="#334155" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Plegar nodo</text>
+  <rect x="66" y="206" width="76" height="28" rx="6" fill="#334155"/>
+  <text x="104" y="224" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Rama A</text>
+  <line x1="142" y1="220" x2="156" y2="220" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="156" y="210" width="32" height="20" rx="10" fill="#e2e8f0"/>
+  <text x="172" y="224" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">...</text>
+  <text x="60" y="258" fill="#64748b" font-size="10.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Solo manual, nodo por nodo.</text>
+
+  <!-- Option 2: Plegar / Desplegar todo -->
+  <rect x="46" y="290" width="222" height="122" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="311" fill="#334155" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Plegar / Desplegar todo</text>
+  <!-- Mini crowded tree visual -->
+  <rect x="62" y="344" width="32" height="16" rx="4" fill="#334155"/>
+  <path d="M 94,352 L 112,334 M 94,352 L 112,352 M 94,352 L 112,370" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="112" y="328" width="24" height="10" rx="2" fill="#cbd5e1"/>
+  <rect x="112" y="347" width="24" height="10" rx="2" fill="#cbd5e1"/>
+  <rect x="112" y="366" width="24" height="10" rx="2" fill="#cbd5e1"/>
+  <path d="M 136,333 L 154,327 M 136,333 L 154,339 M 136,352 L 154,352 M 136,371 L 154,365 M 136,371 L 154,377" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="154" y="323" width="18" height="7" rx="2" fill="#94a3b8"/>
+  <rect x="154" y="335" width="18" height="7" rx="2" fill="#94a3b8"/>
+  <rect x="154" y="348" width="18" height="7" rx="2" fill="#94a3b8"/>
+  <rect x="154" y="361" width="18" height="7" rx="2" fill="#94a3b8"/>
+  <rect x="154" y="373" width="18" height="7" rx="2" fill="#94a3b8"/>
+  <path d="M 172,326 L 188,326 M 172,338 L 188,338 M 172,351 L 188,351 M 172,364 L 188,364 M 172,376 L 188,376" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="188" y="323" width="16" height="6" rx="1.5" fill="#cbd5e1"/>
+  <rect x="188" y="335" width="16" height="6" rx="1.5" fill="#cbd5e1"/>
+  <rect x="188" y="348" width="16" height="6" rx="1.5" fill="#cbd5e1"/>
+  <rect x="188" y="361" width="16" height="6" rx="1.5" fill="#cbd5e1"/>
+  <rect x="188" y="373" width="16" height="6" rx="1.5" fill="#cbd5e1"/>
+  <text x="234" y="356" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="ui-monospace, Consolas, monospace">0%→100%</text>
+  <text x="60" y="399" fill="#64748b" font-size="10.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Salta sin niveles intermedios.</text>
+
+  <rect x="52" y="427" width="210" height="22" rx="11" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="157" y="442" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Sin control por profundidad</text>
+
+  <!-- Transition Arrow -->
+  <g filter="url(#shadow-sm)">
+    <circle cx="313" cy="282" r="18" fill="#2563eb"/>
+  </g>
+  <path d="M 306,282 L 320,282 M 314,276 L 320,282 L 314,288" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Card: PROPUESTO -->
+  <g filter="url(#shadow)">
+    <rect x="340" y="102" width="592" height="360" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  </g>
+  <rect x="358" y="118" width="84" height="22" rx="6" fill="#dbeafe"/>
+  <text x="400" y="133" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800" letter-spacing="0.6" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">PROPUESTO</text>
+  <text x="452" y="134" fill="#0f172a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Navegación por nivel (N1 → N4)</text>
+  <line x1="358" y1="152" x2="914" y2="152" stroke="#f1f5f9" stroke-width="1.5"/>
+
+  <!-- Toolbar strip -->
+  <rect x="360" y="164" width="552" height="40" rx="9" fill="#0f172a"/>
+  <rect x="370" y="172" width="76" height="24" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="408" y="188" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700" font-family="ui-monospace, Consolas, monospace">−1 nivel</text>
+  <rect x="454" y="172" width="78" height="24" rx="6" fill="#2563eb"/>
+  <text x="493" y="188" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="ui-monospace, Consolas, monospace">+1 nivel</text>
+  <line x1="544" y1="172" x2="544" y2="196" stroke="#334155" stroke-width="1"/>
+
+  <text x="560" y="188" fill="#94a3b8" font-size="10.5" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Nivel:</text>
+  <rect x="596" y="173" width="28" height="22" rx="5" fill="#1e3a8a"/>
+  <text x="610" y="188" text-anchor="middle" fill="#bfdbfe" font-size="10.5" font-weight="700" font-family="ui-monospace, Consolas, monospace">N1</text>
+  <rect x="629" y="173" width="28" height="22" rx="5" fill="#1e3a8a"/>
+  <text x="643" y="188" text-anchor="middle" fill="#bfdbfe" font-size="10.5" font-weight="700" font-family="ui-monospace, Consolas, monospace">N2</text>
+  <rect x="662" y="173" width="28" height="22" rx="5" fill="#2563eb" stroke="#93c5fd" stroke-width="1"/>
+  <text x="676" y="188" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="ui-monospace, Consolas, monospace">N3</text>
+  <rect x="695" y="173" width="28" height="22" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="709" y="188" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600" font-family="ui-monospace, Consolas, monospace">N4</text>
+
+  <line x1="736" y1="172" x2="736" y2="196" stroke="#334155" stroke-width="1"/>
+  <rect x="748" y="172" width="152" height="24" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <circle cx="764" cy="184" r="4" fill="#34d399"/>
+  <text x="830" y="188" text-anchor="middle" fill="#a7f3d0" font-size="10.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Pin = Siempre visible</text>
+
+  <!-- Tree Canvas -->
+  <rect x="360" y="216" width="552" height="228" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Column depth guides -->
+  <line x1="422" y1="238" x2="422" y2="432" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <line x1="546" y1="238" x2="546" y2="432" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <line x1="686" y1="238" x2="686" y2="432" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+  <line x1="840" y1="238" x2="840" y2="432" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,4"/>
+
+  <text x="422" y="233" text-anchor="middle" fill="#64748b" font-size="10" font-weight="800" font-family="ui-monospace, Consolas, monospace">N1</text>
+  <text x="546" y="233" text-anchor="middle" fill="#64748b" font-size="10" font-weight="800" font-family="ui-monospace, Consolas, monospace">N2</text>
+  <text x="686" y="233" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="800" font-family="ui-monospace, Consolas, monospace">N3</text>
+  <text x="840" y="233" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="800" font-family="ui-monospace, Consolas, monospace">N4</text>
+
+  <!-- Connectors -->
+  <path d="M 464,330 C 480,330 480,270 494,270" fill="none" stroke="#64748b" stroke-width="1.8"/>
+  <path d="M 464,330 C 480,330 480,335 494,335" fill="none" stroke="#10b981" stroke-width="2"/>
+  <path d="M 464,330 C 480,330 480,404 494,404" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+
+  <path d="M 598,270 C 618,270 620,256 638,256" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+  <path d="M 598,270 C 618,270 620,294 638,294" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+  <path d="M 598,335 L 638,335" fill="none" stroke="#10b981" stroke-width="2"/>
+  <path d="M 734,294 L 796,294" fill="none" stroke="#3b82f6" stroke-width="1.8"/>
+
+  <!-- N1 Root -->
+  <g filter="url(#shadow-sm)">
+    <rect x="378" y="310" width="86" height="40" rx="9" fill="#0f172a"/>
+  </g>
+  <text x="421" y="334" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Estrategia</text>
+
+  <!-- N2: Producto -->
+  <rect x="494" y="253" width="104" height="34" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="546" y="274" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Producto</text>
+
+  <!-- N3: UX (folded +2) -->
+  <rect x="638" y="241" width="96" height="30" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="686" y="260" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">UX</text>
+  <rect x="738" y="247" width="30" height="18" rx="9" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="753" y="260" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="800" font-family="ui-monospace, Consolas, monospace">+2</text>
+
+  <!-- N3: API (expanded to N4) -->
+  <rect x="638" y="279" width="96" height="30" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="686" y="298" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">API</text>
+
+  <!-- N4: v2.1 -->
+  <rect x="796" y="279" width="88" height="30" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="840" y="298" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">v2.1</text>
+
+  <!-- N2: Operaciones (PINNED - Siempre desplegado) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="494" y="318" width="104" height="34" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  </g>
+  <text x="546" y="339" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Operaciones</text>
+  <!-- Green Pin Badge -->
+  <circle cx="598" cy="318" r="10" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="594.5" y="317" width="7" height="5.5" rx="1.2" fill="#ffffff"/>
+  <path d="M 596,317 V 314.8 A 2,2 0 0 1 600,314.8 V 317" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+  <!-- Tag beneath node -->
+  <rect x="480" y="357" width="132" height="19" rx="9.5" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="546" y="370" text-anchor="middle" fill="#047857" font-size="9.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Siempre desplegado</text>
+
+  <!-- N3: Soporte (kept visible) -->
+  <rect x="638" y="320" width="96" height="30" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="686" y="339" text-anchor="middle" fill="#065f46" font-size="11" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Soporte</text>
+  <rect x="740" y="325" width="92" height="20" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="786" y="339" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Visible al plegar</text>
+
+  <!-- N2: Marketing (folded +4) -->
+  <rect x="494" y="387" width="104" height="34" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="546" y="408" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Marketing</text>
+  <rect x="602" y="395" width="32" height="18" rx="9" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="618" y="408" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="800" font-family="ui-monospace, Consolas, monospace">+4</text>
+  <text x="644" y="408" fill="#64748b" font-size="10" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">4 hijos ocultos</text>
+
+  <!-- Footer -->
+  <g filter="url(#shadow-sm)">
+    <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="40" y="492" width="4" height="20" rx="2" fill="#2563eb"/>
+  <text x="54" y="507" font-size="13" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <tspan fill="#2563eb" font-weight="800" letter-spacing="0.4">RESULTADO:</tspan>
+    <tspan fill="#334155" font-weight="500"> Explora mapas grandes capa por capa manteniendo visibles las ramas críticas en todo momento.</tspan>
+  </text>
+</svg>

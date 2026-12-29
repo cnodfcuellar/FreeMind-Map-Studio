@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-6%" y="-8%" width="114%" height="124%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-sm" x="-6%" y="-10%" width="114%" height="130%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="82" fill="#0f172a"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#2563eb"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800">07</text>
+  <text x="100" y="38" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Numeración automática jerárquica</text>
+  <text x="100" y="60" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Prefijos 1. · 1.1. · 1.1.1. · 1.2. · 2. por rama o todo el mapa</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#1e3a8a"/>
+  <text x="855" y="45" text-anchor="middle" fill="#93c5fd" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRIORIDAD ALTA</text>
+
+  <!-- Left Card: HOY -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="100" width="388" height="364" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <rect x="46" y="116" width="52" height="22" rx="11" fill="#f1f5f9"/>
+  <text x="72" y="131" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">HOY</text>
+  <text x="108" y="131" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">Árbol sin prefijos jerárquicos</text>
+  <line x1="46" y1="148" x2="398" y2="148" stroke="#f1f5f9" stroke-width="1"/>
+
+  <!-- Left Tree Connectors -->
+  <path d="M 74 194 L 74 391 L 96 391" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="74" y1="221" x2="96" y2="221" stroke="#cbd5e1" stroke-width="1.8"/>
+  <path d="M 116 237 L 116 348 L 136 348" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="116" y1="264" x2="136" y2="264" stroke="#cbd5e1" stroke-width="1.8"/>
+  <path d="M 156 279 L 156 306 L 176 306" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 116 407 L 116 434 L 136 434" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Left Tree Nodes -->
+  <g filter="url(#shadow-sm)">
+    <rect x="48" y="160" width="136" height="34" rx="8" fill="#334155"/>
+    <text x="116" y="182" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Plan Anual</text>
+  </g>
+
+  <rect x="96" y="205" width="166" height="32" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="110" y="226" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Estrategia</text>
+
+  <rect x="136" y="249" width="162" height="30" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="150" y="269" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500">Metas Q1</text>
+
+  <rect x="176" y="292" width="156" height="28" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="190" y="311" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="500">Crecimiento</text>
+
+  <rect x="136" y="333" width="162" height="30" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="150" y="353" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500">Recursos</text>
+
+  <rect x="96" y="375" width="166" height="32" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="110" y="396" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Ejecución</text>
+
+  <rect x="136" y="419" width="162" height="30" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="150" y="439" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500">Lanzamiento</text>
+
+  <!-- Subtle muted hints on left -->
+  <text x="314" y="225" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-style="italic">¿Sección?</text>
+  <text x="342" y="310" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-style="italic">¿Nivel 3?</text>
+  <text x="314" y="395" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-style="italic">¿Sección?</text>
+
+  <!-- Center Transition Arrow -->
+  <g filter="url(#shadow-sm)">
+    <circle cx="445" cy="282" r="20" fill="#2563eb"/>
+  </g>
+  <path d="M 437 282 L 451 282 M 446 276 L 452 282 L 446 288" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Card: RESULTADO -->
+  <g filter="url(#shadow)">
+    <rect x="474" y="100" width="458" height="364" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  </g>
+  <rect x="492" y="115" width="84" height="22" rx="11" fill="#dbeafe"/>
+  <text x="534" y="130" text-anchor="middle" fill="#1d4ed8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">RESULTADO</text>
+
+  <!-- Toggle [Numeración: ON] -->
+  <rect x="734" y="111" width="180" height="30" rx="15" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="749" y="130" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">Numeración:</text>
+  <rect x="836" y="116" width="70" height="20" rx="10" fill="#2563eb"/>
+  <text x="859" y="130" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" font-weight="800">ON</text>
+  <circle cx="894" cy="126" r="7" fill="#ffffff"/>
+  <line x1="492" y1="148" x2="914" y2="148" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Right Tree Connectors -->
+  <path d="M 520 194 L 520 391 L 542 391" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+  <line x1="520" y1="221" x2="542" y2="221" stroke="#93c5fd" stroke-width="2"/>
+  <path d="M 562 237 L 562 348 L 582 348" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+  <line x1="562" y1="264" x2="582" y2="264" stroke="#93c5fd" stroke-width="2"/>
+  <path d="M 602 279 L 602 306 L 622 306" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 562 407 L 562 434 L 582 434" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Right Tree Nodes with Automatic Hierarchical Numbers -->
+  <g filter="url(#shadow-sm)">
+    <rect x="494" y="160" width="142" height="34" rx="8" fill="#0f172a"/>
+    <text x="565" y="182" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Plan Anual</text>
+  </g>
+
+  <!-- Scope chips next to Root -->
+  <rect x="652" y="164" width="96" height="24" rx="12" fill="#2563eb"/>
+  <text x="700" y="180" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600">Todo el mapa</text>
+  <rect x="756" y="164" width="84" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="798" y="180" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600">Solo rama</text>
+
+  <!-- 1. Estrategia -->
+  <g filter="url(#shadow-sm)">
+    <rect x="542" y="205" width="214" height="32" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.3"/>
+  </g>
+  <rect x="549" y="211" width="26" height="20" rx="5" fill="#2563eb"/>
+  <text x="562" y="225" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">1.</text>
+  <text x="584" y="226" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Estrategia</text>
+
+  <!-- 1.1. Metas Q1 -->
+  <g filter="url(#shadow-sm)">
+    <rect x="582" y="249" width="214" height="30" rx="7" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>
+  </g>
+  <rect x="589" y="254" width="38" height="20" rx="5" fill="#3b82f6"/>
+  <text x="608" y="268" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">1.1.</text>
+  <text x="636" y="269" fill="#1e293b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Metas Q1</text>
+
+  <!-- 1.1.1. Crecimiento -->
+  <g filter="url(#shadow-sm)">
+    <rect x="622" y="292" width="224" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  </g>
+  <rect x="629" y="296" width="50" height="20" rx="5" fill="#dbeafe"/>
+  <text x="654" y="310" text-anchor="middle" fill="#1d4ed8" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">1.1.1.</text>
+  <text x="688" y="310" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600">Crecimiento</text>
+
+  <!-- 1.2. Recursos -->
+  <g filter="url(#shadow-sm)">
+    <rect x="582" y="333" width="214" height="30" rx="7" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>
+  </g>
+  <rect x="589" y="338" width="38" height="20" rx="5" fill="#3b82f6"/>
+  <text x="608" y="352" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">1.2.</text>
+  <text x="636" y="353" fill="#1e293b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Recursos</text>
+
+  <!-- 2. Ejecución -->
+  <g filter="url(#shadow-sm)">
+    <rect x="542" y="375" width="214" height="32" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.3"/>
+  </g>
+  <rect x="549" y="381" width="26" height="20" rx="5" fill="#2563eb"/>
+  <text x="562" y="395" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">2.</text>
+  <text x="584" y="396" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Ejecución</text>
+
+  <!-- 2.1. Lanzamiento -->
+  <g filter="url(#shadow-sm)">
+    <rect x="582" y="419" width="214" height="30" rx="7" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>
+  </g>
+  <rect x="589" y="424" width="38" height="20" rx="5" fill="#3b82f6"/>
+  <text x="608" y="438" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">2.1.</text>
+  <text x="636" y="439" fill="#1e293b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Lanzamiento</text>
+
+  <!-- Auto-update callout badge -->
+  <rect x="774" y="377" width="138" height="28" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="843" y="395" text-anchor="middle" fill="#047857" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">↻ Recalcula al mover</text>
+
+  <!-- Subtle level indicators -->
+  <text x="858" y="310" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="10">Nivel 3</text>
+  <text x="812" y="225" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="10">Nivel 1</text>
+  <text x="812" y="268" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="10">Nivel 2</text>
+
+  <!-- Footer -->
+  <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="48" y="507" fill="#2563eb" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="800">RESULTADO:</text>
+  <text x="132" y="507" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Los prefijos jerárquicos se calculan solos y se renumeran al instante al mover, añadir o eliminar nodos.</text>
+</svg>

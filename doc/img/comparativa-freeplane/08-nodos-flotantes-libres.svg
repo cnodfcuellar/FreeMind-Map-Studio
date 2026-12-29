@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-6%" y="-8%" width="114%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+    <filter id="shadow-sm" x="-6%" y="-10%" width="114%" height="130%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="82" fill="#0f172a"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#2563eb"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800">08</text>
+  <text x="100" y="38" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Nodos flotantes libres (Post-it)</text>
+  <text x="100" y="60" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Posición manual (X, Y) independiente del layout + Restablecer</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#1e3a8a"/>
+  <text x="855" y="45" text-anchor="middle" fill="#93c5fd" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRIORIDAD ALTA</text>
+
+  <!-- Canvas Container -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="100" width="904" height="364" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  </g>
+  <rect x="29" y="139" width="902" height="324" rx="0" fill="url(#dots)" opacity="0.55"/>
+
+  <!-- Mini Canvas Toolbar -->
+  <path d="M 28 114 Q 28 100 42 100 L 918 100 Q 932 100 932 114 L 932 139 L 28 139 Z" fill="#f1f5f9"/>
+  <line x1="28" y1="139" x2="932" y2="139" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="48" cy="120" r="4.5" fill="#2563eb"/>
+  <text x="60" y="124" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">Layout: Mapa Mental</text>
+  <line x1="194" y1="110" x2="194" y2="130" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="208" y="109" width="128" height="22" rx="11" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="272" y="124" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">2 nodos flotantes</text>
+
+  <!-- Reset Position Chip -->
+  <g filter="url(#shadow-sm)">
+    <rect x="744" y="107" width="172" height="26" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  </g>
+  <path d="M 761 120 A 5.5 5.5 0 1 1 763.5 124.5" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M 758 117.5 L 761 120.5 L 764.5 118" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="774" y="124" fill="#1d4ed8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">Restablecer posición</text>
+
+  <!-- Left Zone: Auto-layout Tree -->
+  <rect x="46" y="156" width="446" height="290" rx="12" fill="#f8fafc" fill-opacity="0.55" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="62" y="176" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">ZONA DEL LAYOUT AUTOMÁTICO</text>
+
+  <!-- Smooth Mindmap Bezier Edges -->
+  <path d="M 184 304 C 206 304, 206 218, 228 218" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <path d="M 184 304 L 228 304" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+  <path d="M 184 304 C 206 304, 206 390, 228 390" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+
+  <path d="M 342 218 C 358 218, 358 202, 374 202" fill="none" stroke="#93c5fd" stroke-width="1.6"/>
+  <path d="M 342 218 C 358 218, 358 236, 374 236" fill="none" stroke="#93c5fd" stroke-width="1.6"/>
+  <path d="M 342 304 L 374 304" fill="none" stroke="#5eead4" stroke-width="1.6"/>
+  <path d="M 342 390 L 374 390" fill="none" stroke="#c4b5fd" stroke-width="1.6"/>
+
+  <!-- Root Node -->
+  <g filter="url(#shadow-sm)">
+    <rect x="62" y="284" width="122" height="40" rx="10" fill="#0f172a"/>
+    <text x="123" y="309" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Producto 2027</text>
+  </g>
+
+  <!-- Child Nodes -->
+  <g filter="url(#shadow-sm)">
+    <rect x="228" y="201" width="114" height="34" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4"/>
+    <text x="285" y="222" text-anchor="middle" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600">Investigación</text>
+  </g>
+  <g filter="url(#shadow-sm)">
+    <rect x="228" y="287" width="114" height="34" rx="8" fill="#ffffff" stroke="#2dd4bf" stroke-width="1.4"/>
+    <text x="285" y="308" text-anchor="middle" fill="#115e59" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600">Diseño UX</text>
+  </g>
+  <g filter="url(#shadow-sm)">
+    <rect x="228" y="373" width="114" height="34" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
+    <text x="285" y="394" text-anchor="middle" fill="#4c1d95" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600">Desarrollo</text>
+  </g>
+
+  <!-- Grandchild Nodes -->
+  <rect x="374" y="189" width="98" height="26" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="423" y="206" text-anchor="middle" fill="#1d4ed8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="500">Encuestas</text>
+
+  <rect x="374" y="223" width="98" height="26" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="423" y="240" text-anchor="middle" fill="#1d4ed8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="500">Análisis</text>
+
+  <rect x="374" y="291" width="98" height="26" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="423" y="308" text-anchor="middle" fill="#0f766e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="500">Prototipos</text>
+
+  <rect x="374" y="377" width="98" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="423" y="394" text-anchor="middle" fill="#6d28d9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="500">Sprints</text>
+
+  <!-- Right Zone Label -->
+  <text x="518" y="176" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">ESPACIO LIBRE (X, Y)</text>
+
+  <!-- Subtle dotted crosshair guides for Floating Node 1 -->
+  <line x1="518" y1="196" x2="562" y2="196" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="562" y1="160" x2="562" y2="196" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Subtle hidden dashed link from auto tree to Floating Node 2 -->
+  <path d="M 472 390 C 520 390, 534 374, 586 374" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 5"/>
+  <rect x="498" y="396" width="84" height="19" rx="5" fill="#f1f5f9"/>
+  <text x="540" y="409" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">línea oculta</text>
+
+  <!-- Floating Node 1: Amber Post-it -->
+  <g filter="url(#shadow)">
+    <path d="M 562 196 L 800 196 L 824 220 L 824 294 Q 824 302 816 302 L 570 302 Q 562 302 562 294 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+    <path d="M 800 196 L 800 214 Q 800 220 806 220 L 824 220 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="1.2"/>
+  </g>
+  <rect x="580" y="210" width="82" height="19" rx="5" fill="#fde68a"/>
+  <text x="621" y="223" text-anchor="middle" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.5">NOTA LIBRE</text>
+  <text x="580" y="252" fill="#78350f" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="800">Nota: Revisar Q3</text>
+  <text x="580" y="274" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Validar métricas con Finanzas</text>
+  <text x="580" y="290" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">antes del comité mensual.</text>
+
+  <!-- Blue circular drag handle on Post-it -->
+  <circle cx="562" cy="196" r="10.5" fill="#2563eb" stroke="#ffffff" stroke-width="2.2"/>
+  <path d="M 557 196 L 567 196 M 562 191 L 562 201" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Drag hint arrow -->
+  <path d="M 836 244 L 882 244" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arrow-blue)"/>
+  <text x="860" y="236" text-anchor="middle" fill="#2563eb" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700">Mover libre</text>
+
+  <!-- Coordinate pill -->
+  <g filter="url(#shadow-sm)">
+    <rect x="692" y="290" width="122" height="24" rx="6" fill="#0f172a"/>
+  </g>
+  <text x="753" y="306" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">(X: 620, Y: 185)</text>
+
+  <!-- Floating Node 2: Summary card with subtle dashed outline -->
+  <rect x="582" y="334" width="290" height="88" rx="12" fill="none" stroke="#60a5fa" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <g filter="url(#shadow)">
+    <rect x="588" y="340" width="278" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  </g>
+  <rect x="588" y="340" width="6" height="76" rx="3" fill="#3b82f6"/>
+  <text x="608" y="364" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700">Resumen de bloque</text>
+  <text x="608" y="384" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">3 frentes activos · Riesgo bajo</text>
+  <text x="608" y="401" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Siguiente hito: 30 Abr</text>
+  <rect x="760" y="349" width="94" height="20" rx="10" fill="#dbeafe"/>
+  <text x="807" y="363" text-anchor="middle" fill="#1d4ed8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700">Posición fija</text>
+
+  <!-- Blue drag handle on Floating Node 2 -->
+  <circle cx="588" cy="340" r="8.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="588" cy="340" r="2.2" fill="#ffffff"/>
+
+  <!-- Footer -->
+  <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="48" y="507" fill="#2563eb" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="800">RESULTADO:</text>
+  <text x="132" y="507" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Coloca notas, leyendas o resúmenes en cualquier coordenada (X, Y) sin desarmar el árbol automático.</text>
+</svg>

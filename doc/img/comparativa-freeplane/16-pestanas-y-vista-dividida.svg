@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-5%" y="-8%" width="110%" height="122%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.1"/>
+    </filter>
+    <filter id="shadow-sm" x="-10%" y="-12%" width="120%" height="132%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="82" fill="#0f172a"/>
+  <rect x="0" y="80" width="960" height="2" fill="#d97706" opacity="0.8"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#d97706"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800">#16</text>
+  <text x="100" y="38" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Pestañas múltiples y Vista Dividida</text>
+  <text x="100" y="60" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Trabaja en dos mapas o dos zonas del mismo mapa lado a lado</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#78350f"/>
+  <text x="855" y="45" text-anchor="middle" fill="#fcd34d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRIORIDAD MEDIA</text>
+
+  <!-- Editor Window Shell -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="98" width="904" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  </g>
+
+  <!-- Tab Bar -->
+  <rect x="28" y="98" width="904" height="44" rx="12" fill="#e2e8f0"/>
+  <rect x="28" y="128" width="904" height="14" fill="#e2e8f0"/>
+  <!-- Window dots -->
+  <circle cx="48" cy="120" r="5" fill="#f87171"/>
+  <circle cx="64" cy="120" r="5" fill="#fbbf24"/>
+  <circle cx="80" cy="120" r="5" fill="#34d399"/>
+
+  <!-- Tab 1: Proyecto A (Active Left) -->
+  <rect x="98" y="106" width="158" height="36" rx="8" fill="#ffffff"/>
+  <rect x="98" y="132" width="158" height="10" fill="#ffffff"/>
+  <rect x="98" y="106" width="158" height="3" rx="1.5" fill="#2563eb"/>
+  <circle cx="116" cy="125" r="4.5" fill="#2563eb"/>
+  <text x="128" y="129" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Proyecto A</text>
+  <text x="242" y="129" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">×</text>
+
+  <!-- Tab 2: Presupuesto (Active Right) -->
+  <rect x="262" y="106" width="164" height="36" rx="8" fill="#f0fdf4"/>
+  <rect x="262" y="132" width="164" height="10" fill="#f0fdf4"/>
+  <rect x="262" y="106" width="164" height="3" rx="1.5" fill="#059669"/>
+  <circle cx="280" cy="125" r="4.5" fill="#059669"/>
+  <text x="292" y="129" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Presupuesto</text>
+  <text x="412" y="129" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">×</text>
+
+  <!-- Tab 3: [+ Nuevo] -->
+  <rect x="434" y="110" width="84" height="26" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="476" y="127" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">+ Nuevo</text>
+
+  <!-- View Mode Toggle right side -->
+  <rect x="720" y="107" width="198" height="26" rx="13" fill="#cbd5e1"/>
+  <text x="765" y="124" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600">1 panel</text>
+  <rect x="814" y="109" width="102" height="22" rx="11" fill="#0f172a"/>
+  <rect x="824" y="115" width="11" height="10" rx="1.5" fill="none" stroke="#fcd34d" stroke-width="1.3"/>
+  <line x1="829.5" y1="115" x2="829.5" y2="125" stroke="#fcd34d" stroke-width="1.3"/>
+  <text x="874" y="124" text-anchor="middle" fill="#fcd34d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Split View</text>
+
+  <!-- Subheader bar -->
+  <rect x="28" y="142" width="904" height="28" fill="#f8fafc"/>
+  <line x1="28" y1="142" x2="932" y2="142" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="28" y1="170" x2="932" y2="170" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="46" cy="156" r="4" fill="#2563eb"/>
+  <text x="58" y="160" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Panel Izquierdo · Proyecto A</text>
+  <text x="458" y="160" text-anchor="end" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="10">100%</text>
+
+  <circle cx="508" cy="156" r="4" fill="#059669"/>
+  <text x="520" y="160" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Panel Derecho · Presupuesto</text>
+  <text x="916" y="160" text-anchor="end" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="10">90%</text>
+
+  <!-- Left Pane Background (subtle blue tint) -->
+  <rect x="29" y="170" width="443" height="262" fill="#f4f8ff"/>
+  <!-- Blue Tree Connectors -->
+  <path d="M168 300 C200 300, 198 228, 228 228" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <path d="M168 300 L228 300" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <path d="M168 300 C200 300, 198 372, 228 372" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <path d="M324 228 C340 228, 340 210, 356 210" fill="none" stroke="#60a5fa" stroke-width="1.6"/>
+  <path d="M324 228 C340 228, 340 246, 356 246" fill="none" stroke="#60a5fa" stroke-width="1.6"/>
+  <path d="M324 300 C340 300, 340 282, 356 282" fill="none" stroke="#60a5fa" stroke-width="1.6"/>
+  <path d="M324 300 C340 300, 340 318, 356 318" fill="none" stroke="#60a5fa" stroke-width="1.6"/>
+  <path d="M324 372 L356 372" fill="none" stroke="#60a5fa" stroke-width="1.6"/>
+
+  <!-- Left Blue Root -->
+  <g filter="url(#shadow-sm)">
+    <rect x="52" y="276" width="116" height="48" rx="10" fill="#2563eb"/>
+    <text x="110" y="305" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700">Proyecto A</text>
+  </g>
+  <!-- Left Blue Branches -->
+  <g filter="url(#shadow-sm)">
+    <rect x="228" y="210" width="96" height="36" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.3"/>
+    <text x="276" y="232" text-anchor="middle" fill="#1e40af" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Objetivos</text>
+
+    <rect x="228" y="282" width="96" height="36" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.3"/>
+    <text x="276" y="304" text-anchor="middle" fill="#1e40af" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Entregables</text>
+
+    <rect x="228" y="354" width="96" height="36" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.3"/>
+    <text x="276" y="376" text-anchor="middle" fill="#1e40af" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Riesgos</text>
+  </g>
+  <!-- Left Blue Leaves -->
+  <rect x="356" y="196" width="96" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="404" y="214" text-anchor="middle" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">MVP v1</text>
+  <rect x="356" y="232" width="96" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="404" y="250" text-anchor="middle" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Métricas</text>
+  <rect x="356" y="268" width="96" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="404" y="286" text-anchor="middle" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Diseño UI</text>
+  <rect x="356" y="304" width="96" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="404" y="322" text-anchor="middle" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">API REST</text>
+  <rect x="356" y="358" width="96" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="404" y="376" text-anchor="middle" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Plazos</text>
+
+  <!-- Right Pane Background (subtle emerald tint) -->
+  <rect x="488" y="170" width="443" height="262" fill="#f2fbf7"/>
+  <!-- Emerald Tree Connectors -->
+  <path d="M630 300 C662 300, 660 228, 690 228" fill="none" stroke="#059669" stroke-width="2.2"/>
+  <path d="M630 300 L690 300" fill="none" stroke="#059669" stroke-width="2.2"/>
+  <path d="M630 300 C662 300, 660 372, 690 372" fill="none" stroke="#059669" stroke-width="2.2"/>
+  <path d="M786 228 C802 228, 802 210, 816 210" fill="none" stroke="#34d399" stroke-width="1.6"/>
+  <path d="M786 228 C802 228, 802 246, 816 246" fill="none" stroke="#34d399" stroke-width="1.6"/>
+  <path d="M786 300 C802 300, 802 282, 816 282" fill="none" stroke="#34d399" stroke-width="1.6"/>
+  <path d="M786 300 C802 300, 802 318, 816 318" fill="none" stroke="#34d399" stroke-width="1.6"/>
+  <path d="M786 372 L816 372" fill="none" stroke="#34d399" stroke-width="1.6"/>
+
+  <!-- Right Emerald Root -->
+  <g filter="url(#shadow-sm)">
+    <rect x="512" y="276" width="118" height="48" rx="10" fill="#059669"/>
+    <text x="571" y="305" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700">Presupuesto</text>
+  </g>
+  <!-- Right Emerald Branches -->
+  <g filter="url(#shadow-sm)">
+    <rect x="690" y="210" width="96" height="36" rx="8" fill="#d1fae5" stroke="#34d399" stroke-width="1.3"/>
+    <text x="738" y="232" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Personal</text>
+
+    <rect x="690" y="282" width="96" height="36" rx="8" fill="#d1fae5" stroke="#34d399" stroke-width="1.3"/>
+    <text x="738" y="304" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Infra</text>
+
+    <rect x="690" y="354" width="96" height="36" rx="8" fill="#d1fae5" stroke="#34d399" stroke-width="1.3"/>
+    <text x="738" y="376" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Marketing</text>
+  </g>
+  <!-- Right Emerald Leaves -->
+  <rect x="816" y="196" width="98" height="28" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="865" y="214" text-anchor="middle" fill="#065f46" font-family="ui-monospace, Consolas, monospace" font-size="11">$24,000</text>
+  <rect x="816" y="232" width="98" height="28" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="865" y="250" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">2 roles</text>
+  <rect x="816" y="268" width="98" height="28" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="865" y="286" text-anchor="middle" fill="#065f46" font-family="ui-monospace, Consolas, monospace" font-size="11">Cloud $4k</text>
+  <rect x="816" y="304" width="98" height="28" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="865" y="322" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Licencias</text>
+  <rect x="816" y="358" width="98" height="28" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="865" y="376" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Campaña Q2</text>
+
+  <!-- Center Draggable Splitter -->
+  <rect x="472" y="170" width="16" height="262" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="476" y="272" width="8" height="58" rx="4" fill="#0f172a"/>
+  <circle cx="480" cy="291" r="1.4" fill="#fcd34d"/>
+  <circle cx="480" cy="301" r="1.4" fill="#fcd34d"/>
+  <circle cx="480" cy="311" r="1.4" fill="#fcd34d"/>
+  <!-- Small amber resize chevrons pill -->
+  <g filter="url(#shadow-sm)">
+    <rect x="454" y="394" width="52" height="22" rx="11" fill="#d97706"/>
+    <polyline points="466,401 462,405 466,409" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="463" y1="405" x2="497" y2="405" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="494,401 498,405 494,409" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Window Bottom Status Bar -->
+  <rect x="28" y="432" width="904" height="32" rx="12" fill="#f8fafc"/>
+  <rect x="28" y="432" width="904" height="12" fill="#f8fafc"/>
+  <line x1="28" y1="432" x2="932" y2="432" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="46" cy="448" r="4" fill="#94a3b8"/>
+  <text x="58" y="452" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Hoy: 1 solo mapa abierto a la vez</text>
+  <circle cx="520" cy="448" r="4" fill="#10b981"/>
+  <text x="532" y="452" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600">Nuevo: divisor arrastrable (50% / 50%) o 2 vistas del mismo mapa</text>
+
+  <!-- Footer -->
+  <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="507" fill="#d97706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="800">RESULTADO:</text>
+  <text x="142" y="507" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Compara mapas, copia ramas entre proyectos o navega dos zonas sin perder el contexto.</text>
+</svg>

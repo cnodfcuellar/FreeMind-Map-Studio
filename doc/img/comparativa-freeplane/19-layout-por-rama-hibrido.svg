@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Fondo con trama de puntos -->
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <rect width="960" height="540" fill="url(#dots)"/>
+
+  <!-- Cabecera editorial -->
+  <rect x="0" y="0" width="960" height="82" fill="#0f172a"/>
+  <rect x="28" y="21" width="56" height="40" rx="10" fill="#2563eb"/>
+  <text x="56" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800">#19</text>
+  <text x="100" y="38" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Layout por Rama y Global (Mapas Híbridos)</text>
+  <text x="100" y="60" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">Disposición y alineación de hijos global o por nodo · Heredar / Restablecer</text>
+  <rect x="778" y="26" width="154" height="30" rx="15" fill="#1e3a8a"/>
+  <text x="855" y="45" text-anchor="middle" fill="#93c5fd" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRIORIDAD ALTA</text>
+
+  <!-- PANEL IZQUIERDO: Hoy solo global + Selector de Disposición por Rama -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="100" width="320" height="362" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="28" y="100" width="320" height="40" rx="14" fill="#f1f5f9"/>
+  <rect x="28" y="126" width="320" height="14" fill="#f1f5f9"/>
+  <text x="46" y="125" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Selector de Disposición de Hijos</text>
+
+  <!-- Aviso "Hoy: Solo global" -->
+  <rect x="44" y="152" width="288" height="46" rx="9" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="58" y="171" fill="#b91c1c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">HOY EN FREEMIND MAP STUDIO</text>
+  <text x="58" y="188" fill="#7f1d1d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">1 solo layout global para todo el mapa (sin override)</text>
+
+  <!-- Etiqueta de selector -->
+  <text x="44" y="218" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">ALCANCE: [ Global ]  [ Solo esta rama ]</text>
+
+  <!-- Rejilla de 3x3 mini iconos (padre relleno azul + hijos contorno azul) -->
+  <!-- Fila 1: Columnas (izq, ambos, der) -->
+  <!-- Cell 1: Columna Izq -->
+  <rect x="44" y="232" width="88" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="97" y="254" width="22" height="12" rx="3" fill="#2563eb"/>
+  <rect x="57" y="242" width="24" height="8" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="57" y="256" width="24" height="8" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="57" y="270" width="24" height="8" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+
+  <!-- Cell 2: Ambos lados -->
+  <rect x="144" y="232" width="88" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="177" y="254" width="22" height="12" rx="3" fill="#2563eb"/>
+  <rect x="151" y="243" width="18" height="7" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="151" y="256" width="18" height="7" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="151" y="269" width="18" height="7" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="207" y="243" width="18" height="7" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="207" y="256" width="18" height="7" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="207" y="269" width="18" height="7" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+
+  <!-- Cell 3: Columna Der -->
+  <rect x="244" y="232" width="88" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="257" y="254" width="22" height="12" rx="3" fill="#2563eb"/>
+  <rect x="294" y="242" width="24" height="8" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="294" y="256" width="24" height="8" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="294" y="270" width="24" height="8" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+
+  <!-- Fila 2: Organigramas (fila arriba, fila abajo, columna abajo) -->
+  <!-- Cell 4: Fila arriba -->
+  <rect x="44" y="300" width="88" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="76" y="335" width="24" height="11" rx="3" fill="#2563eb"/>
+  <rect x="53" y="313" width="20" height="9" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="78" y="313" width="20" height="9" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="103" y="313" width="20" height="9" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+
+  <!-- Cell 5: Fila abajo (Organigrama ↓) -->
+  <rect x="144" y="300" width="88" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="176" y="312" width="24" height="11" rx="3" fill="#059669"/>
+  <rect x="153" y="335" width="20" height="9" rx="2" fill="none" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="178" y="335" width="20" height="9" rx="2" fill="none" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="203" y="335" width="20" height="9" rx="2" fill="none" stroke="#10b981" stroke-width="1.5"/>
+
+  <!-- Cell 6: Lista alineada abajo -->
+  <rect x="244" y="300" width="88" height="58" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="256" y="311" width="24" height="11" rx="3" fill="#d97706"/>
+  <rect x="285" y="327" width="32" height="7" rx="2" fill="none" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="285" y="337" width="32" height="7" rx="2" fill="none" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="285" y="347" width="32" height="7" rx="2" fill="none" stroke="#d97706" stroke-width="1.5"/>
+
+  <!-- Fila 3: Alineación + Auto/Heredar + Restablecer -->
+  <!-- Cell 7: Alineación arriba/centro/abajo -->
+  <rect x="44" y="368" width="88" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="56" y1="397" x2="120" y2="397" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <rect x="57" y="391" width="20" height="12" rx="3" fill="#2563eb"/>
+  <rect x="86" y="378" width="28" height="7" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.4"/>
+  <rect x="86" y="393" width="28" height="7" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.4"/>
+  <rect x="86" y="408" width="28" height="7" rx="2" fill="none" stroke="#3b82f6" stroke-width="1.4"/>
+  <circle cx="67" cy="397" r="3" fill="#ffffff"/>
+
+  <!-- Cell 8: Heredar / Auto -->
+  <rect x="144" y="368" width="88" height="58" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="188" cy="392" r="11" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+  <circle cx="188" cy="392" r="4" fill="#475569"/>
+  <text x="188" y="418" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700">Auto / Heredar</text>
+
+  <!-- Cell 9: Restablecer -->
+  <rect x="244" y="368" width="88" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M 297 394 A 11 11 0 1 1 288 382" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 284 377 L 289 383 L 281 386" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="288" y="418" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700">Restablecer</text>
+
+  <text x="188" y="448" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Padre relleno · Hijos contorno · Reglas relativas</text>
+
+  <!-- PANEL DERECHO: Resultado - Mapa Híbrido Real -->
+  <g filter="url(#shadow)">
+    <rect x="372" y="100" width="560" height="362" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>
+  <rect x="372" y="100" width="560" height="40" rx="14" fill="#eff6ff"/>
+  <rect x="372" y="126" width="560" height="14" fill="#eff6ff"/>
+  <text x="390" y="125" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Resultado: Mapa Híbrido (3 layouts conviviendo en el mismo mapa)</text>
+
+  <!-- Zona 1: Rama Izquierda (Hereda Global) -->
+  <rect x="392" y="156" width="166" height="288" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="404" y="166" width="118" height="20" rx="10" fill="#dbeafe"/>
+  <text x="463" y="180" text-anchor="middle" fill="#1d4ed8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700">HEREDA GLOBAL</text>
+
+  <!-- Raíz en el centro-izquierda del panel derecho -->
+  <rect x="572" y="256" width="112" height="52" rx="14" fill="#0f172a" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="628" y="279" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Estrategia</text>
+  <text x="628" y="296" text-anchor="middle" fill="#93c5fd" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10">2026 (Global)</text>
+
+  <!-- Rama izquierda radial -->
+  <path d="M 572 282 C 552 282, 548 272, 528 272" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <rect x="444" y="256" width="84" height="32" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="486" y="276" text-anchor="middle" fill="#1e3a8a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Ideas</text>
+
+  <!-- Hijos de Ideas (radial normal) -->
+  <path d="M 444 272 C 428 272, 424 226, 408 226" fill="none" stroke="#3b82f6" stroke-width="1.6"/>
+  <path d="M 444 272 C 428 272, 424 272, 408 272" fill="none" stroke="#3b82f6" stroke-width="1.6"/>
+  <path d="M 444 272 C 428 272, 424 318, 408 318" fill="none" stroke="#3b82f6" stroke-width="1.6"/>
+  <rect x="401" y="213" width="60" height="24" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2" transform="translate(0,0)"/>
+  <text x="431" y="229" text-anchor="middle" fill="#1e40af" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">Canal A</text>
+  <rect x="401" y="346" width="86" height="24" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="444" y="362" text-anchor="middle" fill="#1e40af" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">Alianzas</text>
+  <rect x="401" y="384" width="86" height="24" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="444" y="400" text-anchor="middle" fill="#1e40af" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">Innovación</text>
+  <path d="M 486 288 C 486 320, 502 358, 487 358" fill="none" stroke="#60a5fa" stroke-width="1.4"/>
+  <path d="M 486 288 C 486 348, 514 396, 487 396" fill="none" stroke="#60a5fa" stroke-width="1.4"/>
+
+  <!-- Zona 2: Rama Superior Derecha (Override: Organigrama Horizontal ↓) -->
+  <rect x="700" y="156" width="214" height="134" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <rect x="712" y="166" width="128" height="20" rx="10" fill="#d1fae5"/>
+  <text x="776" y="180" text-anchor="middle" fill="#047857" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.2" font-weight="700">OVERRIDE: FILA ↓</text>
+
+  <path d="M 684 270 C 718 270, 720 208, 762 208" fill="none" stroke="#059669" stroke-width="2.2"/>
+  <rect x="762" y="194" width="90" height="30" rx="8" fill="#059669"/>
+  <text x="807" y="213" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Equipo</text>
+
+  <!-- Hijos en fila horizontal debajo -->
+  <path d="M 807 224 L 807 238 M 740 238 L 874 238 M 740 238 L 740 250 M 807 238 L 807 250 M 874 238 L 874 250" fill="none" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="710" y="250" width="60" height="26" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.4"/>
+  <text x="740" y="267" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">UX</text>
+  <rect x="777" y="250" width="60" height="26" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.4"/>
+  <text x="807" y="267" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">Dev</text>
+  <rect x="844" y="250" width="60" height="26" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="1.4"/>
+  <text x="874" y="267" text-anchor="middle" fill="#065f46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">QA</text>
+
+  <!-- Zona 3: Rama Inferior Derecha (Override: Columna / Lista Vertical ↓) -->
+  <rect x="700" y="302" width="214" height="142" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <rect x="712" y="312" width="136" height="20" rx="10" fill="#fef3c7"/>
+  <text x="780" y="326" text-anchor="middle" fill="#b45309" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.2" font-weight="700">OVERRIDE: LISTA ↓</text>
+
+  <path d="M 684 294 C 712 294, 712 354, 728 354" fill="none" stroke="#d97706" stroke-width="2.2"/>
+  <rect x="728" y="340" width="76" height="28" rx="8" fill="#d97706"/>
+  <text x="766" y="358" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">Fases</text>
+
+  <!-- Hijos en lista vertical -->
+  <path d="M 744 368 L 744 422 M 744 384 L 764 384 M 744 403 L 764 403 M 744 422 L 764 422" fill="none" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="764" y="375" width="132" height="17" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="774" y="387" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">1. Investigación</text>
+  <rect x="764" y="394" width="132" height="17" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="774" y="406" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">2. Prototipo</text>
+  <rect x="764" y="413" width="132" height="17" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="774" y="425" fill="#92400e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600">3. Lanzamiento</text>
+
+  <!-- Flecha conectora izquierda -> derecha -->
+  <line x1="348" y1="282" x2="368" y2="282" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- Pie explicativo -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="480" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <text x="48" y="507" fill="#2563eb" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="800">RESULTADO:</text>
+  <text x="135" y="507" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Permite crear mapas híbridos sobrescribiendo dirección y alineación de hijos en cada rama, con herencia automática y botón Restablecer.</text>
+</svg>
