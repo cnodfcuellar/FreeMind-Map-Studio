@@ -1,6 +1,7 @@
 import type { MindMap, MindNode, CalculatedNodeLayout, EdgeProfile } from '../types/mindmap';
 import { isSquareRotated } from './rectangleCornerUtils';
 import { parseEdgePathPoints, dist, Point2D } from './edgeUtils';
+import { getNodeImages, getImagesForSlot, CORNER_POSITIONS, isCornerPosition } from './nodeImages';
 
 const HORIZONTAL_GAP = 54;
 const VERTICAL_GAP = 14;
@@ -178,24 +179,133 @@ function estimateNodeSizeInner(
   let imageExtraHeight = 0;
   let imageMinWidth = 0;
   const hexImgCap = node.shape === 'hexagon' ? 96 : Number.POSITIVE_INFINITY;
-  if (!isImageHidden && node.imageUrl) {
-    if (node.imagePosition === 'background') {
-      imageMinWidth = 70;
-      imageExtraHeight = 20;
-    } else if (node.imagePosition === 'left' || node.imagePosition === 'right') {
-      const imgW = Math.min(node.imageWidth || 100, hexImgCap);
-      const imgH = node.imageHeight || Math.round(imgW * 0.75);
-      extraWidth += imgW + 10;
-      imageExtraHeight = Math.max(0, imgH - 28);
-    } else {
-      // 'top', 'bottom', 'between'
-      const imgW = Math.min(node.imageWidth || 140, hexImgCap);
-      const isSvgOrSquare =
-        node.imageUrl.startsWith('data:image/svg') ||
-        /\.svg(\?|$)/i.test(node.imageUrl);
-      const imgH = node.imageHeight || Math.round(imgW * (isSvgOrSquare ? 1.0 : 0.85));
-      imageExtraHeight = imgH + 18;
-      imageMinWidth = imgW + 16;
+  const nodeImages = !isImageHidden ? getNodeImages(node) : [];
+  const imageLayoutMode = node.imageLayoutMode || 'grouped';
+  if (!isImageHidden && nodeImages.length > 0) {
+    const rawPos: string | undefined = node.imagePosition;
+    if (
+      nodeImages.length === 1 &&
+      imageLayoutMode === 'grouped' &&
+      !isCornerPosition(rawPos)
+    ) {
+      // Exact legacy 1-image estimation (0 regressions)
+      const firstUrl = nodeImages[0].url;
+      if (node.imagePosition === 'background') {
+        imageMinWidth = 70;
+        imageExtraHeight = 20;
+      } else if (node.imagePosition === 'left' || node.imagePosition === 'right') {
+        const imgW = Math.min(node.imageWidth || 100, hexImgCap);
+        const imgH = node.imageHeight || Math.round(imgW * 0.75);
+        extraWidth += imgW + 10;
+        imageExtraHeight = Math.max(0, imgH - 28);
+      } else {
+        // 'top', 'bottom', 'between', 'fit'
+        const imgW = Math.min(node.imageWidth || 140, hexImgCap);
+        const isSvgOrSquare =
+          firstUrl.startsWith('data:image/svg') || /\.svg(\?|$)/i.test(firstUrl);
+        const imgH = node.imageHeight || Math.round(imgW * (isSvgOrSquare ? 1.0 : 0.85));
+        imageExtraHeight = imgH + 18;
+        imageMinWidth = imgW + 16;
+      }
+    } else if (node.imagePosition !== 'background' || imageLayoutMode === 'per-slot') {
+      const estimateSlotBox = (
+        slot: 'top' | 'bottom' | 'left' | 'right' | 'between'
+      ): { w: number; h: number } | null => {
+        const res = getImagesForSlot(node, slot);
+        if (res.items.length === 0) return null;
+        const isSide = slot === 'left' || slot === 'right';
+
+        if (!res.isGrouped) {
+          const fallbackW = isSide ? 56 : 72;
+          const widths = res.items.map((it) => Math.min(it.width || fallbackW, hexImgCap));
+          const count = widths.length;
+          if (count <= 2) {
+            return {
+              w: widths.reduce((a, b) => a + b, 0) + Math.max(0, count - 1) * 6,
+              h: Math.round(Math.max(...widths) * 0.85),
+            };
+          }
+          const row1W = widths[0] + widths[1] + 6;
+          const row2W = (widths[2] || 0) + (widths[3] || 0) + (widths[3] ? 6 : 0);
+          const row1H = Math.round(Math.max(widths[0], widths[1]) * 0.85);
+          const row2H = Math.round(Math.max(widths[2] || 0, widths[3] || 0) * 0.85);
+          return {
+            w: Math.max(row1W, row2W),
+            h: row1H + row2H + 6,
+          };
+        }
+
+        const baseW = Math.min(node.imageWidth || (isSide ? 100 : 140), hexImgCap);
+
+        const count = res.items.length;
+        if (res.preset === 'grid-2x2') {
+          const cellW = Math.max(28, Math.floor((baseW - 6) / 2));
+          const rows = count > 2 ? 2 : 1;
+          return { w: baseW, h: rows * cellW + (rows - 1) * 6 };
+        }
+        if (res.preset === 'hero') {
+          const rest = Math.max(0, count - 1);
+          const miniW = rest > 0 ? Math.max(24, Math.floor((baseW - (rest - 1) * 6) / rest)) : 0;
+          return { w: baseW, h: Math.round(baseW * 0.72) + (rest > 0 ? miniW + 6 : 0) };
+        }
+        if (res.preset === 'column') {
+          const colW = Math.min(baseW, 88);
+          return { w: colW, h: count * Math.round(colW * 0.85) + (count - 1) * 6 };
+        }
+        if (res.preset === 'bento') {
+          const mainW = Math.max(48, Math.floor(baseW * 0.6));
+          const sideW = Math.max(26, Math.floor(baseW * 0.36));
+          const rest = Math.max(0, count - 1);
+          const sideH = rest > 0 ? rest * Math.round(sideW * 0.8) + (rest - 1) * 4 : 0;
+          return { w: baseW, h: Math.max(Math.round(mainW * 0.85), sideH) };
+        }
+        if (res.preset === 'stack') {
+          const size = Math.max(30, Math.min(54, Math.floor(baseW * 0.44)));
+          return { w: size + Math.max(0, count - 1) * Math.max(18, size - 12), h: size + 6 };
+        }
+        if (res.preset === 'fan') {
+          const cardW = Math.max(28, Math.floor(baseW * 0.44));
+          return { w: Math.min(baseW + 24, cardW * Math.min(count, 3) + 12), h: cardW + 22 };
+        }
+        if (res.preset === 'arc') {
+          const cellW = Math.max(24, Math.floor((baseW - (count - 1) * 6) / count));
+          return { w: baseW, h: cellW + (count >= 3 ? 16 : 4) };
+        }
+        if (res.preset === 'collage') {
+          const cardW = Math.max(30, Math.floor(baseW * 0.56));
+          return { w: Math.min(baseW + 24, cardW * Math.min(count, 3)), h: cardW + 18 };
+        }
+        // 'row'
+        const cellW = Math.max(24, Math.floor((baseW - (count - 1) * 6) / count));
+        return { w: baseW, h: cellW };
+      };
+
+      const leftBox = estimateSlotBox('left');
+      const rightBox = estimateSlotBox('right');
+      if (leftBox) {
+        extraWidth += leftBox.w + 10;
+        imageExtraHeight = Math.max(imageExtraHeight, Math.max(0, leftBox.h - 40));
+      }
+      if (rightBox) {
+        extraWidth += rightBox.w + 10;
+        imageExtraHeight = Math.max(imageExtraHeight, Math.max(0, rightBox.h - 40));
+      }
+
+      for (const vSlot of ['top', 'between', 'bottom'] as const) {
+        const box = estimateSlotBox(vSlot);
+        if (box) {
+          imageExtraHeight += box.h + 16;
+          imageMinWidth = Math.max(imageMinWidth, box.w + 16);
+        }
+      }
+
+      const hasCorners = CORNER_POSITIONS.some(
+        (corner) => getImagesForSlot(node, corner).items.length > 0
+      );
+      if (hasCorners) {
+        imageExtraHeight += 14;
+        imageMinWidth = Math.max(imageMinWidth, 120);
+      }
     }
   }
 

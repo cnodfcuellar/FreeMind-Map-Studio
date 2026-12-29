@@ -12,6 +12,17 @@
 </p>
 
 <p>
+  <img src="https://img.shields.io/badge/React-19-0284c7?style=flat-square&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.8" />
+  <img src="https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite&logoColor=white" alt="Vite 6" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Zustand-5-443e38?style=flat-square" alt="Zustand 5" />
+  <img src="https://img.shields.io/badge/Vitest-Pruebas-6e9f18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/pnpm-Package_Manager-f69220?style=flat-square&logo=pnpm&logoColor=white" alt="pnpm" />
+  <img src="https://img.shields.io/badge/Built_with-Google_Antigravity-4285f4?style=flat-square&logo=google&logoColor=white" alt="Built with Google Antigravity" />
+</p>
+
+<p>
   <a href="#-qué-puedes-hacer">Qué puedes hacer</a> ·
   <a href="#-un-vistazo-al-editor">Editor</a> ·
   <a href="#-diseña-y-personaliza-cada-idea">Diseño</a> ·

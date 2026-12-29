@@ -6,6 +6,116 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.97] — 2026-12-28: Reescritura Completa de `doc/FEATURE_TREE.md`
+
+### 🎯 Objetivo y Motivación
+`doc/FEATURE_TREE.md` seguía congelado en `2026-11-05` (mostraba `MenuBar` + `ToolBar` antiguas, 6 modales, 3 bordes, 1 imagen y omitía tramas, formas detalladas, sombras, fuentes y galería vectorial). Se reescribió contra el código real actual de `src/`.
+
+### 🚀 Cambios Realizados
+- **`doc/FEATURE_TREE.md`**: Sincronizado al 100% con **Fases 0–4.96**, detallando: `UnifiedTopBar` (incl. `Plegar todas / Desplegar todas` en la píldora central), `FilterBar` (2 filas completas con 7 filtros de progreso, 5 pills de metadatos, 4 rangos de fecha y `Árbol Contextual`), interacciones directas de `MindMapCanvas` / `MiniMap` (paneo, zoom al cursor, drag-and-drop anti-ciclos, tirador arrastrable de curvatura en conectores y tamaños `S/M/L` persistidos), `OutlineView` completo, menú contextual real, **18 fuentes offline** (`FontGalleryModal`), **297 SVGs** (`VectorGalleryModal` + licencias/GitHub), **hasta 4 imágenes por nodo** (**12 presets** + brújula 3×3), **520+ iconos (`lucide-icons/lucide · ISC`)**, **10 formas** con cualidades, **8 tramas SVG**, **6 estilos de borde/línea**, **7 aristas** + **4 perfiles** (`Uniforme`, `Cónica`, `Huso`, `Reloj`), **6 sombras**, **9 layouts** (incl. `Árbol ↓`), **8 temas**, **12 fondos**, **desglose exhaustivo de los 13 modales completos** (sin resúmenes: `FontGalleryModal`, `VectorGalleryModal`, `IconPackModal`, `CommandPaletteModal`, `HistoryTimelineModal`, `PdfExportModal`, `ImageExportModal`, `PresentationExportModal`, `ExportImportModal`, `ConnectorModal`, `TemplatesModal`, `SavedMapsModal`, `ShortcutsModal`), **64 pasos de historial**, **`.mp4`/`.webm`**, el desglose control-por-control ampliado de las **6 pestañas del `ToolPanel`** y el detalle completo de los **3 modos de presentación y sus modales de ajustes** (`Opciones (E)` en Clásica, controles/herramientas de Dinámica, `Configuración Global (Modo Prezi)` + `SlideDetailModal` en Elaborada 3D).
+
+---
+
+## 📌 [Fase 4.96] — 2026-12-27: Badges de Tecnologías en la Cabecera del `README.md`
+
+### 🎯 Objetivo y Motivación
+Mostrar de un vistazo el stack tecnológico del proyecto directamente debajo de los badges de producto en la portada del repositorio.
+
+### 🚀 Cambios Realizados
+- **`README.md`**: Añadida una segunda fila de insignias Shields.io (`flat-square` con logos oficiales) para **React 19**, **TypeScript 5.8**, **Vite 6**, **Tailwind CSS v4**, **Zustand 5**, **Vitest**, **pnpm** y **Google Antigravity**.
+
+---
+
+## 📌 [Fase 4.95] — 2026-12-27: Actualización de Documentación (`README.md`, Manual y Arquitectura)
+
+### 🎯 Objetivo y Motivación
+Sincronizar la documentación principal con las funciones incorporadas en las **Fases 4.76–4.94** (18 fuentes offline + `FontGalleryModal`, Galería Vectorial de 297 SVGs con atribución GitHub/licencia, hasta 4 imágenes por nodo con brújula 3×3 y 12 presets, iconos `lucide-icons/lucide · ISC`, e historial de 64 pasos / selector `.mp4`/`.webm`).
+
+### 🚀 Cambios Realizados
+- **`README.md`**: Actualizados los puntos destacados de tipografías offline (18), galería vectorial (297 SVGs), hasta 4 imágenes por nodo (12 presets + brújula 3×3), iconos `Lucide · ISC` y video `.mp4` / `.webm`.
+- **`doc/MANUAL_DE_USUARIO.md`**: Actualizada la sección *Pestaña Contenido*, reescrita la sección `4. Motor de Imágenes Adjuntas` (1–4 ranuras, 12 presets, brújula 3×3, galería de 297 SVGs y licencias), añadido origen `lucide-icons/lucide · ISC` en la sección `7` y añadida nueva sección `8. Catálogo de Tipografías Libres Offline (18 Fuentes)`.
+- **`doc/PROJECT_ARCHITECTURE.md`**: Actualizados inspector, 13 modales, 20 moléculas (+ `NodeImagesBlock` en `molecules/node/`), historial `40` → `64`, exportador `.mp4`/`.webm` y nuevas filas en la matriz (`utils/fonts.ts`, `utils/vectorGallery.ts`, `utils/nodeImages.ts`).
+
+---
+
+## 📌 [Fase 4.94] — 2026-12-27: Reemplazo de `Escalera` por `Arco` (Puente Visual a `0°`)
+
+### 🎯 Objetivo y Motivación
+Reemplazar el preset `Escalera` (`stairs`) por **`Arco` (`arc` — Puente Visual)**, una curva horizontal compacta sin solapamientos ni rotaciones (`0°`) que aprovecha mejor el espacio del nodo.
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`**, **`NodeImagesBlock.tsx`**, **`layoutEngine.ts`**, **`ContentTab.tsx`** y **`nodeImages.test.ts`**: Sustituido `'stairs'` (`Escalera`) por `'arc'` (`Arco`) con desfase vertical suave (`3: [12, 0, 12]`, `4: [14, 0, 0, 14]`), `gap-1.5` y rotación `0°`.
+
+---
+
+## 📌 [Fase 4.93] — 2026-12-27: Fix de Ancho y Espaciado en Modo `Por ranura` (`per-slot`)
+
+### 🎯 Objetivo y Motivación
+Corregir la separación horizontal/vertical excesiva cuando había 2 o más imágenes en una misma casilla lateral (`Derecha` / `Izquierda`) en modo `per-slot`, causada por estimar con `node.imageWidth * 2` en vez del `item.width` individual de cada ranura.
+
+### 🚀 Cambios Realizados
+- **`src/utils/layoutEngine.ts`**: En modo `per-slot`, `estimateSlotBox` suma el `item.width` real de cada imagen (fallback `56px` lateral / `72px` vertical) y ajusta la contribución vertical lateral (`Math.max(0, box.h - 40)`).
+- **`src/components/molecules/node/NodeImagesBlock.tsx`**: En modo `per-slot`, el tamaño por defecto por imagen es `56px` (lateral) / `72px` (vertical) en lugar de `node.imageWidth`.
+- **`src/components/molecules/node/NodeHeaderRow.tsx`**: Centra verticalmente (`items-center`) la fila horizontal cuando hay imágenes laterales en `left` o `right`.
+
+---
+
+## 📌 [Fase 4.92] — 2026-12-27: Fix de Posición `Derecha` (`→`) de Imágenes en el Nodo
+
+### 🎯 Objetivo y Motivación
+Al elegir la posición **`Derecha`** (o en los presets **`Lados`** y **`Cruz`**), la imagen derecha se renderizaba debajo del texto porque estaba ubicada en `NodeBadgesBar`, que es hermano inferior de `NodeHeaderRow` dentro del `flex-col` de `NodeComponent`.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/node/NodeHeaderRow.tsx`**: Movido `<NodeImagesBlock slot="right" />` dentro de la fila horizontal (`flex items-start`) inmediatamente a la derecha del bloque de título/cuerpo.
+- **`src/components/molecules/node/NodeBadgesBar.tsx`**: Eliminado el `<NodeImagesBlock slot="right" />` duplicado (conserva `slot="bottom"`).
+
+---
+
+## 📌 [Fase 4.91] — 2026-12-27: Ampliación a 12 Presets de Imágenes por Nodo (grilla 4×3)
+
+### 🎯 Objetivo y Motivación
+Completar la oferta de composiciones rápidas de **2–4 imágenes por nodo** pasando de **5 → 12 presets** organizados en una grilla `4×3`, cubriendo tanto formatos editoriales como distribuciones creativas.
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`**: Ampliado `NodeImageGroupPreset` a **12 presets**: `row`, `column`, `grid-2x2`, `hero`, `bento`, `stack`, `collage`, `fan`, `stairs`, `sides`, `cross`, `stickers`.
+- **`src/utils/nodeImages.ts`**: `applyImagePreset` añade lógica de 1 clic para `sides` (mitad `left`, mitad `right`, `0°`), `cross` (`top`, `right`, `bottom`, `left`, `0°`) y todos los agrupados (`column`, `bento`, `stack`, `fan`, `stairs`) limpiando siempre cualquier `rotation` residual.
+- **`src/components/molecules/node/NodeImagesBlock.tsx`**: Implementados los renderizadores para `column` (1×N vertical), `bento` (1 grande + apiladas), `stack` (badges circulares solapados), `fan` (abanico tipo baraja con ángulos y arco) y `stairs` (cascada diagonal escalonada).
+- **`src/utils/layoutEngine.ts`**: Estimación de dimensiones para `column`, `bento`, `stack`, `fan` y `stairs`.
+- **`src/components/organisms/toolpanel/ContentTab.tsx`**: Selector actualizado a grilla **`4×3` (12 botones)** y limpieza automática de rotación al volver a `Agrupado (Presets)`.
+- **`src/utils/__tests__/nodeImages.test.ts`**: Cobertura para los 7 nuevos presets y limpieza de `rotation`.
+
+---
+
+## 📌 [Fase 4.90] — 2026-12-27: Fix de Rotación Residual al Salir del Preset `Stickers`
+
+### 🎯 Objetivo y Motivación
+Después de aplicar el preset **`Stickers`** (que asigna rotaciones alternas `[-8°, 10°, 7°, -9°]`), al cambiar a `Fila`, `2×2`, `Hero` o `Collage` las imágenes conservaban su ángulo inclinado anterior.
+
+### 🚀 Cambios Realizados
+- **`src/utils/nodeImages.ts`**: `applyImagePreset` ahora elimina la propiedad `rotation` de cada imagen al cambiar a cualquier preset agrupado distinto de `'stickers'`.
+- **`src/components/molecules/node/NodeImagesBlock.tsx`**: `renderItemImg` solo aplica `item.rotation` cuando `allowRotation = true` (modo `'per-slot'`), y `collage` usa siempre sus propias rotaciones `COLLAGE_ROTATIONS`, asegurando `0°` en `Fila`, `2×2`, `Hero` y vista de 1 imagen agrupada.
+- **`src/utils/__tests__/nodeImages.test.ts`**: Añadida verificación de limpieza de `rotation` al volver desde `stickers` a `row` y `grid-2x2`.
+
+---
+
+## 📌 [Fase 4.89] — 2026-12-27: Hasta 4 Imágenes por Nodo + Brújula de 8 Posiciones (4 Lados + 4 Esquinas)
+
+### 🎯 Objetivo y Motivación
+Permitir combinar hasta **4 imágenes por nodo** (marcas, doodles, RPG, bocetos o fotos) tanto **agrupadas** con presets como **distribuidas por ranura** alrededor del nodo usando una **brújula 3×3 de 8 posiciones** (`↑ ↓ ← → ↖ ↗ ↙ ↘`), manteniendo 100% de retrocompatibilidad con `imageUrl`.
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`**: Añadidos `NodeImageCompassPosition`, `NodeImageLayoutMode`, `NodeImageGroupPreset`, `NodeImageItem` y campos `images`, `imageLayoutMode`, `imageGroupPreset` en `NodeImageConfig` (ampliando `imagePosition` con las 4 esquinas).
+- **`src/utils/nodeImages.ts`** *(nuevo)*: Helpers puros (`getNodeImages`, `buildNodeImageUpdates`, `applyImagePreset`, `getImagesForSlot`, `getOccupiedCompassMap`, `isCompassPosition`, `isCornerPosition`) con tope de `4` imágenes.
+- **`src/components/molecules/node/NodeImagesBlock.tsx`** *(nuevo)*: Componentes `NodeImagesBlock` (renderiza `row`, `grid-2x2`, `hero`, `collage` y `per-slot`) y `NodeCornerImages` (renderiza las 4 esquinas `↖ ↗ ↙ ↘` como stickers/bloques compactos sin recortarse).
+- **`NodeHeaderRow.tsx`**, **`NodeBadgesBar.tsx`**, **`NodeComponent.tsx`**: Integrados `NodeImagesBlock` y `NodeCornerImages` reemplazando el renderizado duplicado de una sola imagen.
+- **`src/utils/layoutEngine.ts`**: Medición exacta para 2–4 imágenes, modos `per-slot` y márgenes de esquina, conservando intacta la fórmula legacy para nodos de 1 imagen.
+- **`src/components/molecules/ImagePositionCompass.tsx`** *(nuevo)*: Brújula interactiva 3×3 de 8 posiciones con badges `#1`–`#4` en las casillas ocupadas.
+- **`src/components/organisms/toolpanel/ContentTab.tsx`**: Sección **`Imagen Adjunta`** actualizada con tira de 4 ranuras (`1/4`–`4/4`), reordenado `←`/`→`, switch **`Agrupado (Presets)` / `Por ranura (8 pos.)`**, 5 presets (`Fila`, `2×2`, `Hero`, `Collage`, `Stickers`), brújula 3×3, y sliders de tamaño/rotación por ranura.
+- **`VectorGalleryModal.tsx`**, **`ToolPanel.tsx`**, **`App.tsx`**: Barra contextual **`Nodo actual: X/4`** con toggle **`Añadir a #(X+1)` / `Reemplazar #(idx)`** al abrir la galería vectorial desde el panel.
+- **`src/utils/__tests__/nodeImages.test.ts`** *(nuevo)*: 4 pruebas unitarias cubriendo retrocompatibilidad, tope de 4, presets y las 8 posiciones.
+
+---
+
 ## 📌 [Fase 4.88] — 2026-12-27: Atribución de Origen (GitHub y Licencia) en Galería Vectorial, Fuentes e Iconos
 
 ### 🎯 Objetivo y Motivación

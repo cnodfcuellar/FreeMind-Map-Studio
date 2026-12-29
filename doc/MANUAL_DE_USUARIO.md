@@ -165,7 +165,7 @@ El componente orquestador visual [MindMapCanvas.tsx](../src/components/MindMapCa
 Deslizable desde el costado derecho con <kbd>Alt</kbd> + <kbd>P</kbd>, el [ToolPanel.tsx](../src/components/organisms/toolpanel/ToolPanel.tsx) se organiza en 6 pestañas especializadas con interfaces diseñadas al detalle:
 
 #### 1. 📝 Pestaña Contenido
-Configura el texto del nodo, tamaño de fuente, alineación, color, cuerpo/subtexto, fotos y metadatos:
+Configura el texto del nodo, cuerpo/subtexto, alineación, color, **Catálogo de Tipografías (18 fuentes libres offline)**, **hasta 4 imágenes por nodo** (12 presets + brújula de 8 posiciones + **Galería Vectorial de 297 SVGs**) y metadatos:
 ![Pestaña de Contenido](img/screenshots/screenshot-02-panel-contenido.png)
 
 #### 2. 🎨 Pestaña Estilos y Formas
@@ -325,10 +325,18 @@ A través del panel de propiedades (**ToolPanel**), cada nodo puede convertirse 
 * Admite direcciones web estándar (`https://...`), correos electrónicos (`mailto:...`) o deep-links a otros nodos del mismo mapa (`#node-id`).
 * Muestra un distintivo azul con icono de enlace para apertura inmediata en nueva pestaña con un solo clic.
 
-### 4. Motor de Imágenes Adjuntas
-* Monta fotografías, bocetos de UI o logotipos corporativos mediante URL.
-* **6 Posiciones de Ensamblado:** `top` (arriba del título), `bottom` (debajo del contenido), `left` (lateral izquierda), `right` (lateral derecha), `between` (entre título y cuerpo) y `fit`/`background` (relleno completo de la tarjeta).
-* **Control Métrico:** Deslizador de tamaño continuo de 60px a 500px de ancho/alto.
+### 4. Motor de Imágenes Adjuntas (Hasta 4 Imágenes por Nodo) y Galería Vectorial (297 SVGs)
+* **Hasta 4 ranuras por nodo (`1/4`–`4/4`):** añade imágenes por URL, archivo local o desde la **Galería Vectorial Interna (`VectorGalleryModal`)**, con controles para reordenar (`←` / `→`), reemplazar o eliminar cada ranura individualmente. Retrocompatible con mapas antiguos de una sola `imageUrl`.
+* **Modos de distribución:**
+  * *`Agrupado (Presets)`*: mueve todas las imágenes juntas como un solo bloque.
+  * *`Por ranura (8 pos.)`*: cada ranura `#1`–`#4` elige su propia posición, tamaño (`28–240px`) y rotación (`-45°` a `+45°`).
+* **12 Presets rápidos (`4×3`):** `Fila`, `Columna`, `2×2`, `Hero`, `Bento`, `Pila` (badges circulares solapados), `Collage` (polaroids inclinadas), `Abanico`, `Arco` (puente visual a `0°`), `Lados` (mitad izquierda/derecha), `Cruz` (`↑ → ↓ ←`) y `Stickers` (4 esquinas inclinadas). Al salir de `Stickers` hacia cualquier otro preset, la rotación se restablece automáticamente a `0°`.
+* **Brújula 3×3 de 8 posiciones:** coloca el bloque o cada ranura en `↖ Sup-Izq`, `↑ Arriba`, `↗ Sup-Der`, `← Izquierda`, `→ Derecha`, `↙ Inf-Izq`, `↓ Abajo` o `↘ Inf-Der` (con badges `#1`–`#4` en las casillas ocupadas), además de las opciones legacy `Entre texto` y `Ajustar`.
+* **Galería Vectorial Interna (297 SVGs 100% offline):** accesible desde el panel *Texto → Imagen Adjunta*, **`☰ Menú ▾ → Insertar y Formato`** y **`⌘K`**, mostrando barra contextual **`Nodo actual: X/4`** (*Añadir* / *Reemplazar*), **tinte de acento en vivo** (en bocetos, personajes y RPG Awesome) y **origen GitHub + licencia** en cada tarjeta y en el pie:
+  * **Temáticas (34), Bocetos (10) y Personajes (6):** `FreeMind Map Studio (Interno)` · **MIT**.
+  * **Marcas (48):** `pheralb/svgl` · **MIT**.
+  * **Videojuegos / RPG (48):** `nagoshiashumari/Rpg-Awesome` · **BSD-2-Clause / CC BY 3.0**.
+  * **Doodles (151):** `MariaLetta/mega-doodles-pack` · **CC BY-SA 4.0**.
 
 ### 5. Barra de Progreso de Tareas (0% a 100%)
 * Permite dar seguimiento al estado de ejecución de proyectos.
@@ -342,12 +350,24 @@ A través del panel de propiedades (**ToolPanel**), cada nodo puede convertirse 
 * Permite catalogar nodos con palabras clave (ej. `#urgente`, `#backend`, `#marketing`, `#diseño`).
 * Se renderizan como píldoras de colores y habilitan el filtrado instantáneo por metadatos.
 
-### 7. Catálogo de Iconoteca Vectorial (520+ Iconos)
+### 7. Catálogo de Iconoteca Vectorial (520+ Iconos · `Lucide`)
 * Modal especializado [IconPackModal.tsx](../src/components/Modals/IconPackModal.tsx) con más de 520 glifos vectoriales clasificados en 12 categorías:
   * *Acciones, Negocios, Educación, Desarrollo, Emociones, Flechas, Estado, Clima, Multimedia, Seguridad, etc.*
+* **Origen y licencia:** basado en **`lucide-icons/lucide`** bajo licencia **`ISC`** (enlace directo al repositorio oficial en el pie del explorador).
 * Permite tintar individualmente cada icono y asignar múltiples iconos por nodo:
 
 ![Pestaña de Iconoteca](img/screenshots/screenshot-04-panel-iconoteca.png)
+
+### 8. Catálogo de Tipografías Libres Offline (18 Fuentes)
+* Ventana interactiva [FontGalleryModal.tsx](../src/components/Modals/FontGalleryModal.tsx) accesible desde **Panel lateral (*Texto → Explorar Catálogo de Tipografías*)**, **`☰ Menú ▾ → Insertar y Formato`** y la **Paleta de Comandos (`⌘K`)**.
+* Incluye **vista previa editable en vivo** (precargada del nodo), toggle **negrita (`B`)**, control de tamaño (`12–30px`), selector **`Título` / `Cuerpo`**, alcance **`Solo nodo` / `Rama`** (en un solo paso de *undo*), buscador y 7 pestañas de categoría:
+  * *Modernas / Adobe*: `Plus Jakarta Sans`, `Source Sans 3`, `Source Serif 4`.
+  * *Código / Consolas*: `Source Code Pro`, `JetBrains Mono`, `Inconsolata`, `IBM Plex Mono`.
+  * *Clásicas / Máquina*: `Tinos`, `Special Elite`.
+  * *Cómic / Cursiva*: `Comic Neue`, `Bangers`, `Dancing Script`, `Caveat`.
+  * *Gótica*: `UnifrakturMaguntia`, `Pirata One`.
+  * *LED / Reloj LCD*: `Orbitron`, `VT323`, `DSEG14 Classic`.
+* Todas son **100% offline** (subconjunto `latin` `.woff2`) y cada tarjeta muestra su **licencia (`SIL OFL 1.1` / `Apache 2.0`)** y enlace al **repositorio oficial en GitHub**.
 
 ---
 

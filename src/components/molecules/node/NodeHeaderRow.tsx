@@ -2,6 +2,8 @@ import React, { useRef, useEffect } from 'react';
 import type { MindNode, MindMapTheme } from '../../../types/mindmap';
 import { renderNodeIcon } from '../../../utils/iconMap';
 import { GripVertical } from 'lucide-react';
+import { NodeImagesBlock } from './NodeImagesBlock';
+import { getImagesForSlot } from '../../../utils/nodeImages';
 
 export interface NodeHeaderRowProps {
   node: MindNode;
@@ -138,26 +140,15 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
     : contentStyle;
 
   const textShadowStyle = computeNodeTextShadow(node);
-  const imageShadowStyle = computeNodeImageShadow(node);
+  const hasSideImages =
+    !isImageHidden &&
+    (getImagesForSlot(node, 'left').items.length > 0 ||
+      getImagesForSlot(node, 'right').items.length > 0);
 
   return (
     <>
-      {/* Top Image if position is top, fit or default */}
-      {!isImageHidden && node.imageUrl && (!node.imagePosition || node.imagePosition === 'top' || node.imagePosition === 'fit') && (
-        <div className={`w-full flex justify-center mb-1.5 ${imageShadowStyle ? 'overflow-visible' : 'overflow-hidden'} rounded-lg relative z-10`} style={mediaStyle}>
-          <img
-            src={node.imageUrl}
-            alt=""
-            className="rounded-lg object-contain pointer-events-none shadow-2xs transition-all"
-            style={{
-              width: `${node.imageWidth || 140}px`,
-              maxWidth: '100%',
-              height: 'auto',
-              filter: imageShadowStyle,
-            }}
-          />
-        </div>
-      )}
+      {/* Top Image(s) if position is top, fit or default */}
+      <NodeImagesBlock node={node} slot="top" isImageHidden={isImageHidden} mediaStyle={mediaStyle} />
 
       {/* Top Icons & Status / Progress Row (Placed OVER / ABOVE the Title) */}
       {((!isIconsHidden && node.icons && node.icons.length > 0 && node.iconPosition !== 'left') ||
@@ -195,7 +186,7 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
       )}
 
       {/* Node Content Container (Side elements + Title/Body) */}
-      <div className="flex items-start gap-1.5 w-full relative z-10">
+      <div className={`flex ${hasSideImages ? 'items-center' : 'items-start'} gap-1.5 w-full relative z-10`}>
         {/* Drag handle on hover (non-root) */}
         {!isRoot && isHovered && (
           <div
@@ -231,22 +222,8 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
           </div>
         )}
 
-        {/* Left Attached Content Image */}
-        {!isImageHidden && node.imageUrl && node.imagePosition === 'left' && (
-          <div className={`shrink-0 flex items-center justify-center ${imageShadowStyle ? 'overflow-visible' : 'overflow-hidden'} rounded-lg relative z-10 mr-1.5`} style={mediaStyle}>
-            <img
-              src={node.imageUrl}
-              alt=""
-              className="rounded-lg object-contain pointer-events-none shadow-2xs transition-all"
-              style={{
-                width: `${node.imageWidth || 100}px`,
-                maxWidth: '100%',
-                height: 'auto',
-                filter: imageShadowStyle,
-              }}
-            />
-          </div>
-        )}
+        {/* Left Attached Content Image(s) */}
+        <NodeImagesBlock node={node} slot="left" isImageHidden={isImageHidden} mediaStyle={mediaStyle} />
 
         {/* Main Text Content (Title & Body) */}
         <div className="flex-1 min-w-0 flex flex-col justify-center overflow-hidden z-10" style={contentStyle}>
@@ -289,22 +266,8 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
                 {node.text || 'Nuevo Nodo'}
               </div>
 
-              {/* Between Image (between title and body) */}
-              {!isImageHidden && node.imageUrl && node.imagePosition === 'between' && (
-                <div className={`w-full flex justify-center my-1.5 ${imageShadowStyle ? 'overflow-visible' : 'overflow-hidden'} rounded-lg relative z-10`} style={mediaStyle}>
-                  <img
-                    src={node.imageUrl}
-                    alt=""
-                    className="rounded-lg object-contain pointer-events-none shadow-2xs transition-all"
-                    style={{
-                      width: `${node.imageWidth || 140}px`,
-                      maxWidth: '100%',
-                      height: 'auto',
-                      filter: imageShadowStyle,
-                    }}
-                  />
-                </div>
-              )}
+              {/* Between Image(s) (between title and body) */}
+              <NodeImagesBlock node={node} slot="between" isImageHidden={isImageHidden} mediaStyle={mediaStyle} />
 
               {/* Body (Cuerpo del nodo) */}
               {!isBodyHidden && node.body && node.body.trim().length > 0 && (
@@ -332,6 +295,9 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
             </>
           )}
         </div>
+
+        {/* Right Attached Content Image(s) — dentro de la fila flex horizontal junto al texto */}
+        <NodeImagesBlock node={node} slot="right" isImageHidden={isImageHidden} mediaStyle={mediaStyle} />
       </div>
     </>
   );

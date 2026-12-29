@@ -13,6 +13,7 @@ import { NodeForkHooks } from './molecules/node/NodeForkHooks';
 import { NodeHeaderRow } from './molecules/node/NodeHeaderRow';
 import { NodeBadgesBar } from './molecules/node/NodeBadgesBar';
 import { NodeActionButtons } from './molecules/node/NodeActionButtons';
+import { NodeCornerImages } from './molecules/node/NodeImagesBlock';
 import { isRectangleSvgShape, isSquareRotated, resolveRectangleCorners } from '../utils/rectangleCornerUtils';
 import { isOvalSvgShape, computeOvalPadding, computePillPadding } from '../utils/ovalShapeUtils';
 import { computeArrowContentPadding } from '../utils/arrowShapeUtils';
@@ -275,6 +276,9 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         branchColor={branchColor}
         isRoot={isRoot}
       />
+
+      {/* 2c. Corner / Sticker Attached Images (↖ ↗ ↙ ↘) */}
+      <NodeCornerImages node={node} isImageHidden={isImageHidden} />
 
       {/* 3. Header Row (Top Image, Top Icons, Drag Handle, Title & Body) */}
       <NodeHeaderRow

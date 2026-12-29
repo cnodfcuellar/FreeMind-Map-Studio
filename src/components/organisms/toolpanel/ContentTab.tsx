@@ -1,5 +1,5 @@
 import React from 'react';
-import type { MindNode } from '../../../types/mindmap';
+import type { MindNode, NodeImageGroupPreset } from '../../../types/mindmap';
 import { CollapsibleSection } from '../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../atoms/ColorPicker';
 import { SliderInput } from '../../atoms/SliderInput';
@@ -7,11 +7,22 @@ import { Switch } from '../../atoms/Switch';
 import { CompactTextToolbar } from '../../molecules/CompactTextToolbar';
 import { FontFamilySelector } from '../../molecules/FontFamilySelector';
 import { CompactTextShadowControl } from '../../molecules/CompactTextShadowControl';
+import { ImagePositionCompass } from '../../molecules/ImagePositionCompass';
 import { TagManager } from '../../molecules/TagManager';
 import { VectorGalleryModal } from '../../Modals/VectorGalleryModal';
 import { FontGalleryModal, type FontGalleryTarget } from '../../Modals/FontGalleryModal';
 import { VECTOR_GALLERY } from '../../../utils/vectorGallery';
 import { FONT_CATALOG } from '../../../utils/fonts';
+import {
+  MAX_NODE_IMAGES,
+  COMPASS_LABELS,
+  applyImagePreset,
+  buildNodeImageUpdates,
+  createNodeImageItem,
+  getNodeImages,
+  getOccupiedCompassMap,
+  isCompassPosition,
+} from '../../../utils/nodeImages';
 import {
   Type,
   FileText,
@@ -35,7 +46,7 @@ interface ContentTabProps {
   selectedNode: MindNode;
   onUpdateNode: (nodeId: string, updates: Partial<MindNode>) => void;
   onOpenIconPackModal?: () => void;
-  onOpenVectorGalleryModal?: () => void;
+  onOpenVectorGalleryModal?: (options?: { mode?: 'add' | 'replace'; slotIndex?: number }) => void;
   onOpenFontGalleryModal?: (target?: FontGalleryTarget) => void;
 }
 
@@ -54,7 +65,93 @@ export const ContentTab: React.FC<ContentTabProps> = ({
   });
 
   const [isVectorGalleryOpen, setIsVectorGalleryOpen] = React.useState(false);
+  const [localGalleryMode, setLocalGalleryMode] = React.useState<'add' | 'replace'>('add');
   const [localFontGalleryTarget, setLocalFontGalleryTarget] = React.useState<FontGalleryTarget | null>(null);
+  const [activeImageIdx, setActiveImageIdx] = React.useState(0);
+
+  const nodeImages = getNodeImages(selectedNode);
+  const safeActiveIdx = nodeImages.length > 0 ? Math.min(activeImageIdx, nodeImages.length - 1) : 0;
+  const activeImage = nodeImages[safeActiveIdx];
+  const imageLayoutMode = selectedNode.imageLayoutMode || 'grouped';
+  const occupiedCompassMap = React.useMemo(
+    () => (imageLayoutMode === 'per-slot' ? getOccupiedCompassMap(nodeImages) : undefined),
+    [imageLayoutMode, nodeImages]
+  );
+
+  React.useEffect(() => {
+    setActiveImageIdx(0);
+  }, [selectedNode.id]);
+
+  const openVectorGallery = (mode: 'add' | 'replace', slotIndex = safeActiveIdx) => {
+    if (onOpenVectorGalleryModal) {
+      onOpenVectorGalleryModal({ mode, slotIndex });
+    } else {
+      setLocalGalleryMode(mode);
+      setIsVectorGalleryOpen(true);
+    }
+  };
+
+  const handleSetSlotUrl = (url: string) => {
+    const trimmed = url.trim();
+    if (!trimmed) {
+      if (nodeImages.length === 0) return;
+      const next = nodeImages.filter((_, idx) => idx !== safeActiveIdx);
+      onUpdateNode(selectedNode.id, buildNodeImageUpdates(next));
+      setActiveImageIdx(Math.max(0, safeActiveIdx - 1));
+      return;
+    }
+    if (nodeImages.length === 0) {
+      onUpdateNode(
+        selectedNode.id,
+        buildNodeImageUpdates([createNodeImageItem(trimmed, { position: 'top' })], {
+          imagePosition: selectedNode.imagePosition || 'top',
+        })
+      );
+      return;
+    }
+    const next = nodeImages.map((img, idx) => (idx === safeActiveIdx ? { ...img, url: trimmed } : img));
+    onUpdateNode(selectedNode.id, buildNodeImageUpdates(next));
+  };
+
+  const handleAddOrReplaceImage = (url: string, mode: 'add' | 'replace' = 'add') => {
+    if (mode === 'replace' && nodeImages.length > 0) {
+      const next = nodeImages.map((img, idx) => (idx === safeActiveIdx ? { ...img, url } : img));
+      onUpdateNode(selectedNode.id, buildNodeImageUpdates(next));
+      return;
+    }
+    if (nodeImages.length >= MAX_NODE_IMAGES) {
+      const next = nodeImages.map((img, idx) => (idx === safeActiveIdx ? { ...img, url } : img));
+      onUpdateNode(selectedNode.id, buildNodeImageUpdates(next));
+      return;
+    }
+    const next = [
+      ...nodeImages,
+      createNodeImageItem(url, {
+        position: isCompassPosition(selectedNode.imagePosition) ? selectedNode.imagePosition : 'top',
+      }),
+    ];
+    onUpdateNode(
+      selectedNode.id,
+      buildNodeImageUpdates(next, { imagePosition: selectedNode.imagePosition || 'top' })
+    );
+    setActiveImageIdx(next.length - 1);
+  };
+
+  const handleRemoveSlot = (idxToRemove: number) => {
+    const next = nodeImages.filter((_, idx) => idx !== idxToRemove);
+    onUpdateNode(selectedNode.id, buildNodeImageUpdates(next));
+    setActiveImageIdx(Math.max(0, Math.min(safeActiveIdx, next.length - 1)));
+  };
+
+  const handleMoveSlot = (dir: -1 | 1) => {
+    const targetIdx = safeActiveIdx + dir;
+    if (targetIdx < 0 || targetIdx >= nodeImages.length) return;
+    const next = [...nodeImages];
+    const [moved] = next.splice(safeActiveIdx, 1);
+    next.splice(targetIdx, 0, moved);
+    onUpdateNode(selectedNode.id, buildNodeImageUpdates(next));
+    setActiveImageIdx(targetIdx);
+  };
 
   const toggleSection = (s: string) => {
     setSectionsOpen((prev) => ({ ...prev, [s]: !prev[s] }));
@@ -274,22 +371,22 @@ export const ContentTab: React.FC<ContentTabProps> = ({
         )}
       </CollapsibleSection>
 
-      {/* 3. Imagen de Contenido */}
+      {/* 3. Imagen de Contenido (hasta 4 ranuras + brújula de 8 posiciones) */}
       <CollapsibleSection
         title="Imagen Adjunta"
-        subtitle="Ilustración dentro del nodo"
+        subtitle={`Hasta ${MAX_NODE_IMAGES} ilustraciones por nodo`}
         isOpen={sectionsOpen.image}
         onToggle={() => toggleSection('image')}
         icon={<ImageIcon className="w-3.5 h-3.5" />}
         action={
-          selectedNode.imageUrl ? (
+          nodeImages.length > 0 ? (
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onUpdateNode(selectedNode.id, { hideImage: !selectedNode.hideImage });
               }}
-              title={selectedNode.hideImage ? 'Mostrar imagen en el lienzo' : 'Ocultar imagen en el lienzo'}
+              title={selectedNode.hideImage ? 'Mostrar imágenes en el lienzo' : 'Ocultar imágenes en el lienzo'}
               className={`p-1 rounded-md transition-colors cursor-pointer ${
                 selectedNode.hideImage
                   ? 'bg-amber-100 text-amber-700 hover:bg-amber-200'
@@ -301,27 +398,133 @@ export const ContentTab: React.FC<ContentTabProps> = ({
           ) : undefined
         }
         badge={
-          selectedNode.imageUrl ? (
+          nodeImages.length > 0 ? (
             <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
               selectedNode.hideImage ? 'text-amber-700 bg-amber-100' : 'text-blue-700 bg-blue-100'
             }`}>
-              {selectedNode.hideImage ? 'Oculta' : 'Activa'}
+              {selectedNode.hideImage ? 'Ocultas' : `${nodeImages.length}/${MAX_NODE_IMAGES}`}
             </span>
           ) : undefined
         }
       >
         <div className="space-y-2.5">
+          {/* Tira de 4 ranuras */}
+          {nodeImages.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-semibold text-[var(--sp-muted)] uppercase tracking-wider">
+                  Ranuras del nodo ({nodeImages.length}/{MAX_NODE_IMAGES})
+                </span>
+                {nodeImages.length >= 2 && (
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={safeActiveIdx === 0}
+                      onClick={() => handleMoveSlot(-1)}
+                      title="Mover ranura a la izquierda"
+                      className="px-1.5 py-0.5 rounded border border-[var(--sp-border)] bg-[var(--sp-input)] text-[10px] font-semibold text-[var(--sp-text)] hover:bg-[var(--sp-hover)] disabled:opacity-40 cursor-pointer"
+                    >
+                      ←
+                    </button>
+                    <button
+                      type="button"
+                      disabled={safeActiveIdx >= nodeImages.length - 1}
+                      onClick={() => handleMoveSlot(1)}
+                      title="Mover ranura a la derecha"
+                      className="px-1.5 py-0.5 rounded border border-[var(--sp-border)] bg-[var(--sp-input)] text-[10px] font-semibold text-[var(--sp-text)] hover:bg-[var(--sp-hover)] disabled:opacity-40 cursor-pointer"
+                    >
+                      →
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-4 gap-1.5">
+                {nodeImages.map((img, idx) => {
+                  const isActive = idx === safeActiveIdx;
+                  const slotPos = isCompassPosition(img.position) ? img.position : 'top';
+                  return (
+                    <div
+                      key={img.id}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveImageIdx(idx)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setActiveImageIdx(idx);
+                        }
+                      }}
+                      className={`relative rounded-lg border p-1 flex flex-col items-center gap-0.5 cursor-pointer transition-all bg-white dark:bg-slate-900 ${
+                        isActive
+                          ? 'border-blue-600 ring-2 ring-blue-500/25'
+                          : 'border-[var(--sp-border)] hover:border-blue-400'
+                      }`}
+                    >
+                      <span
+                        className={`absolute top-0.5 left-0.5 px-1 rounded text-[8.5px] font-bold leading-tight ${
+                          isActive ? 'bg-blue-600 text-white' : 'bg-slate-800/85 text-white'
+                        }`}
+                      >
+                        {idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleRemoveSlot(idx);
+                        }}
+                        title={`Quitar imagen #${idx + 1}`}
+                        className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-white dark:bg-slate-800 border border-[var(--sp-border)] text-slate-500 hover:text-red-600 hover:border-red-300 text-[10px] font-bold flex items-center justify-center cursor-pointer shadow-2xs"
+                      >
+                        ×
+                      </button>
+                      <div className="w-full h-9 flex items-center justify-center overflow-hidden pt-1">
+                        <img src={img.url} alt="" className="max-w-full max-h-full object-contain pointer-events-none" />
+                      </div>
+                      {imageLayoutMode === 'per-slot' && (
+                        <span className="text-[8px] font-bold text-blue-700 dark:text-blue-300 truncate max-w-full">
+                          {COMPASS_LABELS[slotPos].symbol} {COMPASS_LABELS[slotPos].short}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+
+                {nodeImages.length < MAX_NODE_IMAGES && (
+                  <button
+                    type="button"
+                    onClick={() => openVectorGallery('add', safeActiveIdx)}
+                    title={`Añadir imagen #${nodeImages.length + 1}`}
+                    className="rounded-lg border border-dashed border-blue-400/70 bg-blue-50/40 dark:bg-blue-950/30 hover:bg-blue-50 dark:hover:bg-blue-950/60 flex flex-col items-center justify-center gap-0.5 min-h-[54px] text-blue-600 dark:text-blue-400 cursor-pointer transition-colors"
+                  >
+                    <span className="text-sm font-bold leading-none">+</span>
+                    <span className="text-[8.5px] font-bold">#{nodeImages.length + 1}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Input URL + subir archivo local + eliminar ranura activa */}
           <div className="flex items-center gap-1.5">
             <input
               type="text"
-              placeholder="URL de la imagen (https://...)"
-              value={selectedNode.imageUrl || ''}
-              onChange={(e) => onUpdateNode(selectedNode.id, { imageUrl: e.target.value || undefined })}
+              placeholder={
+                activeImage
+                  ? `URL ranura #${safeActiveIdx + 1} (https://...)`
+                  : 'URL de la imagen (https://...)'
+              }
+              value={activeImage?.url || ''}
+              onChange={(e) => handleSetSlotUrl(e.target.value)}
               className="flex-1 min-w-0 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg p-2 text-xs text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] outline-none focus:border-blue-500 shadow-2xs"
             />
-            {/* Botón Examinar Archivo Local */}
             <label
-              title="Examinar e insertar imagen local"
+              title={
+                nodeImages.length < MAX_NODE_IMAGES
+                  ? 'Subir imagen local (se añade como nueva ranura)'
+                  : `Reemplazar ranura #${safeActiveIdx + 1} con archivo local`
+              }
               className="p-2 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors border border-blue-200/80 shrink-0 cursor-pointer shadow-2xs flex items-center justify-center"
             >
               <Upload className="w-4 h-4" />
@@ -336,7 +539,10 @@ export const ContentTab: React.FC<ContentTabProps> = ({
                     reader.onload = (ev) => {
                       const result = ev.target?.result as string;
                       if (result) {
-                        onUpdateNode(selectedNode.id, { imageUrl: result, imagePosition: selectedNode.imagePosition || 'top' });
+                        handleAddOrReplaceImage(
+                          result,
+                          nodeImages.length < MAX_NODE_IMAGES ? 'add' : 'replace'
+                        );
                       }
                     };
                     reader.readAsDataURL(file);
@@ -346,11 +552,11 @@ export const ContentTab: React.FC<ContentTabProps> = ({
               />
             </label>
 
-            {selectedNode.imageUrl && (
+            {nodeImages.length > 0 && (
               <button
                 type="button"
-                onClick={() => onUpdateNode(selectedNode.id, { imageUrl: undefined, imagePosition: undefined, imageWidth: undefined, imageHeight: undefined })}
-                title="Eliminar imagen adjunta"
+                onClick={() => handleRemoveSlot(safeActiveIdx)}
+                title={`Eliminar imagen #${safeActiveIdx + 1}`}
                 className="p-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors border border-red-200/80 shrink-0 cursor-pointer shadow-2xs"
               >
                 <Trash2 className="w-4 h-4" />
@@ -360,69 +566,217 @@ export const ContentTab: React.FC<ContentTabProps> = ({
 
           <button
             type="button"
-            onClick={() => {
-              if (onOpenVectorGalleryModal) onOpenVectorGalleryModal();
-              else setIsVectorGalleryOpen(true);
-            }}
+            onClick={() =>
+              openVectorGallery(nodeImages.length < MAX_NODE_IMAGES ? 'add' : 'replace', safeActiveIdx)
+            }
             className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-bg2)] hover:bg-[var(--sp-hover)] text-[var(--sp-text)] text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
           >
             <ImageIcon className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>Abrir Galería Vectorial ({VECTOR_GALLERY.length})</span>
+            <span>
+              Abrir Galería Vectorial ({VECTOR_GALLERY.length})
+              {nodeImages.length > 0
+                ? nodeImages.length < MAX_NODE_IMAGES
+                  ? ` · + #${nodeImages.length + 1}`
+                  : ` · Reemp. #${safeActiveIdx + 1}`
+                : ''}
+            </span>
           </button>
 
           {!onOpenVectorGalleryModal && (
             <VectorGalleryModal
               isOpen={isVectorGalleryOpen}
               onClose={() => setIsVectorGalleryOpen(false)}
-              onSelect={(dataUri) =>
-                onUpdateNode(selectedNode.id, {
-                  imageUrl: dataUri,
-                  imagePosition: selectedNode.imagePosition || 'top',
-                })
-              }
+              currentImageCount={nodeImages.length}
+              activeSlotIndex={safeActiveIdx}
+              initialMode={localGalleryMode}
+              onSelect={(dataUri, mode) => handleAddOrReplaceImage(dataUri, mode)}
             />
           )}
 
-          {selectedNode.imageUrl && (
-            <div className="space-y-2.5 pt-1">
-              <span className="text-[11px] font-semibold text-[var(--sp-muted)] block">Posición de Imagen</span>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { id: 'top' as const, label: 'Arriba', icon: <ArrowUp className="w-3.5 h-3.5" /> },
-                  { id: 'between' as const, label: 'Entre texto', icon: <FoldVertical className="w-3.5 h-3.5" /> },
-                  { id: 'bottom' as const, label: 'Abajo', icon: <ArrowDown className="w-3.5 h-3.5" /> },
-                  { id: 'left' as const, label: 'Izquierda', icon: <ArrowLeft className="w-3.5 h-3.5" /> },
-                  { id: 'right' as const, label: 'Derecha', icon: <ArrowRight className="w-3.5 h-3.5" /> },
-                  { id: 'fit' as const, label: 'Ajustar', icon: <Maximize2 className="w-3.5 h-3.5" /> },
-                ].map((opt) => {
-                  const isSelected = (selectedNode.imagePosition || 'top') === opt.id;
-                  return (
+          {nodeImages.length > 0 && (
+            <div className="space-y-2.5 pt-2 border-t border-[var(--sp-border)]">
+              {/* Switch Agrupado / Por ranura + 5 presets (visible con 2-4 imágenes) */}
+              {nodeImages.length >= 2 && (
+                <div className="space-y-2">
+                  <div className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-[var(--sp-bg2)] border border-[var(--sp-border)]">
                     <button
-                      key={opt.id}
                       type="button"
-                      onClick={() => onUpdateNode(selectedNode.id, { imagePosition: opt.id })}
-                      className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer select-none ${
-                        isSelected
-                          ? 'border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
-                          : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                      onClick={() => {
+                        const isPerSlotPreset =
+                          selectedNode.imageGroupPreset === 'stickers' ||
+                          selectedNode.imageGroupPreset === 'sides' ||
+                          selectedNode.imageGroupPreset === 'cross';
+                        const cleaned = nodeImages.map(({ rotation: _rotation, ...rest }) => rest);
+                        onUpdateNode(
+                          selectedNode.id,
+                          buildNodeImageUpdates(cleaned, {
+                            imageLayoutMode: 'grouped',
+                            imageGroupPreset: isPerSlotPreset ? 'row' : selectedNode.imageGroupPreset || 'row',
+                          })
+                        );
+                      }}
+                      className={`py-1 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                        imageLayoutMode === 'grouped'
+                          ? 'bg-blue-600 text-white shadow-2xs'
+                          : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
                       }`}
                     >
-                      {opt.icon}
-                      <span className="text-[10px] mt-1 text-center truncate w-full">{opt.label}</span>
+                      Agrupado (Presets)
                     </button>
-                  );
-                })}
-              </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateNode(selectedNode.id, { imageLayoutMode: 'per-slot' })
+                      }
+                      className={`py-1 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                        imageLayoutMode === 'per-slot'
+                          ? 'bg-blue-600 text-white shadow-2xs'
+                          : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
+                      }`}
+                    >
+                      Por ranura (8 pos.)
+                    </button>
+                  </div>
 
-              <SliderInput
-                label="Ancho de imagen"
-                value={selectedNode.imageWidth || 140}
-                min={60}
-                max={500}
-                step={10}
-                unit="px"
-                onChange={(w) => onUpdateNode(selectedNode.id, { imageWidth: w })}
+                  <div className="grid grid-cols-4 gap-1">
+                    {([
+                      { id: 'row', label: 'Fila' },
+                      { id: 'column', label: 'Columna' },
+                      { id: 'grid-2x2', label: '2×2' },
+                      { id: 'hero', label: 'Hero' },
+                      { id: 'bento', label: 'Bento' },
+                      { id: 'stack', label: 'Pila' },
+                      { id: 'collage', label: 'Collage' },
+                      { id: 'fan', label: 'Abanico' },
+                      { id: 'arc', label: 'Arco' },
+                      { id: 'sides', label: 'Lados' },
+                      { id: 'cross', label: 'Cruz' },
+                      { id: 'stickers', label: 'Stickers' },
+                    ] as { id: NodeImageGroupPreset; label: string }[]).map((p) => {
+                      const active = selectedNode.imageGroupPreset === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() =>
+                            onUpdateNode(selectedNode.id, applyImagePreset(nodeImages, p.id))
+                          }
+                          className={`py-1 px-1 rounded-md border text-[9.5px] font-semibold transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-blue-500/15 border-blue-500 text-blue-700 dark:text-blue-300'
+                              : 'bg-[var(--sp-input)] border-[var(--sp-border)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                          }`}
+                        >
+                          {p.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Brújula 3x3 de 8 posiciones */}
+              <ImagePositionCompass
+                label={
+                  imageLayoutMode === 'per-slot'
+                    ? `Posición de la ranura #${safeActiveIdx + 1}`
+                    : 'Posición del bloque (8 pos.)'
+                }
+                value={
+                  imageLayoutMode === 'per-slot'
+                    ? isCompassPosition(activeImage?.position)
+                      ? activeImage.position
+                      : 'top'
+                    : isCompassPosition(selectedNode.imagePosition)
+                    ? selectedNode.imagePosition
+                    : 'top'
+                }
+                occupiedMap={occupiedCompassMap}
+                onChange={(pos) => {
+                  if (imageLayoutMode === 'per-slot') {
+                    const next = nodeImages.map((img, idx) =>
+                      idx === safeActiveIdx ? { ...img, position: pos } : img
+                    );
+                    onUpdateNode(selectedNode.id, buildNodeImageUpdates(next));
+                  } else {
+                    onUpdateNode(selectedNode.id, { imagePosition: pos });
+                  }
+                }}
               />
+
+              {/* Opciones legacy compactas solo en modo agrupado */}
+              {imageLayoutMode === 'grouped' && (
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onUpdateNode(selectedNode.id, { imagePosition: 'between' })}
+                    className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg border text-[10px] font-semibold transition-colors cursor-pointer ${
+                      selectedNode.imagePosition === 'between'
+                        ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300'
+                        : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                    }`}
+                  >
+                    <FoldVertical className="w-3 h-3" />
+                    <span>Entre texto</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onUpdateNode(selectedNode.id, { imagePosition: 'fit' })}
+                    className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg border text-[10px] font-semibold transition-colors cursor-pointer ${
+                      selectedNode.imagePosition === 'fit'
+                        ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300'
+                        : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                    }`}
+                  >
+                    <Maximize2 className="w-3 h-3" />
+                    <span>Ajustar</span>
+                  </button>
+                </div>
+              )}
+
+              {/* Ancho y rotación */}
+              {imageLayoutMode === 'per-slot' && activeImage ? (
+                <>
+                  <SliderInput
+                    label={`Tamaño (#${safeActiveIdx + 1})`}
+                    value={activeImage.width || 60}
+                    min={28}
+                    max={240}
+                    step={4}
+                    unit="px"
+                    onChange={(w) => {
+                      const next = nodeImages.map((img, idx) =>
+                        idx === safeActiveIdx ? { ...img, width: w } : img
+                      );
+                      onUpdateNode(selectedNode.id, buildNodeImageUpdates(next));
+                    }}
+                  />
+                  <SliderInput
+                    label={`Rotación (#${safeActiveIdx + 1})`}
+                    value={activeImage.rotation || 0}
+                    min={-45}
+                    max={45}
+                    step={1}
+                    unit="°"
+                    onChange={(rot) => {
+                      const next = nodeImages.map((img, idx) =>
+                        idx === safeActiveIdx ? { ...img, rotation: rot } : img
+                      );
+                      onUpdateNode(selectedNode.id, buildNodeImageUpdates(next));
+                    }}
+                  />
+                </>
+              ) : (
+                <SliderInput
+                  label={nodeImages.length > 1 ? 'Ancho del bloque' : 'Ancho de imagen'}
+                  value={selectedNode.imageWidth || 140}
+                  min={60}
+                  max={500}
+                  step={10}
+                  unit="px"
+                  onChange={(w) => onUpdateNode(selectedNode.id, { imageWidth: w })}
+                />
+              )}
 
               {/* Subpanel Sombra de Imagen */}
               <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800">

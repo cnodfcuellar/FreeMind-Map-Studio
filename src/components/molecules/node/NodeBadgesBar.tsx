@@ -2,7 +2,7 @@ import React from 'react';
 import type { MindNode } from '../../../types/mindmap';
 import { MarkdownView } from '../../../utils/markdownRenderer';
 import { FileText, ExternalLink } from 'lucide-react';
-import { computeNodeImageShadow } from './NodeHeaderRow';
+import { NodeImagesBlock } from './NodeImagesBlock';
 
 export interface NodeBadgesBarProps {
   node: MindNode;
@@ -46,26 +46,8 @@ export const NodeBadgesBar: React.FC<NodeBadgesBarProps> = ({
     ? { maxWidth: mediaMaxWidth, marginLeft: 'auto', marginRight: 'auto' }
     : contentStyle;
 
-  const imageShadowStyle = computeNodeImageShadow(node);
   return (
     <>
-      {/* Right Attached Content Image */}
-      {!isImageHidden && node.imageUrl && node.imagePosition === 'right' && (
-        <div className={`shrink-0 flex items-center justify-center ${imageShadowStyle ? 'overflow-visible' : 'overflow-hidden'} rounded-lg relative z-10 ml-1.5`} style={mediaStyle}>
-          <img
-            src={node.imageUrl}
-            alt=""
-            className="rounded-lg object-contain pointer-events-none shadow-2xs transition-all"
-            style={{
-              width: `${node.imageWidth || 100}px`,
-              maxWidth: '100%',
-              height: 'auto',
-              filter: imageShadowStyle,
-            }}
-          />
-        </div>
-      )}
-
       {/* Note indicator icon button */}
       {node.note && (
         <button
@@ -126,22 +108,8 @@ export const NodeBadgesBar: React.FC<NodeBadgesBarProps> = ({
         </div>
       )}
 
-      {/* Bottom Image if position is bottom */}
-      {!isImageHidden && node.imageUrl && node.imagePosition === 'bottom' && (
-        <div className={`w-full flex justify-center mt-1.5 ${imageShadowStyle ? 'overflow-visible' : 'overflow-hidden'} rounded-lg relative z-10`} style={mediaStyle}>
-          <img
-            src={node.imageUrl}
-            alt=""
-            className="rounded-lg object-contain pointer-events-none shadow-2xs transition-all"
-            style={{
-              width: `${node.imageWidth || 140}px`,
-              maxWidth: '100%',
-              height: 'auto',
-              filter: imageShadowStyle,
-            }}
-          />
-        </div>
-      )}
+      {/* Bottom Image(s) if position is bottom */}
+      <NodeImagesBlock node={node} slot="bottom" isImageHidden={isImageHidden} mediaStyle={mediaStyle} />
 
       {/* Dedicated Prominent Link Badge */}
       {!isLinkHidden && node.link && node.link.trim().length > 0 && (

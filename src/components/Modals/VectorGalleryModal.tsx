@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, Image as ImageIcon, Search, Sparkles } from 'lucide-react';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
@@ -10,11 +10,15 @@ import {
   type VectorCollection,
   type VectorCategory,
 } from '../../utils/vectorGallery';
+import { MAX_NODE_IMAGES } from '../../utils/nodeImages';
 
 export interface VectorGalleryModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSelect: (dataUri: string) => void;
+  onSelect: (dataUri: string, mode?: 'add' | 'replace') => void;
+  currentImageCount?: number;
+  activeSlotIndex?: number;
+  initialMode?: 'add' | 'replace';
 }
 
 const COLLECTION_TABS: { id: VectorCollection; label: string; count: number }[] = [
@@ -31,11 +35,25 @@ export const VectorGalleryModal: React.FC<VectorGalleryModalProps> = ({
   isOpen,
   onClose,
   onSelect,
+  currentImageCount = 0,
+  activeSlotIndex = 0,
+  initialMode = 'add',
 }) => {
   const [collection, setCollection] = useState<VectorCollection>('all');
   const [category, setCategory] = useState<VectorCategory>('todas');
   const [search, setSearch] = useState('');
   const [accentColor, setAccentColor] = useState(VECTOR_GALLERY_ACCENTS[0].hex);
+  const canAddMore = currentImageCount < MAX_NODE_IMAGES;
+  const [selectMode, setSelectMode] = useState<'add' | 'replace'>(
+    canAddMore ? initialMode : 'replace'
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (currentImageCount <= 0) setSelectMode('add');
+    else if (!canAddMore) setSelectMode('replace');
+    else setSelectMode(initialMode);
+  }, [isOpen, currentImageCount, canAddMore, initialMode]);
 
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -64,6 +82,43 @@ export const VectorGalleryModal: React.FC<VectorGalleryModalProps> = ({
         icon={<ImageIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />}
         onClose={onClose}
       />
+
+      {/* Barra contextual de ranuras (cuando el nodo ya tiene al menos 1 imagen) */}
+      {currentImageCount > 0 && (
+        <div className="flex flex-wrap items-center gap-2.5 px-6 py-2 border-b border-blue-200/70 dark:border-blue-900/60 bg-blue-50/70 dark:bg-blue-950/40 text-xs">
+          <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white font-bold text-[10.5px]">
+            Nodo actual: {currentImageCount}/{MAX_NODE_IMAGES}
+          </span>
+          <span className="text-[11px] font-medium text-blue-900 dark:text-blue-200">
+            Al elegir un SVG:
+          </span>
+          <div className="inline-flex rounded-lg bg-blue-200/60 dark:bg-blue-900/60 p-0.5">
+            <button
+              type="button"
+              disabled={!canAddMore}
+              onClick={() => setSelectMode('add')}
+              className={`px-2.5 py-1 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+                selectMode === 'add'
+                  ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 shadow-2xs'
+                  : 'text-blue-800/80 dark:text-blue-200/80 hover:text-blue-900'
+              }`}
+            >
+              {canAddMore ? `Añadir a #${currentImageCount + 1}` : 'Lleno (4/4)'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectMode('replace')}
+              className={`px-2.5 py-1 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                selectMode === 'replace'
+                  ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 shadow-2xs'
+                  : 'text-blue-800/80 dark:text-blue-200/80 hover:text-blue-900'
+              }`}
+            >
+              Reemplazar #{Math.min(activeSlotIndex + 1, currentImageCount)}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Tabs de colección */}
       <div className="flex flex-wrap items-center gap-1.5 px-6 pt-3 pb-2 border-b border-[var(--sp-border)] bg-[var(--sp-bg2)]">
@@ -160,7 +215,7 @@ export const VectorGalleryModal: React.FC<VectorGalleryModalProps> = ({
             {filteredItems.map((item) => {
               const uri = item.supportsAccent ? item.getDataUri(accentColor) : item.getDataUri();
               const handlePick = () => {
-                onSelect(uri);
+                onSelect(uri, currentImageCount > 0 ? selectMode : 'add');
                 onClose();
               };
               return (

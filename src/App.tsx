@@ -41,6 +41,13 @@ import {
   type FontGalleryTarget,
   type FontGalleryScope,
 } from './components/Modals/FontGalleryModal';
+import {
+  MAX_NODE_IMAGES,
+  buildNodeImageUpdates,
+  createNodeImageItem,
+  getNodeImages,
+  isCompassPosition,
+} from './utils/nodeImages';
 import { CommandPaletteModal } from './components/Modals/CommandPaletteModal';
 import { PdfExportModal } from './components/Modals/PdfExportModal';
 import { HistoryTimelineModal } from './components/Modals/HistoryTimelineModal';
@@ -103,6 +110,8 @@ export default function App() {
   const [isSavedMapsModalOpen, setIsSavedMapsModalOpen] = useState(false);
   const [isIconPackModalOpen, setIsIconPackModalOpen] = useState(false);
   const [isVectorGalleryOpen, setIsVectorGalleryOpen] = useState(false);
+  const [vectorGalleryMode, setVectorGalleryMode] = useState<'add' | 'replace'>('add');
+  const [vectorGallerySlotIndex, setVectorGallerySlotIndex] = useState(0);
   const [isFontGalleryOpen, setIsFontGalleryOpen] = useState(false);
   const [fontGalleryTarget, setFontGalleryTarget] = useState<FontGalleryTarget>('title');
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
@@ -574,7 +583,11 @@ export default function App() {
           onOpenConnectorModal={(fromId) => setConnectorSourceId(fromId || mindMap.rootId)}
           onEditConnector={(conn) => setEditingConnector(conn)}
           onOpenIconPackModal={() => setIsIconPackModalOpen(true)}
-          onOpenVectorGalleryModal={() => setIsVectorGalleryOpen(true)}
+          onOpenVectorGalleryModal={(options) => {
+            setVectorGalleryMode(options?.mode || 'add');
+            setVectorGallerySlotIndex(options?.slotIndex ?? 0);
+            setIsVectorGalleryOpen(true);
+          }}
           onOpenFontGalleryModal={(target) => handleOpenFontGallery(target || 'title')}
         />
       }
@@ -630,14 +643,37 @@ export default function App() {
           <VectorGalleryModal
             isOpen={isVectorGalleryOpen}
             onClose={() => setIsVectorGalleryOpen(false)}
-            onSelect={(dataUri) => {
+            currentImageCount={
+              mindMap.nodes[selectedNodeId || mindMap.rootId]
+                ? getNodeImages(mindMap.nodes[selectedNodeId || mindMap.rootId]).length
+                : 0
+            }
+            activeSlotIndex={vectorGallerySlotIndex}
+            initialMode={vectorGalleryMode}
+            onSelect={(dataUri, mode) => {
               const targetId = selectedNodeId || mindMap.rootId;
               const targetNode = mindMap.nodes[targetId];
               if (!targetId || !targetNode) return;
-              updateNode(targetId, {
-                imageUrl: dataUri,
-                imagePosition: targetNode.imagePosition || 'top',
-              });
+              const current = getNodeImages(targetNode);
+              const safeIdx = current.length > 0 ? Math.min(vectorGallerySlotIndex, current.length - 1) : 0;
+
+              if ((mode === 'replace' || current.length >= MAX_NODE_IMAGES) && current.length > 0) {
+                const next = current.map((img, idx) => (idx === safeIdx ? { ...img, url: dataUri } : img));
+                updateNode(targetId, buildNodeImageUpdates(next));
+              } else {
+                const next = [
+                  ...current,
+                  createNodeImageItem(dataUri, {
+                    position: isCompassPosition(targetNode.imagePosition) ? targetNode.imagePosition : 'top',
+                  }),
+                ];
+                updateNode(
+                  targetId,
+                  buildNodeImageUpdates(next, {
+                    imagePosition: targetNode.imagePosition || 'top',
+                  })
+                );
+              }
             }}
           />
 

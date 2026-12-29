@@ -216,23 +216,24 @@ Vista detallada del editor con contenido real (nodos, aristas, minimapa e inspec
 
 #### B. Inspector (`ToolPanel.tsx`, `aside w-84`)
 6 pestañas en `src/components/organisms/toolpanel/`:
-- `ContentTab.tsx`: título, cuerpo, alineación, tipografía, imagen adjunta (6 posiciones en panel: `top/between/bottom/left/right/fit`; el tipo admite además `background`) y Metadatos (tags, enlace, progreso, ojos `hide*`).
+- `ContentTab.tsx`: título, cuerpo, alineación, **`FontFamilySelector`** + acceso a **`FontGalleryModal`** (18 tipografías libres offline), **hasta 4 imágenes por nodo** (ranuras `1/4–4/4`, switch `Agrupado`/`Por ranura`, **12 presets** en grilla `4×3`, **`ImagePositionCompass`** 3×3 de 8 posiciones + `between`/`fit`, acceso a **`VectorGalleryModal`** de 297 SVGs) y Metadatos (tags, enlace, progreso, ojos `hide*`).
 - `FormatTab.tsx`: forma (**10**: `bubble fork rectangle square oval circle hexagon pill arrow star`) + Ancho/Alto personalizado (0–500 / 0–300, 0 = auto), fondo (**5 `bgType`**: color, gradiente 4 direcciones, **7 tramas**: `dots lines stripes squares triangles hexagons cross`, imagen con modos cover/contain/tile, transparente), bordes (0–8px, sólido/discontinuo/punteado), aristas (**4 botones**: `bezier linear sharp horizontal`; `hidden` solo en el tipo; color de arista + "Aplicar a Hijos/Hermanos"). Perfiles y grosor de arista son de mapa (ThemeTab), no por nodo.
 - `NotesTab.tsx`: editor Markdown (parser propio `markdownRenderer.tsx`) con 3 vistas y toolbar; progreso/enlace viven en ContentTab.
 - `IconsTab.tsx`: 1 sección (tinte `iconColor` + 7 Sugeridos, tamaño 10–36, "Copiar a Hijos/Hermanos" → `icons/iconColor/iconSize/iconPosition`), buscador + categorías + 8 quick tags, grid-cols-6 con **tope de 120 iconos** y acceso a `IconPackModal` (`vectorIconPack`, 520+).
 - `CloudsTab.tsx`: 3 secciones tras switch maestro (apagar borra `cloud`) con paridad compartida con Nodos mediante moléculas: **6 formas** en 3×2 (`Nube` con `CloudQualitiesControl` — Caja/Hull, Clásica/Orgánica/Suave, `↺ Variar`, arco y esponjosidad —, `Rectángulo` con `RectangleCornerControl`, `Burbuja` con `BubbleTailControl`, `Óvalo` con `OvalQualitiesControl`, `Hexágono`, `Estrella`), márgenes `-50–200`, relleno (`BackgroundModeSelector` + `PatternControls` + `SvgPatternDef` compartido para los 8 patrones con teselación real) y borde (`BorderStyleControls` con los 6 estilos y controles contextuales + Zigzag/Ondulado reales vía `pathOutlineUtils.ts` y Doble con colores interior/exterior) + sombra Isla 3D envolvente.
 - `ThemeTab.tsx`: **8 temas**, 9 layouts, fondo = color + **6 patrones** de cuadrícula (no "12 presets": ese import está muerto), aristas globales (4 estilos, 4 perfiles, color/Multicolor/Randomizar, grosor 1–8) y espaciado (**cableado 2026-10-17** vía adaptador `onUpdateMapGaps`→`onUpdateMapSpacing`); queda **1 hueco de wiring**: `onApplyEdge*ToAllNodes` no se pasa (solo efecto mapa). Detalle en `doc/DESIGN.md` §8.
 
-#### C. Modales Estandarizados (6)
-`ExportImportModal` (xl), `ShortcutsModal` (lg), `TemplatesModal` (4xl, ~20 plantillas), `SavedMapsModal` (lg, galería `localStorage`), `ConnectorModal` (md), `IconPackModal` (5xl `h-[90vh]`). (`ComingSoonModal` **eliminado** 2026-10-17, ver `doc/DESIGN.md` §8.5.7.) Base común: `ModalBackdrop` (`fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs`) + `ModalHeader` (`px-6 py-4`, icono `w-10 h-10 rounded-xl`, cierre con `Escape`).
+#### C. Modales Estandarizados (13)
+`ExportImportModal` (xl), `ShortcutsModal` (lg), `TemplatesModal` (4xl, ~20 plantillas), `SavedMapsModal` (lg, galería `localStorage`), `ConnectorModal` (md), `IconPackModal` (5xl `h-[90vh]`, `lucide-icons/lucide · ISC`), **`VectorGalleryModal`** (4xl, 297 SVGs offline con tinte de acento y origen GitHub/licencia), **`FontGalleryModal`** (4xl, 18 fuentes libres offline con vista previa en vivo, alcance nodo/rama y origen GitHub/licencia), `CommandPaletteModal`, `PdfExportModal`, `ImageExportModal`, `PresentationExportModal` y `HistoryTimelineModal`. Base común: `ModalBackdrop` (`fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs`) + `ModalHeader` (`px-6 py-4`, icono `w-10 h-10 rounded-xl`, cierre con `Escape`).
 
 ### 2.3. Nivel 2 — Moléculas
-- **Controles de UI e inspector (21):** `ModalHeader`, `ZoomControls`, `CompactTextToolbar`, `CompactTextShadowControl`, `ShapeSelector`, `TagManager`, **`ExportMenuItems`** (menú unificado de las 5 exportaciones), **`PresentationThemeGrid`** y **`PresentationTypographyControls`** (compartidos entre Clásico y Prezi), y las moléculas de estilo **compartidas entre Nodos y Nubes** (`BackgroundModeSelector`, `GradientControls`, `ImageBackgroundControls`, `PatternControls`, `SvgPatternDef`, `LineStyleSelector`, `BorderStyleControls`, `RectangleCornerControl`, `BubbleTailControl`, `OvalQualitiesControl`, `ArrowQualitiesControl`, `CloudQualitiesControl`).
-- `NodeComponent.tsx` = orquestador que delega en 4 sub-moléculas:
+- **Controles de UI e inspector (23):** `ModalHeader`, `ZoomControls`, `CompactTextToolbar`, `CompactTextShadowControl`, **`FontFamilySelector`** (portal `fixed` al viewport), **`ImagePositionCompass`** (brújula 3×3 de 8 posiciones con badges `#1–#4`), `ShapeSelector`, `TagManager`, **`ExportMenuItems`** (menú unificado de las 5 exportaciones), **`PresentationThemeGrid`** y **`PresentationTypographyControls`** (compartidos entre Clásico y Prezi), y las moléculas de estilo **compartidas entre Nodos y Nubes** (`BackgroundModeSelector`, `GradientControls`, `ImageBackgroundControls`, `PatternControls`, `SvgPatternDef`, `LineStyleSelector`, `BorderStyleControls`, `RectangleCornerControl`, `BubbleTailControl`, `OvalQualitiesControl`, `ArrowQualitiesControl`, `CloudQualitiesControl`).
+- `NodeComponent.tsx` = orquestador que delega en 5 sub-moléculas:
 1. `NodeBackgroundRenderer.tsx`: polígonos SVG (hexágono, flecha, estrella 5 puntas), cola de burbuja, detección de luminancia (contraste auto blanco/negro), tramas de fondo.
-2. `NodeHeaderRow.tsx`: imagen (140px top/between/bottom, 100px left/right), iconos, progreso, título editable inline (`F2`/doble clic).
-3. `NodeBadgesBar.tsx`: chips de tags, enlace (`target="_blank" rel="noopener"`), badge de nota con tooltip/drawer.
-4. `NodeActionButtons.tsx`: píldora fold con conteo, botón `+` flotante, asa drag (`GripVertical`) con protección anti-ciclos.
+2. `NodeImagesBlock.tsx`: renderizador unificado **`NodeImagesBlock`** (12 presets agrupados + modo `per-slot` en `top/bottom/left/right/between`) y **`NodeCornerImages`** (4 esquinas `↖ ↗ ↙ ↘` sin recorte).
+3. `NodeHeaderRow.tsx`: imagen superior/izquierda/entre-texto/derecha (dentro de fila horizontal `items-center`), iconos, progreso, título editable inline (`F2`/doble clic).
+4. `NodeBadgesBar.tsx`: imagen inferior, chips de tags, enlace (`target="_blank" rel="noopener"`), badge de nota con tooltip/drawer.
+5. `NodeActionButtons.tsx`: píldora fold con conteo, botón `+` flotante, asa drag (`GripVertical`) con protección anti-ciclos.
 - Estados visuales del nodo: normal `shadow-xs` → `hover:shadow-md` → seleccionado `ring-3 ring-blue-500` → match búsqueda `ring-2 ring-amber-400 bg-amber-50/90` → staged `ring-4 … animate-pulse` + badge `Check` con `animate-bounce`.
 
 ### 2.4. Nivel 1 — Átomos
@@ -408,15 +409,15 @@ Comandos: `pnpm lint` (`tsc --noEmit`, 0 errores) · `pnpm test:regression` (eje
 | `MindMapCanvas.tsx` | Organismo | Orquestador del lienzo (zoom/pan/drag/coordenadas, doble clic en conectores y atajo Supr) |
 | `organisms/canvas/*` (4) | Organismo | BackgroundLayer (12 fondos) · DrawingOverlay (marcos, `pointer-events-none`) · PresentationHUD (dinámica) · ContextMenu (clic derecho) |
 | `NodeComponent.tsx` | Organismo | Orquestador del nodo → 5 sub-moléculas |
-| `molecules/node/*` (4) | Molécula | BackgroundRenderer (SVG/polígonos/luminancia/colita `NodeBubbleTail`) · HeaderRow (título/imagen/progreso/iconos) · BadgesBar (tags/link/nota) · ActionButtons (fold/`+`/drag) |
+| `molecules/node/*` (5) | Molécula | BackgroundRenderer (SVG/polígonos/luminancia/colita `NodeBubbleTail`) · ImagesBlock (1–4 imágenes, 12 presets y esquinas) · HeaderRow (título/imágenes laterales/progreso/iconos) · BadgesBar (imagen inferior/tags/link/nota) · ActionButtons (fold/`+`/drag) |
 | `ToolPanel.tsx` + `organisms/toolpanel/*` (6) | Organismo | Inspector: Content · Format · Notes · Icons · Clouds · Theme (con sección Conexiones Libres) |
 | `PresentationMode.tsx` | Organismo | Clásica en slides (8 temas) |
 | `Presentation/*` (3) | Organismo | Espacial 3D + tarjetas + modal detalle |
 | `MenuBar/ToolBar/FilterBar/StatusBar/OutlineView/MiniMap` | Organismo | Shell: menús, accesos, búsqueda, métricas, esquema, radar |
-| `Modals/*` (11) | Organismo | Sobre `ModalBackdrop`+`ModalHeader` (incluye `HistoryTimelineModal`, `PdfExportModal`, `ImageExportModal`, `PresentationExportModal`, `CommandPaletteModal`, `ConnectorModal`, `ExportImportModal`, `SavedMapsModal`, `TemplatesModal`, `ShortcutsModal`, `IconPackModal`) |
+| `Modals/*` (13) | Organismo | Sobre `ModalBackdrop`+`ModalHeader` (incluye `HistoryTimelineModal`, `PdfExportModal`, `ImageExportModal`, `PresentationExportModal`, `CommandPaletteModal`, `ConnectorModal`, `ExportImportModal`, `SavedMapsModal`, `TemplatesModal`, `ShortcutsModal`, `IconPackModal`, `VectorGalleryModal`, `FontGalleryModal`) |
 | `atoms/*` (12) | Átomo | Button, IconButton, Input, Badge, ModalBackdrop, ErrorBoundary, CollapsibleSection, ColorPicker, SliderInput, Switch, ToggleButton(+Group) |
-| `molecules/*` (18) | Molécula | ModalHeader, ZoomControls, CompactTextToolbar, CompactTextShadowControl, ShapeSelector, TagManager, BackgroundModeSelector, GradientControls, ImageBackgroundControls, PatternControls, SvgPatternDef, LineStyleSelector, BorderStyleControls, RectangleCornerControl, BubbleTailControl, OvalQualitiesControl, ArrowQualitiesControl, CloudQualitiesControl |
-| `hooks/useMindMapStore.ts` | Store | CRUD, historial 40, salto no destructivo a cualquier estado, clipboard con IDs nuevos, propagación estilos/iconos/sombras |
+| `molecules/*` (20) | Molécula | ModalHeader, ZoomControls, CompactTextToolbar, CompactTextShadowControl, FontFamilySelector, ImagePositionCompass, ShapeSelector, TagManager, BackgroundModeSelector, GradientControls, ImageBackgroundControls, PatternControls, SvgPatternDef, LineStyleSelector, BorderStyleControls, RectangleCornerControl, BubbleTailControl, OvalQualitiesControl, ArrowQualitiesControl, CloudQualitiesControl |
+| `hooks/useMindMapStore.ts` | Store | CRUD, historial 64, salto no destructivo a cualquier estado, clipboard con IDs nuevos, propagación estilos/iconos/sombras |
 | `hooks/useKeyboardShortcuts.ts` | Hook | Atajos globales (inactivos escribiendo/modal/presentación) |
 | `hooks/useSearchFilter.ts` | Hook | Filtro avanzado acumulativo (texto/nota/cuerpo, multi-tags AND/OR, progreso, presencia de metadatos, fecha, árbol contextual) → `Set<string> \| undefined` |
 | `utils/layoutEngine.ts` | Motor | 9 layouts, colisiones, aristas Bézier, nubes |
@@ -425,7 +426,7 @@ Comandos: `pnpm lint` (`tsc --noEmit`, 0 errores) · `pnpm test:regression` (eje
 | `utils/imageExporter.ts` | Motor | Rasterización Canvas a 1x/2x/4x, exportación PNG/JPG/SVG nativo y portapapeles del SO |
 | `utils/presentationOdpExporter.ts` | Motor | Empaquetado ODF 1.3 (.odp) con tarjetas 2×3 y estilos desacoplados para LibreOffice Impress |
 | `utils/presentationPptxExporter.ts` | Motor | Generador nativo PowerPoint (.pptx) Widescreen 16:9 con tarjetas 2×3 y márgenes de 0.8" |
-| `utils/presentationVideoRecorder.ts` | Motor | Grabador cinemático de canvas a video WebM a 30 FPS silencioso |
+| `utils/presentationVideoRecorder.ts` | Motor | Grabador cinemático de canvas a video **`.mp4` (H.264)** / **`.webm` (VP9)** a 30 FPS silencioso con detección real de formato |
 | `utils/outlineExporter.ts` | Generador | Exportación de esquemas jerárquicos OPML 2.0 y Markdown por viñetas/títulos |
 | `utils/borderPathUtils.ts` | Geometría | Trazados perimetrales SVG avanzados para formas de nodo |
 | `utils/arrowShapeUtils.ts` / `ovalShapeUtils.ts` / `rectangleCornerUtils.ts` | Geometría | Geometría de flechas, óvalos y esquinas configurables de rectángulos |
@@ -442,7 +443,10 @@ Comandos: `pnpm lint` (`tsc --noEmit`, 0 errores) · `pnpm test:regression` (eje
 | `utils/themes.ts` | Tokens | 8 temas + 12 fondos (+ usados por presentación) |
 | `utils/storage.ts` | Adaptador | `localStorage` con validación y fallback |
 | `utils/sampleMaps.ts` + `additionalTemplates.ts` | Contenido | Tutorial + blanco + ~20 plantillas (`ALL_TEMPLATES`) |
-| `utils/iconMap.tsx` + `vectorIconPack.tsx` | Contenido | Iconos temáticos + pack 520+/12 categorías |
+| `utils/iconMap.tsx` + `vectorIconPack.tsx` | Contenido | Iconos temáticos + pack 520+/12 categorías (`lucide-icons/lucide · ISC`) |
+| `utils/fonts.ts` | Contenido | Catálogo de **18 tipografías libres offline** (`latin` `.woff2`) con licencia y repositorio oficial en GitHub |
+| `utils/vectorGallery.ts` | Contenido | **Galería Vectorial de 297 SVGs** (`src/assets/gallery/`: temáticas, bocetos, personajes, SVGL, RPG Awesome y Mega Doodles) con tinte de acento y origen GitHub/licencia |
+| `utils/nodeImages.ts` | Motor | Normalización retrocompatible de **1–4 imágenes por nodo**, brújula de **8 posiciones**, modos `grouped`/`per-slot` y **12 presets** |
 | `utils/templateIllustrations.ts` | Contenido | 32 SVG DataURI de vista previa |
 | `types/mindmap.ts` | Tipos | `MindNode/MindMap/Connector/NodeCloud/FilterOptions/HistoryState`, enums (10 formas, 5 edge styles, 4 profiles, 9 layouts, 7 sides, 8 clouds, bubble tail side/style) |
 | `enrich_shapes.py` | Utilidad | Reescritura de shapes en plantillas |

@@ -35,7 +35,7 @@ export interface ToolPanelProps {
   onOpenConnectorModal?: (fromId?: string) => void;
   onEditConnector?: (connector: Connector) => void;
   onOpenIconPackModal?: () => void;
-  onOpenVectorGalleryModal?: () => void;
+  onOpenVectorGalleryModal?: (options?: { mode?: 'add' | 'replace'; slotIndex?: number }) => void;
   onOpenFontGalleryModal?: (target?: 'title' | 'body') => void;
 
   // Propiedades opcionales para testing o inyección externa (retrocompatibilidad)

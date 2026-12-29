@@ -1,414 +1,550 @@
 # 🌳 Árbol de Características — FreeMind Map Studio
 
-> **Actualizado**: 2026-11-05 · **Estado**: verificado contra el código real de `src/` (incorporando Sistema Modular de Sombras para 6 objetos con `<Switch>`, Anatomía de Colita de Bocadillo con 4 dimensiones, Edición interactiva y Gestión de Conectores Libres en mapa).
-> Un *feature tree* es la descomposición jerárquica de todo lo que el producto ofrece: raíz = producto, primer nivel = áreas/módulos, hojas = capacidades atómicas y verificables.
+> **Actualizado**: 2026-12-28 · **Estado**: verificado contra el código real de `src/` (**Fases 0–4.96**).
+> Un *feature tree* es la descomposición jerárquica completa de todo lo que el producto ofrece: raíz = producto, primer nivel = módulos, hojas = capacidades atómicas y controles verificables.
 
 Este documento recoge **2 árboles complementarios**:
 
 | Árbol | Eje | Sirve para |
 |---|---|---|
-| **§1 Funcional** | Qué hace el producto (dominio) | Requisitos, roadmap, scope, onboarding de producto |
-| **§2 Por interfaz** | Cada superficie y **cada control con qué botón y qué hace** | Wireframes, tests de UI, onboarding de uso, QA por control |
+| **§1 Funcional** | Qué hace el producto (dominio y catálogo completo de opciones) | Requisitos, roadmap, alcance, onboarding |
+| **§2 Por interfaz** | Cada superficie real y **cada control con qué botón y qué hace** | Wireframes, QA por control, pruebas de UI |
 
 ---
 
-## 1. Árbol funcional (por capacidades)
+## 1. Árbol funcional (por capacidades y catálogo real)
 
 ```
 FreeMind Map Studio (editor de mapas mentales 100% offline)
 │
-├── 🗂 Edición de nodos
-│   ├── CRUD: hijo (Tab/Insert), hermano (Enter), borrar rama (Supr, veto en raíz)
-│   ├── Reordenar: arrastrar para republicar (guarda anti-ciclo)
-│   ├── Portapapeles: copiar/cortar/pegar rama (IDs nuevos al pegar)
-│   ├── Fold/plegar por nodo + desplegar/plegar todo
-│   ├── Edición inline de texto (F2/doble clic) + resincronización de texto externo
-│   └── Metadatos: tags, progreso 0-100, nota Markdown, enlace web, imagen adjunta (6 posiciones, 60-500px)
+├── 🗂 Edición de nodos e historial
+│   ├── CRUD: hijo (Tab/Insert), hermano (Enter), borrar nodo/rama (Supr, veto en raíz)
+│   ├── Reordenar: arrastrar y soltar para reparentar (guarda anti-ciclo isDescendant)
+│   ├── Portapapeles inteligente (clonado con IDs nuevos):
+│   │   ├── Copiar Rama (Ctrl+C) / Cortar Rama (Ctrl+X)
+│   │   ├── Copiar solo Nodo / Cortar solo Nodo (sin hijos)
+│   │   └── Pegar como Hijo (Ctrl+V) / Pegar como Hermano
+│   ├── Plegado: fold/unfold por nodo (Espacio) + Desplegar Todo / Plegar Todo
+│   ├── Edición inline de texto (F2 / doble clic) con sincronización en OutlineView
+│   └── Historial inmutable: 64 pasos (Ctrl+Z / Ctrl+Y) + línea de tiempo visual (Ctrl+Shift+H)
 │
-├── 🎨 Formato y estilo
-│   ├── 10 formas de nodo (bubble, fork, rectangle, square, oval, circle, pill, hexagon, arrow, star)
-│   ├── Anatomía de colita de bocadillo (NodeBubbleTail): longitud (0-32px), ancho de base (6-30px), lado cardinal (auto/abajo/arriba/izq/der), desplazamiento (15-85%) y estilo (recta/curva/nube de pensamiento)
-│   ├── Sistema modular de sombras (6 objetos con Switch ON/OFF y presets):
-│   │   ├── Objeto #1: Sombra de texto (título y cuerpo propagable)
-│   │   ├── Objeto #2: Sombra de imagen adjunta (drop-shadow perimetral en transparencias PNG)
-│   │   ├── Objeto #3: Sombra de contorno del nodo (box-shadow en estándar y drop-shadow en SVG)
-│   │   ├── Objeto #4: Sombra de nube de rama (silueta sólida subyacente para soporte de transparencia)
-│   │   ├── Objeto #5: Sombra de aristas y conexiones (global de mapa y override local con propagación)
-│   │   └── Objeto #6: Sombra en conectores libres flotantes
-│   ├── Fondo: sólido / degradado / trama (7) / imagen / transparente
-│   ├── Bordes: color, grosor, estilo (sólido/guiones/puntos)
-│   ├── Aristas: 4 formas, 4 perfiles de grosor (ribbon), color por nodo/mapa, grosor, dash y sombra
-│   ├── Conectores libres: ciclo completo (crear, seleccionar con glow, doble clic para editar, suprimir, arrastrar Bezier)
-│   ├── Propagación de estilo a hijos (recursivo) y hermanos (incluye sombras y colita de bocadillo)
-│   ├── 520+ iconos vectoriales (pack en grid, buscador, categorías, galería completa)
-│   └── Nubes de agrupación (8 formas, relleno, borde, sombra y silueta) sobre nodo + descendientes
+├── 📝 Contenido rico y recursos 100% offline (con origen GitHub y licencia)
+│   ├── Cuerpo / Subtexto: tipografía, tamaño (9–24px), negrita, cursiva, alineación, color, visibilidad (hideBody)
+│   ├── Notas Markdown (note): editor con 9 botones de toolbar, 3 vistas y modo Tooltip vs Inline (showNoteInline)
+│   ├── Enlaces web (link): https://, mailto:, #node-id + badge clicable y toggle hideLink
+│   ├── Etiquetas semánticas (#tags) + filtro acumulado AND/OR + toggle hideTags
+│   ├── Progreso de tareas (0–100%, step 5) con indicador cromático y toggle hideProgress
+│   │
+│   ├── 🔤 18 Tipografías libres offline (subconjunto latin .woff2, SIL OFL 1.1 / Apache 2.0)
+│   │   ├── Selector rápido FontFamilySelector (desplegable con portal fixed sin recorte)
+│   │   ├── Ventana Catálogo de Tipografías (FontGalleryModal): vista previa editable, negrita, 12–30px,
+│   │   │   Título/Cuerpo, alcance Solo nodo / Rama (1 paso de undo), buscador, 7 pestañas y enlace GitHub
+│   │   ├── Modernas / Adobe (3): Plus Jakarta Sans · Source Sans 3 · Source Serif 4
+│   │   ├── Código / Consolas (4): Source Code Pro · JetBrains Mono · Inconsolata · IBM Plex Mono
+│   │   ├── Clásicas / Máquina (2): Tinos · Special Elite
+│   │   ├── Cómic / Cursiva (4): Comic Neue · Bangers · Dancing Script · Caveat
+│   │   ├── Gótica (2): UnifrakturMaguntia · Pirata One
+│   │   └── LED / Reloj LCD (3): Orbitron · VT323 · DSEG14 Classic
+│   │
+│   ├── 🖼 Hasta 4 Imágenes por nodo (ranuras 1/4–4/4, retrocompatible con imageUrl)
+│   │   ├── Fuentes: URL, archivo local (FileReader DataURL) o Galería Vectorial interna
+│   │   ├── Gestión: reordenar (←/→), reemplazar, eliminar por ranura, visibilidad local/global (hideImage)
+│   │   ├── Modos: Agrupado (Presets) vs Por ranura (8 pos. con tamaño 28–240px y rotación -45°..+45°)
+│   │   ├── 12 Presets rápidos (grilla 4×3; todos salvo Stickers restablecen rotación a 0°):
+│   │   │   ├── Agrupados (9): Fila · Columna · 2×2 · Hero · Bento · Pila (badges) · Collage (polaroids) ·
+│   │   │   │                  Abanico (arco inclinado) · Arco (puente visual a 0°)
+│   │   │   └── Por ranura (3): Lados (izq./der. 0°) · Cruz (↑→↓← 0°) · Stickers (4 esquinas inclinadas)
+│   │   ├── Brújula 3×3 de 8 posiciones: ↖ Sup-Izq · ↑ Arriba · ↗ Sup-Der · ← Izq. · → Der. ·
+│   │   │                                 ↙ Inf-Izq · ↓ Abajo · ↘ Inf-Der (badges #1–#4 en ocupadas)
+│   │   └── Opciones legacy en modo Agrupado: Entre texto (between) · Ajustar (fit) · Fondo (background)
+│   │
+│   ├── 🎨 Galería Vectorial interna (297 SVGs 100% offline, VectorGalleryModal)
+│   │   ├── Temáticas (34) · Bocetos (10) · Personajes (6) → FreeMind Map Studio (Interno · MIT)
+│   │   ├── Marcas (48) → pheralb/svgl · MIT
+│   │   ├── Videojuegos / RPG (48) → nagoshiashumari/Rpg-Awesome · BSD-2-Clause / CC BY 3.0
+│   │   ├── Doodles (151) → MariaLetta/mega-doodles-pack · CC BY-SA 4.0
+│   │   ├── Tinte de acento en vivo (8 colores oficiales en bocetos, personajes y RPG Awesome)
+│   │   └── Barra contextual Nodo actual: X/4 (Añadir a #(X+1) / Reemplazar #(idx)) + enlaces GitHub/licencia
+│   │
+│   └── 😀 Iconoteca vectorial (520+ iconos · lucide-icons/lucide · ISC)
+│       ├── 12 categorías + buscador + 8 quick tags + tinte (7 sugeridos + selector) + tamaño (10–36px)
+│       └── Propagación a Hijos / Hermanos + enlace directo al repositorio oficial y licencia ISC
 │
-├── 🗺 Lienzo y organización
-│   ├── 9 layouts (estándar, balanceado, derecha, izquierda, arriba, abajo, árbol, radial, circular)
-│   ├── 8 temas de mapa + 12 fondos de lienzo + patrones de cuadrícula (6)
-│   ├── Espaciado horizontal/vertical ajustable; zoom + pan; colisiones resueltas
-│   ├── MiniMap arrastrable + ZoomControls
-│   ├── Menú contextual en nodo y en fondo
-│   ├── Vista Esquema (Outline): búsqueda interna, edición en línea, recursión con fold
-│   └── Filtro global: texto (título+notas), tags exactos, progreso mínimo
+├── 🎨 Formas, fondos, tramas, bordes, aristas, nubes y sombras
+│   │
+│   ├── 10 Formas geométricas de nodo (con cualidades modulares)
+│   │   ├── Burbuja (bubble): colita NodeBubbleTail (longitud 0–32px, ancho 6–30px, 5 lados, offset 15–85%, recta/curva/pensamiento)
+│   │   ├── Horquilla (fork): ganchos laterales (ninguno/ambos/izq./der.), altura, esquina y presets
+│   │   ├── Rectángulo (rectangle): esquinas individuales (4), radio, estilo (redondeado/recto/corte), presets
+│   │   ├── Cuadrado (square): esquinas + rotación (0° o 45° rombo) + texto horizontal
+│   │   ├── Óvalo (oval): presets, proporción (ovalRatio), rotación y texto horizontal
+│   │   ├── Círculo (circle) · Cápsula (pill) · Hexágono (hexagon)
+│   │   ├── Flecha (arrow): dirección, auto-orientar, bidireccional, estilo de cola y proporción de punta
+│   │   └── Estrella (star)
+│   │
+│   ├── 5 Modos de fondo (compartidos entre Nodos y Nubes)
+│   │   ├── 1. Sólido (color base + paleta de 16 presets + Auto)
+│   │   ├── 2. Degradado (color 1, color 2 y 4 direcciones: Horizontal, Vertical, Diagonal, Radial)
+│   │   ├── 3. Trama — 8 patrones vectoriales SVG reales (teselación SvgPatternDef):
+│   │   │      Puntos · Líneas · Rayas · Cuadros · Isométrico (Triángulos) · Rombos · Panal (Hexágonos) · Cruces
+│   │   │      (con color base, color de trazo, tamaño 8–40px y opacidad 10–100%)
+│   │   ├── 4. Imagen de fondo (URL / DataURL local, modo cover/contain/tile/fit y opacidad)
+│   │   └── 5. Transparente
+│   │
+│   ├── 6 Estilos de borde y línea (compartidos entre Nodos, Nubes y Aristas globales)
+│   │   ├── Sólido (solid)
+│   │   ├── Guiones (dashed): largo de guión + espacio
+│   │   ├── Puntos (dotted): forma (Círculo / Cuadrado / Rombo) + separación
+│   │   ├── Doble (double): separación + 2.º color independiente (borde interior/exterior y arista secundaria)
+│   │   ├── Zigzag (zigzag): trazado perimetral real con altura y frecuencia
+│   │   └── Ondulado (wavy): trazado perimetral real con altura y ancho de onda
+│   │
+│   ├── Aristas (ramas padre → hijo)
+│   │   ├── 7 Formas: Curva (bezier) · Recta (linear) · Escuadra (sharp) · Horiz. (horizontal) ·
+│   │   │             Corchete 45° (bracket) · Corch. 90° (bracket-square) · Oculta (hidden) — todas en Árbol ↓
+│   │   ├── 4 Perfiles de grosor (Ribbon): Uniforme (═) · Cónica (◣) · Huso (◆) · Reloj (⧖)
+│   │   ├── 6 Estilos de línea con parámetros contextuales + grosor (1–8px)
+│   │   └── Color: uniforme, por nodo, Multicolor por rama o Randomizar
+│   │
+│   ├── 6 Sombras independientes (Switch ON/OFF + presets + desenfoque + desplazamiento Y + color)
+│   │   ├── #1 Texto: Suave · Media · Fuerte · Glow + sub-switch propagar al cuerpo
+│   │   ├── #2 Imagen adjunta: Suave · Media · 3D · Glow (drop-shadow perimetral)
+│   │   ├── #3 Contorno de nodo: Suave · Media · 3D · Glow (box-shadow + SVG drop-shadow)
+│   │   ├── #4 Nube de territorio: Suave · Isla · Profunda · Glow + opacidad (silueta sólida subyacente)
+│   │   ├── #5 Aristas (global y local): Suave · 3D · Glow
+│   │   └── #6 Conectores libres: Suave · Profunda · Glow
+│   │
+│   ├── Nubes de territorio (sobre nodo + descendientes)
+│   │   ├── 6 Formas: Nube (Caja/Hull, Clásica/Orgánica/Suave, ↺ Variar seed, arco y esponjosidad) ·
+│   │   │             Rectángulo · Burbuja · Óvalo · Hexágono · Estrella
+│   │   └── Márgenes (-50..200px), 5 modos de relleno (8 tramas), 6 estilos de borde y sombra #4
+│   │
+│   ├── Conectores libres transversales (relaciones cruzadas)
+│   │   └── 4 formas (curved / bezier / straight / step), curvatura (-200..200), capa (above/below),
+│   │       opacidad (10–100%), 3 estilos de línea, etiqueta, sombra #6, doble clic editar y Supr borrar
+│   │
+│   └── Propagación en lote: Aplicar Estilo a Hijos (DFS) / Hermanos · Copiar Iconos a Hijos / Hermanos
 │
-├── 🎬 Presentaciones (3 modos, todos con botón nativo de Pantalla Completa)
-│   ├── Clásica: slides por fase (tema/notas/subtemas), paginación, 8 temas, radar minimapa
-│   ├── Dinámica: marcos sobre el lienzo (selección de nodo/dibujo libre), editor+play,
-│   │   filmstrip, notas del orador, auto-generación por jerarquía, undo propio
-│   └── Elaborada (espacial estilo Prezi): tarjetas 720×440, cámara pan/zoom/rotación,
-│       5 estrategias de acomodo, editor de tarjeta, presentador con spotlight
+├── 🗺 Lienzo, búsqueda y organización
+│   ├── 9 Algoritmos de layout (layoutEngine.ts):
+│   │   Estándar · Balanceado · Derecha · Izquierda · Arriba · Abajo · Árbol ↓ (compacto) · Radial ● · Circular ○
+│   ├── 8 Temas cromáticos del mapa:
+│   │   Clásico Azul · Arcoíris Vibrante · Modo Oscuro · Bosque Esmeralda ·
+│   │   Atardecer Cálido · Minimalista Mono · Plano Técnico Blueprint · Panal Creativo
+│   ├── 12 Fondos predefinidos de lienzo + 6 patrones de cuadrícula configurables:
+│   │   Liso · Puntos · Líneas · Cuadros · Triángulos · Panal (color, tamaño y opacidad)
+│   ├── Espaciado horizontal/vertical ajustable + Auto-ordenar (Equilibrado, Compacto, Espacioso, Ajustar)
+│   ├── MiniMap interactivo (tamaños S/M/L) + ZoomControls + centrado automático
+│   ├── Vista de Esquema (OutlineView, Alt+O): búsqueda interna, fold, edición inline
+│   ├── FilterBar + Spotlight (Ctrl+F): texto/notas/cuerpo, multi-tags AND/OR, progreso, metadatos, fecha
+│   └── Paleta de Comandos universal (Ctrl+K / ⌘K): acciones, nodos, temas, layouts, formas y galerías
 │
-├── 💾 Persistencia y archivos
-│   ├── Mapa actual + índice de mapas guardados (localStorage automático)
-│   ├── ~20 plantillas + mapa en blanco (galería con preview en vivo)
-│   ├── Suite de exportación integral:
-│   │   ├── PDF Vectorial (Póster de 1 hoja, descarga directa jsPDF y mosaico 2×1..3×3 con marcas de corte de 15 mm)
-│   │   ├── Imágenes HD (PNG con transparencia, JPG con calidad regulable, SVG vectorial y copia directa al portapapeles)
-│   │   ├── Diapositivas (ODF .odp para LibreOffice, PowerPoint .pptx 16:9 widescreen y video cinemático WebM a 30 FPS)
-│   │   ├── Esquemas jerárquicos (Markdown con títulos/viñetas y OPML 2.0 para outliners)
-│   │   ├── Freeplane XML (.mm bidireccional)
-│   │   ├── HTML autónomo portable single-file (visor offline completo)
-│   │   └── Respaldo de estado JSON completo
-│   └── Importar: .mm (Freeplane) y .json
+├── 🎬 Presentaciones (3 modos, todos con Pantalla Completa y Exportación fiel)
+│   ├── Clásica (PresentationMode):
+│   │   ├── Slides automáticas en 3 fases: Tema (título, cuerpo, imagen, tags, progreso) ·
+│   │   │   Notas Markdown auto-paginadas (~550 caracteres) · Subtemas en cuadrícula 2×3 (hasta 6) + conectores cruzados
+│   │   ├── Navegación: breadcrumb de ancestros, salto a subtemas/conectores con retorno (Backspace),
+│   │   │   salto a siguiente tema hermano y Radar MiniMapa en esquina inferior
+│   │   └── Modal de Ajustes (tecla E): 8 temas (PresentationThemeGrid), 4 tamaños de imagen (Pequeña/Mediana/Grande/Ocultar),
+│   │       4 switches (Notas del Presentador, Sub-Nodos Hijos, Conexiones Cruzadas, MiniMapa),
+│   │       alineación (Centro/Izquierda), escala de título (Compact/Normal/Grande),
+│   │       3 sliders tipográficos (Título 18–68px, Cuerpo 12–36px, Notas 11–32px, cada uno con Reset) y [Editar en Lienzo]
+│   ├── Dinámica (lienzo: CanvasPresentationHUD + CanvasDrawingOverlay):
+│   │   ├── [Editor de Marcos] ↔ [Presentar (F5)], historial undo/redo propio (Ctrl+Z/Ctrl+Y), [Empezar de Cero] y [Auto-generar]
+│   │   ├── 3 herramientas: 1. Seleccionar Nodo (multi-selección → [Crear Marco] y [× Deseleccionar]) ·
+│   │   │   2. Dibujar Recuadro (W×H en vivo) · Navegar / Mover
+│   │   └── SlideFrame interactivos, Filmstrip con borrado en hover, Cajón flotante de Notas del Orador Markdown (N) y vista panorámica (O/Home)
+│   └── Elaborada 3D (ElaboratePresentationSystem + SlideDetailModal, estilo Prezi):
+│       ├── [Editor Espacial] ↔ [Presentar (F5)], menú [Acomodar ▾] con 5 disposiciones
+│       │   (Espiral · Constelación · Matriz · Randómico · En Pila) y [+ Nueva Tarjeta] (720×440)
+│       ├── Tarjetas con spotlight, cámara inversa (translate + scale + rotate), trayectoria SVG degradada,
+│       │   edición directa (rotación, mover, redimensionar, duplicar, borrar) y controles flotantes (ZoomIn/ZoomOut/O)
+│       ├── Modal Configuración Global (Modo Prezi) ([Ajustes]): 8 temas globales, 4 tamaños de imagen
+│       │   (Pequeña/Mediana/Grande/Ocultar), 3 switches (Indicador de Notas, Etiquetas #tags, Línea de Trayectoria de Vuelo),
+│       │   alineación global (Centro/Izquierda), 3 sliders tipográficos (Título 18–68px, Cuerpo 12–36px, Notas 11–32px con Reset)
+│       │   y 3 velocidades de vuelo de cámara (Rápida 0.45s · Normal 0.75s · Cinemática 1.1s)
+│       └── SlideDetailModal (doble clic): título, cuerpo, notas Markdown con vista previa en vivo,
+│           URL de imagen con miniatura, alineación individual (Izquierda/Centrado), tema visual individual (8 temas)
+│           y sliders espaciales (Rotación -180°..+180°, Escala 0.50x–2.50x)
 │
-└── 🖥 Interfaz
-    ├── 3 temas de UI (claro/oscuro/sepia) por tokens, persistidos
-    ├── 6 pestañas de inspector (Texto, Estilos, Notas, Iconos, Nubes, Mapa)
-    ├── Atajos de teclado globales (Ctrl+Z/Y, F5, F2, Ctrl+F, Alt+O/P…)
-    └── 100% offline, sin backend, responsive mínimo (sm:/md:)
+├── 💾 Persistencia, plantillas y exportación
+│   ├── Guardado automático en localStorage (mapa actual + índice + mapas individuales)
+│   ├── ~20 plantillas profesionales + mapa en blanco (galería con búsqueda y categorías)
+│   ├── Exportación de Mapas y Nodos:
+│   │   ├── PDF Vectorial (1 hoja / póster jsPDF / mural multipágina 2×1..3×3 con guías de corte)
+│   │   ├── Imágenes HD (PNG transparente, JPG, SVG vectorial, escalas 1x/2x/4x, portapapeles)
+│   │   ├── Esquemas jerárquicos (Markdown títulos/viñetas y OPML 2.0)
+│   │   ├── HTML interactivo autónomo (single-file con zoom, búsqueda y minimapa)
+│   │   ├── Freeplane / FreeMind XML (.mm bidireccional)
+│   │   └── Respaldo JSON completo
+│   ├── Exportación de Presentaciones (Clásica, Dinámica y Elaborada 3D — PresentationExportModal):
+│   │   ├── Comunes: rango Desde / Hasta, origen dinámico según el modo activo y vista previa en vivo
+│   │   ├── Video Cinemático HD (sin audio): selector explícito .mp4 (H.264) / .webm (VP9), resolución 1080p / 720p a 30 FPS,
+│   │   │   duración individual (1–60 s) por diapositiva + Aplicar a todas, vuelo continuo de cámara sin cortes
+│   │   │   (paneo/zoom/rotación en Elaborada 3D; paneo/zoom en Dinámica) y progreso en tiempo real
+│   │   ├── LibreOffice Impress ODF (.odp): relación 16:9 / 4:3, 3 estilos visuales (Tema del mapa, Oscuro, Claro),
+│   │   │   portada opcional, imágenes incrustadas y notas del orador editables
+│   │   └── Microsoft PowerPoint (.pptx): relación 16:9 / 4:3, 3 estilos visuales, portada opcional,
+│   │       capturas fieles de marcos dinámicos / tarjetas 3D y notas del orador
+│   └── Importación: .mm (Freeplane) y .json
+│
+└── 🖥 Interfaz y experiencia
+    ├── Barra superior unificada (UnifiedTopBar) + 2 pills flotantes (Esquema / Propiedades)
+    ├── 3 Temas de interfaz persistidos: Claro · Oscuro · Sepia (tokens CSS --sp-* / --chrome-*)
+    ├── Inspector lateral (ToolPanel) de 6 pestañas: Texto · Estilos · Notas · Iconos · Nubes · Mapa
+    └── 100% offline, sin backend, sin cuentas, sin rastreo
 ```
 
 ---
 
-## 2. Árbol por interfaz (control a control)
-
-Cada hoja = un control real: **nombre → qué hace**. Los atajos entre paréntesis son los que el código implementa (lista canónica en `INTERFACE_SPEC.md` §3.6).
+## 2. Árbol por interfaz (control a control real)
 
 ```
-Interfaz de FreeMind Map Studio
+Interfaz actual de FreeMind Map Studio
 │
-├── 🔝 MenuBar (barra superior; 6 botones de menú — clic abre/cierra, click-outside cierra)
-│   │
-│   ├── 📁 Archivo
-│   │   ├── Nuevo Mapa → reemplaza por mapa en blanco (id/fechas nuevas, selecciona raíz; sin confirmación)
-│   │   ├── Plantillas de Ejemplo → abre el modal Plantillas
-│   │   ├── Mis Mapas Guardados → abre el modal Mapas Guardados
-│   │   ├── ── Guardar Ahora [Ctrl+S hint] → guarda el mapa en localStorage
-│   │   ├── ── Exportar PDF Vectorial... [badge Póster] → abre el modal PdfExportModal (mosaico mural, póster y descarga directa 1 hoja con jsPDF)
-│   │   ├── Exportar Imagen HD (PNG / JPG)... [badge 2x / 4x] → abre el modal ImageExportModal en pestaña Imagen (escalas 1x/2x/4x, transparencia y portapapeles)
-│   │   ├── Exportar Esquema (Markdown / OPML)... → abre el modal ImageExportModal en pestaña Esquema (Markdown por viñetas/títulos y OPML 2.0)
-│   │   ├── Exportar Diapositivas (ODF / PPTX / Video)... [badge ODF] → abre el modal PresentationExportModal (ODF 1.3 con tarjetas 2×3, PowerPoint 16:9 widescreen y Video WebM a 30 FPS)
-│   │   ├── Exportar (.mm / HTML) → abre el modal ExportImportModal en pestaña Exportar
-│   │   └── Importar Freeplane (.mm) → abre el modal ExportImportModal en pestaña Importar
-│   │
-│   ├── ✏️ Editar
-│   │   ├── Deshacer [Ctrl+Z] → retrocede 1 paso (deshabilitado sin historial)
-│   │   ├── Rehacer [Ctrl+Y] → avanza 1 paso (deshabilitado sin historial)
-│   │   └── ── Eliminar Rama [Supr] → borra el nodo y su subárbol (rojo; en la raíz el veto está en el store)
-│   │
-│   ├── ➕ Insertar
-│   │   ├── Nodo Hijo [Tab] → añade hijo al seleccionado y entra en edición
-│   │   ├── Nodo Hermano [Enter] → añade hermano (hereda lado/forma)
-│   │   ├── ── Conector de Relación → abre el modal Conector con origen = nodo seleccionado
-│   │   ├── Nube de Rama → activa nube por defecto en el nodo / la apaga si ya tiene
-│   │   └── ── Pack Iconos Vectoriales [badge 500+] → abre el modal Pack de Iconos
-│   │
-│   ├── 🎨 Formato
-│   │   ├── TEMAS VISUALES (5 de 8): Clásico Freeplane · Bosque Esmeralda · Arcoiris Vibrante ·
-│   │   │   Atardecer Cálido · Modo Oscuro → restyle completo del mapa (colores, bordes, aristas)
-│   │   ├── FORMA DEL NODO (10 formas con preview) → cambia la forma del nodo (sin nodo = no-op silencioso)
-│   │   └── ── Restablecer Formato [rojo, Eraser] → resetea 19 campos del nodo a defaults del tema
-│   │
-│   ├── 👁 Ver
-│   │   ├── Panel Lateral de Esquema [Alt+O] → alterna el panel Outline
-│   │   ├── Presentación Clásica [badge "Activo" estático] → entra en modo clásico
-│   │   ├── Presentación Dinámica (Lienzo) [F5 hint] → entra en modo dinámico
-│   │   ├── Presentación Elaborada (Espacial) [badge "Activo" estático] → entra en modo elaborate
-│   │   ├── ── Desplegar Todo el Mapa → unfold recursivo
-│   │   ├── ── Plegar Todas las Ramas → fold recursivo
-│   │   └── ── Pantalla Completa [F11 hint] → fullscreen del navegador
-│   │
-│   ├── ❓ Ayuda
-│   │   ├── Atajos de Teclado [? hint] → abre el modal Atajos (el "?" solo funciona si no estás escribiendo)
-│   │   └── Guía Tutorial Freeplane → abre el MISMO modal de Plantillas
-│   │
-│   ├── Centro: título del mapa editable — doble clic → input; Enter/blur confirma con trim(); vacío = no cambia
-│   └── Derecha: badge "100% Offline" (punto verde pulsante) + botón tema UI → cicla Sol→Luna→Café (persiste)
+├── 🔝 UnifiedTopBar (barra superior única)
+│   ├── Izquierda: Logo + [☰ Menú ▾]
+│   │   ├── Archivo: Nuevo Mapa · Plantillas de Ejemplo · Mis Mapas Guardados · Guardar Ahora [Ctrl+S] · Importar Freeplane (.mm)
+│   │   ├── Insertar y Formato: Conector de Relación · Nube de Rama · Pack Iconos Vectoriales [500+] ·
+│   │   │                       Galería de Imágenes Vectoriales [297] · Catálogo de Tipografías [18] ·
+│   │   │                       Temas del Mapa (acordeón con los 8 temas) · Restablecer Formato
+│   │   └── Ver y Ayuda: Esquema · Panel de Propiedades · Historial Visual · Pantalla Completa · Atajos de Teclado
+│   ├── Título del mapa editable inline
+│   ├── Píldora central: Deshacer · Rehacer · Historial (badge pasos) · + Hijo · + Hermano · Eliminar · Plegar/Desplegar · Plegar todas / Desplegar todas · Buscar [Ctrl+F] · Paleta [⌘K]
+│   └── Derecha:
+│       ├── [Auto-ordenar ▾]: Equilibrado · Compacto · Espacioso · Ajustar vista
+│       ├── [Vista ▾]: toggles de visibilidad global (Cuerpos · Imágenes · Etiquetas · Iconos · Enlaces) + Esquema / Panel
+│       ├── [Presentar ▾]: Clásica · Dinámica (Lienzo) · Elaborada 3D (Espacial)
+│       ├── [Exportar ▾]: menú unificado (ExportMenuItems → PDF · Imagen HD · Esquema · Diapositivas/Video · .mm/HTML/JSON)
+│       └── Botón tema UI: cicla Claro → Oscuro → Sepia (persiste en freemind_ui_theme_v1)
 │
-├── 🧰 ToolBar (barra de herramientas, de izquierda a derecha)
-│   ├── [Deshacer]/[Rehacer] → iconos con disabled según historial
-│   ├── [Hijo] [Tab|Insert, primario azul] · [Hermano] [Enter] · [Eliminar] [Supr; disabled sin nodo o en raíz]
-│   ├── [Plegar/Desplegar] [Espacio] → disabled sin hijos; icono Maximize2 si plegado / Minimize2 si abierto
-│   ├── [Negrita]/[Cursiva] → toggles de formato (visibles ≥ sm; según el nodo)
-│   ├── [select Forma] → 6 de 10 formas (visibles ≥ sm)
-│   ├── [Conector] → abre modal Conector (visibles ≥ md; bajo lg solo icono)
-│   ├── [Nube] → alterna nube; se pone ámbar si el nodo tiene nube activa (oculto < md)
-│   ├── [Iconos SVG] [badge 500+] → abre el modal Pack de Iconos
-│   ├── Menú móvil "Más" (oculto ≥ md): select con las 10 formas · Negrita/Cursiva · Crear Conector flotante · Alternar Nube
-│   ├── [Buscar y Filtrar] [Ctrl+F] → alterna la FilterBar (activo = azul)
-│   ├── [👁 Vista] → popover "Visibilidad Global (Modo Enfoque)" con 5 filas conmutables:
-│   │     Cuerpos · Imágenes adjuntas · Etiquetas · Iconos temáticos · Insignias de enlace
-│   │     (cada fila alterna ese flag global del mapa y muestra badge "Oculto"/"Visible"; el ojo usa EyeOff si algún flag está activo)
-│   ├── [Esquema] [Alt+O, indigo] → alterna el panel Outline (activo = indigo-100)
-│   ├── [Presentar] → popover "Tipos de Presentación" con 3 tarjetas (Clásico / Elaborado (Espacial Prezi) / Dinámico
-│   │     (Estilo Mindomo)) → entra en el modo elegido (badge "Activo" es estático, no refleja el modo en curso)
-│   ├── [Exportar] [azul primario] → abre el modal Exportar/Importar
-│   └── [Panel de Propiedades] [Alt+P] → alterna el ToolPanel (activo = azul-100)
+├── 🔍 FilterBar (Ctrl+F)
+│   ├── Fila 1 (filtros principales):
+│   │   ├── Input de búsqueda (texto, notas, #tags...) con botón limpiar ×
+│   │   ├── Selector de etiqueta (Todas las Etiquetas o cada #tag existente en el mapa)
+│   │   ├── Selector de progreso (7 opciones): Cualquier Progreso · Sin Iniciar (0%) · En Curso (1% - 99%) ·
+│   │   │   Completado (100%) · Progreso ≥ 25% · Progreso ≥ 50% · Progreso ≥ 75%
+│   │   ├── Botón [+ Metadatos] / [Menos filtros] (despliega Fila 2)
+│   │   └── Badge contador de coincidencias · [Limpiar filtros] · [× Cerrar (Esc)]
+│   └── Fila 2 (metadatos avanzados desplegables):
+│       ├── 5 pills de presencia de contenido: Con Notas · Con Enlaces · Con Imágenes · En Nube · Con Iconos
+│       ├── Selector de fecha (4 opciones): Cualquier Fecha · Modificados Hoy · Últimos 7 días · Último Mes
+│       └── Toggle [Árbol Contextual] (mantiene visible el camino de ancestros hasta la raíz)
 │
-├── 🔍 FilterBar (barra bajo el ToolBar; solo visible con Ctrl+F u ojo Vista)
-│   ├── [input "Buscar por texto en nodos..."] → filtra por query en título + notas (live, sin botón)
-│   │     con [×] de limpieza cuando hay texto
-│   ├── [select Etiquetas] (solo si el mapa tiene tags) → filtra por tag exacto ("Todas las Etiquetas" = sin filtro)
-│   ├── [select Progreso] → Cualquier Progreso / Solo 100% / ≥ 50% / Con Progreso Activo
-│   ├── [contador "n coincidencias"] → solo al filtrar (icono Sparkles)
-│   ├── [Limpiar filtros] → restablece query/tags/progreso
-│   └── [X] → cierra la FilterBar
-│
-├── 🖼 Lienzo (zona central)
-│   ├── Nodo — [clic] selecciona · [doble clic] edita el texto inline (Enter confirma, Esc cancela)
-│   ├── Nodo hover — [botón − o chevron] plega/despliega la rama · [+] "Agregar nodo hijo (Tab)"
-│   ├── Nodo — [arrastrar] sobre otro nodo = republicar como hijo (guarda anti-ciclo; raíz no se mueve)
-│   ├── Menú contextual de nodo (clic derecho; 11 items en 5 grupos):
-│   │     Agregar Hijo [Tab] · Agregar Hermano [Enter] · Editar Texto [F2]
-│   │     Copiar Rama [Ctrl+C] · Cortar Rama [Ctrl+X] · Pegar como Hijo [Ctrl+V]
-│   │     Crear Conector a otro nodo · Alternar Nube de Rama
-│   │     Aplicar Estilo a Hijos · Aplicar Estilo a Hermanos (oculto en raíz)
-│   │     Eliminar Nodo [Supr] (oculto en raíz)
-│   ├── Menú contextual de fondo — Agregar Rama Principal (añade un hijo a la raíz)
-│   ├── Botones flotantes — [Esquema] (Alt+O) y [Propiedades] (Alt+P): aparecen cuando esos paneles están ocultos
-│   ├── MiniMap (abajo a la derecha) — vista en miniatura; [clic en un punto] salta el lienzo ahí;
-│   │     [arrastrar el rectángulo azul] mueve el viewport; se oculta en modo presentación dinámica
-│   └── ZoomControls — [Compass] mostrar/ocultar MiniMapa (activo azul) · [ZoomOut (Ctrl+-)] ·
-│         [% en mono] clic = restablecer zoom al 100% · [ZoomIn (Ctrl+ +)] · [Maximize2] "Ajustar y centrar todo el mapa"
-│
-├── 🎬 Modo Dinámica (HUD embebido sobre el lienzo; F5 o popover Presentar)
-│   ├── Top bar — badge "Presentación Dinámica" + título del mapa
-│   │   ├── [Editor de Marcos] ↔ [Presentar (F5)] → conmuta edición/play
-│   │   ├── [Deshacer]/[Rehacer] de marcos (undo propio del modo, no del editor)
-│   │   ├── [Empezar de Cero] [rojo] → borra todos los marcos + índice + staged (sin confirmación)
-│   │   ├── [Auto-generar] → regenera marcos por jerarquía (overview, raíz, ramas, notas)
-│   │   └── [X] Salir (ESC) → vuelve al editor del mapa
-│   ├── Pill "Crear marco:" — [1. Seleccionar Nodo] clic en nodo crea marco (si ya tiene, navega al existente) ·
-│   │     [2. Dibujar Recuadro] arrastre sobre el lienzo (crosshair; badge "Nuevo marco (W×H)" en vivo) ·
-│   │     [Navegar / Mover] interacción normal
-│   ├── Selección múltiple — contador "N seleccionados" + [Crear Marco] (área libre) + [X] vaciar selección
-│   ├── Capa de marcos — badges "Slide n" [clic] = enfocar ese marco; título al seleccionar (≤8 marcos)
-│   ├── [FileText] Notas del orador [N] → cajón con Markdown del nodo/marco activo (solo si hay nota)
-│   └── HUD inferior — barra de progreso · filmstrip ([clic] salta al marco; Trash2 en hover lo borra) ·
-│         [Anterior (←/Retroceso)] · [Overview (O/Home)] · [Siguiente (→/Espacio)] · [Notas (N)] · [Layers] oculta filmstrip
+├── 🖼 Lienzo (MindMapCanvas)
+│   ├── Interacciones directas: paneo arrastrando el fondo · zoom con rueda centrado en el cursor ·
+│   │   drag-and-drop de nodos para re-parenting con protección anti-ciclos (isDescendant)
+│   ├── Nodos: clic selecciona · doble clic edita · hover muestra asa de arrastre, plegado (−/+) y botón +
+│   ├── Menú contextual de nodo (clic derecho; etiquetas dinámicas Nodo/Rama, auto-ajuste al viewport):
+│   │   ├── Agregar Nodo Hijo [Tab] · Agregar Nodo Hermano [Enter] · Editar Texto [F2]
+│   │   ├── Copiar Nodo/Rama [Ctrl+C] · Cortar Nodo/Rama [Ctrl+X] · Pegar como Hijo [Ctrl+V] · Pegar como Hermano
+│   │   ├── Crear Conector a otro nodo · Alternar Nube de Rama
+│   │   ├── Aplicar Estilo a Hijos · Aplicar Estilo a Hermanos (oculto en raíz)
+│   │   └── Eliminar Nodo (oculto en raíz)
+│   ├── Conectores libres: clic selecciona (glow) · tirador arrastrable de curvatura en vivo · doble clic edita · Supr elimina
+│   ├── Pills flotantes (cuando los paneles están cerrados): [Esquema] (Alt+O) · [Propiedades] (Alt+P)
+│   └── MiniMap (3 tamaños S / M / L persistidos en localStorage: mindmap_minimap_size; clic para saltar y
+│       arrastre del rectángulo de viewport en vivo) + ZoomControls (- / % / + / Centrar / Mostrar-Ocultar radar)
 │
 ├── 📋 OutlineView (panel izquierdo; Alt+O)
-│   ├── Cabecera — [Buscar] alterna el input (al ocultar limpia) · [FolderOpen] Desplegar todas ·
-│   │     [FolderClosed] Plegar todas · [Maximize2/Minimize2] Maximizar/Reducir · [PanelLeftClose] Ocular
-│   ├── [input "Filtrar por texto o #etiqueta..."] → búsqueda interna (título/cuerpo/tags) + resaltado ámbar + [X]
-│   ├── Fila — [clic] selecciona · [doble clic] edita en vivo (Enter=hermano, Tab=hijo, Esc=cierra) ·
-│   │     [chevron] pliega · [+] añade hijo · [Trash2] borra (oculto en la raíz) · [enlace] abre en nueva pestaña
-│   └── Footer — atajos "Tab: hijo • Enter: hermano" / "Doble clic: editar"
+│   ├── Cabecera: contador total de nodos · buscador interno (filtra por título, cuerpo y #tags conservando
+│   │   ancestros y resaltando coincidencias en ámbar) · [Desplegar todas] · [Plegar todas] · [Maximizar / Restaurar] · [Cerrar]
+│   └── Por fila de nodo: flecha plegar/desplegar rama · punto de color · iconos vectoriales · badge de progreso %
+│       (verde en 100%) · edición inline con doble clic (Enter crea hermano · Tab crea hijo · Esc cancela) ·
+│       indicador de nota · enlace clicable · + hijo · eliminar
 │
-├── 🧭 ToolPanel (panel derecho; Alt+P) — 6 pestañas (clic en la pestaña; secciones con Desplegar/Plegar todo)
+├── 🧭 ToolPanel (panel derecho; Alt+P — "Panel de Propiedades", botón ×, 6 pestañas y "Desplegar todo | Plegar todo")
 │   │
-│   ├── 📝 Texto
-│   │   ├── Título — [textarea] → `updateNode({ text })` en tiempo real · [FontFormatToolbar] → `updateNode({ bold, italic, textAlign })` ·
-│   │   │     [ColorPicker con Reset] → `updateNode({ textColor: color | undefined })` · [Slider fuente 10-36px] → `updateNode({ fontSize })`
-│   │   │     └── [Sombra de Texto (Objeto #1)] → Switch ON/OFF, 4 presets (Suave, Media, Fuerte, Glow), Slider Desenfoque 1-16px, ColorPicker, y sub-switch propagar a cuerpo
-│   │   ├── Cuerpo — [ojo] alterna visibilidad en lienzo `updateNode({ hideBody: !hideBody })` · [textarea] → `updateNode({ body })` ·
-│   │   │     [FontFormatToolbar cuerpo] → `updateNode({ bodyBold, bodyItalic, bodyAlign })` · [ColorPicker cuerpo] → `updateNode({ bodyColor })` ·
-│   │   │     [Slider tamaño cuerpo 9-24px] → `updateNode({ bodyFontSize })`
-│   │   ├── Imagen adjunta —
-│   │   │     ├── [input URL] → `updateNode({ imageUrl: url })`
-│   │   │     ├── [Upload botón] → abre file picker nativo (`accept="image/*"`), lee con `FileReader` como DataURL y guarda `updateNode({ imageUrl: dataUrl })`
-│   │   │     ├── [Trash2] → limpia `updateNode({ imageUrl: undefined, imagePosition: undefined, imageWidth: undefined })`
-│   │   │     └── [Si imageUrl existe]:
-│   │   │           ├── [6 botones de posición] → `updateNode({ imagePosition: 'top'|'above-text'|'below'|'left'|'right'|'fit' })`
-│   │   │           ├── [Slider ancho 60-500px, step 10] → `updateNode({ imageWidth })` (Reset = 200px)
-│   │   │           └── [Sombra de Imagen (Objeto #2)] → Switch ON/OFF, 4 presets (Suave, Media, 3D, Glow), Slider Desenfoque 2-24px, ColorPicker (drop-shadow perimetral)
-│   │   └── Metadatos —
-│   │         ├── [TagManager] → input texto + Enter/botón Plus añade tag a array; clic en [X] de chip lo remueve → `updateNode({ tags })`
-│   │         ├── [input enlace web] → valida y actualiza `updateNode({ link: url })` (muestra icono ExternalLink en nodo)
-│   │         ├── [Slider progreso 0-100, step 5] → `updateNode({ progress: val })` (Reset = undefined, oculta barra)
-│   │         └── [Botones ojo de visibilidad local] → alternan flags por nodo (`hideTags`, `hideLink`, `hideProgress`, `hideIcons`)
+│   ├── 📝 Texto (ContentTab.tsx — 4 secciones plegables)
+│   │   ├── 1. Título del Nodo
+│   │   │   ├── [textarea] → texto principal en tiempo real
+│   │   │   ├── CompactTextToolbar → Negrita (B), Cursiva (I), 3 alineaciones (Izq./Centro/Der.), Tamaño (10–36px)
+│   │   │   ├── FontFamilySelector → desplegable con portal fixed (18 tipografías libres offline)
+│   │   │   ├── [Explorar Catálogo de Tipografías (18)] → abre FontGalleryModal en modo Título
+│   │   │   ├── ColorPicker → 16 presets (8 pasteles + 8 altos) + input nativo + Auto/Reset
+│   │   │   └── CompactTextShadowControl (Sombra #1 Texto) → Switch ON/OFF, 4 presets (Suave/Media/Fuerte/Glow),
+│   │   │       Slider Desenfoque (1–16px), ColorPicker y sub-switch propagar al cuerpo
+│   │   ├── 2. Cuerpo / Subtexto
+│   │   │   ├── [ojo hideBody] → muestra/oculta el cuerpo en el lienzo
+│   │   │   ├── [textarea] → descripción adicional
+│   │   │   ├── CompactTextToolbar → Negrita (B), Cursiva (I), 3 alineaciones, Tamaño (9–24px)
+│   │   │   ├── FontFamilySelector (18 fuentes) + [Explorar Catálogo de Tipografías (18)] (modo Cuerpo)
+│   │   │   └── ColorPicker → color del cuerpo + Reset
+│   │   ├── 3. Imagen Adjunta (badge X/4 + ojo hideImage)
+│   │   │   ├── Tira de 4 ranuras (1/4–4/4): miniatura, número, badge de posición, × quitar, + #N añadir
+│   │   │   ├── Botones reordenar (← / →) cuando hay ≥ 2 imágenes
+│   │   │   ├── Input URL ranura activa + botón Upload (archivo local DataURL) + Trash2 (eliminar ranura)
+│   │   │   ├── [Abrir Galería Vectorial (297)] → abre VectorGalleryModal en modo Añadir/Reemplazar
+│   │   │   ├── Switch de modo (≥ 2 imágenes): Agrupado (Presets) ↔ Por ranura (8 pos.)
+│   │   │   ├── Grilla 4×3 de 12 presets rápidos:
+│   │   │   │   Fila · Columna · 2×2 · Hero · Bento · Pila · Collage · Abanico · Arco · Lados · Cruz · Stickers
+│   │   │   ├── ImagePositionCompass 3×3 (8 pos.: ↖ Sup-Izq, ↑ Arriba, ↗ Sup-Der, ← Izq., → Der., ↙ Inf-Izq,
+│   │   │   │   ↓ Abajo, ↘ Inf-Der) con badges #1–#4 en casillas ocupadas
+│   │   │   ├── Opciones legacy (modo Agrupado): Entre texto (between) · Ajustar (fit)
+│   │   │   ├── Sliders: Ancho del bloque (60–500px, Agrupado) o Tamaño (28–240px) + Rotación (-45°..+45°, Por ranura)
+│   │   │   └── Subpanel Sombra en Imagen (Sombra #2) → Switch ON/OFF, 4 presets (Suave/Media/3D/Glow),
+│   │   │       Slider Desenfoque (2–24px) y ColorPicker
+│   │   └── 4. Metadatos
+│   │       ├── TagManager → input + Enter/Plus, chips con × y ojo hideTags
+│   │       ├── Input Enlace Web (https://, mailto:, #nodeId) + ojo hideLink
+│   │       ├── Slider Progreso (0–100%, step 5, Reset) + ojo hideProgress
+│   │       └── Conteo de Iconos activos + ojo hideIcons + [Abrir Galería de Iconos]
 │   │
-│   ├── 🎨 Estilos
-│   │   ├── Forma — [ShapeSelector: grid 2×5 con 10 formas geométricas] → `updateNode({ shape: id })` ·
-│   │   │     [Slider Ancho 0-500px (0 = auto)] → `updateNode({ customWidth })` · [Slider Alto 0-300px] → `updateNode({ customHeight })`
-│   │   │     └── [Anatomía de Colita de Bocadillo (solo si shape === 'bubble')] →
-│   │   │           ├── [Slider Longitud 0-32px] → 0 apaga colita; presets Ninguna, Corta, Media, Larga
-│   │   │           ├── [Slider Ancho Base 6-30px] → amplitud de anclaje
-│   │   │           ├── [5 Botones Lado Cardinal] → Auto (según padre), Abajo, Arriba, Izquierda, Derecha
-│   │   │           ├── [Slider Desplazamiento 15-85%] → posición en el borde con presets Inicio, Centro, Fin
-│   │   │           └── [3 Botones Estilo Anatómico] → Recta clásica, Curva dinámica, Nube de pensamiento
-│   │   ├── Fondo del Nodo — [Selector de tipo: 5 botones mutuamente exclusivos]:
-│   │   │     ├── 1. Tipo Sólido (`bgType === 'color'`) →
-│   │   │     │     [ColorPicker + 16 presets] → `updateNode({ color, bgType: 'color' })` · [Reset] → restaura a undefined (hereda del tema)
-│   │   │     ├── 2. Tipo Degradado (`bgType === 'gradient'`) →
-│   │   │     │     [ColorPicker Inicial] → `updateNode({ gradientColor1 })` · [ColorPicker Final] → `updateNode({ gradientColor2 })` ·
-│   │   │     │     [Dirección: 4 botones] Horizontal (`to-r`) / Vertical (`to-b`) / Diagonal (`to-br`) / Radial (`radial`) → `updateNode({ gradientDirection })`
-│   │   │     ├── 3. Tipo Trama (`bgType === 'pattern'`) →
-│   │   │     │     [7 estilos de trama: puntos, líneas, rayas, cuadros, triángulos, hexágonos, cruces] → `updateNode({ nodePattern: id })` ·
-│   │   │     │     [ColorPicker Fondo Base] → `updateNode({ color })` · [ColorPicker Trazo de Trama] → `updateNode({ nodePatternColor })` ·
-│   │   │     │     [Slider tamaño patrón 8-40px] → `updateNode({ nodePatternSize })` · [Slider opacidad trazo 10-100%] → `updateNode({ nodePatternOpacity: val/100 })`
-│   │   │     ├── 4. Tipo Imagen de Fondo (`bgType === 'image'`) →
-│   │   │     │     [input URL / Upload DataURL] → `updateNode({ bgImageUrl })` ·
-│   │   │     │     [Ajuste de imagen: 3 botones] Expandir (`cover`) / Completa (`contain`) / Repetir (`repeat`) → `updateNode({ bgImageMode })`
-│   │   │     └── 5. Tipo Transparente (`bgType === 'transparent'`) → `updateNode({ bgType: 'transparent', color: 'transparent' })` (sin controles secundarios)
-│   │   ├── Borde y Contorno — [ColorPicker color con Reset] → `updateNode({ borderColor })` ·
-│   │   │     [Slider grosor 0-8px] → `updateNode({ borderWidth })` (0 = sin borde) ·
-│   │   │     [3 botones de estilo de línea] Sólido (`solid`) / Guiones (`dashed`) / Puntos (`dotted`) → `updateNode({ borderDash })` ·
-│   │   │     └── [Sombra del Contorno del Nodo (Objeto #3)] → Switch ON/OFF, 4 presets (Suave, Media, 3D, Glow), Slider Desenfoque 1-40px, Slider Desplazamiento Y 0-30px, ColorPicker (doble motor box-shadow y SVG drop-shadow)
-│   │   └── Arista y Propagación —
-│   │         ├── [4 formas de conexión] Curva orgánica / Bézier / Línea Recta / Ortogonal → `updateNode({ edgeShape })`
-│   │         ├── [ColorPicker color de arista] → `updateNode({ edgeColor })` (Reset = auto, hereda de rama)
-│   │         ├── [Sombra de la Rama Local (Objeto #5)] → Switch ON/OFF, 3 presets (Suave, 3D, Glow), Slider Desenfoque 1-20px, Slider Desplazamiento Y 0-16px, ColorPicker
-│   │         ├── [Aplicar a Hijos (azul)] → propaga en cascada recursiva (DFS) forma, color, bordes, aristas, sombras y colita a descendientes en 1 paso de historial
-│   │         └── [Aplicar a Hermanos (gris)] → propaga los mismos estilos a todos los nodos del mismo padre (deshabilitado si no hay hermanos)
+│   ├── 🎨 Estilos (FormatTab.tsx — 4 secciones plegables)
+│   │   ├── 1. Forma Geométrica
+│   │   │   ├── ShapeSelector (grilla 2×5 · 10 formas):
+│   │   │   │   Burbuja · Horquilla · Rectángulo · Cuadrado · Óvalo · Círculo · Cápsula · Hexágono · Flecha · Estrella
+│   │   │   ├── Sliders: Ancho personalizado (0–500px, 0 = auto) · Alto personalizado (0–300px)
+│   │   │   └── Controles anatómicos contextuales según la forma seleccionada:
+│   │   │       ├── Burbuja (BubbleTailControl): Longitud (0–32px + Ninguna/Corta/Media/Larga), Ancho base (6–30px),
+│   │   │       │   5 Lados (Auto/Abajo/Arriba/Izq./Der.), Desplazamiento (15–85% + Inicio/Centro/Fin),
+│   │   │       │   3 Estilos (Recta/Curva/Nube de pensamiento)
+│   │   │       ├── Horquilla (NodeForkHooks): ganchos laterales (ninguno/ambos/izq./der.), altura, esquina y presets
+│   │   │       ├── Rectángulo / Cuadrado (RectangleCornerControl): presets, estilo (redondeado/recto/corte), radio,
+│   │   │       │   4 esquinas individuales (+ en Cuadrado: rotación 0°/45° rombo y texto horizontal)
+│   │   │       ├── Óvalo (OvalQualitiesControl): presets, proporción (ovalRatio), rotación y texto horizontal
+│   │   │       └── Flecha (ArrowQualitiesControl): dirección, auto-orientar, bidireccional, cola y punta (0.15–0.50)
+│   │   ├── 2. Fondo del Nodo (BackgroundModeSelector — 5 modos)
+│   │   │   ├── Sólido: ColorPicker (16 presets + nativo + Reset)
+│   │   │   ├── Degradado (GradientControls): Color 1, Color 2 y 4 direcciones (Horizontal/Vertical/Diagonal/Radial)
+│   │   │   ├── Trama (PatternControls — 8 patrones SVG reales):
+│   │   │   │   Puntos · Líneas · Rayas · Cuadros · Isométrico · Rombos · Panal · Cruces
+│   │   │   │   + Color de Fondo, Color de Trazo, Tamaño (8–40px) y Opacidad (10–100%)
+│   │   │   ├── Imagen (ImageBackgroundControls): URL / Upload DataURL, modo (cover/contain/tile/fit) y opacidad
+│   │   │   └── Transparente
+│   │   ├── 3. Borde, Contorno y Sombra
+│   │   │   ├── BorderStyleControls (6 estilos de línea + parámetros contextuales):
+│   │   │   │   ├── Sólido (solid)
+│   │   │   │   ├── Guiones (dashed): Largo guión (2–32px) + Espacio (2–32px)
+│   │   │   │   ├── Puntos (dotted): forma (Círculo/Cuadrado/Rombo) + Separación (2–24px)
+│   │   │   │   ├── Doble (double): Separación (1–16px) + Color Línea Interior + Color Línea Exterior
+│   │   │   │   ├── Zigzag (zigzag): Altura picos (2–20px) + Frecuencia (6–40px)
+│   │   │   │   └── Ondulado (wavy): Altura ondas (2–20px) + Ancho onda (12–60px)
+│   │   │   ├── ColorPicker Color del Borde + Slider Grosor (0–8px)
+│   │   │   └── Sombra de Contorno (Sombra #3) → Switch ON/OFF, 4 presets (Suave/Media/3D/Glow),
+│   │   │       Slider Desenfoque (1–40px), Desplazamiento Y (0–30px) y ColorPicker (box-shadow + SVG drop-shadow)
+│   │   └── 4. Arista Local y Propagación
+│   │       ├── 4 formas de arista (Curva/Recta/Escuadra/Horiz.) + ColorPicker arista
+│   │       ├── Sombra de Rama Local (Sombra #5) → Switch ON/OFF, 3 presets (Suave/3D/Glow),
+│   │       │   Slider Desenfoque (1–20px), Desplazamiento Y (0–16px) y ColorPicker
+│   │       └── Propagación en lote: [Aplicar Estilo a Hijos] (DFS) · [Aplicar Estilo a Hermanos]
 │   │
-│   ├── 📒 Notas
-│   │   ├── [toggle "Mostrar en Nodo"] → alterna `updateNode({ showNoteInline: !showNoteInline })` (renderiza Markdown debajo del cuerpo en el lienzo)
-│   │   ├── [vistas Edit3 / Columns / Eye] → cambia estado local entre Solo Editor / Vista Dividida / Solo Vista Previa (default: preview)
-│   │   ├── [toolbar Markdown con 9 botones] → inserta sintaxis en la posición del cursor de `#node-note-textarea`:
-│   │   │     Bold (`**texto**`), Italic (`*texto*`), H1 (`# `), H2 (`## `), Lista (`- `), Numerada (`1. `), Checkbox (`- [ ] `), Code (```), Cita (`> `)
-│   │   └── [textarea] → onChange actualiza `updateNode({ note: text })` con sincronización instantánea al renderizador `MarkdownView`
+│   ├── 📒 Notas (NotesTab.tsx)
+│   │   ├── Toggle "Mostrar en Nodo" (showNoteInline: render Markdown inline vs tooltip)
+│   │   ├── 3 modos de vista: Solo Editor · Vista Dividida · Solo Vista Previa
+│   │   ├── Toolbar Markdown (9 botones): Bold, Italic, H1, H2, Lista, Numerada, Checkbox, Code, Cita
+│   │   └── textarea sincronizado en vivo con MarkdownView
 │   │
-│   ├── 😊 Iconos
-│   │   ├── Tinte — [ColorPicker con Reset] + [7 presets] → `updateNode({ iconColor: hex | undefined })` (Original = undefined)
-│   │   ├── [Slider tamaño 10-36px] → `updateNode({ iconSize: px })` (Reset = 14px estándar)
-│   │   ├── [Copiar a Hijos] / [Copiar a Hermanos] → propaga array `icons`, `iconColor` e `iconSize` a descendientes / hermanos
-│   │   ├── Asignados — chips con botón [X] remueve ese icono; botón [Quitar todos] → `updateNode({ icons: [] })`
-│   │   ├── [input Buscar] filtra en tiempo real sobre 520+ iconos vectoriales · [chips de categoría] · [8 quick tags]
-│   │   ├── Grid de catálogo (máx 120 renderizados) — [clic en icono]: si ya está en `icons` lo elimina; si no, lo añade al final del array
-│   │   └── [Ver Galería Completa de Iconos] → abre el modal `IconPackModal`
+│   ├── 😊 Iconos (IconsTab.tsx)
+│   │   ├── Tinte: ColorPicker + 7 colores sugeridos + Original/Reset
+│   │   ├── Slider Tamaño (10–36px)
+│   │   ├── Propagación: [Copiar a Hijos] · [Copiar a Hermanos]
+│   │   ├── Asignados: chips activos con × y botón [Quitar todos]
+│   │   ├── Buscador sobre 520+ iconos (lucide-icons/lucide · ISC) + 12 categorías + 8 quick tags
+│   │   └── Grilla rápida (tope 120) + [Ver Galería Completa de Iconos] (IconPackModal)
 │   │
-│   ├── ☁️ Nubes de Agrupación
-│   │   ├── [interruptor maestro] →
-│   │   │     ├── Si está apagada (OFF) → clic crea objeto `cloud` con valores por defecto (scallop, #3b82f6, 8% opacidad, borde dashed) en `updateNode({ cloud: {...} })`
-│   │   │     └── Si está encendida (ON) → clic elimina completamente la nube con `updateNode({ cloud: undefined })`
-│   │   └── [Si la nube está activa (ON)]:
-│   │         ├── Forma — [8 botones de forma] (cloud-scallop, cloud-bubble, cloud-wave, cloud-rect, oval, rounded, star, comic) → `updateCloudProps({ shape })`
-│   │         ├── Márgenes — [Slider horizontal -50..200px] → `updateCloudProps({ paddingX })` · [Slider vertical -50..200px] → `updateCloudProps({ paddingY })`
-│   │         ├── Relleno — [ColorPicker color de nube] → `updateCloudProps({ color })` · [Slider opacidad 0-100%] → `updateCloudProps({ opacity: val/100 })`
-│   │         ├── Borde — [ColorPicker borde] → `updateCloudProps({ borderColor })` · [Slider grosor 0-6px] → `updateCloudProps({ borderWidth })` ·
-│   │         │     [3 estilos de trazo] Sólido / Guiones / Puntos → `updateCloudProps({ borderDash })`
-│   │         └── Sombra de Nube (Objeto #4) — Switch ON/OFF, 4 presets (Suave, Isla, Profunda, Glow neón), Slider Opacidad 5-100%, Slider Desenfoque 2-30px, Slider Desplazamiento Y 0-20px, ColorPicker personalizado (renderizado con silueta sólida subyacente)
+│   ├── ☁️ Nubes (CloudsTab.tsx — Switch maestro + 3 secciones plegables)
+│   │   ├── 1. Forma y Márgenes
+│   │   │   ├── 6 formas con cualidades compartidas:
+│   │   │   │   Nube (CloudQualitiesControl: Caja/Hull, Clásica/Orgánica/Suave, ↺ Variar, arco 20–90px, esponjosidad 10–55%) ·
+│   │   │   │   Rectángulo (RectangleCornerControl) · Burbuja (BubbleTailControl) · Óvalo (OvalQualitiesControl) ·
+│   │   │   │   Hexágono · Estrella
+│   │   │   └── Sliders: Margen Horizontal Extra (-50..200px) · Margen Vertical Extra (-50..200px)
+│   │   ├── 2. Relleno de la Nube
+│   │   │   ├── BackgroundModeSelector (5 modos: Sólido, Degradado 4 dir., Trama 8 patrones SVG, Imagen, Transparente)
+│   │   │   └── ColorPicker + Slider Opacidad de Fondo (0–100%)
+│   │   └── 3. Borde y Sombra
+│   │       ├── BorderStyleControls (6 estilos de línea + Doble bicolor + parámetros contextuales, grosor 0–6px)
+│   │       └── Sombra de Nube (Sombra #4) → Switch ON/OFF, 4 presets (Suave/Isla/Profunda/Glow),
+│   │           Sliders Intensidad (10–95%), Desenfoque (4–48px), Desplazamiento Y (0–30px) y ColorPicker
 │   │
-│   └── 🗺 Mapa (Configuración global sin necesidad de nodo seleccionado)
-│       ├── Temas del Mapa — [8 tarjetas de tema] → `setMindMap({ themeId })` + restyle completo del mapa
-│       ├── Diseño del Árbol — [9 botones de layout] (estándar, balanceado, derecha, izquierda, arriba, abajo, árbol, radial, circular) → `setMindMap({ layout: id })`
-│       ├── Fondo del Lienzo — [ColorPicker color base con Reset] → `setMindMap({ backgroundColor })` ·
-│       │     [6 patrones de cuadrícula: ninguno, puntos, cuadrícula, cruz, líneas, isométrico] → `setMindMap({ backgroundPattern: id })` ·
-│       │     [ColorPicker trazo de patrón] → `setMindMap({ backgroundPatternColor })` ·
-│       │     [Slider tamaño patrón 12-64px] → `setMindMap({ backgroundPatternSize })` · [Slider opacidad 5-100%] → `setMindMap({ backgroundPatternOpacity })`
-│       ├── Aristas Globales — [4 formas de conexión] → `setMindMap({ globalEdgeShape })` ·
-│       │     [4 perfiles de grosor: cónica, ribbon, uniforme, fina] → `setMindMap({ globalEdgeProfile })` ·
-│       │     [Multicolor toggle] → alterna `setMindMap({ globalEdgeMulticolor: !val })` (asigna paleta por rama) ·
-│       │     [Randomizar (Dices)] → genera colores aleatorios por rama · [ColorPicker uniforme] → `setMindMap({ globalEdgeColor })` ·
-│       │     [3 estilos de trazo: sólido/guiones/puntos] → `setMindMap({ globalEdgeDash })` · [Slider grosor 1-8px] → `setMindMap({ globalEdgeWidth })` ·
-│       │     └── [Sombra Global de Aristas (Objeto #5 Global)] → Switch ON/OFF, 3 presets (Suave, 3D, Glow), Slider Desenfoque 1-20px, Slider Desplazamiento Y 0-16px, ColorPicker
-│       ├── Espaciado del Árbol — [Slider separación horizontal 20-150px] → `setMindMap({ horizontalSpacing })` · [Slider separación vertical 4-60px] → `setMindMap({ verticalSpacing })`
-│       └── Sección 6: Conexiones Libres (Free Connectors) —
-│             ├── [Badge Contador interactivo] → total de conectores creados en el mapa
-│             ├── [Botón + Nueva Conexión] → abre `ConnectorModal` en modo creación
-│             ├── [Lista de Tarjetas de Conectores]:
-│             │     ├── Indicador de color y tipo de flecha
-│             │     ├── Nombres de nodos origen y destino (`Nodo A ➔ Nodo B`)
-│             │     ├── Badge de etiqueta descriptiva
-│             │     ├── Píldoras informativas (estilo, capa, sombra ON/OFF)
-│             │     ├── [Botón Editar] → abre `ConnectorModal` precargado en modo edición
-│             │     └── [Botón Eliminar] → elimina la conexión con registro en el historial undo/redo
-│             └── [Estado Vacío] → mensaje e ilustración cuando no hay conectores creados
+│   └── 🗺 Mapa (ThemeTab.tsx — 6 secciones globales)
+│       ├── 1. Temas del Mapa (8): Clásico Azul · Arcoíris Vibrante · Modo Oscuro · Bosque Esmeralda ·
+│       │      Atardecer Cálido · Minimalista Mono · Plano Técnico Blueprint · Panal Creativo
+│       ├── 2. Diseño del Árbol / Layout (9): Estándar · Balanceado · Derecha · Izquierda · Arriba · Abajo ·
+│       │      Árbol ↓ · Radial ● · Circular ○
+│       ├── 3. Fondo del Lienzo: ColorPicker base + 6 patrones de cuadrícula (Liso/Puntos/Líneas/Cuadros/Triángulos/Panal)
+│       │      + ColorPicker trazo + Slider Tamaño (12–64px) + Slider Opacidad (5–100%)
+│       ├── 4. Aristas Globales:
+│       │      ├── 7 formas: Curva · Recta · Escuadra · Horiz. · Corchete · Corch. 90° · Oculta
+│       │      ├── 4 perfiles (Ribbon): Uniforme (═) · Cónica (◣) · Huso (◆) · Reloj (⧖)
+│       │      ├── 6 estilos de línea + parámetros contextuales (guiones largo/espacio, puntos forma/sep.,
+│       │      │   Doble sep. + Color de la segunda línea, zigzag altura/frec., ondulado altura/ancho)
+│       │      ├── Slider Grosor (1–8px) + Multicolor / Randomizar / ColorPicker uniforme
+│       │      └── Sombra Global de Aristas (Sombra #5) → Switch ON/OFF, 3 presets (Suave/3D/Glow), Blur, Y y Color
+│       ├── 5. Espaciado del Árbol: Separación horizontal (20–150px) · Separación vertical (4–60px)
+│       └── 6. Conexiones Libres: badge contador · [+ Nueva Conexión] · tarjetas (origen→destino, etiqueta,
+│              estilo, capa, sombra ON/OFF, [Editar] / [Eliminar])
 │
 ├── ⌨️ StatusBar (pie de pantalla)
-│   └── Nodos totales · Seleccionado ("texto" + ID) · Zoom % (real, desde el viewport) ·
-│         Posición (X, Y) (real) · Modo ("Editando"/"Listo")
+│   └── Nodos totales · Seleccionado · Zoom % · Posición (X, Y) · Modo (Editando/Listo)
 │
-├── 🪟 Modales (6 modales montados; controlados por flag booleano con memoria interna)
-│   ├── 📤 Exportar / Importar (`ExportImportModal`) —
-│   │     ├── Pestaña Exportar:
-│   │     │     ├── [Tarjeta Freeplane .mm] → `exportToFreeplaneXML(mindMap)` genera XML Freeplane, descarga `.mm`
-│   │     │     ├── [Tarjeta HTML Portable] → genera HTML standalone con visor interactivo y CSS inline, descarga `.html`
-│   │     │     ├── [Tarjeta Markdown] → serializa jerarquía con indentación `#` y listas `- `, descarga `.md`
-│   │     │     └── [Tarjeta JSON] → `JSON.stringify(mindMap, null, 2)`, descarga `.json`
-│   │     └── Pestaña Importar:
-│   │           └── [input file accept=".mm,.json"] → lee archivo con `FileReader`:
-│   │                 - Si es `.mm`: parsea XML con DOMParser, valida nodo raíz y estructura, reemplaza `mindMap` y selecciona raíz
-│   │                 - Si es `.json`: valida esquema `MindMap` con guardas de integridad, reemplaza `mindMap`
-│   │                 - Si falla: muestra banner de error rojo con descripción técnica (no rompe la app)
-│   ├── ⌨️ Atajos de Teclado (`ShortcutsModal`) — tabla de 16 combinaciones de teclas clasificadas en 6 secciones (solo lectura)
-│   ├── 🧩 Plantillas (`TemplatesModal`) —
-│   │     ├── [Buscador] filtra por título y descripción · [7 chips de categoría] · [chips de tags con botón Limpiar]
-│   │     └── Grid de tarjetas: [clic en tarjeta] pide confirmación o reemplaza directamente el mapa con la plantilla seleccionada (`pushHistory` + `setMindMap(templateMap)`)
-│   ├── 💾 Mapas Guardados (`SavedMapsModal`) —
-│   │     ├── [Crear Nuevo Mapa] → crea mapa en blanco con ID `map_${Date.now()}` y lo activa en el store
-│   │     ├── Filas de mapas: [clic en fila] serializa el mapa actual en `localStorage`, carga el mapa seleccionado y cierra el modal
-│   │     └── [Botón Eliminar (Trash2)] → `confirm()` nativo; si confirma, borra la clave `freemind_map_{id}` y actualiza el índice (oculto en el mapa activo)
-│   ├── 🔗 Crear / Editar Conector (`ConnectorModal`) —
-│   │     ├── Modo Dual: Detección automática de 'Crear Conector' o 'Editar Conector' según si recibe `connector` existente
-│   │     ├── [select Origen] y [select Destino] (selectores interactivos de nodos con nombres legibles)
-│   │     ├── [input Etiqueta] (texto flotante sobre la línea del conector)
-│   │     ├── [select Forma: curved | bezier | straight | step]
-│   │     │     ├── Si es 'straight': el slider de curvatura se oculta completamente
-│   │     │     └── Si es 'curved' o 'bezier': muestra [Slider Curvatura -200..200]
-│   │     ├── [select Capa: above (frente) | below (fondo)] · [Slider Opacidad 10-100%]
-│   │     ├── [Estilo: sólido | guiones | puntos] · [ColorPicker color con Reset]
-│   │     ├── [Sombra de Conector (Objeto #6)] → Switch ON/OFF, 3 presets (Suave, Profunda, Glow neón), Sliders Desenfoque 1-20px y Desplazamiento Y 0-16px, ColorPicker
-│   │     ├── [Guardar Cambios / Crear Conector (Submit)] → aplica actualización o creación en historial y cierra modal
-│   │     └── [Botón Eliminar Conector (rojo)] → visible en modo edición; borra la conexión de inmediato y registra en el historial undo/redo
-│   └── 🖼 Pack de Iconos (`IconPackModal`) —
-│         ├── Barra lateral: [12 categorías con conteo dinámico] · [buscador de texto] · [8 quick search tags]
-│         ├── Grid interactivo: [clic en icono] alterna su presencia en `selectedNode.icons` en vivo
-│         └── Inspector derecho: preview a 64px, nombre oficial, categoría, tags y botón [Copiar ID] al portapapeles
+├── 🪟 Modales estandarizados (13, sobre ModalBackdrop + ModalHeader)
+│   ├── 1. FontGalleryModal (Catálogo de Tipografías — 18 fuentes offline):
+│   │   ├── Input de texto de vista previa en vivo ("Arquitectura 2026 — 14:30 · Ñandú" o texto del nodo) +
+│   │   │   buscador por nombre / categoría / licencia / repositorio
+│   │   ├── Selector de destino: Título · Cuerpo
+│   │   ├── Controles de muestra: toggle Negrita (B) + tamaño de vista previa (12–30px, pasos de 2)
+│   │   ├── 7 pestañas de grupo: Todas · Modernas / Adobe · Código / Consolas · Clásicas / Máquina ·
+│   │   │   Cómic / Cursiva · Gótica · LED / Reloj LCD
+│   │   └── Tarjetas con muestra real, categoría, origen GitHub y licencia (SIL OFL 1.1 / Apache 2.0),
+│   │       selector de alcance (Solo este nodo / Toda la rama), [Restablecer] y [Aplicar]
+│   ├── 2. VectorGalleryModal (Galería Vectorial Interna — 297 SVGs offline):
+│   │   ├── Barra contextual de ranuras (si el nodo tiene ≥ 1 imagen): badge "Nodo actual: X/4" +
+│   │   │   selector [Añadir a #N] (o "Lleno 4/4") / [Reemplazar #N]
+│   │   ├── 7 pestañas de colección con contador: Todas · Temáticas · Bocetos · Personajes ·
+│   │   │   Marcas (SVGL) · Videojuegos (RPG) · Doodles
+│   │   ├── Buscador + selector de color de acento (en Todas / Bocetos / Personajes / Videojuegos) +
+│   │   │   pills de categorías temáticas
+│   │   └── Atribución visible por colección (repositorio GitHub + licencia: MIT, CC BY-SA 4.0, SIL OFL 1.1 / CC BY 4.0)
+│   ├── 3. IconPackModal (Explorador de Iconos SVG Vectoriales — 520+ Lucide ISC):
+│   │   ├── Barra de estado del nodo seleccionado (nombre + conteo de iconos activos)
+│   │   ├── Sidebar izquierdo con Todos los Iconos + 12 categorías con contador:
+│   │   │   Prioridad y Estado · Negocios y Finanzas · Tecnología y Código · Comunicación · Diseño y Media ·
+│   │   │   Educación y Ciencia · Navegación y Mapas · Documentos y Archivos · Naturaleza y Clima ·
+│   │   │   Herramientas y Seguridad · Salud y Deportes · Emojis y Símbolos
+│   │   ├── Buscador + 8 tags de búsqueda rápida: Prioridad · Check · Alerta · Estrella · Usuario · Flecha · Dinero · Archivo
+│   │   └── Rejilla clicable para añadir/quitar iconos del nodo, vista previa ampliada, [Copiar SVG/ID]
+│   │       y enlace al repositorio lucide-icons/lucide (ISC)
+│   ├── 4. CommandPaletteModal (Ctrl+K / ⌘K):
+│   │   ├── Buscador difuso con navegación por teclado (↑ / ↓ / Enter / Esc) y atajos visibles
+│   │   ├── 9 pestañas de categoría: Todos · Acciones · Nodos · Temas · Diseño · Formas · Sombras · Vistas · Archivo
+│   │   └── Ejecución directa de acciones, cambio de temas / layouts / formas / sombras / tema UI,
+│   │       apertura de galerías / exportadores y salto con enfoque de cámara a cualquier nodo
+│   ├── 5. HistoryTimelineModal (Ctrl+Shift+H — 64 pasos):
+│   │   ├── Buscador por resumen / detalles / título + filtro de rama temporal (Todos · Pasado · Futuro)
+│   │   ├── Línea de tiempo categorizada automáticamente (initial, node-add, node-delete, node-text, node-style,
+│   │   │   node-move, cloud, connector, theme / layout / bulk) con diff semántico y marcas de tiempo
+│   │   └── Navegación con ↑ / ↓ / Enter, panel de inspección, [Restaurar este estado] y [Guardar como nuevo mapa]
+│   ├── 6. PdfExportModal (PDF Vectorial e Impresión Profesional):
+│   │   ├── 7 tamaños de papel: A4 Estándar · A3 Mediano · A2 Grande · Carta (Letter) · Oficio (Legal) ·
+│   │   │   Tabloide · Ajuste al Mapa (Póster)
+│   │   ├── 3 orientaciones: Auto (detecta horizontal/vertical) · Horizontal (Apaisado) · Vertical (Retrato)
+│   │   ├── 3 márgenes: Mínimo (4 mm) · Estándar (8 mm) · Amplio (14 mm)
+│   │   ├── 5 modos de paginación: 1 Sola Hoja (100%) · Mosaico 2×1 · Mosaico 2×2 · Mosaico 3×2 · Mosaico 3×3
+│   │   ├── 3 checkboxes: incluir fondo y trama · incluir título/autor/pie técnico ·
+│   │   │   marcas de corte y solapamiento de 15 mm (en mosaicos)
+│   │   ├── Panel derecho: simulación SVG vectorial en hoja virtual con rejilla de páginas y dimensiones en mm
+│   │   └── 3 salidas: [Descargar SVG Vectorial (.svg)] · [Imprimir / Guardar como PDF Vectorial] ·
+│   │       [Descargar PDF Directo (.pdf)] (jsPDF)
+│   ├── 7. ImageExportModal (Imagen HD y Esquemas):
+│   │   ├── Pestaña Imagen: formato (PNG · JPG · SVG), escala (1x · 2x · 4x con dimensiones calculadas en px),
+│   │   │   fondo (Transparente · Blanco · Tema del mapa), vista previa SVG, [Copiar al Portapapeles] y [Descargar]
+│   │   └── Pestaña Esquema: 4 formatos (Markdown Títulos · Markdown Viñetas · Markdown Tareas · OPML 2.0),
+│   │       5 switches de contenido (Notas · Cuerpo · Enlaces · Etiquetas · Conectores), vista previa de texto,
+│   │       [Copiar] y [Descargar (.md / .opml)]
+│   ├── 8. PresentationExportModal (Exportar Presentación Multi-Formato):
+│   │   ├── Cabecera con origen dinámico (Clásica / Dinámica / Elaborada 3D) y rango de diapositivas Desde / Hasta
+│   │   ├── Pestaña Diapositivas (.odp / .pptx):
+│   │   │   ├── Selector formato: LibreOffice Impress ODF (.odp) · Microsoft PowerPoint (.pptx)
+│   │   │   ├── 3 estilos visuales (Tema del mapa · Oscuro · Claro) + checkbox portada inicial
+│   │   │   └── Relación de aspecto: 16:9 Panorámica (Estándar) · 4:3 Clásica
+│   │   ├── Pestaña Video sin audio (.mp4 / .webm):
+│   │   │   ├── Duración individual por diapositiva (1–60 s c/u) + input global y botón [Aplicar a todas]
+│   │   │   ├── Selector explícito de archivo: .mp4 (H.264) / .webm (VP9) según soporte real del navegador
+│   │   │   ├── Resolución: 1080p Full HD (1920×1080) · 720p HD (1280×720) a 30 FPS
+│   │   │   └── Switch animación continua de cámara (sin cortes) + barra de progreso en vivo + [Grabar y Descargar Video (.ext)]
+│   │   └── Panel derecho: vista previa en vivo (16:9 o 4:3) con conteo de diapositivas, resumen de formato y extensión dinámica
+│   ├── 9. ExportImportModal (Exportar e Importar):
+│   │   ├── Pestaña Exportar: Freeplane/FreeMind XML (.mm) · HTML Interactivo Portable (_portable.html) ·
+│   │   │   Markdown enriquecido (.md) · OPML 2.0 (.opml) · Respaldo JSON (.json) + accesos directos a PDF, Imagen/Esquema y Presentaciones
+│   │   └── Pestaña Importar: carga local de .mm (Freeplane/FreeMind) y .json con validación de estructura y reporte de errores
+│   ├── 10. ConnectorModal (Crear / Editar Conector de Relación):
+│   │   ├── Selectores Nodo Origen y Nodo Destino + input Etiqueta del Conector (Opcional)
+│   │   ├── 3 formas de curvatura (Curva Bézier Natural · Línea Recta · En Ángulo / Escalonada) +
+│   │   │   slider Curvatura Inicial (-150 a +150, en modo curva)
+│   │   ├── 4 direcciones de flecha (Hacia el Destino ➔ · Bidireccional ◄➔ · Hacia el Origen ◄ · Sin Flechas)
+│   │   ├── 3 estilos de trazo (Sólido · Discontinuo · Puntos) + 2 capas de profundidad (Frente · Detrás)
+│   │   ├── Slider Grosor de Línea (1–8px) + ColorPicker del conector
+│   │   ├── Sombra Flotante del Conector (Sombra #6): Switch ON/OFF, 3 presets (Suave · Profunda · Glow),
+│   │   │   Slider Desenfoque (1–20px), Slider Desplazamiento Y (0–16px) y ColorPicker
+│   │   └── Acciones: [Eliminar Conector] (en edición) · [Cancelar] · [Crear / Guardar Cambios]
+│   ├── 11. TemplatesModal (Galería de Plantillas — siempre tema claro forceLight):
+│   │   ├── Buscador + filtro por categorías + opción Mapa en Blanco
+│   │   └── ~20 plantillas profesionales con vista previa SVG vectorial generada en vivo con el motor real
+│   │       (TemplateMapPreview), metadatos y carga inmediata
+│   ├── 12. SavedMapsModal (Mis Mapas Guardados en localStorage):
+│   │   ├── Contador de mapas locales + botón [+ Crear Nuevo]
+│   │   └── Lista con título, badge (Actual), fecha/hora de última modificación, conteo de nodos,
+│   │       clic para abrir y [Eliminar] con confirmación (protegiendo el mapa activo)
+│   └── 13. ShortcutsModal (Atajos de Teclado):
+│       └── Referencia rápida de los 17 atajos compatibles con Freeplane/FreeMind (Tab/Insert, Enter,
+│           Shift+Enter, F2 / Doble Clic, Supr, Espacio, ↑↓←→, Esc, Ctrl+Z, Ctrl+Y, Ctrl+C/X/V,
+│           Ctrl+K/⌘K, Ctrl+F, Alt+O, Alt+P, F5, F11)
 │
-├── 🎬 Presentación Clásica (`PresentationMode`, overlay a pantalla completa)
-│   ├── Header — badge de modo Sparkles · badge de fase dinámica:
-│   │     - Fase 1 Tema Principal (azul) · Fase 2 Notas del Tema (ámbar) · Fase 3 Subtemas (cian)
-│   │     [Volver (Return Jump)] → solo visible tras saltar a subtema/conector; desapila `jumpHistory` y regresa al nodo anterior (Backspace)
-│   │     [Editar (E)] → abre modal de configuración de la presentación
-│   │     Contador `{idx + 1} / {total}` · [X] Salir (Esc)
-│   │   ├── Radar MiniMapa superior flotante (`top-2`, w-52..w-80) — SVG translúcido con doble halo pulsante (`ping` + `pulse`) y pin rojo en el nodo activo
-│   │   ├── Slide central (`main max-w-6xl`) —
-│   │   │     ├── Si Fase 'body': breadcrumb de ancestros (clic salta al padre), imagen fija (S:144, M:240, L:320px), título adaptativo (3xl..7xl), cuerpo paginado sin scroll, tags y progreso
-│   │   │     ├── Si Fase 'notes': tarjeta `max-w-4xl rounded-2xl p-8` con render Markdown completo auto-paginado cada ~550 caracteres
-│   │   │     └── Si Fase 'children': grid responsivo de 1 a 3 columnas con hasta 6 subtemas (clic en tarjeta salta a ese nodo registrando salto) + conectores cruzados
-│   │   ├── Footer (`h-12`) — [Anterior] · [Inicio: Padre] (salta al padre directo) · dots clicables de diapositivas · [Siguiente Tema] (salta a la siguiente rama hermana) · [Siguiente]
-│   │   └── Modal de opciones (Tecla E) — selector de 8 temas, switch de notas ON/OFF, selector tamaño de imagen (4), switch de tarjetas de hijos, conectores y minimapa, alineación y escala de fuente
-│   │
-│   ├── 🎬 Presentación Elaborada (`ElaboratePresentationSystem`, Prezi Espacial 2.5D)
-│   │   ├── Top HUD Bar (`h-12`, tokens `--sp-*` claro/oscuro/sepia) — badge `rounded-full` estilo Clásica, conmutador [Editor Espacial] ↔ [Presentar (F5)] ·
-│   │   │     [Acomodar:] 5 botones de algoritmo (Espiral, Constelación, Matriz, Randómico, En Pila, en `xl`) → regenera coordenadas espaciales `(x, y, rot, scale)`
-│   │   │     [Nueva Tarjeta] · [Exportar] (ODF/PPTX/Video fiel con vuelo continuo) · contador `X / Y` · [FullscreenButton] · [X] Salir (Esc)
-│   │   ├── Lienzo Espacial Infinito — cámara cinemática Prezi con matriz inversa `translate3d + scale + rotate` (vuelo suave de 750ms `cubic-bezier(0.25, 1, 0.5, 1)`):
-│   │   │     - Trayectoria de vuelo continua en arco SVG degradado púrpura/azul/rosa con patrón discontinuo
-│   │   │     - Tarjetas espaciales 720×440px con spotlight (opacidad 1 en activa, 0.2 en inactivas)
-│   │   │     - En modo Editor: manilla de rotación superior (`w-8 h-8` a `-top-10`), cápsula mover (`-bottom-4`) y 4 tiradores de redimensionamiento de esquinas
-│   │   ├── Controles Flotantes (`bottom-20 left-4`, tokens `--sp-*`) — [ZoomIn], [ZoomOut] y [Vista Panorámica (Compass / Tecla O)] (centra todo el tablero)
-│   │   ├── Filmstrip & HUD Inferior (`h-12`, tokens `--sp-*`) — línea de progreso superior de 4px, tira horizontal de tarjetas con miniaturas y badge `#order`, y controles de vuelo cinemático
-│   │   └── Modal de Detalle (`SlideDetailModal`, tokens `--sp-*` + miniatura de imagen) — doble clic en cualquier tarjeta abre diseñador con título, cuerpo, notas Markdown adaptativas, imagen y sliders de escala/rotación
-│   │
-│   ├── 🎬 Presentación Dinámica (`CanvasPresentationHUD` + `CanvasDrawingOverlay`)
-│   │   ├── Top Presentation Bar (`h-12`, tokens `--sp-*` claro/oscuro/sepia) — badge `rounded-full` estilo Clásica, conmutador [Editor de Marcos] ↔ [Presentar (F5)], historial [Deshacer]/[Rehacer], [Empezar de Cero], [Auto-generar], [Exportar] (ODF/PPTX/Video fiel con marcos reales), contador `X / Y`, [FullscreenButton] y [X] Salir (Esc)
-│   │   ├── Píldora Flotante de Herramientas (`top-14`, tokens `--sp-*`) —
-│   │   │     ├── [1. Seleccionar Nodos] → activa `editorTool = 'pick_nodes'`: clic en nodo lo añade a selección múltiple `stagedNodeIds`; botón [Crear Marco] agrupa los nodos seleccionados en un `SlideFrame`
-│   │   │     ├── [2. Dibujar Recuadro] → activa `editorTool = 'draw_frame'`: arrastrar sobre el lienzo genera recuadro con dimensiones en tiempo real
-│   │   │     └── [Navegar / Mover] → interacción normal de paneo del mapa
-│   │   ├── Capa de Marcos (`SlideFrame` en lienzo real) — marcos rectangulares con bordes redondeados y badges superiores interactivos (clic enfoca la cámara sobre ese marco con zoom automático)
-│   │   ├── Cajón de Notas del Orador (Drawer en `top-20 right-6`) — botón [FileText / Tecla N] despliega panel con render Markdown de la nota del nodo enfocado
-│   │   └── HUD Inferior (`h-12`, tokens `--sp-*`) — barra de progreso de 4px, tira filmstrip de marcos con botón de borrado en hover, contador y controles de foco cinemático (Anterior, Overview Tecla O, Siguiente)
+├── 🎬 Presentaciones (3 overlays a pantalla completa — todos con [Exportar] fiel)
+│   ├── 1. PresentationMode (Clásica):
+│   │   ├── Header: badge de fase (Tema / Notas / Subtemas), [Volver] (pila jumpHistory, Backspace), [Opciones (E)],
+│   │   │   [Exportar], contador X / Y, [Pantalla Completa] y [Salir (Esc)]
+│   │   ├── Radar MiniMapa flotante en esquina inferior con doble halo pulsante y pin rojo en el nodo activo
+│   │   ├── Slide central (3 fases): breadcrumb de ancestros, imagen (4 tamaños), título adaptativo, cuerpo/notas
+│   │   │   Markdown auto-paginadas y grid 2×3 de hasta 6 subtemas clicables + conectores cruzados
+│   │   ├── Footer: [Anterior] · [Padre] · dots clicables · [Siguiente Tema] · [Siguiente]
+│   │   └── Modal de Opciones (tecla E):
+│   │       ├── Tema de la Presentación (PresentationThemeGrid — 8 temas): Clásico Azul · Arcoíris Vibrante ·
+│   │       │   Modo Oscuro · Bosque Esmeralda · Atardecer Cálido · Minimalista Mono · Plano Técnico Blueprint · Panal Creativo
+│   │       ├── Switch Diapositivas de Notas del Presentador (ON/OFF)
+│   │       ├── Tamaño de Imágenes Adjuntas (4 botones): Pequeña · Mediana · Grande · Ocultar
+│   │       ├── Switch Diapositivas de Sub-Nodos Hijos (ON/OFF)
+│   │       ├── Switch Conexiones Cruzadas (ON/OFF)
+│   │       ├── Switch MiniMapa en Esquina Inferior (ON/OFF)
+│   │       ├── Alineación del Contenido (Centro · Izquierda) + Escala de Título (Compact · Normal · Grande)
+│   │       ├── Controles Tipográficos (PresentationTypographyControls):
+│   │       │   ├── Slider Tamaño de Título (18–68px, paso 2, Reset 44px)
+│   │       │   ├── Slider Tamaño de Cuerpo (12–36px, Reset 20px)
+│   │       │   └── Slider Tamaño de Notas (11–32px, Reset 16px)
+│   │       └── Pie de modal: [Editar en Lienzo] (salta al nodo en el mapa) · [Aplicar y Ver Diapositiva]
+│   ├── 2. Dinámica (lienzo: CanvasPresentationHUD + CanvasDrawingOverlay):
+│   │   ├── Barra superior: [Editor de Marcos] ↔ [Presentar (F5)], [Deshacer (Ctrl+Z)] / [Rehacer (Ctrl+Y)] propio,
+│   │   │   [Empezar de Cero], [Auto-generar], [Exportar], contador X / Y, [Pantalla Completa] y [Salir (Esc)]
+│   │   ├── Píldora flotante de herramientas (en Editor):
+│   │   │   ├── [1. Seleccionar Nodo (Crear Marco)] (contador N seleccionados, [Crear Marco] con padding 30px, [× Deseleccionar])
+│   │   │   ├── [2. Dibujar Recuadro] (W×H en vivo sobre el lienzo)
+│   │   │   └── [Navegar / Mover] + banner de estado vacío (0 marcos)
+│   │   ├── Capa de marcos SlideFrame interactivos con badge "Slide n" clicable y enfoque con zoom automático
+│   │   ├── Cajón flotante Nota Detallada (tecla N, render Markdown del nodo o marco activo)
+│   │   └── HUD inferior: barra de progreso, Filmstrip con borrado en hover (Editor), contador + título,
+│   │       [Anterior (← / Retroceso)], [Vista General (O / Home)], [Siguiente (→ / Espacio)],
+│   │       [Notas del Orador (N)] y toggle [Tira de Diapositivas]
+│   └── 3. ElaboratePresentationSystem (Espacial 3D estilo Prezi):
+│       ├── Barra superior: [Editor Espacial] ↔ [Presentar (F5)], menú [Acomodar ▾]
+│       │   (Espiral · Constelación · Matriz · Randómico · En Pila), [+ Nueva Tarjeta] (720×440),
+│       │   [Ajustes], [Exportar], contador X / Y, [Pantalla Completa] y [Salir (Esc)]
+│       ├── Lienzo espacial infinito: cámara inversa (translate + scale + rotate), trayectoria SVG degradada,
+│       │   tarjetas 720×440 con spotlight, edición directa (rotación superior, arrastre, redimensionar, duplicar, eliminar)
+│       │   y controles flotantes (ZoomIn hasta 3.0× · ZoomOut hasta 0.15× · [Ver todo el tablero (O)])
+│       ├── HUD inferior: barra de progreso, Filmstrip clicable, contador + título,
+│       │   [Anterior (←)], [Vista Panorámica (O)], [Siguiente (→ / Espacio)] y toggle [Tira de Diapositivas]
+│       ├── Modal Configuración Global (Modo Prezi) ([Ajustes]):
+│       │   ├── Tema de la Presentación (PresentationThemeGrid — 8 temas aplicados globalmente a todas las tarjetas)
+│       │   ├── Tamaño de Imágenes Adjuntas (4 botones): Pequeña · Mediana · Grande · Ocultar
+│       │   ├── 3 Switches de visibilidad global: Indicador de Notas en Tarjetas · Etiquetas (#tags) · Línea de Trayectoria de Vuelo
+│       │   ├── Alineación del Contenido global (Centro · Izquierda)
+│       │   ├── Controles Tipográficos Globales (PresentationTypographyControls):
+│       │   │   ├── Slider Tamaño de Título (18–68px, paso 2, Reset 28px)
+│       │   │   ├── Slider Tamaño de Cuerpo (12–36px, Reset 15px)
+│       │   │   └── Slider Tamaño de Notas (11–32px, Reset 14px)
+│       │   └── Velocidad de Vuelo de Cámara (3 presets): Rápida (0.45s) · Normal (0.75s) · Cinemática (1.1s)
+│       └── SlideDetailModal (doble clic / Editar Diapositiva):
+│           ├── Título del Tema + Cuerpo / Explicación
+│           ├── Notas del Orador (Markdown Enriquecido) con vista previa Markdown en vivo
+│           ├── URL de Imagen Adjunta (con miniatura en vivo) + Alineación del Contenido individual (Izquierda · Centrado)
+│           ├── Tema Visual de la Diapositiva individual (8 temas)
+│           ├── Controles espaciales: Slider Rotación Espacial (-180° a +180°) · Slider Escala de Tarjeta (0.50x a 2.50x, paso 0.05)
+│           └── Pie de modal: [Cancelar] · [Guardar Cambios]
 │
-│
-└── ⌨️ Capa global de atajos (inactivos mientras escribes o con modal abierto; lista canónica en INTERFACE_SPEC §3.6)
-      Ctrl+Z/Y deshacer/rehacer · Ctrl+C/X/V copiar/cortar/pegar rama · F2 editar · Tab/Insert hijo ·
-      Enter hermano · Supr/Delete borrar · Espacio plegar · Ctrl+F filtrar · Alt+O esquema · Alt+P panel ·
-      F5 alternar presentación · F11 pantalla completa · flechas navegar por lado · Esc → raíz/salir
+└── ⌨️ Capa global de atajos (src/hooks/useKeyboardShortcuts.ts)
+      Tab/Insert hijo · Enter hermano · F2 editar · Espacio plegar · Supr borrar · ↑↓←→ navegar ·
+      Ctrl+C/X/V copiar/cortar/pegar · Ctrl+Z/Y deshacer/rehacer (64) · Ctrl+Shift+H historial ·
+      Ctrl+K / ⌘K paleta · Ctrl+F buscar/filtrar · Alt+O esquema · Alt+P panel · F5 presentación · Esc salir
 ```
 
 ---
 
 ## 3. Cómo usar estos árboles
 
-- **Roadmap**: añadir hojas futuras con tags por nodo (`#MVP`, `#v2`, `#backlog`) — p. ej. exportación PNG (hoy no existe), colaboración, sync.
-- **QA por control**: el §2 sirve como checklist de prueba manual: cada hoja es un control accionable con resultado observable.
-- **Cobertura**: cada hoja debe ser verificable en el código; el detalle canónico (rangos de línea, gotchas) vive en `doc/DESIGN.md` §6-§10 y `doc/INTERFACE_SPEC.md`.
-- **Mapeo funcional ↔ interfaz**: la mayoría de hojas del §1 viven en el ToolPanel (§2); las de organización en el lienzo/Outline; las de archivos en MenuBar + modales.
-- **Honestidad de hints**: algunos hints de UI prometen atajos no implementados (Ctrl+S en "Guardar Ahora", Ctrl+0/Ctrl+-/+ en ZoomControls) — el §2 marca los que son solo decorativos.
+- **Onboarding / producto:** §1 muestra de un vistazo el catálogo completo (10 formas, 8 tramas, 6 bordes, 7 aristas, 4 perfiles, 6 sombras, 9 layouts, 18 fuentes, 297 SVGs, 520+ iconos, 12 presets de imagen, 3 presentaciones y suite de exportación).
+- **QA por control:** §2 sirve como checklist manual control a control sobre la UI real.
+- **Fuente canónica de detalles:** ver también [DESIGN.md](DESIGN.md), [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md), [MANUAL_DE_USUARIO.md](MANUAL_DE_USUARIO.md) y [CHANGELOG.md](CHANGELOG.md).
 
-> ⚠️ Mantener sincronizado: si añades una característica al código, actualiza el árbol correspondiente (y `doc/CHANGELOG.md`).
+> ⚠️ Mantener sincronizado: cada vez que se añada o cambie una capacidad visible, actualizar este archivo junto con `doc/CHANGELOG.md`.

@@ -270,11 +270,48 @@ export interface NodeShadowConfig {
   nodeShadowColor?: string;
 }
 
+export type NodeImageCompassPosition =
+  | 'top-left'
+  | 'top'
+  | 'top-right'
+  | 'left'
+  | 'right'
+  | 'bottom-left'
+  | 'bottom'
+  | 'bottom-right';
+
+export type NodeImageLayoutMode = 'grouped' | 'per-slot';
+
+export type NodeImageGroupPreset =
+  | 'row'
+  | 'column'
+  | 'grid-2x2'
+  | 'hero'
+  | 'bento'
+  | 'stack'
+  | 'collage'
+  | 'fan'
+  | 'arc'
+  | 'sides'
+  | 'cross'
+  | 'stickers';
+
+export interface NodeImageItem {
+  id: string;
+  url: string;
+  position?: NodeImageCompassPosition;
+  width?: number;
+  rotation?: number;
+}
+
 export interface NodeImageConfig {
   imageUrl?: string;
   imageWidth?: number;
   imageHeight?: number;
-  imagePosition?: 'top' | 'bottom' | 'left' | 'right' | 'between' | 'background' | 'fit';
+  imagePosition?: NodeImageCompassPosition | 'between' | 'background' | 'fit';
+  images?: NodeImageItem[];
+  imageLayoutMode?: NodeImageLayoutMode;
+  imageGroupPreset?: NodeImageGroupPreset;
   imageShadow?: boolean;
   imageShadowPreset?: 'soft' | 'medium' | 'deep' | 'glow';
   imageShadowBlur?: number;
