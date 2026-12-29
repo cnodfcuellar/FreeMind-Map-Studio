@@ -7,6 +7,9 @@ Este manual ofrece una descripción didáctica, visual y completa de cada funcio
 > [!NOTE]
 > **Filosofía 100% Offline (Zero-Cloud):** FreeMind Map Studio opera con total soberanía de datos. No utiliza servidores remotos, bases de datos externas ni telemetría. Tu información reside exclusivamente en tu navegador bajo almacenamiento local seguro (`localStorage`).
 
+> [!TIP]
+> **¿Buscas la referencia técnica exhaustiva (control por control, cero resúmenes)?** Consulta el nuevo **[Manual Completo por Capítulos (`doc/manual/README.md`)](manual/README.md)** — **9 capítulos** (**3,586 líneas**) auditados directamente contra el código fuente en `src/`.
+
 ---
 
 ## 📑 Tabla de Contenidos

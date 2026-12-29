@@ -6,6 +6,58 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.101] — 2026-12-29: Manual Exhaustivo Completo — Tanda 3 Final (`08`, `09`, `README.md`)
+
+### 🎯 Objetivo y Motivación
+Cerrar el manual exhaustivo por capítulos en `doc/manual/` con **cero resúmenes** y verificación directa contra `src/` (**10 archivos**: índice maestro + 9 capítulos sumando **3,586 líneas** de contenido técnico).
+
+### 🚀 Cambios Realizados
+- **`doc/manual/08-exportacion-e-importacion.md`** (342 líneas, 16 archivos fuente): `ExportMenuItems`, `PdfExportModal` + `pdfExporter.ts` (7 papeles, 3 orientaciones, default real `6 mm`, 5 mosaicos, marcas `.cut-mark` y 3 salidas), `ImageExportModal` + `imageExporter.ts`/`outlineExporter.ts` (PNG/JPEG/SVG `1x`/`2x`/`4x`, 4 formatos de esquema, 5 checkboxes y matices OPML), `PresentationExportModal` (`.odp`, `.pptx`, `.mp4`/`.webm` `1080p`/`720p` 30 FPS, duración individual `1–60 s`, cámara continua automática en `dynamic`/`elaborate` con `≥ 2` slides) y `ExportImportModal` (`.mm`, `_portable.html`, `.md`, `.opml`, `.json` e importación).
+- **`doc/manual/09-referencia-rapida-y-atajos.md`** (279 líneas): chuleta maestra consolidada con atajos por contexto (y comparativa con los 17 de `ShortcutsModal`), catálogos y límites reales (`369` iconos Lucide, `22` plantillas + `BLANK_MAP`, `297` SVGs, `18` fuentes, `64` pasos, `75` propiedades de estilo), tabla maestra de formatos E/S, las **5 claves `localStorage`** y rangos numéricos clave.
+- **`doc/manual/README.md`**: índice maestro con conteo exacto de líneas por capítulo, guía rápida de búsqueda, hallazgos reales de auditoría y enlaces a la documentación complementaria.
+- **`doc/MANUAL_DE_USUARIO.md`**: añadido bloque destacado al inicio enlazando al nuevo manual exhaustivo en `doc/manual/README.md`.
+
+---
+
+## 📌 [Fase 4.100] — 2026-12-28: Manual Exhaustivo — Tanda 2 (`04`, `05`, `06`)
+
+### 🎯 Objetivo y Motivación
+Completar la segunda tanda del manual por capítulos en `doc/manual/` con **cero resúmenes** y verificación directa contra `src/` (7 capítulos listos sumando **2,965 líneas** junto con `01–03` y `07`).
+
+### 🚀 Cambios Realizados
+- **`doc/manual/04-estilos-formas-tramas-y-sombras.md`** (446 líneas, 38 archivos fuente): `FormatTab` completo, las **10 formas** con todas sus cualidades/sliders/fórmulas, **5 modos de fondo** y **8 tramas SVG**, **6 estilos de borde** (incl. `Doble` con 2 colores), **7 aristas locales** (`hidden` solo global), **4 perfiles Ribbon**, comparativa local vs global, las **75 propiedades** de `extractNodeStyleBundle` y tabla consolidada de las **6 sombras independientes**.
+- **`doc/manual/05-notas-iconos-nubes-y-mapa.md`** (472 líneas, 23 archivos fuente): `NotesTab` + sintaxis Markdown (`MarkdownView` vs `renderMarkdownToHTML`), `IconsTab` + `IconPackModal` con las **12 categorías y conteo real exacto (`369` iconos `lucide-icons/lucide · ISC`)**, `CloudsTab` + `CanvasCloudsLayer` (6 formas, `box`/`hull`, Sombra #4), las **6 secciones de `ThemeTab`**, **8 `THEMES`**, **12 `BACKGROUND_PRESET_THEMES`**, **9 layouts** (incl. `tree-down`), y `ConnectorModal` (Sombra #6).
+- **`doc/manual/06-filtros-plantillas-y-guardado.md`** (331 líneas, 22 archivos fuente): `FilterBar` (2 filas literales) + `useSearchFilter.ts`, `TemplatesModal` (`forceLight`, `TemplateMapPreview`, 7 categorías) + tabla **22/22 plantillas reales** de `ALL_TEMPLATES` (`74` etiquetas únicas) y `BLANK_MAP`, `SavedMapsModal` y todas las claves/normalizaciones de `localStorage`.
+
+---
+
+## 📌 [Fase 4.99] — 2026-12-28: Manual Exhaustivo — Tanda 1 (`01`, `02`, `03`)
+
+### 🎯 Objetivo y Motivación
+Completar la primera tanda del manual por capítulos en `doc/manual/` con **cero resúmenes** y verificación directa contra `src/` (4 capítulos listos sumando **1,716 líneas** junto con `07-presentaciones.md`).
+
+### 🚀 Cambios Realizados
+- **`doc/manual/01-interfaz-y-navegacion.md`** (444 líneas): anatomía del workspace (`MainEditorLayout`), `UnifiedTopBar` completo (`Menú ▾`, píldora central, `Auto-ordenar`, `Vista`, `Presentar`, `Exportar` / `ExportMenuItems`), los 3 temas de interfaz (`claro`/`oscuro`/`sepia` y sus 11 tokens CSS), `MindMapCanvas`, `MiniMap` (`S`/`M`/`L` en `mindmap_minimap_size`), `ZoomControls`, `StatusBar` y atajos globales (`useKeyboardShortcuts.ts`).
+- **`doc/manual/02-nodos-esquema-e-historial.md`** (484 líneas): ciclo de vida del nodo (`useMindMapStore`, clonación de IDs, anti-ciclos `isDescendant`, 64 pasos), `NodeComponent`, las 14 opciones de `CanvasContextMenu`, `OutlineView`, los **75 comandos estáticos** y 9 pestañas de `CommandPaletteModal` (prefijos `>` y `@`), y `HistoryTimelineModal` con las **12 categorías** de `historyDiff.ts`.
+- **`doc/manual/03-texto-tipografias-e-imagenes.md`** (377 líneas): las 4 secciones de `ContentTab`, `CompactTextToolbar`, Sombra #1 (texto) y Sombra #2 (imagen), `FontFamilySelector`, `FontGalleryModal` (7 grupos con conteos exactos), tabla de las **18 fuentes offline**, hasta **4 imágenes por nodo**, los **12 presets** uno por uno, brújula 3×3 (`ImagePositionCompass`), `NodeImagesBlock` y `VectorGalleryModal` (7 colecciones verificadas en disco: **297 SVGs**, colores de acento, categorías y licencias/GitHub).
+
+---
+
+## 📌 [Fase 4.98] — 2026-12-28: Capítulo Piloto Exhaustivo `doc/manual/07-presentaciones.md`
+
+### 🎯 Objetivo y Motivación
+Iniciar el manual exhaustivo por capítulos (`doc/manual/`) con **cero resúmenes** y **auditoría directa contra el código fuente**, comenzando por el subsistema de presentaciones (`Clásica`, `Dinámica` y `Elaborada 3D`).
+
+### 🚀 Cambios Realizados
+- **`doc/manual/07-presentaciones.md`**: Nuevo capítulo completo que documenta sin abreviaciones ni omisiones:
+  - Comparativa de los 3 modos, accesos y tabla consolidada de atajos de teclado.
+  - **Modo Clásica (`PresentationMode`)**: reglas exactas de auto-paginación de 3 fases (`280/450 chars`, `550 chars`, máx. `6` subtemas + `3` conectores), barra superior, navegación no lineal (`jumpHistory` / `Backspace`), Radar MiniMapa (incl. su posición real `top-2` centro superior y doble halo), barra inferior y los **10 bloques** del modal `Opciones (E)` con los 8 temas, 4 tamaños de imagen con dimensiones px, 3 escalas de título y 3 sliders tipográficos (`18–68px`, `12–36px`, `11–32px`).
+  - **Modo Dinámica (`CanvasPresentationHUD` + `CanvasDrawingOverlay`)**: barra superior con undo/redo propio, píldora de 3 herramientas (con padding `30px` y mín. `160×100`), estado vacío, badges escalonados de `SlideFrame`, cajón `Nota Detallada (N)` con orden de prioridad y HUD inferior con `Filmstrip`.
+  - **Modo Elaborada 3D (`ElaboratePresentationSystem` + `SpatialSlideCardComponent` + `SlideDetailModal`)**: los **5 acomodos** (`Espiral`, `Constelación`, `Matriz`, `Randómico`, `En Pila`) con sus parámetros reales y tarjetas de nota automáticas (`#f59e0b`), cámara inversa, trayectoria SVG, spotlight, zoom `0.15×–3.0×`, fondos ricos, manillas interactivas (`0.40×–3.00×`), los **6 bloques** de `Configuración Global (Modo Prezi)` (incl. velocidades `450`/`750`/`1100ms`) y los **6 bloques** de `SlideDetailModal` (`-180°..+180°`, `0.50x–2.50x`).
+  - Resumen de exportación directa y auditoría explícita de los 9 archivos fuente verificados.
+
+---
+
 ## 📌 [Fase 4.97] — 2026-12-28: Reescritura Completa de `doc/FEATURE_TREE.md`
 
 ### 🎯 Objetivo y Motivación
