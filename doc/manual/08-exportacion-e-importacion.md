@@ -52,7 +52,7 @@ Título del modal: **`Exportar a PDF Vectorial e Impresión Profesional`** (`max
 | `Estándar (8 mm)` | `8 mm` | `Margen seguro para impresoras domésticas` |
 | `Amplio (14 mm)` | `14 mm` | `Ideal para anillados, carpetas y encuadernación` |
 
-> **Valor por defecto real en código**: tanto el estado inicial de `PdfExportModal` (`useState<number>(6)`) como el fallback de `pdfExporter.ts` (`options.marginMm ?? 6`) arrancan en **`6 mm`**, un valor intermedio que **no coincide** con ninguno de los 3 botones predefinidos hasta que el usuario pulsa uno. El indicador monoespaciado a la derecha siempre refleja el valor activo (`6 mm`, `4 mm`, `8 mm` o `14 mm`).
+> **Valor por defecto real en código (**✅ actualizado en `v3.0`**)**: el estado inicial de `PdfExportModal` (`useState<number>(8)`) arranca directamente en **`8 mm`** (`Estándar (8 mm)`), coincidiendo con el botón predefinido recomendado. Las marcas de corte `.cut-mark` dibujadas en la salida **Imprimir / Guardar como PDF Vectorial** miden `15 mm × 15 mm`.
 
 ### 4. Modo de Paginación / Mosaico Mural (5 modos)
 
@@ -284,7 +284,7 @@ Cuando el padre pasa los callbacks correspondientes, la parte superior muestra *
 ### Pestaña 2 — `Importar Archivo`
 
 - Zona punteada con texto *"Arrastra o selecciona un archivo .mm o .json"* y botón **`[Seleccionar Archivo]`** (`<input type="file" accept=".mm,.json,.xml">`).
-  - **Limitación real de interacción**: el contenedor `<div>` no define eventos `onDragOver` ni `onDrop`; en la versión actual la carga funciona exclusivamente mediante el selector de archivo (`onChange={handleFileUpload}`).
+  - **Soporte drag-and-drop real (**✅ añadido en `v3.0`**)**: la zona punteada implementa `onDragOver` y `onDrop` (`handleDragOver` / `handleDrop`), permitiendo tanto arrastrar y soltar archivos directamente como usar el botón de selección.
 
 #### Validación de estructura y flujo de lectura (`FileReader.readAsText`)
 
@@ -306,6 +306,7 @@ Cuando el padre pasa los callbacks correspondientes, la parte superior muestra *
 | `STYLE` / `style` | Sí | Sí | Fallback `'bubble'` al importar |
 | `LINK` / `link` | Sí | Sí | — |
 | `FOLDED` | Sí (`"true"`) | Sí (`=== 'true'`) | — |
+| `CHILD_NODES_LAYOUT` | Sí (`serializeChildLayout`) | Sí (`parseChildLayout`) | Formato `<FLOW>_<ALIGN>[_2]` (p. ej. `RIGHT_START_2`, `TREE_DOWN_START`); valida los 8 flujos (`right`, `left`, `both`, `both-vertical`, `down`, `up`, `tree-down`, `tree-up`), alineación (`start`/`center`/`end`) y densidad doble (`_2`). Añadido en `v3.2` (`#11`) |
 | `<font SIZE BOLD ITALIC/>` | Sí | Sí | Solo si hay alguno definido |
 | `<icon BUILTIN="..."/>` | Sí | Sí | Array de iconos |
 | `<cloud COLOR="..." SHAPE="..."/>` | Sí | Sí | Valida 8 formas (`cloud-scallop`, `rectangle`, `bubble`, `oval`, `hexagon`, `star`, `arc`, `round-rectangle`); fallback `'rectangle'` |

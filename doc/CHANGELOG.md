@@ -6,6 +6,39 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Docs — Sincronización total y SVGs v3.2] — 2026-12-30
+
+### 🎯 Objetivo y Motivación
+Completar la alineación de toda la documentación principal, técnica y diagramas SVG del repositorio con las capacidades entregadas en `v3.0–v3.2` (Fases 5.0–5.2.3).
+
+### 🚀 Cambios Realizados
+- **`README.md`:** conteo real de `369` iconos, sección de **Layouts polares y mapas híbridos por rama**, novedades de `v3.1–v3.2` (split `[ + Hijo | ▾ ]`, Modo Selección, Unir/Dividir, Ordenar, `+1`/`−1`, Copiar/Pegar formato, Nodos Resumen, Numeración automática, Nodos Flotantes), `CHILD_NODES_LAYOUT` en tabla `.mm` y nuevos atajos.
+- **`doc/FEATURE_TREE.md`:** auditoría completa de **cero resúmenes** contra `src/`: expandidas píldora central (`[ + Hijo | ▾ ]`, `+1`/`−1`, `Crosshair`), menú contextual + barra flotante multi-selección, `FormatTab` sección 5 y `ThemeTab` sección 2 (8 direcciones, 3 alineaciones, 2 densidades, herencia/reset y numeración), presets literales de Horquilla/Rectángulo/Cuadrado/Óvalo, **7 formas + 4 perfiles + 6 estilos de línea** en `NodeEdgeSection`, 9 botones exactos de `NotesTab`, 12 categorías + 8 quick tags + 16 colores de `ColorPicker` en `IconsTab` y las **7 categorías + 22 plantillas literales** de `TemplatesModal`.
+- **`doc/COMPARATIVA_FREEPLANE.md`:** actualizadas como **✅ Implementadas** las brechas cerradas en `v3.1–v3.2` (`#01`, `#02`, `#03`, `#04`, `#05`, `#07`, `#08`, `#11`) y como **🟡 Parciales** `#06` (`#06a` listo) y `#19` (handlers conectados).
+- **`doc/MANUAL_DE_USUARIO.md`:** alineados iconos (`369`), los 8 nombres reales de `THEMES`, `UnifiedTopBar`, `CanvasContextMenu`, `FormatTab`, layouts polares + motor híbrido (`CHILD_NODES_LAYOUT`) y tabla maestra de atajos.
+- **`AGENTS.md`, `doc/PROJECT_ARCHITECTURE.md`, `doc/INTERFACE_SPEC.md`, `doc/GUIA-ESTUDIO.md`:** incorporados `hybridLayout.ts`, `nodeNumbering.ts`, `CanvasSummariesLayer.tsx`, `FormatTab` (5 secciones), `ThemeTab` unificado y conteo de `369` iconos.
+- **`doc/img/manual/manual-tour-interfaz.svg`:** actualizada píldora central (`[ + Hijo | ▾ ]`, `+1`/`−1`, `⊕`), añadido ejemplo de `{ Nodo Resumen` y `✥ Nodo Flotante`.
+- **`doc/img/diagramas/layouts.svg`:** rediseñado para mostrar las 8 direcciones del motor híbrido (`4×2`), los 2 modos polares (`Radial ●` vs `Circular ○`) y la tarjeta de modificadores (`Alineación`, `Densidad 1×/2×`, `↶ Heredar`, `Reset global` y `CHILD_NODES_LAYOUT`).
+
+---
+
+## 📌 [Docs — Sincronización `doc/manual/` v3.0–v3.2] — 2026-12-30
+
+### 🎯 Objetivo y Motivación
+Alinear los 8 archivos desactualizados de `doc/manual/` con todo lo implementado entre `v3.0` y `v3.2` (Fases 5.0–5.2.3), eliminando notas obsoletas sobre hallazgos ya resueltos y documentando las nuevas capacidades verificadas directamente en el código fuente.
+
+### 🚀 Cambios Realizados
+- **`doc/manual/01-interfaz-y-navegacion.md`:** botón split único `[ + Hijo | ▾ ]` (Hijo / Hermano / Nodo Flotante), controles `+1`/`−1`, botón cruz `Crosshair` (Modo Selección), capa `CanvasSummariesLayer`, barra flotante multi-selección (`top-3`), *marquee*, `Ctrl/Cmd+Clic` para nodo flotante y atajos reales (`Ctrl+S`, `F11`, `?`, `Ctrl+-/0/+`, `Ctrl+A`, `Alt+S`, `Alt+Shift+C/V`).
+- **`doc/manual/02-nodos-esquema-e-historial.md`:** ampliada tabla de `CanvasContextMenu` (27 entradas + 4 en lienzo vacío), subsección de capacidades estructurales `v3.1–v3.2` (selección múltiple, unir/dividir, ordenar hijos, `+1`/`−1` y pin `alwaysUnfolded`, nodos resumen `{`/`[`/`|`, nodos flotantes y numeración jerárquica), prefijo numérico en `OutlineView` y tabla consolidada de atajos.
+- **`doc/manual/04-estilos-formas-tramas-y-sombras.md`:** actualizada `FormatTab` a 5 secciones incorporando **`Disposición de Hijos y Numeración`** (`ChildLayoutSelector mode="branch"`, herencia y botón `↶ Heredar`) y Copiar/Pegar formato (`Alt+Shift+C/V`).
+- **`doc/manual/05-notas-iconos-nubes-y-mapa.md`:** actualizado `ThemeTab` al selector unificado (`Radial ●`/`Circular ○` + `4×2` + Alineación + Densidad `1×/2×` + `Restablecer todo el árbol y ramas` + numeración automática) y ampliada §5.6 con el **motor híbrido de 2 pasadas (`hybridLayout.ts`)**, comparativa Radial vs Circular y posicionamiento de nodos resumen/flotantes.
+- **`doc/manual/06-filtros-plantillas-y-guardado.md`:** migradas las 4 referencias heredadas (`warm*`/`emerald*` → `sunset`/`forest`) y actualizada la nota técnica de `themeId`.
+- **`doc/manual/08-exportacion-e-importacion.md`:** margen PDF por defecto actualizado a `8 mm`, soporte real `onDragOver`/`onDrop` en importación y atributo XML `CHILD_NODES_LAYOUT` en `.mm`.
+- **`doc/manual/09-referencia-rapida-y-atajos.md`:** tabla maestra de atajos y tabla de catálogos actualizadas (`hybridLayout`, `nodeNumbering`, `braceStyle`, `369` iconos).
+- **`doc/manual/README.md`:** tabla de contenidos y estado sincronizados hasta `v3.2`.
+
+---
+
 ## 📌 [Fase 5.2.3] — 2026-12-30: Botón split único `[ + Hijo | ▾ ]` para crear nodos
 
 ### 🎯 Objetivo y Motivación

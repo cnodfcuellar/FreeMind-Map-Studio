@@ -1,6 +1,6 @@
 # Capítulo 5 — Notas Markdown, Iconos Vectoriales, Nubes, Tema y Conectores
 
-Este capítulo documenta de principio a fin las **cuatro pestañas especializadas** del panel derecho (`NotesTab`, `IconsTab`, `CloudsTab` y `ThemeTab`), la galería modal completa de iconos (`IconPackModal`), los **8 temas del mapa** y **12 fondos predefinidos** (`themes.ts`), los **9 algoritmos de layout** (`layoutEngine.ts`), las **6 formas de nube** con su capa SVG (`CanvasCloudsLayer`), y el editor completo de relaciones transversales (`ConnectorModal`).
+Este capítulo documenta de principio a fin las **cuatro pestañas especializadas** del panel derecho (`NotesTab`, `IconsTab`, `CloudsTab` y `ThemeTab`), la galería modal completa de iconos (`IconPackModal`, **`369` iconos**), los **8 temas del mapa** y **12 fondos predefinidos** (`themes.ts`), el **motor de layouts** (polares + **motor híbrido de 2 pasadas** en `hybridLayout.ts`), la **numeración jerárquica automática**, las **6 formas de nube** con su capa SVG (`CanvasCloudsLayer`), y el editor completo de relaciones transversales (`ConnectorModal`).
 
 ---
 
@@ -248,7 +248,7 @@ La pestaña de configuración global del mapa incluye una barra superior **`Desp
 | # | Título exacto | Estado inicial | Subtítulo | Resumen de contenido |
 | --- | --- | --- | --- | --- |
 | 1 | **`Temas del Mapa`** | Abierta | `Paletas de color y estilos` | Cuadrícula `2` columnas con los **8 temas** de `THEMES` (badge con el nombre del tema activo). |
-| 2 | **`Diseño del Árbol (Layout)`** | Plegada | `Estructura y distribución del mapa` | Cuadrícula `3×3` con los **9 layouts** (`LAYOUT_OPTIONS`). |
+| 2 | **`Diseño del Árbol (Layout)`** | Plegada | `Estructura y distribución global del mapa` | **Modos especiales** (`Radial ●` / `Circular ○`), **`ChildLayoutSelector mode="global"`** (`4×2` direcciones + Alineación `Inicio/Centro/Fin` + Densidad `Simple 1× / Doble 2×`), botón **`Restablecer todo el árbol y ramas (N)`** y selector **`Numeración Jerárquica Automática`** (`Ninguna`, `1.2.3`, `I.II`, `A.B`). |
 | 3 | **`Fondo del Lienzo`** | Plegada | `Color de fondo y patrones de rejilla` | `ColorPicker` del fondo + **6 patrones** + color/tamaño/opacidad del trazo. |
 | 4 | **`Aristas Globales`** | Plegada | `Estilo por defecto de las ramas` | 7 formas, 4 perfiles Ribbon, color/multicolor/randomizar, 6 estilos de línea + parámetros, grosor y Sombra Global. |
 | 5 | **`Espaciado del Mapa`** | Plegada | `Separación horizontal y vertical` | Sliders `Separación Horizontal` (`20–150 px`, paso `2`, def `54 px`) y `Separación Vertical` (`4–60 px`, paso `2`, def `14 px`). |
@@ -359,7 +359,7 @@ Todos comparten `fontFamily: 'Plus Jakarta Sans'`.
 
 ---
 
-## 5.6. Los 9 algoritmos de layout (`src/utils/layoutEngine.ts`)
+## 5.6. Motor de layouts: polares y motor híbrido de 2 pasadas (`layoutEngine.ts` + `hybridLayout.ts`)
 
 ### Constantes base y separación automática de nubes
 
@@ -374,7 +374,39 @@ Todos comparten `fontFamily: 'Plus Jakarta Sans'`.
 | `vertRootVGap` | `Math.max(70, Math.round(vGap * 3.4 + 60))` | Distancia vertical raíz → nivel 1 en `top`, `bottom`, `balanced-horizontal` y `tree-down`. |
 | Holgura de nubes | `cloudPad = 36 px` · `+36 px` si ambos hermanos tienen nube · `+24 px` si solo uno tiene nube | Reserva espacio para que las envolventes no se solapen. |
 
-### Tabla exhaustiva de los 9 layouts (`LAYOUT_OPTIONS`)
+### Selector unificado en `ThemeTab` (`ChildLayoutSelector mode="global"`)
+
+En `v3.2`, el panel **`Diseño del Árbol (Layout)`** sustituyó la cuadrícula `3×3` anterior por una estructura unificada:
+1. **Modos especiales polares**: **`Radial ●`** (`radial`) y **`Circular ○`** (`circular`), que limpian `root.childLayout`.
+2. **Dirección del mapa (`4×2`)**: `Izquierda` (`left`), `Derecha` (`right`), `Ambos ↔` (`both`), `Ambos ↕` (`both-vertical`), `Arriba ↑` (`up`), `Abajo ↓` (`down`), `Árbol ↑` (`tree-up`) y `Árbol ↓` (`tree-down`).
+3. **Alineación del padre**: `Inicio` (`start`), `Centro` (`center`) o `Fin` (`end`) — oculto para `tree-up`/`tree-down`.
+4. **Densidad (filas / columnas)**: `Simple (1×)` o `Doble (2×)` — disponible para `left`, `right`, `up` y `down`.
+5. **Botón `Restablecer todo el árbol y ramas (N)`**: deshabilitado si no hay overrides; al pulsar elimina todas las disposiciones personalizadas de raíz y ramas (`resetAllBranchLayouts()`).
+6. **Numeración Jerárquica Automática**: `Ninguna` (`none`), `1.2.3` (`decimal`), `I.II` (`roman`) y `A.B` (`letters`).
+
+### Motor híbrido de 2 pasadas (`src/utils/hybridLayout.ts`)
+
+Cuando cualquier nodo (incluida la raíz) define `childLayout` y el layout global no es polar (`radial`/`circular`), `computeMindMapLayout` activa automáticamente **`computeHybridMindMapLayout`**:
+- **Pasada 1 (bottom-up)**: mide el tamaño y la caja envolvente de cada subárbol usando la disposición específica de cada padre (`node.childLayout`), admitiendo mezclar ramas derechas, izquierdas, verticales, `tree-up`, `tree-down` o dobles filas/columnas en el mismo mapa.
+- **Pasada 2 (top-down)**: posiciona cada subárbol sin solapamientos respetando `align` (`start`/`center`/`end`), `columns` (`1`/`2`) y holguras de nubes.
+- **Reparto 50/50 en `both` y `both-vertical`**: solo respeta `node.side` heredado cuando existen hijos explícitamente en ambos lados; en caso contrario reparte equilibradamente mitad y mitad.
+- **Compatibilidad `.mm`**: cada `childLayout` se importa y exporta en el atributo XML `CHILD_NODES_LAYOUT` de Freeplane (`src/utils/freeplaneConverter.ts`).
+
+### Diferencia exacta entre los dos modos polares (`Radial ●` vs `Circular ○`)
+
+| Aspecto | `Radial ●` (`layoutRadialTree`) | `Circular ○` (`layoutCircularTree`) |
+| --- | --- | --- |
+| **Reparto angular (nivel 2+)** | Uniforme por hermanos (`availableSpan / count`), sin importar cuántos nietos tenga cada rama | Proporcional al peso de hojas (`getSubtreeLeafWeight`): las ramas más cargadas reciben un arco más ancho |
+| **Radio base (nivel 1)** | Compacto: `Math.max(190, chordRadius, rootClearance)` | Amplio: `Math.max(280, chordRadius, rootClearanceRadius)` |
+| **Distancia entre niveles** | Dinámica por rama (`parentLayout.width/2 + maxChildW/2 + hGap + 40`) | Anillos concéntricos regulares (`ringStep = Math.max(220, hGap * 2.5 + 100)`) |
+| **Margen entre sectores** | Usa el `92%` del sector (respiro del `8%`, tope `153°`) | Usa el `100%` del arco de forma continua |
+
+### Posicionamiento de Nodos Flotantes y Nodos Resumen
+
+- **Nodos Flotantes (`isFreeFloating`)**: se colocan en su coordenada explícita `freePosition` (o respaldo `canvasCenter + (200, -150)`) y si tienen descendientes no excluidos, estos se despliegan a su derecha mediante `layoutBranchSide`.
+- **Nodos Resumen (`mindMap.summaries`)**: se excluyen del flujo regular del árbol y se sitúan al lado externo (`braceGap = 52 px`) del cuadro delimitador de sus hermanos agrupados (`childIds`), conectándose con la llave dibujada por `CanvasSummariesLayer` (`curly`, `bracket` o `line`).
+
+### Tabla de referencia de los modos base (`LAYOUT_OPTIONS`)
 
 | # | ID | Nombre en `ThemeTab` | Función principal | Distribución geométrica exacta |
 | --- | --- | --- | --- | --- |

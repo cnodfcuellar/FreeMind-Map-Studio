@@ -91,7 +91,7 @@ La interfaz de usuario ha sido concebida siguiendo una arquitectura modular de *
 │         ④ LIENZO INFINITO              │ │ 📝 Contenido              │ │
 │         (MindMapCanvas)                │ │ 🎨 Estilos & Sombras      │ │
 │                                        │ │ 📋 Notas Markdown         │ │
-│           [NODO CENTRAL]               │ │ 😀 Iconoteca (520+)       │ │
+│           [NODO CENTRAL]               │ │ 😀 Iconoteca (369)        │ │
 │           /            \               │ │ ☁️ Nube de Agrupación     │ │
 │      [Rama A]        [Rama B]          │ │ 🎭 Temas & Fondo          │ │
 │                                        │ └───────────────────────────┘ │
@@ -111,8 +111,8 @@ La interfaz de usuario ha sido concebida siguiendo una arquitectura modular de *
 
 Desde la **Fase 4.62**, [UnifiedTopBar.tsx](../src/components/UnifiedTopBar.tsx) fusiona el menú clásico y la barra de herramientas en **una sola franja de 48 px** (+40 px extra de lienzo vertical) organizada en 3 zonas:
 
-1. **Zona izquierda:** Logotipo vectorial SVG, botón **`Menú ▾`** (que agrupa la insignia **100% Offline**, **Archivo** —Nuevo, Plantillas, Mis Mapas, Guardar `Ctrl+S`, Importar `.mm`—, **Insertar y Formato** —Conector, Nube, Iconos 500+, los **8/8 Temas del Mapa** dinámicos y Restablecer Formato— y **Ver y Ayuda** —Esquema `Alt+O`, Propiedades `Alt+P`, Buscar `Ctrl+F`, Plegar/Desplegar Todo, Pantalla Completa `F11` y Atajos `?`—) y el **título editable** inline del mapa (doble clic).
-2. **Píldora central oscura:** `Deshacer` (`Ctrl+Z`), `Rehacer` (`Ctrl+Y`), `Historial` con contador (`Ctrl+Shift+H`), **`+ Hijo`** (`Tab`), **`Hermano`** (`Enter`), `Eliminar` (`Supr`), `Plegar/Desplegar` (`Espacio`), **`⌘K`** (Paleta de Comandos) y `Buscar` (`Ctrl+F`).
+1. **Zona izquierda:** Logotipo vectorial SVG, botón **`Menú ▾`** (que agrupa la insignia **100% Offline**, **Archivo** —Nuevo, Plantillas, Mis Mapas, Guardar `Ctrl+S`, Importar `.mm`—, **Insertar y Formato** —Conector, Nube, Iconos **369**, Galería Vectorial **297**, Tipografías **18**, los **8/8 Temas del Mapa** dinámicos y Restablecer Formato— y **Ver y Ayuda** —Esquema `Alt+O`, Propiedades `Alt+P`, Historial Visual `Ctrl+Shift+H`, Pantalla Completa `F11` y Atajos `?`—) y el **título editable** inline del mapa (doble clic).
+2. **Píldora central oscura:** `Deshacer` (`Ctrl+Z`), `Rehacer` (`Ctrl+Y`), `Historial` con contador (`Ctrl+Shift+H`), **botón split único `[ + Hijo | ▾ ]`** (clic directo crea hijo `Tab`; `▾` despliega `Nodo Hijo`, `Nodo Hermano (Enter)` y **`Nodo Flotante (Post-it · Ctrl+Clic)`**), `Eliminar` (`Supr`), `Plegar/Desplegar` (`Espacio`), **`+1` / `−1`** (plegado progresivo por nivel), **`⌘K`** (Paleta de Comandos), `Buscar` (`Ctrl+F`) y botón cruz **`Modo Selección`** (`Crosshair`, selección por arrastre *marquee*).
 3. **Zona derecha:** **`Auto-ordenar | ▾`** (anti-colisión: Equilibrado / Compacto / Amplio / Solo separar y centrar), **`Vista ▾`** (5 interruptores globales de modo enfoque), **`Presentar ▾`** (3 modos: Clásico, Elaborado Prezi con **`Acomodar ▾`** + **Ajustes Globales** y tipografía px, y Dinámico Mindomo), **`Exportar ▾`** (menú unificado con las 5 exportaciones en 3 categorías: *Visual/Impresión*, *Documento/Mapa* y *Presentación*) y selector de **Tema de Interfaz** (`Claro` / `Oscuro` / `Sepia`).
 
 > [!TIP]
@@ -129,7 +129,8 @@ Al hacer clic derecho sobre cualquier nodo, [CanvasContextMenu.tsx](../src/compo
   * En nodos **hoja**: `Copiar Nodo` (`Ctrl+C`) y `Cortar Nodo` (`Ctrl+X`).
   * En nodos **con hijos**: `Copiar Rama` (`Ctrl+C`), **`Copiar solo Nodo`** (sin hijos), `Cortar Rama` (`Ctrl+X`) y **`Cortar solo Nodo`** (promueve los hijos directos al padre).
   * En pegar: `Pegar como Hijo` (`Ctrl+V`) y **`Pegar como Hermano`** *(oculto en la raíz)*.
-* **Enlaces y estilos:** `Crear Conector a otro nodo`, `Alternar Nube de Rama`, `Aplicar Estilo a Hijos`, `Aplicar Estilo a Hermanos` y `Eliminar Nodo` (`Supr`).
+* **Enlaces y estilos:** `Crear Conector a otro nodo`, `Alternar Nube de Rama`, `Aplicar Estilo a Hijos`, `Aplicar Estilo a Hermanos`, **`Copiar Formato`** (`Alt+Shift+C`), **`Pegar Formato`** (`Alt+Shift+V`) y `Eliminar Nodo` (`Supr`).
+* **Productividad estructural (`v3.1–v3.2`):** `Unir Nodos Seleccionados` (`≥ 2`), **`Dividir en Hijos`** (`Alt+S`), `Ordenar Hijos (A→Z / Progreso)`, `Desplegar +1 / Plegar −1 Nivel`, **`Siempre Desplegado`** (pin verde), **`Crear Nodo Resumen {`**, `Hacer Nodo Flotante / Reincorporar al Árbol`, `Restablecer Disposición de Rama` y **`Modo Selección`** (`Crosshair`).
 
 ---
 
@@ -171,8 +172,8 @@ Deslizable desde el costado derecho con <kbd>Alt</kbd> + <kbd>P</kbd>, el [ToolP
 Configura el texto del nodo, cuerpo/subtexto, alineación, color, **Catálogo de Tipografías (18 fuentes libres offline)**, **hasta 4 imágenes por nodo** (12 presets + brújula de 8 posiciones + **Galería Vectorial de 297 SVGs**) y metadatos:
 ![Pestaña de Contenido](img/screenshots/screenshot-02-panel-contenido.png)
 
-#### 2. 🎨 Pestaña Estilos y Formas
-Elige entre las 10 geometrías poligonales, modela la colita del bocadillo cómic, bordes, degradados y sombras:
+#### 2. 🎨 Pestaña Estilos y Formas (5 Secciones)
+Elige entre las 10 geometrías poligonales, modela la colita del bocadillo cómic, bordes, degradados, sombras y la sección **`Disposición de Hijos y Numeración`** (layout híbrido y numeración por rama):
 ![Pestaña de Estilos](img/screenshots/screenshot-01-editor-principal.png)
 
 #### 3. 📋 Pestaña Notas Markdown
@@ -180,15 +181,15 @@ Editor de texto enriquecido con soporte de sintaxis Markdown completa, listas de
 ![Pestaña de Notas Markdown](img/screenshots/screenshot-03-panel-notas-markdown.png)
 
 #### 4. 😀 Pestaña Iconoteca Vectorial
-Catálogo de más de 520 glifos vectoriales clasificados en 12 categorías con selector de tinte individual:
+Catálogo de **369 iconos vectoriales** clasificados en 12 categorías con selector de tinte individual:
 ![Pestaña de Iconoteca](img/screenshots/screenshot-04-panel-iconoteca.png)
 
 #### 5. ☁️ Pestaña Nubes de Territorio
-Envolventes para agrupar visualmente subárboles con 8 geometrías (incluyendo la festoneada tradicional de Freeplane), opacidad y sombras 3D:
+Envolventes para agrupar visualmente subárboles con 6 geometrías (incluyendo la festoneada tradicional de Freeplane), opacidad y sombras 3D:
 ![Pestaña de Nubes](img/screenshots/screenshot-05-panel-nubes.png)
 
 #### 6. 🎭 Pestaña Tema y Distribución Espacial
-Conmuta entre los 9 algoritmos de distribución espacial (layouts), 8 temas cromáticos y 12 tramas matemáticas de fondo:
+Conmuta entre los **2 modos polares (`Radial ●`/`Circular ○`)**, el **selector unificado de layouts (`4×2` direcciones + Alineación + Densidad `1×/2×`)**, el reset global de ramas, la **Numeración Jerárquica Automática**, 8 temas cromáticos y 12 fondos de lienzo:
 ![Pestaña de Tema y Lienzo](img/screenshots/screenshot-06-panel-tema-lienzo.png)
 
 ---
@@ -353,8 +354,8 @@ A través del panel de propiedades (**ToolPanel**), cada nodo puede convertirse 
 * Permite catalogar nodos con palabras clave (ej. `#urgente`, `#backend`, `#marketing`, `#diseño`).
 * Se renderizan como píldoras de colores y habilitan el filtrado instantáneo por metadatos.
 
-### 7. Catálogo de Iconoteca Vectorial (520+ Iconos · `Lucide`)
-* Modal especializado [IconPackModal.tsx](../src/components/Modals/IconPackModal.tsx) con más de 520 glifos vectoriales clasificados en 12 categorías:
+### 7. Catálogo de Iconoteca Vectorial (369 Iconos · `Lucide`)
+* Modal especializado [IconPackModal.tsx](../src/components/Modals/IconPackModal.tsx) con **369 glifos vectoriales** (`TOTAL_VECTOR_ICONS_COUNT`) clasificados en 12 categorías:
   * *Acciones, Negocios, Educación, Desarrollo, Emociones, Flechas, Estado, Clima, Multimedia, Seguridad, etc.*
 * **Origen y licencia:** basado en **`lucide-icons/lucide`** bajo licencia **`ISC`** (enlace directo al repositorio oficial en el pie del explorador).
 * Permite tintar individualmente cada icono y asignar múltiples iconos por nodo:
@@ -577,36 +578,37 @@ Permiten conectar dos ideas que pertenecen a distintas ramas o hemisferios del m
 
 ---
 
-## 8. Los 9 Algoritmos de Distribución Espacial (Layout Engine) y Temas
+## 8. Layouts Polares, Motor Híbrido por Rama (`CHILD_NODES_LAYOUT`) y Temas
 
-El motor matemático en [layoutEngine.ts](../src/utils/layoutEngine.ts) calcula las coordenadas $(x, y)$ de cada tarjeta de forma determinista:
+El motor matemático en [layoutEngine.ts](../src/utils/layoutEngine.ts) y [hybridLayout.ts](../src/utils/hybridLayout.ts) calcula las coordenadas $(x, y)$ de cada tarjeta de forma determinista y permite **mezclar distintas estructuras dentro de un mismo mapa**:
 
 ![Panel de Selección de Layout y Fondo](img/screenshots/screenshot-06-panel-tema-lienzo.png)
 
 ![Catálogo Visual de Layouts](img/diagramas/layouts.svg)
 
-### Los 9 Algoritmos de Layout
+### Modos Polares y Motor Híbrido de 2 Pasadas (`v3.2`)
 
-1. **Estándar Bilateral:** Distribuye las ramas secundarias alternando entre izquierda y derecha del nodo raíz.
-2. **Balanceado Horizontal:** Pesa la cantidad de descendientes de cada rama para equilibrar el centro de masa del mapa con precisión matemática.
-3. **Árbol Derecho:** Todas las ramas nacen hacia la derecha (óptimo para hojas de ruta cronológicas, sprints o procesos paso a paso).
-4. **Árbol Izquierdo:** Proyección hacia la izquierda para análisis retrospectivos o diagramas causa-raíz.
-5. **Organigrama Descendente (Top-to-Bottom):** Árbol jerárquico de arriba hacia abajo para organigramas corporativos y estructuras de desglose de trabajo (WBS).
-6. **Organigrama Ascendente (Bottom-to-Top):** Jerarquía de abajo hacia arriba para diagramas de metas y fundamentos.
-7. **Árbol Genealógico Vertical:** Disposición con enlaces estilizados para linajes y taxonomías botánicas/zoológicas.
-8. **Distribución Radial 360°:** Proyección angular polar $(\rho, \theta)$ que expande las ideas en círculo continuo alrededor de la idea central.
-9. **Distribución Circular Cerrada:** Nodos distribuidos en órbitas concéntricas equidistantes.
+* **Modos polares globales (`Mapa → Diseño del Árbol`):**
+  * **`Radial ●` (`radial`):** distribución angular uniforme `360°` por hermanos, radio base compacto (`≥ 190 px`), respiro del `8%` entre sectores y radio dinámico por rama.
+  * **`Circular ○` (`circular`):** anillos concéntricos regulares (`ringStep ≥ 220 px`, radio base `≥ 280 px`) con reparto angular **proporcional al peso de hojas**.
+* **Selector unificado (`ChildLayoutSelector`, global y por rama):**
+  * **Dirección (`4×2`):** *Izquierda*, *Derecha*, *Ambos ↔*, *Ambos ↕*, *Arriba ↑*, *Abajo ↓*, *Árbol ↑* y *Árbol ↓*.
+  * **Alineación del padre:** *Inicio*, *Centro* o *Fin* (oculta en *Árbol ↑/↓*).
+  * **Densidad:** *Simple (1×)* o *Doble (2×)* (disponible en *Izquierda*, *Derecha*, *Arriba ↑* y *Abajo ↓*).
+  * **Herencia y reset:** cada rama hereda por defecto del padre/mapa global; el botón **`↶ Heredar`** limpia la rama y **`Restablecer todo el árbol y ramas (N)`** limpia todas en un solo paso.
+  * **Compatibilidad Freeplane:** cada disposición se guarda y lee en `.mm` mediante el atributo XML `CHILD_NODES_LAYOUT`.
+* **Numeración Jerárquica Automática (`nodeNumbering.ts`):** modos `1.2.3` (`decimal`), `I.II` (`roman`) y `A.B` (`letters`) globales o por rama, sin mutar `node.text` (excluye nodos resumen y flotantes).
 
-### Los 8 Temas Cromáticos del Mapa
+### Los 8 Temas Cromáticos del Mapa (`src/utils/themes.ts`)
 
-* **Clásico Azul:** Paleta corporativa sobria (tonos azul zafiro, pizarra y gris frío).
-* **Bosque Orgánico:** Tonos verdes esmeralda, musgo y salvia para proyectos de ecología o crecimiento.
-* **Modo Oscuro Profundo:** Fondo carbón con tarjetas neón de alto impacto visual.
-* **Arcoíris Vibrante:** Ramas multicolores llamativas para lluvias de ideas y dinámicas de diseño.
-* **Océano Pastel:** Cian suave, menta y lavanda para estudio y concentración prolongada.
-* **Minimalista Monocromático:** Escala de grises pura para publicaciones académicas y libros impresos.
-* **Atardecer Cálido:** Naranjas, corales y dorados estimulantes.
-* **Púrpura Tecnológico:** Violetas, magentas y púrpuras modernos para productos de software.
+* **Clásico Azul (`default`):** Paleta corporativa sobria (tonos azul zafiro, pizarra y gris frío).
+* **Arcoíris Vibrante (`rainbow`):** Ramas multicolores llamativas para lluvias de ideas y dinámicas de diseño.
+* **Modo Oscuro (`dark`):** Fondo carbón con tarjetas de alto contraste.
+* **Bosque Esmeralda (`forest`):** Tonos verdes esmeralda, musgo y salvia.
+* **Atardecer Cálido (`sunset`):** Naranjas, corales y dorados estimulantes.
+* **Minimalista Mono (`minimal`):** Escala de grises pura para publicaciones y estudio.
+* **Plano Técnico Blueprint (`blueprint`):** Estética de plano arquitectónico azul técnico con retícula.
+* **Panal Creativo (`honeycomb`):** Paleta cálida sobre fondo crema/miel con trama hexagonal.
 
 ---
 
@@ -912,6 +914,11 @@ Inicia proyectos al instante con más de 20 estructuras preconfiguradas seleccio
 | <kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>Cmd</kbd> + <kbd>C</kbd> | Copiar nodo o rama seleccionada |
 | <kbd>Ctrl</kbd> + <kbd>X</kbd> / <kbd>Cmd</kbd> + <kbd>X</kbd> | Cortar nodo o rama seleccionada |
 | <kbd>Ctrl</kbd> + <kbd>V</kbd> / <kbd>Cmd</kbd> + <kbd>V</kbd> | Pegar rama con nuevos identificadores |
+| <kbd>Ctrl</kbd> + <kbd>A</kbd> | Seleccionar todos los nodos del mapa |
+| <kbd>Alt</kbd> + <kbd>S</kbd> | Dividir nodo en hijos (en cursor durante edición inline) |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> / <kbd>V</kbd> | Copiar y pegar formato/estilo de nodo |
+| <kbd>Ctrl</kbd> + <kbd>Clic</kbd> (en fondo vacío) | Crear Nodo Flotante (post-it libre sin arista) |
+| <kbd>Shift</kbd> + Arrastrar (o Modo Selección) | Recuadro de selección múltiple (*marquee*) |
 | <kbd>Ctrl</kbd> + <kbd>B</kbd> / <kbd>Cmd</kbd> + <kbd>B</kbd> | Alternar texto en **Negrita** |
 | <kbd>Ctrl</kbd> + <kbd>I</kbd> / <kbd>Cmd</kbd> + <kbd>I</kbd> | Alternar texto en *Cursiva* |
 
@@ -920,15 +927,18 @@ Inicia proyectos al instante con más de 20 estructuras preconfiguradas seleccio
 | Atajo | Acción |
 |---|---|
 | <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> | Navegar entre nodos adyacentes por la estructura del árbol |
+| <kbd>Ctrl</kbd> + <kbd>S</kbd> | Guardar mapa actual en `localStorage` |
 | <kbd>Ctrl</kbd> + <kbd>K</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd> | Abrir la **Paleta de Comandos Universal** |
 | <kbd>Ctrl</kbd> + <kbd>F</kbd> / <kbd>Cmd</kbd> + <kbd>F</kbd> | Abrir / Cerrar la **Barra de Filtros y Búsqueda (Spotlight)** |
+| <kbd>Ctrl</kbd> + <kbd>-</kbd> / <kbd>0</kbd> / <kbd>+</kbd> | Alejar, restablecer al `100%` o acercar zoom del lienzo |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> | Abrir la **Línea de Tiempo del Historial de Versiones** |
 | <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Cmd</kbd> + <kbd>Z</kbd> | Deshacer último cambio (`Undo`) |
 | <kbd>Ctrl</kbd> + <kbd>Y</kbd> / <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> | Rehacer último cambio (`Redo`) |
 | <kbd>Alt</kbd> + <kbd>P</kbd> | Abrir / Cerrar el **ToolPanel** (Inspector lateral) |
 | <kbd>Alt</kbd> + <kbd>O</kbd> | Abrir / Cerrar la **OutlineView** (Esquema jerárquico) |
 | <kbd>F5</kbd> | Iniciar / Salir del modo de **Presentación** |
-| <kbd>Escape</kbd> | Cerrar cualquier modal, cancelar edición o deseleccionar |
+| <kbd>F11</kbd> / <kbd>?</kbd> | Pantalla completa / guía de atajos de teclado |
+| <kbd>Escape</kbd> | Cerrar modal, cancelar edición, salir de Modo Selección o volver a la raíz |
 | Rueda del ratón | Zoom hacia adelante / atrás centrado en puntero |
 | Arrastrar fondo | Paneo libre del mapa mental |
 

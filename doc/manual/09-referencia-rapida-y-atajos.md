@@ -19,23 +19,30 @@ Este capítulo concentra en tablas consultables todos los **atajos de teclado po
 | Atajo | Categoría | Acción exacta en código | `preventDefault` |
 | --- | --- | --- | --- |
 | `Ctrl+K` / `⌘K` | Comandos | Abre o cierra `CommandPaletteModal` (incluso desde un `<input>` o `<textarea>`) | Sí |
+| `Ctrl+S` / `⌘S` | Archivo | Guarda el mapa actual en `localStorage` (`onSaveMap`) | Sí |
+| `F11` | Vista | Alterna pantalla completa (`onToggleFullscreen`) | Sí |
+| `?` | Ayuda | Abre `ShortcutsModal` (`onOpenShortcuts`) | Sí |
 | `F5` | Presentación | Alterna `isPresentationMode` | Sí |
 | `Ctrl+Z` / `⌘Z` | Historial | Deshace la última acción (`handleUndo`, hasta 64 pasos) | Sí |
 | `Ctrl+Shift+Z` / `⌘Shift+Z` | Historial | Rehace la última acción deshecha (`handleRedo`) | Sí |
 | `Ctrl+Y` / `⌘Y` | Historial | Rehace la última acción deshecha (`handleRedo`) | Sí |
 | `Ctrl+Shift+H` / `⌘Shift+H` | Historial | Abre `HistoryTimelineModal` (`onOpenHistoryTimeline`) | Sí |
+| `Ctrl+A` / `⌘A` | Selección | Selecciona todos los nodos del mapa (`selectAllNodes`) | Sí |
+| `Alt+Shift+C` | Formato | Copia el paquete de estilo del nodo seleccionado (`handleCopyFormat`) | Sí |
+| `Alt+Shift+V` | Formato | Pega el formato copiado sobre el nodo o selección múltiple (`handlePasteFormat`) | Sí |
 | `Ctrl+C` / `⌘C` | Portapapeles | Copia el nodo seleccionado y su subrama (`handleCopyNode`) | Sí |
 | `Ctrl+X` / `⌘X` | Portapapeles | Corta el nodo seleccionado y su subrama (`handleCutNode`; bloqueado en raíz) | Sí |
 | `Ctrl+V` / `⌘V` | Portapapeles | Pega la subrama clonada con nuevos IDs como hija del nodo seleccionado (`handlePasteNode`) | Sí |
 | `Ctrl+F` / `⌘F` | Búsqueda | Alterna la barra `FilterBar` (`setIsFilterBarOpen`) | Sí |
+| `Ctrl++` / `Ctrl+-` / `Ctrl+0` | Zoom | Acerca (`×1.15`), aleja (`÷1.15`) o restablece al `100%` en `MindMapCanvas` | Sí |
 | `Alt+O` | Paneles | Alterna el panel izquierdo `OutlineView` (`setIsOutlineOpen`) | Sí |
 | `Alt+P` | Paneles | Alterna el panel derecho `ToolPanel` (`setIsToolPanelOpen`) | Sí |
 | `Tab` o `Insert` | Estructura | Crea un nuevo nodo hijo del nodo seleccionado (`handleAddChild`) | Sí |
 | `Enter` | Estructura | Crea un nuevo nodo hermano al mismo nivel (`handleAddSibling`) | Sí |
 | `F2` | Edición | Activa la edición inline del nodo seleccionado (`setEditingNodeId(selectedNodeId)`) | Sí |
 | `Espacio` (`' '`) | Estructura | Pliega o despliega la rama del nodo seleccionado (`handleToggleFold`) | Sí |
-| `Delete` o `Backspace` | Estructura | Elimina el nodo seleccionado y sus hijos (`handleDeleteNode`; bloqueado en raíz) | Sí |
-| `Escape` | Navegación | En campo de texto: desenfoca y limpia `editingNodeId`. Con modal abierto: ejecuta `onCloseModals()`. En lienzo: selecciona la raíz (`mindMap.rootId`) | Sí (en lienzo) |
+| `Delete` o `Backspace` | Estructura | Elimina el nodo o los nodos seleccionados y sus hijos (`handleDeleteNode`; bloqueado en raíz) | Sí |
+| `Escape` | Navegación | En campo de texto: desenfoca y limpia `editingNodeId`. Con modal abierto: ejecuta `onCloseModals()`. En lienzo: desactiva Modo Selección (`isSelectionMode`) y selecciona la raíz (`mindMap.rootId`) | Sí (en lienzo) |
 | `ArrowUp` | Navegación | Si el nodo tiene `parentId` e índice `> 0`, selecciona el hermano anterior (`parent.children[idx - 1]`) | Sí |
 | `ArrowDown` | Navegación | Si el nodo tiene `parentId` e índice `< length - 1`, selecciona el hermano siguiente (`parent.children[idx + 1]`) | Sí |
 | `ArrowRight` | Navegación | En raíz: primer hijo con `side === 'right'`. En rama `right` desplegada con hijos: `children[0]`. En rama `left`: sube a `parentId` | Sí |
@@ -47,7 +54,12 @@ Este capítulo concentra en tablas consultables todos los **atajos de teclado po
 | --- | --- | --- |
 | **Edición inline en nodo** (`NodeHeaderRow.tsx`) | `Enter` | Confirma el texto editado y cierra el editor (`!e.shiftKey`) |
 | **Edición inline en nodo** (`NodeHeaderRow.tsx`) | `Shift+Enter` | Inserta un salto de línea dentro del nodo (texto multilínea) |
+| **Edición inline en nodo** (`NodeHeaderRow.tsx`) | `Alt+S` | Divide el nodo en la posición exacta del cursor (`onSplitAtCursor`) |
 | **Edición inline en nodo** (`NodeHeaderRow.tsx`) | `Escape` | Cancela los cambios y cierra el editor |
+| **Lienzo vacío** (`MindMapCanvas.tsx`) | `Ctrl/Cmd+Clic` | Crea un Nodo Flotante (post-it) en las coordenadas del cursor (`handleAddFreeNode`) |
+| **Lienzo / Nodos** (`MindMapCanvas.tsx`) | `Ctrl/Cmd+Clic` en nodo | Alterna el nodo dentro de la selección múltiple (`toggleNodeSelection`) |
+| **Lienzo / Nodos** (`MindMapCanvas.tsx`) | `Shift+Clic` en nodo | Selecciona un rango de hermanos (`selectRangeSiblings`) |
+| **Lienzo vacío** (`MindMapCanvas.tsx`) | `Shift+arrastrar` (o Modo Selección) | Dibuja el rectángulo *marquee* de selección múltiple |
 | **Edición inline en `OutlineView`** (`OutlineView.tsx`) | `Enter` | Cierra la edición (`setEditingId(null)`) y añade un nodo hermano (`onAddSibling`) |
 | **Edición inline en `OutlineView`** (`OutlineView.tsx`) | `Tab` | Previene el salto de foco, cierra la edición y añade un nodo hijo (`onAddChild`) |
 | **Edición inline en `OutlineView`** (`OutlineView.tsx`) | `Escape` | Cierra la edición (`setEditingId(null)`) |
@@ -121,14 +133,12 @@ El modal **`Atajos de Teclado`** lista literalmente **17 filas** agrupadas en 6 
 | 14 | `Alt + O` | `Vistas` | Mostrar u ocultar el panel lateral de esquema | Activo |
 | 15 | `Alt + P` | `Vistas` | Mostrar u ocultar el panel de propiedades | Activo |
 | 16 | `F5` | `Vistas` | Iniciar el modo presentación de diapositivas | Activo (alterna `isPresentationMode`) |
-| 17 | `F11` | `Vistas` | Alternar modo pantalla completa | **Sin handler en `useKeyboardShortcuts.ts`** (delega al navegador) |
+| 17 | `F11` | `Vistas` | Alternar modo pantalla completa | Activo (`useKeyboardShortcuts.ts` + `App.tsx`, desde `v3.0`) |
 
-> **Etiquetas visuales sin listener dedicado en `useKeyboardShortcuts.ts`**:
-> - **`Ctrl+S`** (`Guardar Ahora` en `UnifiedTopBar.tsx` y `CommandPaletteModal.tsx`): no tiene listener registrado; la persistencia ocurre automáticamente tras cada cambio (36 llamadas a `saveCurrentMap` en `useMindMapStore.ts`) y mediante clic manual en el menú.
-> - **`F11`** (`Pantalla Completa` en `UnifiedTopBar.tsx`, `CommandPaletteModal.tsx` y `ShortcutsModal.tsx`): no tiene listener en `src/`; opera según el atajo nativo del navegador o mediante el botón `FullscreenButton`.
-> - **`?`** (`Ver Todos los Atajos de Teclado` en `CommandPaletteModal.tsx` y referencia visual de ayuda): no tiene listener registrado en `useKeyboardShortcuts.ts`.
-> - **`Ctrl + -`**, **`Ctrl + 0`** y **`Ctrl + +`** (tooltips en `ZoomControls.tsx`): no tienen listener en `src/`; actúan con el zoom nativo del navegador, no sobre el zoom del lienzo SVG.
-> - **Atajos activos NO listados en `ShortcutsModal.tsx`**: **`Ctrl+Shift+Z` / `⌘Shift+Z`** (rehacer), **`Ctrl+Shift+H` / `⌘Shift+H`** (abrir `HistoryTimelineModal`) y **`Backspace`** (eliminar nodo).
+> **Actualización de cobertura de atajos (`v3.0–v3.2`)**:
+> - **`Ctrl+S`**, **`F11`**, **`?`** y **`Ctrl+-` / `Ctrl+0` / `Ctrl++`** quedaron **conectados con listeners reales** en `v3.0` (`useKeyboardShortcuts.ts`, `App.tsx` y `MindMapCanvas.tsx`).
+> - En `v3.1` se añadieron **`Ctrl+A`**, **`Alt+S`** (división en cursor), **`Alt+Shift+C`** y **`Alt+Shift+V`**.
+> - **Atajos activos aún no listados en `ShortcutsModal.tsx`**: `Ctrl+Shift+Z` / `⌘Shift+Z` (rehacer), `Ctrl+Shift+H` / `⌘Shift+H` (Historial), `Backspace` (eliminar), `Ctrl+A`, `Alt+S`, `Alt+Shift+C/V` y `Ctrl+Clic` (nodo flotante / multi-selección).
 
 ---
 
@@ -136,7 +146,9 @@ El modal **`Atajos de Teclado`** lista literalmente **17 filas** agrupadas en 6 
 
 | Categoría / Recurso | Cantidad exacta | Detalle / Valores literales | Fuente verificada |
 | --- | ---: | --- | --- |
-| **Algoritmos de layout (`LayoutType`)** | **9** | `standard`, `balanced-horizontal`, `right`, `left`, `top`, `bottom`, `tree-down`, `radial`, `circular` *(la Paleta expone 8: omite `bottom` como fila separada)* | `src/utils/layoutEngine.ts`, `ThemeTab.tsx` |
+| **Modos de layout y motor híbrido (`LayoutType` + `NodeChildLayout`)** | **2 polares + 8×3×2** | Polares globales: `radial`, `circular`. Motor híbrido de 2 pasadas (`hybridLayout.ts`): **8 flujos** (`left`, `right`, `both`, `both-vertical`, `up`, `down`, `tree-up`, `tree-down`) × **3 alineaciones** (`start`, `center`, `end`) × **2 densidades** (`1×`, `2×`) combinables por rama y persistidos en `.mm` (`CHILD_NODES_LAYOUT`) | `src/utils/layoutEngine.ts`, `src/utils/hybridLayout.ts`, `ChildLayoutSelector.tsx` |
+| **Numeración jerárquica automática (`AutoNumberingMode`)** | **3 + Ninguna** | `none`, `decimal` (`1.2.3`), `roman` (`I.II`), `letters` (`A.B`) — global o por rama, sin mutar `node.text` | `src/utils/nodeNumbering.ts` |
+| **Estilos de llave en Nodos Resumen (`braceStyle`)** | **3** | `curly` (`{`), `bracket` (`[`), `line` (`\|`) | `CanvasSummariesLayer.tsx` |
 | **Formas de nodo (`NodeShape`)** | **10** | `bubble`, `fork`, `rectangle`, `square`, `oval`, `circle`, `pill`, `hexagon`, `arrow`, `star` *(la Paleta expone 9: omite `square`)* | `src/types/mindmap.ts`, `ShapeSelector.tsx` |
 | **Modos de relleno (nodo y nube)** | **5** | `color`, `gradient`, `pattern`, `image`, `transparent` | `BackgroundModeSelector.tsx` |
 | **Tramas SVG (nodo y nube)** | **8** | `dots`, `lines`, `stripes`, `grid` (alias `squares`), `isometric` (alias `triangles`), `diamonds`, `honeycomb` (alias `hexagons`), `crosses` (alias `cross`) | `PatternControls.tsx`, `src/utils/storage.ts` |

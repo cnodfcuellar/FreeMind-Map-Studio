@@ -121,12 +121,14 @@ Contenedor redondeado (`bg-[var(--chrome-bar)] text-white rounded-full px-1.5 py
 | Historial | 1 | Botón icono | `Undo2` | `Deshacer (Ctrl+Z)` | `disabled` cuando `!canUndo` (`historyPast.length === 0`) | Siempre |
 | Historial | 2 | Botón icono | `Redo2` | `Rehacer (Ctrl+Y)` | `disabled` cuando `!canRedo` (`historyFuture.length === 0`) | Siempre |
 | Historial | 3 | Botón icono + contador `historyCount` | `History` | `Línea de Tiempo del Historial (Ctrl+Shift+H)` | Solo se renderiza si existe `onOpenHistoryTimeline`; muestra píldora índigo (`historyPast.length + historyFuture.length`) si `historyCount > 0` | Siempre |
-| Estructura | 4 | Píldora azul `Hijo` | `Plus` | `Agregar Nodo Hijo (Tab o Insert)` | Siempre activo | Texto oculto bajo `sm:` |
-| Estructura | 5 | Botón esmeralda `Hermano` | `FolderPlus` | `Agregar Nodo Hermano (Enter)` | Siempre activo | Texto oculto bajo `lg:` |
-| Estructura | 6 | Botón icono rosa | `Trash2` | `Eliminar Nodo Seleccionado (Supr / Delete)` | `disabled` si no hay nodo seleccionado o es la raíz (`!(selectedNode && selectedNode.parentId !== null)`) | Siempre |
-| Estructura | 7 | Botón icono | `Maximize2` si `selectedNode?.folded`, `Minimize2` si está desplegado | `Plegar / Desplegar Rama (Espacio)` | `disabled` si no hay nodo seleccionado o no tiene hijos (`!(selectedNode && selectedNode.children && selectedNode.children.length > 0)`) | Siempre |
-| Búsqueda | 8 | Botón azulado `⌘K` | `Command` | `Paleta de Comandos Rápida (Ctrl+K / ⌘K)` | Solo se renderiza si existe `onOpenCommandPalette` | Texto `⌘K` oculto bajo `sm:` |
-| Búsqueda | 9 | Botón icono | `Search` | `Buscar y Filtrar (Ctrl+F)` | Fondo `bg-blue-500 text-white` cuando `isFilterBarOpen === true` | Siempre |
+| Estructura | 4 | Botón split azul `[ + Hijo \| ▾ ]` | `Plus` + `ChevronDown` | Botón izquierdo: `Agregar Nodo Hijo (Tab o Insert)`. Flecha `▾`: `Más tipos de nodo (Hijo, Hermano, Flotante)` — despliega **`Nodo Hijo`** (`Tab`), **`Nodo Hermano`** (`Enter`) y **`Nodo Flotante (Post-it)`** (`Ctrl+Clic`, libre en el lienzo, sin arista) | Siempre activo (`Nodo Flotante` visible cuando existe `onAddFreeNode`) | Texto `Hijo` oculto bajo `sm:` |
+| Estructura | 5 | Botón icono rosa | `Trash2` | `Eliminar Nodo Seleccionado (Supr / Delete)` | `disabled` si no hay nodo seleccionado o es la raíz (`!(selectedNode && selectedNode.parentId !== null)`) | Siempre |
+| Estructura | 6 | Botón icono | `Maximize2` si `selectedNode?.folded`, `Minimize2` si está desplegado | `Plegar / Desplegar Rama (Espacio)` | `disabled` si no hay nodo seleccionado o no tiene hijos (`!(selectedNode && selectedNode.children && selectedNode.children.length > 0)`) | Siempre |
+| Estructura | 7 | Botón de texto `+1` | — (`font-mono`) | `Desplegar +1 nivel progresivamente` | Solo se renderiza si existe `onUnfoldOneLevel` | Oculto bajo `md:` |
+| Estructura | 8 | Botón de texto `−1` | — (`font-mono`) | `Plegar −1 nivel progresivamente` | Solo se renderiza si existe `onFoldOneLevel` | Oculto bajo `md:` |
+| Búsqueda | 9 | Botón azulado `⌘K` | `Command` | `Paleta de Comandos Rápida (Ctrl+K / ⌘K)` | Solo se renderiza si existe `onOpenCommandPalette` | Texto `⌘K` oculto bajo `sm:` |
+| Búsqueda | 10 | Botón icono | `Search` | `Buscar y Filtrar (Ctrl+F)` | Fondo `bg-blue-500 text-white` cuando `isFilterBarOpen === true` | Siempre |
+| Selección | 11 | Botón cruz | `Crosshair` | `Modo selección múltiple (arrastra para enmarcar o haz clic en nodos)` | Solo se renderiza si existe `onToggleSelectionMode`; `aria-pressed={isSelectionMode}`, fondo `bg-blue-500 text-white` cuando está activo | Siempre |
 
 ### Zona derecha: `Auto-ordenar`, `Vista`, `Presentar`, `Exportar` y tema UI
 
@@ -220,9 +222,9 @@ Contenedor redondeado (`bg-[var(--chrome-bar)] text-white rounded-full px-1.5 py
 | --- | --- | --- | --- | --- |
 | Paneo libre | Botón izquierdo (`e.button === 0`) sobre `#canvas-background`, `#svg-edges-layer` o el contenedor raíz | Activa `isPanning`, guarda `panStart = { x: e.clientX - pan.x, y: e.clientY - pan.y }`, deselecciona nodo (`onSelectNode(null)`), deselecciona conector y oculta el menú contextual | Sin límite | Sin límite |
 | Zoom con rueda | Evento nativo `wheel` con `{ passive: false }` y `e.preventDefault()` | Multiplica por `1.12` si `deltaY < 0` (acercar) o `0.89` si `deltaY >= 0` (alejar). Anclado al cursor: `newPanX = mouseX - (mouseX - currentPan.x) * (newZoom / currentZoom)` (igual en `Y`) | `0.2` (`20%`) | `2.5` (`250%`) |
-| Botón Acercar (`MiniMap` → `ZoomControls`) | Clic en `ZoomIn` | `z * 1.15` (sin alterar `pan`) | — | `2.5` (`250%`) |
-| Botón Alejar (`MiniMap` → `ZoomControls`) | Clic en `ZoomOut` | `z / 1.15` (sin alterar `pan`) | `0.2` (`20%`) | — |
-| Restablecer zoom | Clic en `{zoomPercentage}%` | Fija `zoom = 1` (conserva `pan` actual) | `1` (`100%`) | `1` (`100%`) |
+| Botón Acercar (`MiniMap` → `ZoomControls`) | Clic en `ZoomIn` o `Ctrl++` | `z * 1.15` (sin alterar `pan`) | — | `2.5` (`250%`) |
+| Botón Alejar (`MiniMap` → `ZoomControls`) | Clic en `ZoomOut` o `Ctrl+-` | `z / 1.15` (sin alterar `pan`) | `0.2` (`20%`) | — |
+| Restablecer zoom | Clic en `{zoomPercentage}%` o `Ctrl+0` | Fija `zoom = 1` (conserva `pan` actual) | `1` (`100%`) | `1` (`100%`) |
 | Ajustar vista (`handleFitView`) | Clic en `Maximize2` | Calcula caja de todos los nodos con relleno `+160px` en ancho y alto; centra el punto medio `(minX+maxX)/2, (minY+maxY)/2` en el viewport | `0.35` (`35%`) | `1.25` (`125%`) |
 | Foco en nodo (`focusTarget`) | Clic en `OutlineView` o `Auto-ordenar` | Deduplicado por `focusTarget.timestamp`; usa `targetZoom = Math.max(zoom, 1.15)` y centra el nodo | `1.15` (`115%`) | `zoom` actual si ya era `> 1.15` |
 | Vuelo de cámara (`flyCameraToBounds`) | Modo Presentación Dinámica | `scaleX = (vw * 0.92) / bounds.width`, `scaleY = (vh * 0.88) / bounds.height`; transición CSS `750ms cubic-bezier(0.25, 1, 0.5, 1)` y limpieza de `isCameraFlying` por `onTransitionEnd` o timeout de `780ms` | `0.35` (`35%`) | `3.2` (`320%`) |
@@ -231,7 +233,10 @@ Contenedor redondeado (`bg-[var(--chrome-bar)] text-white rounded-full px-1.5 py
 
 ### Otras interacciones directas en el lienzo
 
-- **Re-parenting por arrastre**: al arrastrar un nodo (`draggedNodeId`), en `onMouseMove` consulta `document.elementFromPoint(e.clientX, e.clientY)?.closest('[id^="node-"]')`; al soltar (`onMouseUp`) sobre otro nodo distinto invoca `onReparentNode(draggedNodeId, dragOverNodeId)`.
+- **Modo Selección y rectángulo de arrastre (*marquee*)**: cuando el botón cruz `Crosshair` está activo (`isSelectionMode`), o al mantener `Shift` y arrastrar con el botón izquierdo sobre el fondo vacío, se dibuja un recuadro de selección que marca todos los nodos dentro del área. Además, **`Ctrl/Cmd+Clic`** sobre nodos alterna su pertenencia a la selección múltiple y **`Shift+Clic`** selecciona un rango de hermanos.
+- **Barra flotante de selección múltiple (`top-3`)**: píldora en una sola línea centrada en la parte superior del lienzo (`--sp-*`), diseñada para no colisionar con el `MiniMap`. En Modo Selección sin grupo muestra la indicación y botón `×` (`Esc`). Con `≥ 2` nodos seleccionados muestra: **`N seleccionados`**, botón dividido **`Unir` (`\n`) | `,` (`", "`)**, **`Resumen`** (solo si los nodos son hermanos válidos bajo el mismo padre), **`Copiar estilo`** (`Alt+Shift+C`), **`Pegar estilo`** (`Alt+Shift+V`), **`Eliminar`** (`Supr`) y **`×`** para limpiar.
+- **Crear Nodo Flotante (`Ctrl/Cmd+Clic` en fondo vacío)**: `Ctrl/Cmd+Clic` izquierdo (sin `Shift`) sobre el fondo vacío llama a `handleAddFreeNode(canvasX, canvasY)` creando un nodo libre sin arista en esas coordenadas exactas.
+- **Re-parenting por arrastre**: al arrastrar un nodo (`draggedNodeId`), en `onMouseMove` consulta `document.elementFromPoint(e.clientX, e.clientY)?.closest('[id^="node-"]')`; al soltar (`onMouseUp`) sobre otro nodo distinto invoca `onReparentNode(draggedNodeId, dragOverNodeId)` (incluye reincorporación de nodos flotantes al árbol).
 - **Conectores interactivos**:
   - Área de impacto invisible (`strokeWidth="20"`) para facilitar clic y hover.
   - Al pasar el cursor o seleccionar se dibuja un halo (`strokeWidth + 5`, `strokeOpacity="0.25"`).
@@ -250,13 +255,14 @@ Contenedor redondeado (`bg-[var(--chrome-bar)] text-white rounded-full px-1.5 py
 
 1. `CanvasBackgroundLayer` (trama SVG).
 2. `CanvasCloudsLayer` (nubes de rama detrás de aristas y nodos).
-3. `#tree-edges-group` (aristas jerárquicas del árbol).
-4. `#connectors-below-group` (conectores con `layer === 'below'`).
-5. `#nodes-layer` (nodos en DOM real para tipografía nítida e inputs inline).
-6. `#svg-top-connectors-layer` (`zIndex: 20`, conectores con `layer !== 'below'`).
-7. `CanvasDrawingOverlay` (solo si `isPresentationMode && presMode === 'editor'`).
-8. `CanvasPresentationHUD` (solo si `isPresentationMode`).
-9. `MiniMap` + `ZoomControls` (solo si `!isPresentationMode`).
+3. `CanvasSummariesLayer` (llaves SVG `{`, `[`, `|` de Nodos Resumen en `#summaries-layer`).
+4. `#tree-edges-group` (aristas jerárquicas del árbol).
+5. `#connectors-below-group` (conectores con `layer === 'below'`).
+6. `#nodes-layer` (nodos en DOM real para tipografía nítida e inputs inline).
+7. `#svg-top-connectors-layer` (`zIndex: 20`, conectores con `layer !== 'below'`).
+8. `CanvasDrawingOverlay` (solo si `isPresentationMode && presMode === 'editor'`).
+9. `CanvasPresentationHUD` (solo si `isPresentationMode`).
+10. `MiniMap` + `ZoomControls` (solo si `!isPresentationMode`) y barra flotante de selección múltiple (arriba al centro en `top-3`, cuando `isSelectionMode` o `selectedNodeIds.length >= 2`).
 
 ### Listeners de teclado propios de `MindMapCanvas`
 
@@ -389,9 +395,9 @@ Los **3 temas de interfaz** controlan exclusivamente el cromo del editor (barras
 `src/hooks/useKeyboardShortcuts.ts` registra un único listener global `keydown` en `window`. Antes de ejecutar cada atajo aplica una **cadena estricta de guardas y prioridades**:
 
 1. **`Ctrl+K` / `⌘K` (prioridad máxima)**: funciona incluso mientras se escribe en un `INPUT` o `TEXTAREA`; desenfoca el campo activo, limpia `editingNodeId` y abre/cierra la Paleta de Comandos.
-2. **Guarda de escritura (`activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA'`)**: mientras el usuario escribe, solo deja pasar `Escape` (desenfoca el campo y limpia `editingNodeId`).
+2. **Guarda de escritura (`activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA'`)**: mientras el usuario escribe, solo deja pasar `Escape` (desenfoca el campo y limpia `editingNodeId`). *(En la edición inline de `NodeHeaderRow`, **`Alt+S`** se intercepta para dividir el texto del nodo exactamente en la posición del cursor.)*
 3. **Guarda de modales (`isAnyModalOpen`)**: si hay algún modal abierto, solo deja pasar `Escape` (llama a `onCloseModals()`).
-4. **`F5` (Presentación)**: alterna `isPresentationMode` (usa el último `presentationType` elegido; en `App.tsx` arranca en `'dynamic'`).
+4. **Atajos globales siempre activos fuera de escritura/modales**: `Ctrl+S` / `⌘S` (guardar), `F11` (pantalla completa), `?` (modal de atajos) y `F5` (presentación).
 5. **Guarda de presentación (`isPresentationMode`)**: si la presentación está activa, retorna de inmediato para que el motor de presentación gestione sus propias teclas (Capítulo 7 y sección 1.4).
 
 ### Tabla completa de atajos globales del editor
@@ -399,29 +405,37 @@ Los **3 temas de interfaz** controlan exclusivamente el cromo del editor (barras
 | Atajo | Categoría | Acción exacta | `preventDefault` |
 | --- | --- | --- | --- |
 | `Ctrl+K` / `⌘K` | Comandos | Abre o cierra la Paleta de Comandos Rápida (incluso desde un campo de texto) | Sí |
+| `Ctrl+S` / `⌘S` | Archivo | Guarda el mapa actual en `localStorage` (`onSaveMap`) | Sí |
+| `F11` | Vista | Alterna pantalla completa (`onToggleFullscreen`) | Sí |
+| `?` | Ayuda | Abre el modal de atajos de teclado (`onOpenShortcuts`) | Sí |
 | `F5` | Presentación | Alterna el modo de presentación (`isPresentationMode`) | Sí |
 | `Ctrl+Z` / `⌘Z` | Historial | Deshace la última acción (`handleUndo`) | Sí |
 | `Ctrl+Shift+Z` / `⌘Shift+Z` | Historial | Rehace la última acción (`handleRedo`) | Sí |
 | `Ctrl+Y` / `⌘Y` | Historial | Rehace la última acción (`handleRedo`) | Sí |
 | `Ctrl+Shift+H` / `⌘Shift+H` | Historial | Abre la Línea de Tiempo del Historial (`onOpenHistoryTimeline`) | Sí |
+| `Ctrl+A` / `⌘A` | Selección | Selecciona todos los nodos del mapa (`selectAllNodes`) | Sí |
+| `Alt+Shift+C` | Formato | Copia el estilo/formato del nodo seleccionado (`handleCopyFormat`) | Sí |
+| `Alt+Shift+V` | Formato | Pega el formato copiado en el nodo o selección activa (`handlePasteFormat`) | Sí |
+| `Alt+S` | Edición | Divide el nodo en hijos (en edición inline `NodeHeaderRow`, corta en la posición del cursor) | Sí |
 | `Ctrl+C` / `⌘C` | Portapapeles | Copia el nodo seleccionado (`handleCopyNode`) | Sí |
 | `Ctrl+X` / `⌘X` | Portapapeles | Corta el nodo seleccionado (`handleCutNode`) | Sí |
 | `Ctrl+V` / `⌘V` | Portapapeles | Pega como hijo del nodo seleccionado (`handlePasteNode`) | Sí |
 | `Ctrl+F` / `⌘F` | Búsqueda | Alterna la barra `FilterBar` (`setIsFilterBarOpen`) | Sí |
+| `Ctrl++` / `Ctrl+-` / `Ctrl+0` | Zoom | Acerca (`×1.15`), aleja (`÷1.15`) o restablece al `100%` en `MindMapCanvas` | Sí |
 | `Alt+O` | Paneles | Alterna el panel izquierdo `OutlineView` (`setIsOutlineOpen`) | Sí |
 | `Alt+P` | Paneles | Alterna el panel derecho `ToolPanel` (`setIsToolPanelOpen`) | Sí |
 | `Tab` o `Insert` | Estructura | Agrega nodo hijo (`handleAddChild`) | Sí |
 | `Enter` | Estructura | Agrega nodo hermano (`handleAddSibling`) | Sí |
 | `F2` | Edición | Inicia edición inline del nodo seleccionado (`setEditingNodeId(selectedNodeId)`) | Sí |
 | `Espacio` (`' '`) | Estructura | Pliega o despliega la rama seleccionada (`handleToggleFold`) | Sí |
-| `Delete` o `Backspace` | Estructura | Elimina el nodo seleccionado (`handleDeleteNode`) | Sí |
-| `Escape` | Navegación | Si escribe: sale de edición. Si hay modal: cierra modales. En lienzo: selecciona la raíz (`mindMap.rootId`) | Sí (en lienzo) |
+| `Delete` o `Backspace` | Estructura | Elimina el nodo o los nodos seleccionados (`handleDeleteNode`) | Sí |
+| `Escape` | Navegación | Si escribe: sale de edición. Si hay modal: cierra modales. En lienzo: desactiva `isSelectionMode` (si estaba activo) y selecciona la raíz (`mindMap.rootId`) | Sí (en lienzo) |
 | `ArrowUp` | Navegación | Si el nodo tiene `parentId` e índice `> 0`, selecciona el hermano anterior (`parent.children[idx - 1]`) | Sí |
 | `ArrowDown` | Navegación | Si el nodo tiene `parentId` e índice `< length - 1`, selecciona el hermano siguiente (`parent.children[idx + 1]`) | Sí |
 | `ArrowRight` | Navegación | En la raíz: salta al primer hijo con `side === 'right'`. En rama `right` desplegada con hijos: baja a `children[0]`. En rama `left`: sube a `parentId` | Sí |
 | `ArrowLeft` | Navegación | En la raíz: salta al primer hijo con `side === 'left'`. En rama `left` desplegada con hijos: baja a `children[0]`. En rama `right`: sube a `parentId` | Sí |
 
-> **Nota de precisión sobre etiquetas visuales en menús y tooltips**: las etiquetas `Ctrl+S` (`Guardar Ahora`), `?` (`Atajos de Teclado`) y `F11` (`Pantalla Completa`) en `UnifiedTopBar.tsx`, así como `Ctrl + -`, `Ctrl + 0` y `Ctrl + +` en los tooltips de `ZoomControls.tsx`, se muestran como ayudas visuales pero **no tienen listener registrado en `useKeyboardShortcuts.ts`** (la búsqueda en `src/` confirma que tampoco existen manejadores dedicados para esas combinaciones; `F11` y `Ctrl + -`/`+`/`0` actúan según el comportamiento nativo del navegador).
+> **Actualización `v3.0–v3.2`**: desde la Fase 5.0 (`v3.0`), `Ctrl+S`, `F11`, `?` y `Ctrl+-`/`0`/`+` cuentan con manejadores reales conectados en `useKeyboardShortcuts.ts`, `App.tsx` y `MindMapCanvas.tsx`. En `v3.1` se incorporaron `Ctrl+A`, `Alt+S`, `Alt+Shift+C` y `Alt+Shift+V`.
 
 ---
 

@@ -149,13 +149,41 @@ Dentro de `useLayoutEffect`, el componente mide `menuRef.current.getBoundingClie
 | — | *Separador horizontal* | — | — | — |
 | 12 | `Aplicar Estilo a Hijos` | `GitFork` (azul) | — | Siempre |
 | 13 | `Aplicar Estilo a Hermanos` | `MoveHorizontal` (índigo) | — | **Oculta en nodo raíz** (`nodeId !== rootId`) |
+| 14 | `Copiar Formato` | `Paintbrush` (violeta) | `Alt+Shift+C` | Cuando `onCopyFormat` está presente |
+| 15 | `Pegar Formato` | `ClipboardCheck` (violeta) | `Alt+Shift+V` | Deshabilitada si no hay `styleClipboard` |
+| — | *Separador horizontal* | — | — | Condicional a las acciones de lote/estructura siguientes |
+| 16 | `Unir Nodos Seleccionados (N)` | `Merge` (cielo) | — | Solo si `selectedCount >= 2 && onJoinSelectedNodes` |
+| 17 | `Dividir en Hijos` | `Split` (verde azulado) | `Alt+S` | Siempre visible; deshabilitada si el nodo no contiene saltos `\n`, comas `,`, separador `\n---` en nota ni `>= 2` imágenes |
+| 18 | `Ordenar Hijos (A→Z)` | `ArrowDownAZ` (gris) | — | Solo si `hasChildren && onSortChildren` |
+| 19 | `Ordenar Hijos (Progreso)` | `ListChecks` (esmeralda) | — | Solo si `hasChildren && onSortChildren` |
+| 20 | `Desplegar +1 Nivel` | `ChevronsUpDown` (índigo) | — | Solo si `hasChildren && onUnfoldOneLevel` |
+| 21 | `Plegar −1 Nivel` | `ChevronsDownUp` (índigo) | — | Solo si `hasChildren && onFoldOneLevel` |
+| 22 | `Siempre Desplegado` | `Pin` (esmeralda si activo) | — | Solo si `hasChildren && onToggleAlwaysUnfolded`; muestra `Activo` cuando `alwaysUnfolded` es `true` |
+| 23 | `Crear Nodo Resumen {` | `Braces` (índigo) | — | Solo si `canCreateSummary && onCreateSummaryNode` |
+| 24 | `Hacer Nodo Flotante` / `Reincorporar al Árbol` | `StickyNote` (ámbar) | — | **Oculta en nodo raíz** (`!isRootNode`); etiqueta dinámica según `isFreeFloating` |
+| 25 | `Restablecer Disposición de Rama` | `RotateCcw` (azul) | — | Solo si `activeNode?.childLayout` está definido |
+| 26 | `Modo Selección` | `Crosshair` (azul si activo) | — | Muestra `Activo` cuando `isSelectionMode` es `true` |
 | — | *Separador horizontal* | — | — | **Oculto en nodo raíz** |
-| 14 | `Eliminar Nodo` | `Trash2` (rojo) | `Supr` | **Oculta en nodo raíz** (`nodeId !== rootId`) |
+| 27 | `Eliminar Nodo` | `Trash2` (rojo) | `Supr` | **Oculta en nodo raíz** (`nodeId !== rootId`) |
 
-### Opción al hacer clic derecho sobre el lienzo vacío
+### Opciones al hacer clic derecho sobre el lienzo vacío
 
-Cuando `!contextMenu.nodeId`, el menú muestra una única acción:
-- **`Agregar Rama Principal`** (`Plus` azul) → invoca `onAddChildNode(mindMap.rootId)` y cierra el menú.
+Cuando `!contextMenu.nodeId`, el menú muestra:
+- **`Agregar Rama Principal`** (`Plus` azul) → invoca `onAddChildNode(mindMap.rootId)`.
+- **`Nuevo Nodo Flotante`** (`StickyNote` ámbar · atajo mostrado `Ctrl+Clic`) → invoca `onAddFreeNode()` en las coordenadas del lienzo.
+- **`Crear Nodo Resumen {`** (`Braces` índigo) → visible cuando `canCreateSummary` es `true`.
+- **`Modo Selección`** (`Crosshair`) → alterna el modo de selección por arrastre (*marquee*) y muestra `Activo` cuando corresponde.
+
+### Capacidades estructurales avanzadas (`v3.1` y `v3.2`)
+
+- **Selección múltiple (`selectedNodeIds`)**: soporta `Ctrl/Cmd+Clic` (alternar nodo), `Shift+Clic` (rango de hermanos), `Ctrl+A` (seleccionar todos los nodos) y recuadro de arrastre (*marquee*) con `Shift+arrastrar` o desde el **Modo Selección** (`Crosshair`). Permite acciones en lote desde la barra flotante superior (`top-3`).
+- **Unir nodos (`handleJoinNodes`)**: fusiona los nodos seleccionados en el nodo principal combinando `text` (por `\n` o `, `), `body`, `note` (unidas con `\n---\n`), `tags`, `icons`, `images` (hasta 4 sin duplicar URL), `link` y promedio de `progress`.
+- **Dividir en hijos (`handleSplitNode`)**: en edición inline (`NodeHeaderRow`), **`Alt+S`** divide el texto en la posición exacta del cursor. Desde menú contextual o comando, sigue una cascada automática: saltos `\n` en título → saltos `\n` en `body` → comas `,` en título → comas `,` en `body` → bloques `\n---` en nota → múltiples imágenes (`>= 2`).
+- **Ordenar hijos (`handleSortChildren`)**: ordena los hijos de un nodo por `alpha` (comparación alfabética española con soporte numérico), `progress` o `date`, en sentido `asc` o `desc` (con soporte opcional recursivo).
+- **Plegado progresivo (`+1` / `−1`) y pin `alwaysUnfolded`**: permite desplegar o plegar un nivel de profundidad cada vez; los nodos marcados como **Siempre Desplegado** muestran un pin verde en `NodeHeaderRow` y permanecen abiertos ante plegados globales.
+- **Nodos Resumen (`SummaryNodeGroup` + `CanvasSummariesLayer`)**: agrupan un subconjunto de hermanos con llave SVG en 3 estilos (`curly` `{`, `bracket` `[` y `line` `|`), generando un nodo resumen independiente fuera del flujo jerárquico estándar.
+- **Nodos Flotantes (`isFreeFloating`)**: nodos libres tipo *post-it* sin arista al árbol, posicionados con `freePosition` y creables desde **`[ + Hijo | ▾ ] → Nodo Flotante (Post-it)`**, menú contextual del lienzo o **`Ctrl/Cmd+Clic`** en fondo vacío. Pueden arrastrarse libremente o reincorporarse al árbol al soltarlos sobre otro nodo o elegir **`Reincorporar al Árbol`**.
+- **Numeración jerárquica automática (`src/utils/nodeNumbering.ts`)**: calcula prefijos `1.2.3.` (`decimal`), `I.II.` (`roman`) o `A.B.` (`letters`) mediante `computeNodeNumberingMap(mindMap)` sin mutar `node.text`. Excluye nodos resumen y flotantes, y se muestra tanto en `NodeHeaderRow` (`data-number-prefix`) como en `OutlineView`.
 
 ---
 
@@ -197,6 +225,7 @@ Cada fila aplica una sangría izquierda de `depth * 18 + 10` px y contiene, de i
 | **Flecha de plegado** | Si `hasChildren`: botón `ChevronRight` (`title="Desplegar rama"`) o `ChevronDown` (`title="Plegar rama"`). Sin hijos: espaciador fijo `w-3.5 h-3.5`. |
 | **Punto de color** | Círculo `w-2 h-2 rounded-full` con `node.color \|\| (isRoot ? '#2563eb' : '#64748b')`. La raíz añade halo `ring-2 ring-blue-300`. |
 | **Iconos** | Si existen `node.icons`, los renderiza en línea mediante `renderNodeIcon(ic)`. |
+| **Prefijo de numeración** | Si la numeración jerárquica automática está activa (`decimal`, `roman` o `letters`), antepone el prefijo calculado por `computeNodeNumberingMap(mindMap)` (sin mutar `node.text`; excluye resúmenes y flotantes). |
 | **Badge de progreso `%`** | Si `node.progress !== undefined`, muestra `{node.progress}%`; si es `100`, cambia a fondo verde esmeralda (`bg-emerald-100 text-emerald-700`). |
 | **Título, cuerpo y `#tags` (o `<input>` inline)** | En lectura: doble clic sobre el título (`title="Doble clic para editar título"`) activa la edición inline. Aplica contraste seguro WCAG vía `getContrastSafeColor` (en título y cuerpo), negrita/cursiva, cuerpo truncado (`truncate`) y chips `#{t}` de etiquetas. En edición (`<input autoFocus>`): cada pulsación llama `onUpdateText(node.id, e.target.value)`; **`Enter`** cierra y crea hermano (`onAddSibling`); **`Tab`** (`preventDefault`) cierra y crea hijo (`onAddChild`); **`Escape`** o **`onBlur`** cierran edición. |
 | **Indicador de nota** | Icono `FileText` (`title="Tiene nota"`) si `node.note` tiene contenido (indicador informativo). |
@@ -450,6 +479,13 @@ El pie muestra el recordatorio de `↑`, `↓`, `Enter`, `Esc` y el botón **`Ce
 | `Espacio` | Lienzo | Plegar o desplegar rama |
 | `Delete` / `Backspace` | Lienzo | Eliminar nodo seleccionado y su subrama (bloqueado en raíz) |
 | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Lienzo | Copiar, cortar (bloqueado en raíz) y pegar rama como hijo |
+| `Ctrl+A` / `⌘A` | Lienzo | Seleccionar todos los nodos del mapa |
+| `Alt+S` | Edición inline / menú | Dividir el nodo en hijos (en cursor durante edición inline o cascada automática) |
+| `Alt+Shift+C` / `Alt+Shift+V` | Lienzo | Copiar y pegar formato/estilo de nodo |
+| `Ctrl+S` / `⌘S` | Global | Guardar mapa actual en `localStorage` |
+| `F11` | Global | Alternar pantalla completa |
+| `?` | Global | Abrir guía de atajos de teclado |
+| `Ctrl++` / `Ctrl+-` / `Ctrl+0` | Lienzo | Acercar, alejar o restablecer zoom al `100%` |
 | `Ctrl+Z` | Lienzo | Deshacer último cambio (hasta 64 pasos) |
 | `Ctrl+Y` / `Ctrl+Shift+Z` | Lienzo | Rehacer cambio deshecho |
 | `Ctrl+Shift+H` | Lienzo | Abrir `HistoryTimelineModal` |
@@ -459,9 +495,9 @@ El pie muestra el recordatorio de `↑`, `↓`, `Enter`, `Esc` y el botón **`Ce
 | `Alt+P` | Lienzo | Alternar Panel de Propiedades y Formato (`ToolPanel`) |
 | `F5` | Lienzo | Alternar Modo Presentación Dinámica |
 | `↑` / `↓` / `←` / `→` | Lienzo | Navegar entre hermanos y niveles del árbol |
-| `Esc` | Lienzo / Edición / Modales | En edición cancela o cierra; en lienzo selecciona la raíz; en modales los cierra |
+| `Esc` | Lienzo / Edición / Modales | En edición cancela o cierra; en lienzo desactiva Modo Selección y selecciona la raíz; en modales los cierra |
 
-> **Matiz sobre etiquetas de la Paleta de Comandos**: `CommandPaletteModal.tsx` también muestra `Ctrl+S` (`Guardar Mapa Actual`), `F11` (`Pantalla Completa`) y `?` (`Ver Todos los Atajos de Teclado`) como etiquetas visuales en sus filas; esos tres atajos no están registrados en `useKeyboardShortcuts.ts`.
+> **Actualización `v3.0–v3.2`**: `Ctrl+S`, `F11`, `?` y `Ctrl++`/`-`/`0` ya cuentan con listeners reales conectados en `useKeyboardShortcuts.ts`, `App.tsx` y `MindMapCanvas.tsx`.
 
 ---
 

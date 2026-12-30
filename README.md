@@ -26,7 +26,7 @@
   <a href="#-qué-puedes-hacer">Qué puedes hacer</a> ·
   <a href="#-un-vistazo-al-editor">Editor</a> ·
   <a href="#-diseña-y-personaliza-cada-idea">Diseño</a> ·
-  <a href="#-9-formas-de-organizar-tus-ideas">Layouts</a> ·
+  <a href="#-layouts-polares-y-mapas-híbridos-por-rama">Layouts</a> ·
   <a href="#-control-total-en-mapas-grandes">Mapas grandes</a> ·
   <a href="#-presenta-tus-ideas-en-3-estilos">Presentaciones</a> ·
   <a href="#-exporta-imprime-y-comparte">Exportar</a> ·
@@ -41,10 +41,10 @@
 
 ## ✨ ¿Qué puedes hacer?
 
-- **Capturar ideas sin soltar el teclado:** añade subtemas con `Tab`, ideas paralelas con `Enter`, mueve ramas completas arrastrando y deshaz cualquier cambio con hasta 64 pasos de historial.
-- **Dar identidad visual a cada tema:** elige entre 10 formas, bocadillos de diálogo o pensamiento, 6 sombras independientes, nubes para agrupar áreas, conectores cruzados y más de 520 iconos vectoriales.
-- **Enriquecer cada nodo más allá de un título:** escribe notas con formato (listas, negritas, tablas, código), adjunta imágenes, añade enlaces, etiquetas y barras de progreso del 0% al 100%.
-- **Dominar mapas grandes sin perderte:** cambia a vista de esquema tipo índice, filtra por texto, etiquetas o avance con resaltado automático y salta a cualquier idea desde la paleta rápida `⌘K`.
+- **Capturar ideas sin soltar el teclado:** botón split único **`[ + Hijo | ▾ ]`** (Hijo `Tab`, Hermano `Enter` y **Nodo Flotante** `Ctrl+Clic`), arrastre de ramas con protección anti-ciclos, **Unir/Dividir (`Alt+S`)**, **Ordenar hijos**, **Nodos Resumen con llave `{`/`[`/`|`**, **numeración jerárquica automática (`1.2.3`, `I.II`, `A.B`)** y 64 pasos de historial.
+- **Dar identidad visual a cada tema:** elige entre 10 formas, bocadillos de diálogo o pensamiento, 6 sombras independientes, nubes para agrupar áreas, conectores cruzados y **369 iconos vectoriales** (además de 297 SVGs y 18 tipografías offline).
+- **Enriquecer cada nodo más allá de un título:** escribe notas con formato (listas, negritas, tablas, código), adjunta hasta 4 imágenes por nodo, añade enlaces, etiquetas y barras de progreso del 0% al 100%.
+- **Dominar mapas grandes sin perderte:** **selección múltiple** (botón cruz Modo Selección, *marquee*, `Ctrl/Shift+Clic`, `Ctrl+A` y barra flotante en lote), **Copiar/Pegar formato (`Alt+Shift+C`/`V`)**, **plegado progresivo `+1`/`−1`** y pin *Siempre Desplegado*, vista de esquema tipo índice, filtros con resaltado y paleta rápida `⌘K`.
 - **Presentar tus ideas en 3 estilos:** diapositivas clásicas listas al instante, cámara cinematográfica sobre el mapa o un escenario espacial 3D interactivo tipo Prezi.
 - **Compartir en el formato que necesites:** exporta **videos animados HD (`.webm`)**, imprime pósters gigantes en PDF, genera PowerPoint o LibreOffice, imágenes HD, Markdown, HTML interactivo o ábrelo en Freeplane (`.mm`).
 
@@ -86,7 +86,7 @@ Tienes control total tanto sobre un nodo individual como sobre todo el mapa con 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p><strong>Más de 520 iconos vectoriales</strong></p>
+      <p><strong>369 iconos vectoriales</strong></p>
       <img src="doc/img/screenshots/screenshot-04-panel-iconoteca.png" alt="Galería de iconos vectoriales" width="100%" />
       <p>Señala prioridades, estados, categorías y conceptos con iconos nítidos a cualquier tamaño.</p>
     </td>
@@ -124,15 +124,14 @@ Tienes control total tanto sobre un nodo individual como sobre todo el mapa con 
 
 ---
 
-## 📐 9 formas de organizar tus ideas
+## 📐 Layouts polares y mapas híbridos por rama
 
-Cambia la estructura de tu mapa cuando quieras y usa **Auto-ordenar** para evitar que las cajas o imágenes se encimen:
+Cambia la estructura global del mapa o **combina distintas disposiciones dentro de un mismo mapa** mediante el motor híbrido de 2 pasadas (`CHILD_NODES_LAYOUT` compatible con Freeplane `.mm`):
 
-- **Lluvia de ideas y síntesis:** *Estándar* (ramas a ambos lados), *Balanceado*, *Radial* o *Circular*.
-- **Procesos y líneas de lectura:** *Derecha* o *Izquierda*.
-- **Organigramas y jerarquías:** *Árbol descendente*, *Abajo* o *Arriba*.
+- **Modos polares globales:** **`Radial ●`** (compacto y uniforme por hermanos) y **`Circular ○`** (anillos concéntricos con reparto proporcional al peso de hojas).
+- **Motor híbrido (`4×2` direcciones + modificadores):** *Izquierda*, *Derecha*, *Ambos ↔*, *Ambos ↕*, *Arriba ↑*, *Abajo ↓*, *Árbol ↑* y *Árbol ↓*, combinables con **Alineación** (`Inicio / Centro / Fin`) y **Densidad** (`Simple 1× / Doble 2×`) a nivel global (`Mapa`) o solo para una rama (`Estilos`, con botón `↶ Heredar` y reset global `Restablecer todo el árbol y ramas`).
 
-<p><img src="doc/img/diagramas/layouts.svg" alt="Comparativa visual de las 9 distribuciones del mapa" width="100%" /></p>
+<p><img src="doc/img/diagramas/layouts.svg" alt="Comparativa visual de layouts polares y mapas híbridos por rama" width="100%" /></p>
 
 ---
 
@@ -208,7 +207,7 @@ Sin rehacer nada en otra herramienta: tu mismo mapa se convierte en una presenta
 | :--- | :--- | :--- |
 | **Imprimir en papel o armar un póster** | **PDF vectorial** | Una hoja perfecta o mural gigante (2×1, 2×2, 3×2, 3×3) con guías de corte y solapamiento para pegar. |
 | **Compartir con alguien sin instalar nada** | **HTML interactivo** | Un único archivo que cualquiera abre en su navegador con zoom, búsqueda y minimapa incluidos. |
-| **Abrir o editar en Freeplane / FreeMind** | **`.mm` XML** | Intercambio completo de nodos, colores, notas, enlaces, iconos, nubes y conectores. |
+| **Abrir o editar en Freeplane / FreeMind** | **`.mm` XML** | Intercambio completo de nodos, colores, notas, enlaces, iconos, nubes, conectores y layouts por rama (`CHILD_NODES_LAYOUT`). |
 | **Insertarlo en un documento o red social** | **PNG / JPG / SVG** | Imágenes nítidas en 1x, 2x o 4x, con fondo transparente o copia directa al portapapeles. |
 | **Pasarlo a apuntes u otras apps de esquemas** | **Markdown / OPML** | Estructura jerárquica limpia lista para reutilizar. |
 | **Guardar una copia exacta de seguridad** | **JSON** | Respaldo íntegro del mapa para restaurarlo tal cual en cualquier momento. |
@@ -252,13 +251,20 @@ Funciona desde cualquiera de los 3 modos (**Clásica**, **Dinámica** y **Elabor
 | `Supr` / `Backspace` | Eliminar nodo (o conector seleccionado) |
 | `↑` `↓` `←` `→` | Moverse entre nodos |
 | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copiar, cortar y pegar rama |
+| `Ctrl+A` / `Shift+arrastrar` | Seleccionar todos los nodos / selección *marquee* |
+| `Ctrl+Clic` (en fondo vacío) | Crear Nodo Flotante (post-it libre) |
+| `Alt+S` | Dividir nodo en hijos (en cursor durante edición) |
+| `Alt+Shift+C` / `Alt+Shift+V` | Copiar y pegar formato de nodo |
 | `Ctrl+Z` / `Ctrl+Y` | Deshacer y rehacer |
+| `Ctrl+S` | Guardar mapa actual |
 | `Ctrl+K` / `⌘K` | Abrir paleta rápida de comandos |
 | `Ctrl+F` | Buscar y filtrar en el mapa |
+| `Ctrl+-` / `Ctrl+0` / `Ctrl++` | Alejar, restablecer (100%) o acercar zoom |
 | `Alt+O` | Mostrar u ocultar vista de esquema |
 | `Alt+P` | Mostrar u ocultar panel de edición |
 | `Ctrl+Shift+H` | Abrir historial visual |
 | `F5` | Iniciar o salir de la presentación |
+| `F11` / `?` | Pantalla completa / guía de atajos |
 
 </details>
 

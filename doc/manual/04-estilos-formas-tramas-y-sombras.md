@@ -12,8 +12,8 @@ La pestaña **`Estilos`** del Panel de Propiedades (`ToolPanel` → `FormatTab.t
 
 ### Cabecera y comportamiento de acordeones
 La barra superior muestra la etiqueta **`Formato Visual del Nodo`** y dos enlaces de control global:
-- **`Desplegar todo`**: abre las 4 secciones simultáneamente.
-- **`Plegar todo`**: cierra las 4 secciones simultáneamente.
+- **`Desplegar todo`**: abre las 5 secciones simultáneamente.
+- **`Plegar todo`**: cierra las 5 secciones simultáneamente.
 
 | Orden | Sección (`CollapsibleSection`) | Subtítulo literal | Estado inicial | Badge dinámico en cabecera |
 | --- | --- | --- | --- | --- |
@@ -21,6 +21,17 @@ La barra superior muestra la etiqueta **`Formato Visual del Nodo`** y dos enlace
 | 2 | **`Fondo y Relleno`** | `Color, degradado, trama o imagen` | Plegada | Muestra circular `w-3.5 h-3.5` si existe `selectedNode.color` |
 | 3 | **`Bordes y Contorno`** | `Grosor, color y estilo de línea` | Plegada | Muestra circular `w-3.5 h-3.5` si existe `selectedNode.borderColor` |
 | 4 | **`Aristas y Propagación`** | `Estilo de línea hacia los hijos` | Plegada | Sin badge |
+| 5 | **`Disposición de Hijos y Numeración`** | `Layout híbrido y numeración por rama` | Plegada | Sin badge |
+
+> **Copiar / Pegar formato (`v3.1`)**: además de la propagación a hijos/hermanos en la sección 4, el editor soporta copiar y pegar el paquete completo de estilo del nodo (`extractNodeStyleBundle`) con **`Alt+Shift+C`** y **`Alt+Shift+V`** desde teclado, desde el menú contextual del lienzo o desde la barra flotante de selección múltiple (aplicación en lote).
+
+### Sección 5 — `Disposición de Hijos y Numeración` (`ChildLayoutSelector mode="branch"`)
+Implementada en `v3.2` (`#11` y `#07`), permite configurar la estructura **exclusivamente para los hijos del nodo seleccionado** sin alterar el resto del mapa:
+- **Indicador de herencia**: mientras el nodo no tenga `childLayout` propio muestra la píldora **`Hereda: <layout global>`**; cuando tiene una disposición personalizada aparece el botón **`↶ Heredar`** para eliminar el override (`childLayout: undefined`).
+- **Cuadrícula `4×2` de direcciones**: `Izquierda`, `Derecha`, `Ambos ↔`, `Ambos ↕`, `Arriba ↑`, `Abajo ↓`, `Árbol ↑` y `Árbol ↓`.
+- **Alineación del padre** (visible cuando el flujo no es `Árbol ↑/↓`): `Inicio`, `Centro` o `Fin`.
+- **Densidad (filas / columnas)** (visible en `left`, `right`, `up` y `down`): `Simple (1×)` o `Doble (2×)`.
+- **Numeración de esta rama**: 5 botones (`Her.`, `No`, `1.2`, `I.II`, `A.B`) que permiten anular o reactivar la numeración automática únicamente en esa subrama.
 
 > **Nota sobre la paleta compartida (`ColorPicker.tsx`)**: todos los selectores de color documentados en este capítulo incluyen un `<input type="color">`, un visor hexadecimal en mayúsculas (muestra `RGBA` para valores `rgba(...)` o `Auto` si no hay valor asignado), un enlace **`Reset`** (solo visible cuando el color tiene valor y existe `onClear`) y una cuadrícula `8×2` de **16 presets fijos (`EDUCATIONAL_COLOR_PRESETS`)**:
 > - **Fila 1 (8 fondos de estudio)**: `#ffffff`, `#dbeafe`, `#dcfce7`, `#fef08a`, `#ffedd5`, `#fee2e2`, `#f3e8ff`, `#f1f5f9`.

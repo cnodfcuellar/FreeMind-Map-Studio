@@ -24,7 +24,12 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │   ├── Unir y Dividir (v3.1): Unir nodos (\n, espacio o ", " preservando hijos y conectores anti-ciclo),
 │   │   Dividir en cursor (Alt+S en edición inline) y Dividir multilínea en hijos
 │   ├── Ordenar hijos (v3.1): alfabético español (numeric), progreso (0–100%) o fecha (asc/desc, opcional recursivo)
-│   ├── Layouts híbridos por rama (v3.2): motor recursivo de 2 pasadas (`ChildLayoutSelector` Opción B: 8 direcciones + Alineación Inicio/Centro/Fin + Densidad Simple/Doble, unificado entre `Mapa` global y `Estilos` por rama + `CHILD_NODES_LAYOUT` en `.mm`)
+│   ├── Layouts híbridos por rama (v3.2): motor recursivo de 2 pasadas (`ChildLayoutSelector` Opción B, unificado entre `Mapa` global y `Estilos` por rama + `CHILD_NODES_LAYOUT` en `.mm`):
+│   │   ├── 8 direcciones (4×2): Izquierda (left) · Derecha (right) · Ambos ↔ (both) · Ambos ↕ (both-vertical) ·
+│   │   │   Arriba ↑ (up) · Abajo ↓ (down) · Árbol ↑ (tree-up) · Árbol ↓ (tree-down)
+│   │   ├── 3 alineaciones del padre (ocultas en Árbol ↑/↓): Inicio (start) · Centro (center) · Fin (end)
+│   │   ├── 2 densidades (filas / columnas; solo en left, right, up, down): Simple (1×) · Doble (2×)
+│   │   └── Herencia y reset: Hereda / [↶ Heredar] (por rama) · [Restablecer todo el árbol y ramas (N)] (global)
 │   ├── Nodos Resumen (v3.2): llave SVG (`{`, `[`, `|`) agrupando hermanos seleccionados en un nodo conclusión
 │   ├── Numeración jerárquica automática (v3.2): Decimal (`1.2.3`), Romana (`I.II`) y Letras (`A.B`) global o por rama sin mutar `node.text` (Lienzo y Esquema)
 │   ├── Nodos flotantes libres (v3.2): `Ctrl/Cmd+Clic` en fondo vacío, arrastre libre sin huecos en el árbol y reincorporación por drag-and-drop
@@ -41,7 +46,7 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │
 ├── 📝 Contenido rico y recursos 100% offline (con origen GitHub y licencia)
 │   ├── Cuerpo / Subtexto: tipografía, tamaño (9–24px), negrita, cursiva, alineación, color, visibilidad (hideBody)
-│   ├── Notas Markdown (note): editor con 9 botones de toolbar, 3 vistas y modo Tooltip vs Inline (showNoteInline)
+│   ├── Notas Markdown (note): editor con 9 botones de toolbar (Negrita, Cursiva, H1, H2, Lista con viñetas, Lista numerada, Casilla, Código en línea, Cita), 3 vistas (Solo editor / Vista dividida / Solo vista previa) y modo Tooltip vs Inline (showNoteInline)
 │   ├── Enlaces web (link): https://, mailto:, #node-id + badge clicable y toggle hideLink
 │   ├── Etiquetas semánticas (#tags) + filtro acumulado AND/OR + toggle hideTags
 │   ├── Progreso de tareas (0–100%, step 5) con indicador cromático y toggle hideProgress
@@ -78,17 +83,19 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │   │   └── Barra contextual Nodo actual: X/4 (Añadir a #(X+1) / Reemplazar #(idx)) + enlaces GitHub/licencia
 │   │
 │   └── 😀 Iconoteca vectorial (369 iconos · lucide-icons/lucide · ISC)
-│       ├── 12 categorías + buscador + 8 quick tags + tinte (7 sugeridos + selector) + tamaño (10–36px)
+│       ├── 12 categorías (Prioridad & Estados · Negocios & Finanzas · Tecnología & Código · Comunicación & Redes · Diseño & Multimedia · Educación & Ciencia · Navegación & Lugares · Documentos & Archivos · Naturaleza & Clima · Herramientas & Seguridad · Salud, Deportes & Vida · Símbolos & Emociones)
+│       ├── 8 quick tags (Prioridad · Check · Alerta · Estrella · Usuario · Flecha · Dinero · Archivo) + buscador
+│       ├── Tinte ColorPicker (16 presets: #ffffff, #dbeafe, #dcfce7, #fef08a, #ffedd5, #fee2e2, #f3e8ff, #f1f5f9, #0f172a, #2563eb, #16a34a, #d97706, #ea580c, #dc2626, #7c3aed, #db2777) + Reset + tamaño (10–36px)
 │       └── Propagación a Hijos / Hermanos + enlace directo al repositorio oficial y licencia ISC
 │
 ├── 🎨 Formas, fondos, tramas, bordes, aristas, nubes y sombras
 │   │
 │   ├── 10 Formas geométricas de nodo (con cualidades modulares)
 │   │   ├── Burbuja (bubble): colita NodeBubbleTail (longitud 0–32px, ancho 6–30px, 5 lados, offset 15–85%, recta/curva/pensamiento)
-│   │   ├── Horquilla (fork): ganchos laterales (ninguno/ambos/izq./der.), altura, esquina y presets
-│   │   ├── Rectángulo (rectangle): esquinas individuales (4), radio, estilo (redondeado/recto/corte), presets
-│   │   ├── Cuadrado (square): esquinas + rotación (0° o 45° rombo) + texto horizontal
-│   │   ├── Óvalo (oval): presets, proporción (ovalRatio), rotación y texto horizontal
+│   │   ├── Horquilla (fork): presets (⊔ Clásica · ╰ Orgánica · ─ Plana), ganchos (Ambos · Padre · Hijos · Ninguno), altura (2–24px), esquina (Recta 90° · Redonda · 45° Bisel)
+│   │   ├── Rectángulo (rectangle): 4 tipos de esquina (Recta · Redonda · Bisel · Cóncava), radio/bisel (0–32px), 4 esquinas individuales (topLeft · topRight · bottomRight · bottomLeft)
+│   │   ├── Cuadrado (square): orientación (Cuadrado 0° · Rombo 45°) + mismas 4 esquinas y radio/bisel + texto horizontal
+│   │   ├── Óvalo (oval): presets (Horiz. 0° · Inclinado 15° · Vertical 90°), proporción ovalRatio (Clásico 3:2 · Esbelto 2:1 · Cápsula 3:1), rotación (-180°..+180°) y texto horizontal
 │   │   ├── Círculo (circle) · Cápsula (pill) · Hexágono (hexagon)
 │   │   ├── Flecha (arrow): dirección, auto-orientar, bidireccional, estilo de cola y proporción de punta
 │   │   └── Estrella (star)
@@ -137,8 +144,16 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │   └── Propagación en lote: Aplicar Estilo a Hijos (DFS) / Hermanos · Copiar Iconos a Hijos / Hermanos
 │
 ├── 🗺 Lienzo, búsqueda y organización
-│   ├── 9 Algoritmos de layout (layoutEngine.ts):
-│   │   Estándar · Balanceado · Derecha · Izquierda · Arriba · Abajo · Árbol ↓ (compacto) · Radial ● · Circular ○
+│   ├── Layouts polares y motor híbrido de 2 pasadas (layoutEngine.ts + hybridLayout.ts):
+│   │   ├── Modos especiales polares:
+│   │   │   ├── Radial ● (radial): reparto angular uniforme por hermanos, radio base ≥ 190 px, respiro 8% entre sectores
+│   │   │   └── Circular ○ (circular): anillos concéntricos, radio base ≥ 280 px, paso fijo ≥ 220 px, reparto proporcional al peso de hojas
+│   │   ├── 8 direcciones (ChildLayoutSelector 4×2):
+│   │   │   Izquierda (left) · Derecha (right) · Ambos ↔ (both) · Ambos ↕ (both-vertical) ·
+│   │   │   Arriba ↑ (up) · Abajo ↓ (down) · Árbol ↑ (tree-up) · Árbol ↓ (tree-down)
+│   │   ├── 3 alineaciones del padre (ocultas en Árbol ↑/↓): Inicio (start) · Centro (center) · Fin (end)
+│   │   ├── 2 densidades (filas / columnas; solo en left, right, up, down): Simple (1×) · Doble (2×)
+│   │   └── Reset global [Restablecer todo el árbol y ramas (N)] y atributo XML CHILD_NODES_LAYOUT en .mm
 │   ├── 8 Temas cromáticos del mapa:
 │   │   Clásico Azul · Arcoíris Vibrante · Modo Oscuro · Bosque Esmeralda ·
 │   │   Atardecer Cálido · Minimalista Mono · Plano Técnico Blueprint · Panal Creativo
@@ -221,7 +236,10 @@ Interfaz actual de FreeMind Map Studio
 │   │   │                       Temas del Mapa (acordeón con los 8 temas) · Restablecer Formato
 │   │   └── Ver y Ayuda: Esquema · Panel de Propiedades · Historial Visual · Pantalla Completa · Atajos de Teclado
 │   ├── Título del mapa editable inline
-│   ├── Píldora central: Deshacer · Rehacer · Historial (badge pasos) · + Hijo · + Hermano · Eliminar · Plegar/Desplegar · Plegar todas / Desplegar todas · Buscar [Ctrl+F] · Paleta [⌘K]
+│   ├── Píldora central: Deshacer · Rehacer · Historial (badge pasos) ·
+│   │   ├── Botón split [ + Hijo | ▾ ] (clic directo crea hijo; desplegable):
+│   │   │   └── Nodo Hijo [Tab] · Nodo Hermano [Enter] · Nodo Flotante (Post-it) [Ctrl+Clic]
+│   │   └── Eliminar [Supr] · Plegar/Desplegar [Espacio] · +1 (desplegar 1 nivel) · −1 (plegar 1 nivel) · Buscar [Ctrl+F] · Paleta [⌘K] · Modo Selección (Crosshair)
 │   └── Derecha:
 │       ├── [Auto-ordenar ▾]: Equilibrado · Compacto · Espacioso · Ajustar vista
 │       ├── [Vista ▾]: toggles de visibilidad global (Cuerpos · Imágenes · Etiquetas · Iconos · Enlaces) + Esquema / Panel
@@ -250,8 +268,16 @@ Interfaz actual de FreeMind Map Studio
 │   │   ├── Agregar Nodo Hijo [Tab] · Agregar Nodo Hermano [Enter] · Editar Texto [F2]
 │   │   ├── Copiar Nodo/Rama [Ctrl+C] · Cortar Nodo/Rama [Ctrl+X] · Pegar como Hijo [Ctrl+V] · Pegar como Hermano
 │   │   ├── Crear Conector a otro nodo · Alternar Nube de Rama
-│   │   ├── Aplicar Estilo a Hijos · Aplicar Estilo a Hermanos (oculto en raíz)
+│   │   ├── Aplicar Estilo a Hijos · Aplicar Estilo a Hermanos (oculto en raíz) · Copiar/Pegar Formato [Alt+Shift+C/V]
+│   │   ├── Unir Nodos Seleccionados (≥2) · Dividir en Hijos [Alt+S] · Ordenar Hijos (A→Z / Progreso)
+│   │   ├── Desplegar +1 / Plegar −1 Nivel · Siempre Desplegado (pin verde) · Crear Nodo Resumen {
+│   │   ├── Hacer Nodo Flotante / Reincorporar · Restablecer Disposición de Rama · Modo Selección (Crosshair)
 │   │   └── Eliminar Nodo (oculto en raíz)
+│   ├── Menú contextual en lienzo vacío:
+│   │   └── Agregar Rama Principal · Nuevo Nodo Flotante [Ctrl+Clic] · Crear Nodo Resumen { (condicional) · Modo Selección (Crosshair)
+│   ├── Barra flotante de selección múltiple (top-3, cuando Modo Selección o ≥2 nodos seleccionados):
+│   │   └── N seleccionados · [Unir (\n) | , (", ")] · [Resumen {] (si hermanos válidos) ·
+│   │       [Copiar estilo (Alt+Shift+C)] · [Pegar estilo (Alt+Shift+V)] · [Eliminar (Supr)] · [× Limpiar]
 │   ├── Conectores libres: clic selecciona (glow) · tirador arrastrable de curvatura en vivo · doble clic edita · Supr elimina
 │   ├── Pills flotantes (cuando los paneles están cerrados): [Esquema] (Alt+O) · [Propiedades] (Alt+P)
 │   └── MiniMap (3 tamaños S / M / L persistidos en localStorage: mindmap_minimap_size; clic para saltar y
@@ -301,7 +327,7 @@ Interfaz actual de FreeMind Map Studio
 │   │       ├── Slider Progreso (0–100%, step 5, Reset) + ojo hideProgress
 │   │       └── Conteo de Iconos activos + ojo hideIcons + [Abrir Galería de Iconos]
 │   │
-│   ├── 🎨 Estilos (FormatTab.tsx — 4 secciones plegables)
+│   ├── 🎨 Estilos (FormatTab.tsx — 5 secciones plegables)
 │   │   ├── 1. Forma Geométrica
 │   │   │   ├── ShapeSelector (grilla 2×5 · 10 formas):
 │   │   │   │   Burbuja · Horquilla · Rectángulo · Cuadrado · Óvalo · Círculo · Cápsula · Hexágono · Flecha · Estrella
@@ -310,10 +336,9 @@ Interfaz actual de FreeMind Map Studio
 │   │   │       ├── Burbuja (BubbleTailControl): Longitud (0–32px + Ninguna/Corta/Media/Larga), Ancho base (6–30px),
 │   │   │       │   5 Lados (Auto/Abajo/Arriba/Izq./Der.), Desplazamiento (15–85% + Inicio/Centro/Fin),
 │   │   │       │   3 Estilos (Recta/Curva/Nube de pensamiento)
-│   │   │       ├── Horquilla (NodeForkHooks): ganchos laterales (ninguno/ambos/izq./der.), altura, esquina y presets
-│   │   │       ├── Rectángulo / Cuadrado (RectangleCornerControl): presets, estilo (redondeado/recto/corte), radio,
-│   │   │       │   4 esquinas individuales (+ en Cuadrado: rotación 0°/45° rombo y texto horizontal)
-│   │   │       ├── Óvalo (OvalQualitiesControl): presets, proporción (ovalRatio), rotación y texto horizontal
+│   │   │       ├── Horquilla (NodeForkHooks): presets (⊔ Clásica · ╰ Orgánica · ─ Plana), ganchos (Ambos · Padre · Hijos · Ninguno), altura (2–24px) y esquina (Recta 90° · Redonda · 45° Bisel)
+│   │   │       ├── Rectángulo / Cuadrado (RectangleCornerControl): 4 esquinas (Recta · Redonda · Bisel · Cóncava), radio/bisel (0–32px), 4 esquinas individuales (+ en Cuadrado: Cuadrado 0° / Rombo 45° y texto horizontal)
+│   │   │       ├── Óvalo (OvalQualitiesControl): presets (Horiz. 0° · Inclinado 15° · Vertical 90°), proporción (Clásico 3:2 · Esbelto 2:1 · Cápsula 3:1), rotación (-180°..+180°) y texto horizontal
 │   │   │       └── Flecha (ArrowQualitiesControl): dirección, auto-orientar, bidireccional, cola y punta (0.15–0.50)
 │   │   ├── 2. Fondo del Nodo (BackgroundModeSelector — 5 modos)
 │   │   │   ├── Sólido: ColorPicker (16 presets + nativo + Reset)
@@ -334,24 +359,34 @@ Interfaz actual de FreeMind Map Studio
 │   │   │   ├── ColorPicker Color del Borde + Slider Grosor (0–8px)
 │   │   │   └── Sombra de Contorno (Sombra #3) → Switch ON/OFF, 4 presets (Suave/Media/3D/Glow),
 │   │   │       Slider Desenfoque (1–40px), Desplazamiento Y (0–30px) y ColorPicker (box-shadow + SVG drop-shadow)
-│   │   └── 4. Arista Local y Propagación
-│   │       ├── 4 formas de arista (Curva/Recta/Escuadra/Horiz.) + ColorPicker arista
-│   │       ├── Sombra de Rama Local (Sombra #5) → Switch ON/OFF, 3 presets (Suave/3D/Glow),
-│   │       │   Slider Desenfoque (1–20px), Desplazamiento Y (0–16px) y ColorPicker
-│   │       └── Propagación en lote: [Aplicar Estilo a Hijos] (DFS) · [Aplicar Estilo a Hermanos]
+│   │   ├── 4. Arista Local y Propagación (NodeEdgeSection)
+│   │   │   ├── 7 formas de arista: Curva (bezier) · Recta (linear) · Escuadra (sharp) · Horiz. (horizontal) · Bisel 45° (bracket-bevel-45) · Ortogonal (bracket-square) · Bisel Simple (bracket)
+│   │   │   ├── 4 perfiles de grosor (Ribbon): Uniforme (═) · Cónica (◣) · Huso (◆) · Reloj (⧖)
+│   │   │   ├── 6 estilos de línea: Sólido (solid) · Guiones (dashed) · Puntos (dotted) · Doble (double) · Zigzag (zigzag) · Ondulado (wavy) + parámetros contextuales + ColorPicker arista
+│   │   │   ├── Sombra de Rama Local (Sombra #5) → Switch ON/OFF, 3 presets (Suave/3D/Glow),
+│   │   │   │   Slider Desenfoque (1–20px), Desplazamiento Y (0–16px) y ColorPicker
+│   │   │   └── Propagación en lote: [Aplicar Estilo a Hijos] (DFS) · [Aplicar Estilo a Hermanos]
+│   │   └── 5. Disposición de Hijos y Numeración (v3.2 #11 y #07 — ChildLayoutSelector mode="branch")
+│   │       ├── Cabecera de herencia: badge [Hereda: <layout global>] o botón [↶ Heredar] (limpia childLayout de la rama)
+│   │       ├── Dirección de esta rama (cuadrícula 4×2):
+│   │       │   ├── Izquierda (left) · Derecha (right) · Ambos ↔ (both) · Ambos ↕ (both-vertical)
+│   │       │   └── Arriba ↑ (up) · Abajo ↓ (down) · Árbol ↑ (tree-up) · Árbol ↓ (tree-down)
+│   │       ├── Alineación del padre (oculta en Árbol ↑ / Árbol ↓): Inicio (start) · Centro (center) · Fin (end)
+│   │       ├── Densidad (filas / columnas; solo en left, right, up, down): Simple (1×) · Doble (2×)
+│   │       └── Numeración de esta rama (5 botones): Her. (heredar) · No (none) · 1.2 (decimal) · I.II (roman) · A.B (letters)
 │   │
 │   ├── 📒 Notas (NotesTab.tsx)
 │   │   ├── Toggle "Mostrar en Nodo" (showNoteInline: render Markdown inline vs tooltip)
 │   │   ├── 3 modos de vista: Solo Editor · Vista Dividida · Solo Vista Previa
-│   │   ├── Toolbar Markdown (9 botones): Bold, Italic, H1, H2, Lista, Numerada, Checkbox, Code, Cita
+│   │   ├── Toolbar Markdown (9 botones): Negrita (**), Cursiva (*), H1 (#), H2 (##), Lista con viñetas (-), Lista numerada (1.), Casilla (- [ ]), Código en línea (`), Cita (>)
 │   │   └── textarea sincronizado en vivo con MarkdownView
 │   │
 │   ├── 😊 Iconos (IconsTab.tsx)
-│   │   ├── Tinte: ColorPicker + 7 colores sugeridos + Original/Reset
-│   │   ├── Slider Tamaño (10–36px)
+│   │   ├── Tinte: ColorPicker (16 presets educativos + nativo + Reset) + Tamaño (10–36px)
 │   │   ├── Propagación: [Copiar a Hijos] · [Copiar a Hermanos]
 │   │   ├── Asignados: chips activos con × y botón [Quitar todos]
-│   │   ├── Buscador sobre 369 iconos (lucide-icons/lucide · ISC) + 12 categorías + 8 quick tags
+│   │   ├── Buscador sobre 369 iconos (lucide-icons/lucide · ISC) + 12 categorías (Prioridad & Estados · Negocios & Finanzas · Tecnología & Código · Comunicación & Redes · Diseño & Multimedia · Educación & Ciencia · Navegación & Lugares · Documentos & Archivos · Naturaleza & Clima · Herramientas & Seguridad · Salud, Deportes & Vida · Símbolos & Emociones)
+│   │   ├── 8 quick tags: 🎯 Prioridad · ✓ Check · ⚠ Alerta · ★ Estrella · 👤 Usuario · ➔ Flecha · 💰 Dinero · 📁 Archivo
 │   │   └── Grilla rápida (tope 120) + [Ver Galería Completa de Iconos] (IconPackModal)
 │   │
 │   ├── ☁️ Nubes (CloudsTab.tsx — Switch maestro + 3 secciones plegables)
@@ -372,8 +407,15 @@ Interfaz actual de FreeMind Map Studio
 │   └── 🗺 Mapa (ThemeTab.tsx — 6 secciones globales)
 │       ├── 1. Temas del Mapa (8): Clásico Azul · Arcoíris Vibrante · Modo Oscuro · Bosque Esmeralda ·
 │       │      Atardecer Cálido · Minimalista Mono · Plano Técnico Blueprint · Panal Creativo
-│       ├── 2. Diseño del Árbol / Layout (9): Estándar · Balanceado · Derecha · Izquierda · Arriba · Abajo ·
-│       │      Árbol ↓ · Radial ● · Circular ○
+│       ├── 2. Diseño del Árbol / Layout (ThemeTab v3.2):
+│       │      ├── Modos especiales polares: Radial ● (radial) · Circular ○ (circular)
+│       │      ├── Dirección del mapa (ChildLayoutSelector mode="global", cuadrícula 4×2):
+│       │      │   ├── Izquierda (left) · Derecha (right) · Ambos ↔ (both) · Ambos ↕ (both-vertical)
+│       │      │   └── Arriba ↑ (up) · Abajo ↓ (down) · Árbol ↑ (tree-up) · Árbol ↓ (tree-down)
+│       │      ├── Alineación del padre (oculta en Árbol ↑ / Árbol ↓): Inicio (start) · Centro (center) · Fin (end)
+│       │      ├── Densidad (filas / columnas; solo en left, right, up, down): Simple (1×) · Doble (2×)
+│       │      ├── Botón [Restablecer todo el árbol y ramas (N)] (resetAllBranchLayouts; deshabilitado si N === 0)
+│       │      └── Numeración Jerárquica Automática (4 botones): Ninguna (none) · 1.2.3 (decimal) · I.II (roman) · A.B (letters)
 │       ├── 3. Fondo del Lienzo: ColorPicker base + 6 patrones de cuadrícula (Liso/Puntos/Líneas/Cuadros/Triángulos/Panal)
 │       │      + ColorPicker trazo + Slider Tamaño (12–64px) + Slider Opacidad (5–100%)
 │       ├── 4. Aristas Globales:
@@ -471,8 +513,15 @@ Interfaz actual de FreeMind Map Studio
 │   │   │   Slider Desenfoque (1–20px), Slider Desplazamiento Y (0–16px) y ColorPicker
 │   │   └── Acciones: [Eliminar Conector] (en edición) · [Cancelar] · [Crear / Guardar Cambios]
 │   ├── 11. TemplatesModal (Galería de Plantillas — siempre tema claro forceLight):
-│   │   ├── Buscador + filtro por categorías + opción Mapa en Blanco
-│   │   └── 22 plantillas profesionales con vista previa SVG vectorial generada en vivo con el motor real
+│   │   ├── Buscador + 7 categorías (Todas · Destacada · Estrategia · Tecnología · Gestión · Creatividad · Educación) + Mapa en Blanco
+│   │   └── 22 plantillas (vista previa SVG vectorial en vivo):
+│   │       ├── 1. Guía Interactiva & Tutorial Completo · 2. Planificación Estratégica & OKRs 2026 · 3. Arquitectura Cloud & Microservicios
+│   │       ├── 4. Brainstorming Creativo & Innovación · 5. Organigrama y Estructura Corporativa · 6. Tablero Sprint Scrum & Backlog Ágil
+│   │       ├── 7. Síntesis de Estudio & Preparación de Examen · 8. Embudo de Marketing & Growth Hacking · 9. Árbol de Decisión & Causa Raíz (RCA)
+│   │       ├── 10. Plan de Lanzamiento & Go-To-Market (GTM) · 11. Roadmap de Producto IA Generativa & Agentes · 12. Matriz Estratégica FODA / DAFO Corporativa
+│   │       ├── 13. Marco de Ciberseguridad NIST & Zero-Trust · 14. Mapa de Experiencia de Cliente (Customer Journey & UX) · 15. Estructura Maestra de Pitch Deck para Inversores
+│   │       ├── 16. Ruta Desarrollador Fullstack & DevOps 2026 · 17. Plan Financiero Corporativo, Presupuesto & Cash Flow · 18. Sistema de Diseño UI/UX & Tokens de Componentes
+│   │       └── 19. Sistema de Creación de Contenido Multimedia & Redes · 20. Plan Integral de Salud, Hábitos & Biohacking · 21. Pipeline de Lanzamiento & Cronograma por Fechas 2026 · 22. Manual de Usuario Completo (16 Secciones)
 │   │       (TemplateMapPreview), metadatos y carga inmediata
 │   ├── 12. SavedMapsModal (Mis Mapas Guardados en localStorage):
 │   │   ├── Contador de mapas locales + botón [+ Crear Nuevo]
@@ -544,17 +593,19 @@ Interfaz actual de FreeMind Map Studio
 │           ├── Controles espaciales: Slider Rotación Espacial (-180° a +180°) · Slider Escala de Tarjeta (0.50x a 2.50x, paso 0.05)
 │           └── Pie de modal: [Cancelar] · [Guardar Cambios]
 │
-└── ⌨️ Capa global de atajos (src/hooks/useKeyboardShortcuts.ts)
+└── ⌨️ Capa global de atajos (src/hooks/useKeyboardShortcuts.ts + MindMapCanvas.tsx)
       Tab/Insert hijo · Enter hermano · F2 editar · Espacio plegar · Supr borrar · ↑↓←→ navegar ·
-      Ctrl+C/X/V copiar/cortar/pegar · Ctrl+Z/Y deshacer/rehacer (64) · Ctrl+Shift+H historial ·
-      Ctrl+K / ⌘K paleta · Ctrl+F buscar/filtrar · Alt+O esquema · Alt+P panel · F5 presentación · Esc salir
+      Ctrl+C/X/V copiar/cortar/pegar · Ctrl+A seleccionar todo · Alt+S dividir en cursor ·
+      Alt+Shift+C/V copiar/pegar formato · Ctrl+Clic nodo flotante · Ctrl+Z/Y deshacer/rehacer (64) ·
+      Ctrl+Shift+H historial · Ctrl+S guardar · Ctrl+K / ⌘K paleta · Ctrl+F buscar/filtrar ·
+      Ctrl+-/0/+ zoom · Alt+O esquema · Alt+P panel · F5 presentación · F11 pantalla completa · ? atajos · Esc salir
 ```
 
 ---
 
 ## 3. Cómo usar estos árboles
 
-- **Onboarding / producto:** §1 muestra de un vistazo el catálogo completo (10 formas, 8 tramas, 6 bordes, 7 aristas, 4 perfiles, 6 sombras, 9 layouts, 18 fuentes, 297 SVGs, 369 iconos, 12 presets de imagen, 3 presentaciones y suite de exportación).
+- **Onboarding / producto:** §1 muestra de un vistazo el catálogo completo (10 formas, 8 tramas, 6 bordes, 7 aristas, 4 perfiles, 6 sombras, 2 modos polares + motor híbrido de 8 direcciones × 3 alineaciones × 2 densidades, 18 fuentes, 297 SVGs, 369 iconos, 12 presets de imagen, 3 presentaciones y suite de exportación).
 - **QA por control:** §2 sirve como checklist manual control a control sobre la UI real.
 - **Fuente canónica de detalles:** ver también [DESIGN.md](DESIGN.md), [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md), [MANUAL_DE_USUARIO.md](MANUAL_DE_USUARIO.md) y [CHANGELOG.md](CHANGELOG.md).
 

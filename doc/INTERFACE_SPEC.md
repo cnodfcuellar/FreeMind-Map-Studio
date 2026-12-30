@@ -706,10 +706,12 @@ src/
 │   │   │   ├── CloudsTab.tsx (288)
 │   │   │   └── ThemeTab.tsx (623)
 │   │   ├── canvas/
-│   │   │   ├── CanvasBackgroundLayer.tsx (148)
-│   │   │   ├── CanvasContextMenu.tsx (250)
-│   │   │   ├── CanvasDrawingOverlay.tsx (94)
-│   │   │   └── CanvasPresentationHUD.tsx (489)   Presentacion dinamica (Mindomo)
+│   │   │   ├── CanvasBackgroundLayer.tsx
+│   │   │   ├── CanvasCloudsLayer.tsx
+│   │   │   ├── CanvasSummariesLayer.tsx         Llaves de Nodos Resumen (v3.2)
+│   │   │   ├── CanvasContextMenu.tsx            27 opciones + 4 en lienzo vacío (v3.2)
+│   │   │   ├── CanvasDrawingOverlay.tsx
+│   │   │   └── CanvasPresentationHUD.tsx        Presentacion dinamica (Mindomo)
 │   │   └── Presentation/                Presentacion elaborate (Prezi espacial)
 │   │       ├── ElaboratePresentationSystem.tsx (786)
 │   │       ├── SpatialSlideCardComponent.tsx (373)
@@ -730,7 +732,9 @@ src/
 │   └── setup.ts (25)                    Polyfilla matchMedia + ResizeObserver
 │
 └── utils/
-    ├── layoutEngine.ts                  Motor de layout (9 algoritmos) (1940)
+    ├── layoutEngine.ts                  Motor de layout (polares + dispatch híbrido)
+    ├── hybridLayout.ts                  Motor híbrido de 2 pasadas por rama (v3.2)
+    ├── nodeNumbering.ts                 Numeración jerárquica automática (v3.2)
     ├── themes.ts                        8 temas de mapa + 12 fondos (291)
     ├── mapTheme.ts (43)                 applyThemeRestyle/applyBackgroundUpdate
     ├── uiTheme.ts (41)                  UI tema claro/oscuro/sepia

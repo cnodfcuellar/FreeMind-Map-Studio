@@ -7,168 +7,225 @@
 
   <rect width="1240" height="940" rx="16" fill="#0f172a"/>
 
-  <!-- TÍTULO MUY RESALTADO -->
-  <rect x="24" y="24" width="1192" height="120" rx="16" fill="url(#banner)"/>
-  <rect x="24" y="24" width="1192" height="120" rx="16" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.35"/>
-  <text x="620" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#ffffff" letter-spacing="1">LOS 9 LAYOUTS DEL MOTOR GEOMÉTRICO</text>
-  <text x="620" y="118" font-size="17" text-anchor="middle" fill="#e0e7ff">layoutEngine.ts · computeMindMapLayout() · un color por algoritmo</text>
+  <!-- BANNER -->
+  <rect x="24" y="24" width="1192" height="106" rx="16" fill="url(#banner)"/>
+  <rect x="24" y="24" width="1192" height="106" rx="16" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.3"/>
+  <text x="620" y="72" font-size="38" font-weight="800" text-anchor="middle" fill="#ffffff" letter-spacing="0.8">LAYOUTS POLARES Y MOTOR HÍBRIDO POR RAMA</text>
+  <text x="620" y="106" font-size="16" text-anchor="middle" fill="#e0e7ff">v3.2 · layoutEngine.ts + hybridLayout.ts · 8 direcciones (4×2) + Alineación + Densidad 1×/2× + CHILD_NODES_LAYOUT (.mm)</text>
 
-  <!-- 1 STANDARD blue -->
-  <g>
-    <rect x="32" y="168" width="376" height="228" rx="14" fill="#1e293b"/>
-    <rect x="32" y="168" width="376" height="52" rx="14" fill="#2563eb"/>
-    <rect x="32" y="196" width="376" height="24" fill="#2563eb"/>
-    <text x="220" y="201" font-size="20" font-weight="800" text-anchor="middle" fill="#ffffff">standard · Bifurcado</text>
-    <g stroke="#3b82f6" stroke-width="2.5">
-      <line x1="220" y1="300" x2="130" y2="270"/><line x1="220" y1="300" x2="130" y2="340"/>
-      <line x1="220" y1="300" x2="310" y2="270"/><line x1="220" y1="300" x2="310" y2="340"/>
-    </g>
-    <circle cx="220" cy="300" r="16" fill="#2563eb" stroke="#fff" stroke-width="2.5"/>
-    <circle cx="130" cy="270" r="11" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5"/>
-    <circle cx="130" cy="340" r="11" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5"/>
-    <circle cx="310" cy="270" r="11" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5"/>
-    <circle cx="310" cy="340" r="11" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5"/>
-    <text x="220" y="384" font-size="12.5" text-anchor="middle" fill="#93c5fd">Alterna ramas izq / der como Freeplane</text>
-  </g>
+  <!-- SECTION 1: 8 DIRECCIONES HÍBRIDAS (4 x 2) -->
+  <text x="32" y="158" font-size="13" font-weight="700" fill="#93c5fd" letter-spacing="0.8">MOTOR HÍBRIDO DE 2 PASADAS (GLOBAL O POR RAMA · ChildLayoutSelector 4×2)</text>
 
-  <!-- 2 BALANCED violet -->
+  <!-- Row 1: left, right, both, both-vertical -->
+  <!-- 1 LEFT -->
   <g>
-    <rect x="432" y="168" width="376" height="228" rx="14" fill="#1e293b"/>
-    <rect x="432" y="168" width="376" height="52" rx="14" fill="#7c3aed"/>
-    <rect x="432" y="196" width="376" height="24" fill="#7c3aed"/>
-    <text x="620" y="201" font-size="20" font-weight="800" text-anchor="middle" fill="#ffffff">balanced-horizontal</text>
-    <g stroke="#8b5cf6" stroke-width="2.5">
-      <line x1="620" y1="300" x2="520" y2="262"/><line x1="620" y1="300" x2="520" y2="340"/>
-      <line x1="620" y1="300" x2="720" y2="262"/><line x1="620" y1="300" x2="720" y2="310"/><line x1="620" y1="300" x2="720" y2="352"/>
-    </g>
-    <circle cx="620" cy="300" r="16" fill="#7c3aed" stroke="#fff" stroke-width="2.5"/>
-    <circle cx="520" cy="262" r="11" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5"/>
-    <circle cx="520" cy="340" r="11" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5"/>
-    <circle cx="720" cy="262" r="11" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5"/>
-    <circle cx="720" cy="310" r="11" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5"/>
-    <circle cx="720" cy="352" r="11" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5"/>
-    <text x="620" y="384" font-size="12.5" text-anchor="middle" fill="#c4b5fd">Greedy por altura · minimiza disparidad</text>
-  </g>
-
-  <!-- 3 LEFT amber -->
-  <g>
-    <rect x="832" y="168" width="376" height="228" rx="14" fill="#1e293b"/>
-    <rect x="832" y="168" width="376" height="52" rx="14" fill="#b45309"/>
-    <rect x="832" y="196" width="376" height="24" fill="#b45309"/>
-    <text x="1020" y="201" font-size="20" font-weight="800" text-anchor="middle" fill="#ffffff">left · Solo izquierda</text>
+    <rect x="32" y="172" width="282" height="196" rx="14" fill="#1e293b"/>
+    <rect x="32" y="172" width="282" height="44" rx="14" fill="#b45309"/>
+    <rect x="32" y="196" width="282" height="20" fill="#b45309"/>
+    <text x="173" y="201" font-size="17" font-weight="800" text-anchor="middle" fill="#ffffff">left · Izquierda</text>
     <g stroke="#f59e0b" stroke-width="2.5">
-      <line x1="1120" y1="305" x2="980" y2="260"/><line x1="1120" y1="305" x2="980" y2="305"/><line x1="1120" y1="305" x2="980" y2="350"/>
+      <line x1="238" y1="286" x2="112" y2="246"/><line x1="238" y1="286" x2="112" y2="286"/><line x1="238" y1="286" x2="112" y2="326"/>
     </g>
-    <circle cx="1120" cy="305" r="16" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
-    <circle cx="980" cy="260" r="11" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-    <circle cx="980" cy="305" r="11" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-    <circle cx="980" cy="350" r="11" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-    <text x="1020" y="384" font-size="12.5" text-anchor="middle" fill="#fcd34d">Todo proyectado a −X</text>
+    <circle cx="238" cy="286" r="14" fill="#d97706" stroke="#fff" stroke-width="2"/>
+    <circle cx="112" cy="246" r="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="112" cy="286" r="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="112" cy="326" r="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="173" y="356" font-size="11.5" text-anchor="middle" fill="#fcd34d">Proyección −X · admite 2× cols</text>
   </g>
 
-  <!-- 4 RIGHT emerald -->
+  <!-- 2 RIGHT -->
   <g>
-    <rect x="32" y="420" width="376" height="228" rx="14" fill="#1e293b"/>
-    <rect x="32" y="420" width="376" height="52" rx="14" fill="#047857"/>
-    <rect x="32" y="448" width="376" height="24" fill="#047857"/>
-    <text x="220" y="453" font-size="20" font-weight="800" text-anchor="middle" fill="#ffffff">right · Solo derecha</text>
+    <rect x="330" y="172" width="282" height="196" rx="14" fill="#1e293b"/>
+    <rect x="330" y="172" width="282" height="44" rx="14" fill="#047857"/>
+    <rect x="330" y="196" width="282" height="20" fill="#047857"/>
+    <text x="471" y="201" font-size="17" font-weight="800" text-anchor="middle" fill="#ffffff">right · Derecha</text>
     <g stroke="#10b981" stroke-width="2.5">
-      <line x1="120" y1="557" x2="260" y2="512"/><line x1="120" y1="557" x2="260" y2="557"/><line x1="120" y1="557" x2="260" y2="602"/>
+      <line x1="406" y1="286" x2="532" y2="246"/><line x1="406" y1="286" x2="532" y2="286"/><line x1="406" y1="286" x2="532" y2="326"/>
     </g>
-    <circle cx="120" cy="557" r="16" fill="#059669" stroke="#fff" stroke-width="2.5"/>
-    <circle cx="260" cy="512" r="11" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-    <circle cx="260" cy="557" r="11" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-    <circle cx="260" cy="602" r="11" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-    <text x="220" y="636" font-size="12.5" text-anchor="middle" fill="#6ee7b7">Todo a +X · cronologías y flujos</text>
+    <circle cx="406" cy="286" r="14" fill="#059669" stroke="#fff" stroke-width="2"/>
+    <circle cx="532" cy="246" r="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <circle cx="532" cy="286" r="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <circle cx="532" cy="326" r="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="471" y="356" font-size="11.5" text-anchor="middle" fill="#6ee7b7">Proyección +X · admite 2× cols</text>
   </g>
 
-  <!-- 5 TOP cyan -->
+  <!-- 3 BOTH ↔ -->
   <g>
-    <rect x="432" y="420" width="376" height="228" rx="14" fill="#1e293b"/>
-    <rect x="432" y="420" width="376" height="52" rx="14" fill="#0e7490"/>
-    <rect x="432" y="448" width="376" height="24" fill="#0e7490"/>
-    <text x="620" y="453" font-size="20" font-weight="800" text-anchor="middle" fill="#ffffff">top · Solo arriba</text>
+    <rect x="628" y="172" width="282" height="196" rx="14" fill="#1e293b"/>
+    <rect x="628" y="172" width="282" height="44" rx="14" fill="#2563eb"/>
+    <rect x="628" y="196" width="282" height="20" fill="#2563eb"/>
+    <text x="769" y="201" font-size="17" font-weight="800" text-anchor="middle" fill="#ffffff">both · Ambos ↔</text>
+    <g stroke="#3b82f6" stroke-width="2.5">
+      <line x1="769" y1="286" x2="684" y2="256"/><line x1="769" y1="286" x2="684" y2="316"/>
+      <line x1="769" y1="286" x2="854" y2="256"/><line x1="769" y1="286" x2="854" y2="316"/>
+    </g>
+    <circle cx="769" cy="286" r="14" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+    <circle cx="684" cy="256" r="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="684" cy="316" r="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="854" cy="256" r="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="854" cy="316" r="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+    <text x="769" y="356" font-size="11.5" text-anchor="middle" fill="#93c5fd">Reparto 50/50 izq / der</text>
+  </g>
+
+  <!-- 4 BOTH-VERTICAL ↕ -->
+  <g>
+    <rect x="926" y="172" width="282" height="196" rx="14" fill="#1e293b"/>
+    <rect x="926" y="172" width="282" height="44" rx="14" fill="#7c3aed"/>
+    <rect x="926" y="196" width="282" height="20" fill="#7c3aed"/>
+    <text x="1067" y="201" font-size="17" font-weight="800" text-anchor="middle" fill="#ffffff">both-vertical · Ambos ↕</text>
+    <g stroke="#8b5cf6" stroke-width="2.5">
+      <line x1="1067" y1="286" x2="1018" y2="244"/><line x1="1067" y1="286" x2="1116" y2="244"/>
+      <line x1="1067" y1="286" x2="1018" y2="328"/><line x1="1067" y1="286" x2="1116" y2="328"/>
+    </g>
+    <circle cx="1067" cy="286" r="14" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+    <circle cx="1018" cy="244" r="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="1116" cy="244" r="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="1018" cy="328" r="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="1116" cy="328" r="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="1067" y="356" font-size="11.5" text-anchor="middle" fill="#c4b5fd">Reparto 50/50 arriba / abajo</text>
+  </g>
+
+  <!-- Row 2: up, down, tree-up, tree-down -->
+  <!-- 5 UP -->
+  <g>
+    <rect x="32" y="388" width="282" height="196" rx="14" fill="#1e293b"/>
+    <rect x="32" y="388" width="282" height="44" rx="14" fill="#0e7490"/>
+    <rect x="32" y="412" width="282" height="20" fill="#0e7490"/>
+    <text x="173" y="417" font-size="17" font-weight="800" text-anchor="middle" fill="#ffffff">up · Arriba ↑</text>
     <g stroke="#06b6d4" stroke-width="2.5">
-      <line x1="620" y1="600" x2="560" y2="520"/><line x1="620" y1="600" x2="620" y2="515"/><line x1="620" y1="600" x2="680" y2="520"/>
+      <line x1="173" y1="536" x2="112" y2="466"/><line x1="173" y1="536" x2="173" y2="462"/><line x1="173" y1="536" x2="234" y2="466"/>
     </g>
-    <circle cx="560" cy="520" r="11" fill="#1e293b" stroke="#06b6d4" stroke-width="2.5"/>
-    <circle cx="620" cy="515" r="11" fill="#1e293b" stroke="#06b6d4" stroke-width="2.5"/>
-    <circle cx="680" cy="520" r="11" fill="#1e293b" stroke="#06b6d4" stroke-width="2.5"/>
-    <circle cx="620" cy="600" r="16" fill="#0891b2" stroke="#fff" stroke-width="2.5"/>
-    <text x="620" y="636" font-size="12.5" text-anchor="middle" fill="#67e8f9">Proyección a −Y</text>
+    <circle cx="112" cy="466" r="10" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="173" cy="462" r="10" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="234" cy="466" r="10" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="173" cy="536" r="14" fill="#0891b2" stroke="#fff" stroke-width="2"/>
+    <text x="173" y="572" font-size="11.5" text-anchor="middle" fill="#67e8f9">Proyección −Y · admite 2× filas</text>
   </g>
 
-  <!-- 6 BOTTOM orange -->
+  <!-- 6 DOWN -->
   <g>
-    <rect x="832" y="420" width="376" height="228" rx="14" fill="#1e293b"/>
-    <rect x="832" y="420" width="376" height="52" rx="14" fill="#c2410c"/>
-    <rect x="832" y="448" width="376" height="24" fill="#c2410c"/>
-    <text x="1020" y="453" font-size="20" font-weight="800" text-anchor="middle" fill="#ffffff">bottom · Solo abajo</text>
+    <rect x="330" y="388" width="282" height="196" rx="14" fill="#1e293b"/>
+    <rect x="330" y="388" width="282" height="44" rx="14" fill="#c2410c"/>
+    <rect x="330" y="412" width="282" height="20" fill="#c2410c"/>
+    <text x="471" y="417" font-size="17" font-weight="800" text-anchor="middle" fill="#ffffff">down · Abajo ↓</text>
     <g stroke="#f97316" stroke-width="2.5">
-      <line x1="1020" y1="510" x2="960" y2="585"/><line x1="1020" y1="510" x2="1020" y2="590"/><line x1="1020" y1="510" x2="1080" y2="585"/>
+      <line x1="471" y1="464" x2="410" y2="532"/><line x1="471" y1="464" x2="471" y2="536"/><line x1="471" y1="464" x2="532" y2="532"/>
     </g>
-    <circle cx="1020" cy="510" r="16" fill="#ea580c" stroke="#fff" stroke-width="2.5"/>
-    <circle cx="960" cy="585" r="11" fill="#1e293b" stroke="#f97316" stroke-width="2.5"/>
-    <circle cx="1020" cy="590" r="11" fill="#1e293b" stroke="#f97316" stroke-width="2.5"/>
-    <circle cx="1080" cy="585" r="11" fill="#1e293b" stroke="#f97316" stroke-width="2.5"/>
-    <text x="1020" y="636" font-size="12.5" text-anchor="middle" fill="#fdba74">Proyección a +Y</text>
+    <circle cx="471" cy="464" r="14" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+    <circle cx="410" cy="532" r="10" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+    <circle cx="471" cy="536" r="10" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+    <circle cx="532" cy="532" r="10" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+    <text x="471" y="572" font-size="11.5" text-anchor="middle" fill="#fdba74">Proyección +Y · admite 2× filas</text>
   </g>
 
-  <!-- 7 TREE-DOWN rose -->
+  <!-- 7 TREE-UP -->
   <g>
-    <rect x="32" y="672" width="376" height="228" rx="14" fill="#1e293b"/>
-    <rect x="32" y="672" width="376" height="52" rx="14" fill="#be123c"/>
-    <rect x="32" y="700" width="376" height="24" fill="#be123c"/>
-    <text x="220" y="705" font-size="20" font-weight="800" text-anchor="middle" fill="#ffffff">tree-down · Árbol</text>
-    <g stroke="#f43f5e" stroke-width="2.5">
-      <line x1="220" y1="748" x2="160" y2="800"/><line x1="220" y1="748" x2="280" y2="800"/>
-      <line x1="160" y1="800" x2="130" y2="852"/><line x1="280" y1="800" x2="310" y2="852"/>
+    <rect x="628" y="388" width="282" height="196" rx="14" fill="#1e293b"/>
+    <rect x="628" y="388" width="282" height="44" rx="14" fill="#be185d"/>
+    <rect x="628" y="412" width="282" height="20" fill="#be185d"/>
+    <text x="769" y="417" font-size="17" font-weight="800" text-anchor="middle" fill="#ffffff">tree-up · Árbol ↑</text>
+    <g stroke="#f472b6" stroke-width="2.5" fill="none">
+      <path d="M 718 536 L 718 462 L 774 462 M 718 498 L 774 498"/>
     </g>
-    <circle cx="220" cy="748" r="15" fill="#e11d48" stroke="#fff" stroke-width="2.5"/>
-    <circle cx="160" cy="800" r="11" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
-    <circle cx="280" cy="800" r="11" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
-    <circle cx="130" cy="852" r="9" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
-    <circle cx="310" cy="852" r="9" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
-    <text x="220" y="890" font-size="12.5" text-anchor="middle" fill="#fda4af">Jerárquico descendente · organigramas</text>
+    <rect x="698" y="522" width="44" height="22" rx="6" fill="#db2777" stroke="#fff" stroke-width="1.8"/>
+    <rect x="774" y="451" width="68" height="22" rx="6" fill="#1e293b" stroke="#f472b6" stroke-width="2"/>
+    <rect x="774" y="487" width="68" height="22" rx="6" fill="#1e293b" stroke="#f472b6" stroke-width="2"/>
+    <text x="769" y="572" font-size="11.5" text-anchor="middle" fill="#f9a8d4">Lista ascendente con sangría</text>
   </g>
 
-  <!-- 8 RADIAL fuchsia -->
+  <!-- 8 TREE-DOWN -->
   <g>
-    <rect x="432" y="672" width="376" height="228" rx="14" fill="#1e293b"/>
-    <rect x="432" y="672" width="376" height="52" rx="14" fill="#a21caf"/>
-    <rect x="432" y="700" width="376" height="24" fill="#a21caf"/>
-    <text x="620" y="705" font-size="20" font-weight="800" text-anchor="middle" fill="#ffffff">radial · Radial</text>
-    <g stroke="#e879f9" stroke-width="2.5">
-      <line x1="620" y1="800" x2="620" y2="742"/><line x1="620" y1="800" x2="670" y2="771"/>
-      <line x1="620" y1="800" x2="670" y2="829"/><line x1="620" y1="800" x2="620" y2="858"/>
-      <line x1="620" y1="800" x2="570" y2="829"/><line x1="620" y1="800" x2="570" y2="771"/>
+    <rect x="926" y="388" width="282" height="196" rx="14" fill="#1e293b"/>
+    <rect x="926" y="388" width="282" height="44" rx="14" fill="#be123c"/>
+    <rect x="926" y="412" width="282" height="20" fill="#be123c"/>
+    <text x="1067" y="417" font-size="17" font-weight="800" text-anchor="middle" fill="#ffffff">tree-down · Árbol ↓</text>
+    <g stroke="#fb7185" stroke-width="2.5" fill="none">
+      <path d="M 1016 462 L 1016 536 L 1072 536 M 1016 500 L 1072 500"/>
     </g>
-    <circle cx="620" cy="800" r="15" fill="#c026d3" stroke="#fff" stroke-width="2.5"/>
-    <circle cx="620" cy="742" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="2.5"/>
-    <circle cx="670" cy="771" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="2.5"/>
-    <circle cx="670" cy="829" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="2.5"/>
-    <circle cx="620" cy="858" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="2.5"/>
-    <circle cx="570" cy="829" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="2.5"/>
-    <circle cx="570" cy="771" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="2.5"/>
-    <text x="620" y="890" font-size="12.5" text-anchor="middle" fill="#f0abfc">Anillos concéntricos · X = r·cos θ</text>
+    <rect x="996" y="451" width="44" height="22" rx="6" fill="#e11d48" stroke="#fff" stroke-width="1.8"/>
+    <rect x="1072" y="489" width="68" height="22" rx="6" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
+    <rect x="1072" y="525" width="68" height="22" rx="6" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
+    <text x="1067" y="572" font-size="11.5" text-anchor="middle" fill="#fda4af">Lista descendente (TREE_INDENT 34px)</text>
   </g>
 
-  <!-- 9 CIRCULAR teal -->
+  <!-- SECTION 2: MODOS POLARES GLOBALES + MODIFICADORES -->
+  <text x="32" y="618" font-size="13" font-weight="700" fill="#f0abfc" letter-spacing="0.8">MODOS POLARES GLOBALES Y MODIFICADORES DE HERENCIA</text>
+
+  <!-- 9 RADIAL ● -->
   <g>
-    <rect x="832" y="672" width="376" height="228" rx="14" fill="#1e293b"/>
-    <rect x="832" y="672" width="376" height="52" rx="14" fill="#0f766e"/>
-    <rect x="832" y="700" width="376" height="24" fill="#0f766e"/>
-    <text x="1020" y="705" font-size="20" font-weight="800" text-anchor="middle" fill="#ffffff">circular · Orbital</text>
-    <circle cx="1020" cy="800" r="58" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="7 5"/>
-    <g stroke="#2dd4bf" stroke-width="2.5">
-      <line x1="1020" y1="800" x2="1020" y2="742"/><line x1="1020" y1="800" x2="1070" y2="800"/>
-      <line x1="1020" y1="800" x2="1020" y2="858"/><line x1="1020" y1="800" x2="970" y2="800"/>
+    <rect x="32" y="632" width="376" height="276" rx="14" fill="#1e293b"/>
+    <rect x="32" y="632" width="376" height="48" rx="14" fill="#a21caf"/>
+    <rect x="32" y="658" width="376" height="22" fill="#a21caf"/>
+    <text x="220" y="663" font-size="19" font-weight="800" text-anchor="middle" fill="#ffffff">Radial ● · Compacto y uniforme</text>
+    <g stroke="#e879f9" stroke-width="2.2">
+      <line x1="220" y1="774" x2="266" y2="748"/><line x1="220" y1="774" x2="220" y2="826"/><line x1="220" y1="774" x2="174" y2="748"/>
+      <line x1="266" y1="748" x2="286" y2="710"/><line x1="266" y1="748" x2="314" y2="758"/>
+      <line x1="286" y1="710" x2="268" y2="690"/><line x1="286" y1="710" x2="306" y2="698"/>
     </g>
-    <circle cx="1020" cy="800" r="15" fill="#0d9488" stroke="#fff" stroke-width="2.5"/>
-    <circle cx="1020" cy="742" r="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="2.5"/>
-    <circle cx="1070" cy="800" r="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="2.5"/>
-    <circle cx="1020" cy="858" r="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="2.5"/>
-    <circle cx="970" cy="800" r="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="2.5"/>
-    <text x="1020" y="890" font-size="12.5" text-anchor="middle" fill="#5eead4">Hijos en el perímetro de la raíz</text>
+    <circle cx="220" cy="774" r="15" fill="#c026d3" stroke="#fff" stroke-width="2.2"/>
+    <circle cx="266" cy="748" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="2"/>
+    <circle cx="220" cy="826" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="2"/>
+    <circle cx="174" cy="748" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="2"/>
+    <circle cx="286" cy="710" r="8" fill="#1e293b" stroke="#e879f9" stroke-width="2"/>
+    <circle cx="314" cy="758" r="8" fill="#1e293b" stroke="#e879f9" stroke-width="2"/>
+    <circle cx="268" cy="690" r="6" fill="#d946ef"/>
+    <circle cx="306" cy="698" r="6" fill="#d946ef"/>
+    <text x="220" y="868" font-size="12" text-anchor="middle" fill="#f0abfc">Reparto angular igual (availableSpan / count)</text>
+    <text x="220" y="888" font-size="11" text-anchor="middle" fill="#cbd5e1">Radio base ≥ 190 px · respiro 8% entre sectores</text>
+  </g>
+
+  <!-- 10 CIRCULAR ○ -->
+  <g>
+    <rect x="432" y="632" width="376" height="276" rx="14" fill="#1e293b"/>
+    <rect x="432" y="632" width="376" height="48" rx="14" fill="#0f766e"/>
+    <rect x="432" y="658" width="376" height="22" fill="#0f766e"/>
+    <text x="620" y="663" font-size="19" font-weight="800" text-anchor="middle" fill="#ffffff">Circular ○ · Concéntrico y proporcional</text>
+    <circle cx="620" cy="774" r="36" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <circle cx="620" cy="774" r="66" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <circle cx="620" cy="774" r="94" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <g stroke="#2dd4bf" stroke-width="2">
+      <line x1="620" y1="774" x2="651" y2="756"/><line x1="620" y1="774" x2="620" y2="810"/><line x1="620" y1="774" x2="589" y2="756"/>
+      <line x1="651" y1="756" x2="667" y2="727"/><line x1="651" y1="756" x2="684" y2="791"/>
+      <line x1="667" y1="727" x2="644" y2="683"/><line x1="667" y1="727" x2="686" y2="707"/><line x1="667" y1="727" x2="710" y2="750"/>
+    </g>
+    <circle cx="620" cy="774" r="14" fill="#0d9488" stroke="#fff" stroke-width="2.2"/>
+    <circle cx="651" cy="756" r="8" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+    <circle cx="620" cy="810" r="8" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+    <circle cx="589" cy="756" r="8" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+    <circle cx="667" cy="727" r="7" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+    <circle cx="684" cy="791" r="7" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+    <circle cx="644" cy="683" r="5" fill="#5eead4"/>
+    <circle cx="686" cy="707" r="5" fill="#5eead4"/>
+    <circle cx="710" cy="750" r="5" fill="#5eead4"/>
+    <text x="620" y="868" font-size="12" text-anchor="middle" fill="#5eead4">Proporcional al peso de hojas (leafWeight)</text>
+    <text x="620" y="888" font-size="11" text-anchor="middle" fill="#cbd5e1">Radio base ≥ 280 px · ringStep fijo ≥ 220 px</text>
+  </g>
+
+  <!-- 11 MODIFICADORES + HERENCIA -->
+  <g>
+    <rect x="832" y="632" width="376" height="276" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="832" y="632" width="376" height="48" rx="14" fill="#1d4ed8"/>
+    <rect x="832" y="658" width="376" height="22" fill="#1d4ed8"/>
+    <text x="1020" y="663" font-size="18.5" font-weight="800" text-anchor="middle" fill="#ffffff">Modificadores + Mapas Híbridos</text>
+
+    <text x="856" y="712" font-size="13" font-weight="700" fill="#93c5fd">1. Alineación del padre:</text>
+    <rect x="856" y="722" width="328" height="28" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="910" y="741" font-size="11.5" font-weight="600" text-anchor="middle" fill="#94a3b8">Inicio</text>
+    <rect x="965" y="724" width="110" height="24" rx="6" fill="#2563eb"/>
+    <text x="1020" y="741" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">Centro</text>
+    <text x="1130" y="741" font-size="11.5" font-weight="600" text-anchor="middle" fill="#94a3b8">Fin</text>
+
+    <text x="856" y="776" font-size="13" font-weight="700" fill="#93c5fd">2. Densidad (filas / columnas):</text>
+    <rect x="856" y="786" width="328" height="28" rx="8" fill="#0f172a" stroke="#334155"/>
+    <rect x="858" y="788" width="160" height="24" rx="6" fill="#2563eb"/>
+    <text x="938" y="805" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">Simple (1×)</text>
+    <text x="1100" y="805" font-size="11.5" font-weight="600" text-anchor="middle" fill="#94a3b8">Doble (2×)</text>
+
+    <text x="856" y="842" font-size="12.5" font-weight="700" fill="#6ee7b7">• Mapa:</text>
+    <text x="916" y="842" font-size="12" fill="#e2e8f0">global + Restablecer todo el árbol (N)</text>
+    <text x="856" y="864" font-size="12.5" font-weight="700" fill="#fcd34d">• Estilos:</text>
+    <text x="918" y="864" font-size="12" fill="#e2e8f0">override por rama + ↶ Heredar</text>
+    <text x="856" y="886" font-size="12.5" font-weight="700" fill="#c4b5fd">• .mm XML:</text>
+    <text x="930" y="886" font-size="12" fill="#e2e8f0">CHILD_NODES_LAYOUT bidireccional</text>
   </g>
 </svg>

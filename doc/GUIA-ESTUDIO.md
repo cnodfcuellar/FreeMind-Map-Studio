@@ -674,8 +674,10 @@ width, height, side, depth, branchIndex, bounds` por nodo. Proceso:
 
 1. **Medir** (`estimateNodeSize`): tamaño de cada caja según texto, fuente,
    iconos, badges, imagen, tags, notas y forma.
-2. **Colocar** (`computeMindMapLayout`): según los 9 layouts, en 2 pasadas
-   (métricas bottom-up + coordenadas top-down).
+2. **Colocar** (`computeMindMapLayout` + `hybridLayout.ts` en `v3.2`): según los
+   modos polares (`radial`/`circular`) o el **motor híbrido de 2 pasadas** por rama
+   (`childLayout`), con métricas bottom-up + coordenadas top-down, más nodos
+   flotantes y resúmenes con llave (`CanvasSummariesLayer.tsx`).
 3. **Descolisionar** (`resolveLayoutCollisions`): 32 pases que empujan
    subárboles solapados (con margen extra si hay nubes).
 4. **Dibujar aristas** (`generateEdgePath`, `generateRibbonEdgePath`) y
