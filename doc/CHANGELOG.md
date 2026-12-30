@@ -6,6 +6,17 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 4.106] — 2026-12-29: Mock de `jsPDF.save` en `pdfExporter.test.ts` y Limpieza de PDF Temporal
+
+### 🎯 Objetivo y Motivación
+Evitar que la ejecución de tests (`vitest`) genere el archivo residual `Mapa_de_Prueba_Vectorial.pdf` en la raíz del proyecto.
+
+### 🚀 Cambios Realizados
+- **`src/utils/__tests__/pdfExporter.test.ts`**: Añadido `vi.mock('jspdf', ...)` extendiendo la clase real `actual.jsPDF` para interceptar `this.save` (verifica llamada con `'Mapa_de_Prueba_Vectorial.pdf'` sin escribir a disco).
+- Eliminado `Mapa_de_Prueba_Vectorial.pdf` de la raíz del proyecto (`Test-Path` → `False` tras ejecutar la suite `13/13`).
+
+---
+
 ## 📌 [Fase 4.105] — 2026-12-29: Plan Maestro de Mejoras v3 (`doc/PLAN_MEJORAS_V3.md`)
 
 ### 🎯 Objetivo y Motivación

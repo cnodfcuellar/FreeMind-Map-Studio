@@ -1,4 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+
+const mockPdfSave = vi.fn();
+vi.mock('jspdf', async () => {
+  const actual = await vi.importActual<typeof import('jspdf')>('jspdf');
+  class MockedJsPDF extends actual.jsPDF {
+    constructor(...args: ConstructorParameters<typeof actual.jsPDF>) {
+      super(...args);
+      this.save = mockPdfSave as unknown as typeof this.save;
+    }
+  }
+  return { ...actual, jsPDF: MockedJsPDF };
+});
 import {
   computeMapBoundingBox,
   calculatePaginationGrid,
@@ -250,7 +262,10 @@ describe('pdfExporter', () => {
     };
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(mockCtx as any);
     vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(valid1x1Png);
+    mockPdfSave.mockClear();
 
     await expect(downloadDirectPdf(sampleMap, defaultOptions)).resolves.not.toThrow();
+    expect(mockPdfSave).toHaveBeenCalledTimes(1);
+    expect(mockPdfSave).toHaveBeenCalledWith('Mapa_de_Prueba_Vectorial.pdf');
   });
 });
