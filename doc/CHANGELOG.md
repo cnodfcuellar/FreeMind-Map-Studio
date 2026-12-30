@@ -6,6 +6,18 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.2.4] — 2026-12-30: Segundo color en arista local `Doble` y `Grosor de la Arista`
+
+### 🎯 Objetivo y Motivación
+Alcanzar paridad entre `Estilos → Aristas y Propagación` (`NodeEdgeSection.tsx`) y `Mapa → Aristas Globales` (`ThemeTab.tsx`) para las propiedades `edgeSecondaryColor` y `edgeWidth`, que ya estaban soportadas en `MindNode`, `MindMapCanvas.tsx` y `extractNodeStyleBundle`.
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/toolpanel/format/NodeEdgeSection.tsx`:** añadido `<ColorPicker label="Color de la segunda línea" />` dentro del bloque `Estilo de Línea → Doble` (con `Reset`) y `<SliderInput label="Grosor de la Arista" />` (`1–8 px`, paso `0.5`, badge `Auto` y `Reset`) debajo de `Color de la Arista`.
+- **`src/components/organisms/toolpanel/format/__tests__/NodeEdgeSection.test.tsx`:** añadidos 2 tests unitarios cubriendo visibilidad/edición/limpieza de `edgeSecondaryColor` y ajuste/reset de `edgeWidth`.
+- **`doc/FEATURE_TREE.md` + `doc/manual/04-estilos-formas-tramas-y-sombras.md`:** documentados ambos controles en §4.5 y desglosados en `FEATURE_TREE.md` los 6 estilos de línea con sus rangos, pasos y valores por defecto exactos en los 4 bloques (§1 `Aristas`, `FormatTab → NodeEdgeSection`, `CloudsTab → BorderStyleControls` con grosor `0–10px` y `ThemeTab → Aristas Globales`), eliminando todo texto *"parámetros contextuales"* sin abrir.
+
+---
+
 ## 📌 [Docs — Sincronización total y SVGs v3.2] — 2026-12-30
 
 ### 🎯 Objetivo y Motivación

@@ -363,12 +363,12 @@ La cuadrícula **`3×2`** local ofrece los 6 estilos (`Sólido`, `Guiones`, `Pun
 | `dotted` | Forma del punto (`edgeDotShape`) | `● Esfera` / `■ Cuadrado` / `◆ Rombo` | `Círculo` / `Cuadrado` / `Rombo` |
 | `dotted` | Separación (`edgeDotSpacing`) | **`Separación`**: `4–32 px`, paso `1 px`, def `9px` | **`Espaciado de puntos`**: `4–24 px`, paso `1 px`, def `9px` |
 | `double` | Separación (`edgeBorderGap`) | **`Separación entre líneas`**: `2–16 px`, paso `1 px`, def `4px` | **`Separación entre líneas`**: `2–14 px`, paso `0.5 px`, def `4px` |
-| `double` | 2.º color (`edgeSecondaryColor`) | **No expuesto en el panel local** | **`Color de la segunda línea`** (`ColorPicker` con `Reset`) |
+| `double` | 2.º color (`edgeSecondaryColor`) | **`Color de la segunda línea`** (`ColorPicker` con `Reset`, desde `v3.2` Fase 5.2.4) | **`Color de la segunda línea`** (`ColorPicker` con `Reset`) |
 | `zigzag` | Altura de picos (`edgeZigzagHeight`) | **`Altura picos`**: `2–20 px`, paso `0.5 px`, def `9.5px` | **`Altura de picos`**: `3–20 px`, paso `0.5 px`, def `8px` |
 | `zigzag` | Frecuencia (`edgeZigzagFreq`) | **`Frecuencia`**: `6–40 px`, paso `1 px`, def `19px` | **`Frecuencia (ancho)`**: `8–40 px`, paso `1 px`, def `16px` |
 | `wavy` | Altura de onda (`edgeWaveHeight`) | **`Altura ondas`**: `2–20 px`, paso `0.5 px`, def `10px` | **`Altura de onda`**: `3–20 px`, paso `0.5 px`, def `8px` |
 | `wavy` | Ancho de onda (`edgeWaveWidth`) | **`Ancho onda`**: `8–50 px`, paso `1 px`, def `36px` | **`Ancho de onda`**: `10–50 px`, paso `1 px`, def `24px` |
-| *(todos)* | Grosor de arista (`edgeWidth`) | **No expuesto en el panel local** | **`Grosor de Aristas Global`**: `1–8 px`, paso `0.5 px`, def `2.5px` |
+| *(todos)* | Grosor de arista (`edgeWidth`) | **`Grosor de la Arista`**: `1–8 px`, paso `0.5 px`, def `Auto` (con `Reset`, desde `v3.2` Fase 5.2.4) | **`Grosor de Aristas Global`**: `1–8 px`, paso `0.5 px`, def `2.5px` |
 
 ### 4. Color de la arista y Sombra de la Rama (Sombra #5 local)
 - **`Color de la Arista`** (`edgeColor`): `ColorPicker` con `Reset`.

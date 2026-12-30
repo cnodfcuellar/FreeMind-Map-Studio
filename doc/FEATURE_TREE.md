@@ -121,7 +121,13 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │   │   ├── 7 Formas: Curva (bezier) · Recta (linear) · Escuadra (sharp) · Horiz. (horizontal) ·
 │   │   │             Corchete 45° (bracket) · Corch. 90° (bracket-square) · Oculta (hidden) — todas en Árbol ↓
 │   │   ├── 4 Perfiles de grosor (Ribbon): Uniforme (═) · Cónica (◣) · Huso (◆) · Reloj (⧖)
-│   │   ├── 6 Estilos de línea con parámetros contextuales + grosor (1–8px)
+│   │   ├── 6 Estilos de línea + Grosor de la Arista (1–8px, paso 0.5):
+│   │   │   ├── Sólido (solid)
+│   │   │   ├── Guiones (dashed): Largo de guión · Espacio
+│   │   │   ├── Puntos (dotted): Forma (Esfera/Cuadrado/Rombo) · Separación
+│   │   │   ├── Doble (double): Separación entre líneas · Color de la segunda línea (bicolor)
+│   │   │   ├── Zigzag (zigzag): Altura picos · Frecuencia
+│   │   │   └── Ondulado (wavy): Altura ondas · Ancho onda
 │   │   └── Color: uniforme, por nodo, Multicolor por rama o Randomizar
 │   │
 │   ├── 6 Sombras independientes (Switch ON/OFF + presets + desenfoque + desplazamiento Y + color)
@@ -349,7 +355,7 @@ Interfaz actual de FreeMind Map Studio
 │   │   │   ├── Imagen (ImageBackgroundControls): URL / Upload DataURL, modo (cover/contain/tile/fit) y opacidad
 │   │   │   └── Transparente
 │   │   ├── 3. Borde, Contorno y Sombra
-│   │   │   ├── BorderStyleControls (6 estilos de línea + parámetros contextuales):
+│   │   │   ├── BorderStyleControls (6 estilos de línea):
 │   │   │   │   ├── Sólido (solid)
 │   │   │   │   ├── Guiones (dashed): Largo guión (2–32px) + Espacio (2–32px)
 │   │   │   │   ├── Puntos (dotted): forma (Círculo/Cuadrado/Rombo) + Separación (2–24px)
@@ -362,7 +368,15 @@ Interfaz actual de FreeMind Map Studio
 │   │   ├── 4. Arista Local y Propagación (NodeEdgeSection)
 │   │   │   ├── 7 formas de arista: Curva (bezier) · Recta (linear) · Escuadra (sharp) · Horiz. (horizontal) · Bisel 45° (bracket-bevel-45) · Ortogonal (bracket-square) · Bisel Simple (bracket)
 │   │   │   ├── 4 perfiles de grosor (Ribbon): Uniforme (═) · Cónica (◣) · Huso (◆) · Reloj (⧖)
-│   │   │   ├── 6 estilos de línea: Sólido (solid) · Guiones (dashed) · Puntos (dotted) · Doble (double) · Zigzag (zigzag) · Ondulado (wavy) + parámetros contextuales + ColorPicker arista
+│   │   │   ├── 6 estilos de línea:
+│   │   │   │   ├── Sólido (solid)
+│   │   │   │   ├── Guiones (dashed): Largo guión (2–32px, paso 1, def 10px) · Espacio (2–32px, paso 1, def 11px)
+│   │   │   │   ├── Puntos (dotted): Forma (● Esfera (circle) · ■ Cuadrado (square) · ◆ Rombo (diamond)) · Separación (4–32px, paso 1, def 9px)
+│   │   │   │   ├── Doble (double): Separación entre líneas (2–16px, paso 1, def 4px) · Color de la segunda línea (ColorPicker + Reset)
+│   │   │   │   ├── Zigzag (zigzag): Altura picos (2–20px, paso 0.5, def 9.5px) · Frecuencia (6–40px, paso 1, def 19px)
+│   │   │   │   └── Ondulado (wavy): Altura ondas (2–20px, paso 0.5, def 10px) · Ancho onda (8–50px, paso 1, def 36px)
+│   │   │   ├── Color de la Arista (ColorPicker + Reset)
+│   │   │   ├── Grosor de la Arista (1–8px, paso 0.5, badge Auto + Reset)
 │   │   │   ├── Sombra de Rama Local (Sombra #5) → Switch ON/OFF, 3 presets (Suave/3D/Glow),
 │   │   │   │   Slider Desenfoque (1–20px), Desplazamiento Y (0–16px) y ColorPicker
 │   │   │   └── Propagación en lote: [Aplicar Estilo a Hijos] (DFS) · [Aplicar Estilo a Hermanos]
@@ -400,7 +414,13 @@ Interfaz actual de FreeMind Map Studio
 │   │   │   ├── BackgroundModeSelector (5 modos: Sólido, Degradado 4 dir., Trama 8 patrones SVG, Imagen, Transparente)
 │   │   │   └── ColorPicker + Slider Opacidad de Fondo (0–100%)
 │   │   └── 3. Borde y Sombra
-│   │       ├── BorderStyleControls (6 estilos de línea + Doble bicolor + parámetros contextuales, grosor 0–6px)
+│   │       ├── BorderStyleControls (6 estilos de línea + Color del Borde + Grosor 0–10px, paso 0.5, def 1.5px):
+│   │       │   ├── Sólido (solid)
+│   │       │   ├── Guiones (dashed): Largo guión (2–32px, paso 1, def 10px) · Espacio (2–32px, paso 1, def 11px)
+│   │       │   ├── Puntos (dotted): Forma (Esfera · Cuadrado · Rombo) · Separación (2–24px, paso 1, def 9px)
+│   │       │   ├── Doble (double): Separación (1–16px, paso 0.5, def 4px) · Color Línea Interior · Color Línea Exterior
+│   │       │   ├── Zigzag (zigzag): Altura picos (2–20px, paso 0.5, def 9.5px) · Frecuencia (6–40px, paso 1, def 19px)
+│   │       │   └── Ondulado (wavy): Altura ondas (2–20px, paso 0.5, def 10px) · Ancho onda (12–60px, paso 1, def 36px)
 │   │       └── Sombra de Nube (Sombra #4) → Switch ON/OFF, 4 presets (Suave/Isla/Profunda/Glow),
 │   │           Sliders Intensidad (10–95%), Desenfoque (4–48px), Desplazamiento Y (0–30px) y ColorPicker
 │   │
@@ -421,8 +441,13 @@ Interfaz actual de FreeMind Map Studio
 │       ├── 4. Aristas Globales:
 │       │      ├── 7 formas: Curva · Recta · Escuadra · Horiz. · Corchete · Corch. 90° · Oculta
 │       │      ├── 4 perfiles (Ribbon): Uniforme (═) · Cónica (◣) · Huso (◆) · Reloj (⧖)
-│       │      ├── 6 estilos de línea + parámetros contextuales (guiones largo/espacio, puntos forma/sep.,
-│       │      │   Doble sep. + Color de la segunda línea, zigzag altura/frec., ondulado altura/ancho)
+│       │      ├── 6 estilos de línea:
+│       │      │   ├── Sólido (solid)
+│       │      │   ├── Guiones (dashed): Largo del guion (4–32px, paso 1, def 10px) · Espacio entre guiones (2–24px, paso 1, def 8px)
+│       │      │   ├── Puntos (dotted): Forma (Círculo · Cuadrado · Rombo) · Espaciado de puntos (4–24px, paso 1, def 9px)
+│       │      │   ├── Doble (double): Separación entre líneas (2–14px, paso 0.5, def 4px) · Color de la segunda línea (ColorPicker + Reset)
+│       │      │   ├── Zigzag (zigzag): Altura de picos (3–20px, paso 0.5, def 8px) · Frecuencia (ancho) (8–40px, paso 1, def 16px)
+│       │      │   └── Ondulado (wavy): Altura de onda (3–20px, paso 0.5, def 8px) · Ancho de onda (10–50px, paso 1, def 24px)
 │       │      ├── Slider Grosor (1–8px) + Multicolor / Randomizar / ColorPicker uniforme
 │       │      └── Sombra Global de Aristas (Sombra #5) → Switch ON/OFF, 3 presets (Suave/3D/Glow), Blur, Y y Color
 │       ├── 5. Espaciado del Árbol: Separación horizontal (20–150px) · Separación vertical (4–60px)

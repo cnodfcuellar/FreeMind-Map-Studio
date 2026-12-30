@@ -305,7 +305,7 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
           )}
 
           {(selectedNode.edgeBorderStyle === 'double' || selectedNode.edgeDash === 'double') && (
-            <div className="pt-1 animate-in fade-in duration-150">
+            <div className="space-y-2.5 pt-1 animate-in fade-in duration-150">
               <SliderInput
                 label="Separación entre líneas"
                 value={selectedNode.edgeBorderGap !== undefined ? selectedNode.edgeBorderGap : 4}
@@ -315,6 +315,12 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
                 unit="px"
                 badge={`${selectedNode.edgeBorderGap !== undefined ? selectedNode.edgeBorderGap : 4}px`}
                 onChange={(val) => onUpdateNode(selectedNode.id, { edgeBorderGap: val })}
+              />
+              <ColorPicker
+                label="Color de la segunda línea"
+                value={selectedNode.edgeSecondaryColor}
+                onChange={(c) => onUpdateNode(selectedNode.id, { edgeSecondaryColor: c })}
+                onClear={() => onUpdateNode(selectedNode.id, { edgeSecondaryColor: undefined })}
               />
             </div>
           )}
@@ -375,6 +381,18 @@ export const NodeEdgeSection: React.FC<NodeEdgeSectionProps> = ({
           value={selectedNode.edgeColor}
           onChange={(c) => onUpdateNode(selectedNode.id, { edgeColor: c })}
           onClear={() => onUpdateNode(selectedNode.id, { edgeColor: undefined })}
+        />
+
+        <SliderInput
+          label="Grosor de la Arista"
+          value={selectedNode.edgeWidth ?? 2.5}
+          min={1}
+          max={8}
+          step={0.5}
+          unit="px"
+          badge={selectedNode.edgeWidth !== undefined ? `${selectedNode.edgeWidth}px` : 'Auto'}
+          onChange={(val) => onUpdateNode(selectedNode.id, { edgeWidth: val })}
+          onReset={() => onUpdateNode(selectedNode.id, { edgeWidth: undefined })}
         />
 
         {/* Sombra de la Arista del Nodo */}
