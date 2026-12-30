@@ -6,6 +6,29 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.2.5] — 2026-12-30: Sección colapsable `Nodos Flotantes` en `OutlineView`
+
+### 🎯 Objetivo y Motivación
+Mostrar los nodos flotantes libres en el Panel de Esquema siguiendo el patrón más claro del sector (XMind / MindManager), aprobado en `propuesta_flotantes_en_esquema.svg`: agrupados al final del árbol principal, fuera de la numeración automática y con reincorporación en 1 clic.
+
+### 🚀 Cambios Realizados
+- **`src/components/OutlineView.tsx`:** añadida sección colapsable **`Nodos Flotantes`** (visible solo cuando existen flotantes) con divisor punteado ámbar, contador numérico, etiqueta `Sin numerar`, icono distintivo ámbar `StickyNote`, filtrado integrado con el buscador del esquema, exclusión de duplicados del árbol principal y botón hover **`Reincorporar al árbol`** (`CornerUpLeft`, prop `onReattachFreeNode`).
+- **`src/App.tsx`:** cableado `onReattachFreeNode={(id) => handleToggleFreeFloating(id)}` desde `useMindMapStore` hacia `<OutlineView />`.
+- **`src/components/__tests__/OutlineView.test.tsx`:** 3 tests unitarios cubriendo ocultamiento sin flotantes, exclusión de numeración, plegado/desplegado, búsqueda integrada, selección y `onReattachFreeNode`.
+- **`doc/FEATURE_TREE.md` + `doc/manual/02-nodos-esquema-e-historial.md`:** documentada la nueva sección `Nodos Flotantes` en `OutlineView`.
+
+---
+
+## 📌 [Docs — Regla global de cero resúmenes en `FEATURE_TREE.md`] — 2026-12-30
+
+### 🎯 Objetivo y Motivación
+Fijar como regla permanente obligatoria para todos los agentes que `doc/FEATURE_TREE.md` nunca debe resumir opciones, controles, parámetros ni comandos.
+
+### 🚀 Cambios Realizados
+- **`AGENTS.md`:** añadida en `## Global rules (user-mandated)` la prohibición estricta de resumir en `doc/FEATURE_TREE.md` (sin *"etc."*, *"entre otros"*, *"parámetros contextuales"* ni conteos sin desglosar; cada opción debe listarse literalmente con sus etiquetas, rangos, pasos y valores por defecto).
+
+---
+
 ## 📌 [Fase 5.2.4] — 2026-12-30: Segundo color en arista local `Doble` y `Grosor de la Arista`
 
 ### 🎯 Objetivo y Motivación

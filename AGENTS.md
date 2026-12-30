@@ -15,6 +15,7 @@ Offline mindmap editor. React 19 + TS 5.8 + Vite 6 + Tailwind v4 + Zustand 5. No
 ## Global rules (user-mandated)
 
 - **Docs on every change:** after any code change, IMMEDIATELY update `doc/CHANGELOG.md` (motivo + qué cambió, newest first at top; Fases 0–4.30 archived in `doc/archive/CHANGELOG_2026_Fases_0_4.30.md`) and pertinent docs (`doc/`, `doc/img/`, `doc/DESIGN.md`). Don't batch.
+- **`doc/FEATURE_TREE.md` — cero resúmenes (prohibición estricta):** queda terminantemente prohibido resumir opciones, controles, parámetros o comandos en `doc/FEATURE_TREE.md` (sin abreviaciones tipo *"etc."*, *"entre otros"*, *"parámetros contextuales"* ni conteos sin desglosar). Este archivo es el registro exhaustivo de **todas** las opciones que ofrece el proyecto y debe enumerar literalmente cada una con sus etiquetas, rangos, pasos y valores por defecto.
 - **No auto-commit:** NEVER run `git commit`/`git push` unprompted. Accumulate and WAIT for "respalda"/"guarda"/"haz un commit".
 - **Python scripts:** new `.py` files live in `.py/` (run from there). Exception: root `enrich_shapes.py` predates this — don't move without asking.
 - **Agent instructions:** new base instructions go in `.opencode/agent/` (existing: `test-writer.md`, `qa-tester.md`; commands in `.opencode/command/`: `cover.md`, `regression.md`). Do NOT move `doc/DESIGN.md` — README and `PROJECT_ARCHITECTURE.md` link to its path.

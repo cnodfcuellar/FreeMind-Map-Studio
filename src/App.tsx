@@ -114,6 +114,7 @@ export default function App() {
     handlePasteFormat,
     handleCreateSummaryNode,
     handleAddFreeNode,
+    handleToggleFreeFloating,
     updateMapAutoNumbering,
   } = store;
 
@@ -499,6 +500,7 @@ export default function App() {
           onToggleFold={(fid) => handleToggleFold(fid)}
           onFoldAll={handleFoldAll}
           onUnfoldAll={handleUnfoldAll}
+          onReattachFreeNode={(id) => handleToggleFreeFloating(id)}
           onClose={() => setIsOutlineOpen(false)}
         />
       }

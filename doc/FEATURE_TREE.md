@@ -292,9 +292,13 @@ Interfaz actual de FreeMind Map Studio
 ├── 📋 OutlineView (panel izquierdo; Alt+O)
 │   ├── Cabecera: contador total de nodos · buscador interno (filtra por título, cuerpo y #tags conservando
 │   │   ancestros y resaltando coincidencias en ámbar) · [Desplegar todas] · [Plegar todas] · [Maximizar / Restaurar] · [Cerrar]
-│   └── Por fila de nodo: flecha plegar/desplegar rama · punto de color · iconos vectoriales · badge de progreso %
-│       (verde en 100%) · edición inline con doble clic (Enter crea hermano · Tab crea hijo · Esc cancela) ·
-│       indicador de nota · enlace clicable · + hijo · eliminar
+│   ├── Por fila de nodo: flecha plegar/desplegar rama · punto de color (o icono ámbar StickyNote en flotantes) ·
+│   │   iconos vectoriales · prefijo de numeración jerárquica (omitido en flotantes) · badge de progreso % (verde en 100%) ·
+│   │   edición inline con doble clic (Enter crea hermano · Tab crea hijo · Esc cancela) · indicador de nota · enlace clicable ·
+│   │   acciones hover: [+ Agregar nodo hijo (Tab)] · [↩ Reincorporar al árbol] (solo flotantes) · [Eliminar nodo (Supr)] (oculto en raíz)
+│   └── Sección colapsable Nodos Flotantes (v3.2 Fase 5.2.5; visible solo si existen nodos con isFreeFloating):
+│       ├── Divisor punteado ámbar + cabecera colapsable: chevron desplegar/plegar · icono StickyNote · etiqueta "Nodos Flotantes" · badge contador · etiqueta "Sin numerar"
+│       └── Lista recursiva de cada nodo flotante raíz y sus descendientes (integrada con el buscador interno y clic para enfocar en el lienzo)
 │
 ├── 🧭 ToolPanel (panel derecho; Alt+P — "Panel de Propiedades", botón ×, 6 pestañas y "Desplegar todo | Plegar todo")
 │   │

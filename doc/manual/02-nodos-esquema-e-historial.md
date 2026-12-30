@@ -231,7 +231,16 @@ Cada fila aplica una sangría izquierda de `depth * 18 + 10` px y contiene, de i
 | **Indicador de nota** | Icono `FileText` (`title="Tiene nota"`) si `node.note` tiene contenido (indicador informativo). |
 | **Enlace clicable** | Si `node.link` existe, renderiza `<a href={node.link} target="_blank" rel="noreferrer" title="Enlace: <url>">` con icono `ExternalLink` y `stopPropagation()`. |
 | **Botón `+` hijo (hover)** | Visible al pasar el cursor sobre la fila (`group-hover:opacity-100`): icono `Plus` (`title="Agregar nodo hijo (Tab)"`). |
+| **Botón `↩` reincorporar (hover, solo flotantes)** | Visible en nodos `isFreeFloating` cuando existe `onReattachFreeNode`: icono `CornerUpLeft` (`title="Reincorporar al árbol"`). |
 | **Botón eliminar (hover)** | Visible en hover y **oculto en la raíz** (`!isRoot`): icono `Trash2` (`title="Eliminar nodo (Supr)"`). |
+
+### Sección colapsable `Nodos Flotantes` (`v3.2` Fase 5.2.5)
+
+Siguiendo el patrón XMind / MindManager, cuando el mapa contiene al menos un nodo con `isFreeFloating === true`, al final del árbol principal aparece un divisor punteado ámbar seguido de la cabecera colapsable **`Nodos Flotantes`** (badge con el total visible y etiqueta **`Sin numerar`**):
+- Si no existen nodos flotantes, la sección permanece oculta.
+- Cada nodo flotante sustituye el punto circular por el icono ámbar **`StickyNote`**, mantiene sus subnodos indentados debajo y **no recibe prefijo de numeración automática**.
+- Se integra con el buscador interno de `OutlineView` (se expande automáticamente durante la búsqueda y muestra el nodo flotante si coincide él o alguno de sus descendientes).
+- El clic enfoca y centra el nodo en el lienzo; el botón hover **`↩ Reincorporar al árbol`** lo devuelve a su padre original (o a la raíz si ya no existe).
 
 ---
 

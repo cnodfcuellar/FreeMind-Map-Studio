@@ -19,6 +19,8 @@ import {
   FolderClosed,
   ChevronsUpDown,
   PanelLeftClose,
+  StickyNote,
+  CornerUpLeft,
 } from 'lucide-react';
 
 // Utility removed: now uses shared WCAG getContrastSafeColor from '../utils/contrast'
@@ -37,6 +39,7 @@ interface OutlineViewProps {
   onToggleFold: (id: string) => void;
   onFoldAll?: () => void;
   onUnfoldAll?: () => void;
+  onReattachFreeNode?: (id: string) => void;
   onClose: () => void;
 }
 
@@ -54,16 +57,32 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
   onToggleFold,
   onFoldAll,
   onUnfoldAll,
+  onReattachFreeNode,
   onClose,
 }) => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearch, setShowSearch] = useState(false);
+  const [isFloatingOpen, setIsFloatingOpen] = useState(true);
   const isDarkUi = useIsDarkUi();
 
   const rootNode = mindMap.nodes[mindMap.rootId];
   const totalNodesCount = useMemo(() => Object.keys(mindMap.nodes).length, [mindMap.nodes]);
   const numberingMap = useMemo(() => computeNodeNumberingMap(mindMap), [mindMap]);
+
+  // Nodos flotantes raíz (excluye subnodos que ya cuelgan de otro nodo flotante)
+  const floatingRoots = useMemo(() => {
+    const allNodes = Object.values(mindMap.nodes) as MindNode[];
+    return allNodes.filter((n) => {
+      if (!n.isFreeFloating) return false;
+      let curr = n.parentId;
+      while (curr) {
+        if (mindMap.nodes[curr]?.isFreeFloating) return false;
+        curr = mindMap.nodes[curr]?.parentId;
+      }
+      return true;
+    });
+  }, [mindMap.nodes]);
 
   // Compute matched node IDs if search query exists
   const matchedNodeIds = useMemo(() => {
@@ -91,7 +110,11 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
 
   if (!isOpen || !rootNode) return null;
 
-  const renderOutlineNode = (nodeId: string, depth: number = 0) => {
+  const visibleFloatingRoots = matchedNodeIds
+    ? floatingRoots.filter((n) => matchedNodeIds.has(n.id))
+    : floatingRoots;
+
+  const renderOutlineNode = (nodeId: string, depth: number = 0, isFloatingBranch: boolean = false) => {
     const node = mindMap.nodes[nodeId];
     if (!node) return null;
 
@@ -103,7 +126,14 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
     const isSelected = selectedNodeId === node.id;
     const isEditing = editingId === node.id;
     const isRoot = node.id === mindMap.rootId;
-    const hasChildren = node.children && node.children.length > 0;
+    const isFloating = Boolean(node.isFreeFloating);
+    const visibleChildren = (node.children || []).filter((childId) => {
+      const child = mindMap.nodes[childId];
+      if (!child) return false;
+      if (!isFloatingBranch && child.isFreeFloating) return false;
+      return true;
+    });
+    const hasChildren = visibleChildren.length > 0;
     const isSearchMatch =
       searchQuery.trim() &&
       (node.text?.toLowerCase().includes(searchQuery.toLowerCase().trim()) ||
@@ -118,7 +148,9 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
           onClick={() => onSelectNode(node.id)}
           className={`flex items-start gap-1.5 py-1.5 pr-2.5 border-l-2 transition-all cursor-pointer group text-xs ${
             isSelected
-              ? 'bg-blue-50/90 dark:bg-blue-950/50 border-blue-600 dark:border-blue-400 text-blue-950 dark:text-blue-100 font-medium shadow-2xs'
+              ? isFloating
+                ? 'bg-amber-50/90 dark:bg-amber-950/50 border-amber-500 text-amber-950 dark:text-amber-100 font-medium shadow-2xs'
+                : 'bg-blue-50/90 dark:bg-blue-950/50 border-blue-600 dark:border-blue-400 text-blue-950 dark:text-blue-100 font-medium shadow-2xs'
               : isSearchMatch
               ? 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-400 text-[var(--sp-text)]'
               : 'border-transparent hover:bg-[var(--sp-hover)] text-[var(--sp-text)]'
@@ -146,12 +178,16 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
             )}
           </div>
 
-          {/* Node Bullet / Dot */}
-          <div className="pt-1.5 shrink-0">
-            <span
-              style={{ backgroundColor: node.color || (isRoot ? '#2563eb' : '#64748b') }}
-              className={`w-2 h-2 rounded-full block ${isRoot ? 'ring-2 ring-blue-300' : ''}`}
-            />
+          {/* Node Bullet / Dot (distintivo ámbar para nodos flotantes) */}
+          <div className={`${isFloating ? 'pt-0.5' : 'pt-1.5'} shrink-0`}>
+            {isFloating ? (
+              <StickyNote className="w-3 h-3 text-amber-500" aria-hidden="true" />
+            ) : (
+              <span
+                style={{ backgroundColor: node.color || (isRoot ? '#2563eb' : '#64748b') }}
+                className={`w-2 h-2 rounded-full block ${isRoot ? 'ring-2 ring-blue-300' : ''}`}
+              />
+            )}
           </div>
 
           {/* Icons */}
@@ -290,6 +326,20 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
             >
               <Plus className="w-3 h-3" />
             </button>
+            {isFloating && onReattachFreeNode && (
+              <button
+                type="button"
+                title="Reincorporar al árbol"
+                aria-label="Reincorporar al árbol"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onReattachFreeNode(node.id);
+                }}
+                className="p-1 text-amber-600 hover:text-amber-800 hover:bg-amber-100/80 dark:hover:bg-amber-950/60 rounded"
+              >
+                <CornerUpLeft className="w-3 h-3" />
+              </button>
+            )}
             {!isRoot && (
               <button
                 title="Eliminar nodo (Supr)"
@@ -308,7 +358,7 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
         {/* Render Children Recursively if not folded */}
         {!node.folded && hasChildren && (
           <div className="flex flex-col">
-            {node.children.map((childId) => renderOutlineNode(childId, depth + 1))}
+            {visibleChildren.map((childId) => renderOutlineNode(childId, depth + 1, isFloatingBranch || isFloating))}
           </div>
         )}
       </div>
@@ -426,6 +476,44 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
       {/* Outline Tree List Content */}
       <div className="flex-1 overflow-y-auto py-2.5 space-y-0.5">
         {renderOutlineNode(mindMap.rootId, 0)}
+
+        {/* Sección colapsable dedicada: Nodos Flotantes (patrón XMind / MindManager) */}
+        {visibleFloatingRoots.length > 0 && (
+          <div className="mt-2 pt-2 border-t border-dashed border-amber-300/80 dark:border-amber-700/60">
+            <button
+              type="button"
+              aria-expanded={isFloatingOpen || Boolean(searchQuery.trim())}
+              onClick={() => setIsFloatingOpen((v) => !v)}
+              className="w-full px-3 py-1.5 flex items-center justify-between gap-2 text-left bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100/70 dark:hover:bg-amber-950/50 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-1.5 min-w-0">
+                {isFloatingOpen || searchQuery.trim() ? (
+                  <ChevronDown className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                ) : (
+                  <ChevronRight className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                )}
+                <StickyNote className="w-3 h-3 text-amber-500 shrink-0" />
+                <span className="text-[11px] font-bold text-amber-900 dark:text-amber-200 truncate">
+                  Nodos Flotantes
+                </span>
+                <span className="px-1.5 py-0.2 rounded-full bg-amber-200/80 dark:bg-amber-900/70 text-[10px] font-bold text-amber-900 dark:text-amber-200 shrink-0">
+                  {visibleFloatingRoots.length}
+                </span>
+              </span>
+              <span className="text-[9.5px] font-semibold text-amber-700/80 dark:text-amber-400 shrink-0">
+                Sin numerar
+              </span>
+            </button>
+
+            {(isFloatingOpen || Boolean(searchQuery.trim())) && (
+              <div className="pt-1 space-y-0.5">
+                {visibleFloatingRoots.map((floatingNode) =>
+                  renderOutlineNode(floatingNode.id, 0, true)
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Outline Footer Helper */}
