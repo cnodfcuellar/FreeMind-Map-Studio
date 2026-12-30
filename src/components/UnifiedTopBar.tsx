@@ -48,6 +48,7 @@ import {
   ChevronsDownUp,
   ChevronsUpDown,
   Crosshair,
+  StickyNote,
 } from 'lucide-react';
 
 export interface UnifiedTopBarProps {
@@ -76,6 +77,7 @@ export interface UnifiedTopBarProps {
   onOpenHistoryTimeline?: () => void;
   onAddChild: () => void;
   onAddSibling: () => void;
+  onAddFreeNode?: () => void;
   onDeleteNode: () => void;
   onToggleFold?: () => void;
   onUnfoldOneLevel?: () => void;
@@ -113,7 +115,7 @@ export interface UnifiedTopBarProps {
   onOpenPresentationExportModal?: () => void;
 }
 
-type OpenPopover = 'menu' | 'autoArrange' | 'visibility' | 'presentation' | 'export' | null;
+type OpenPopover = 'menu' | 'addNode' | 'autoArrange' | 'visibility' | 'presentation' | 'export' | null;
 
 export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
   mindMap,
@@ -136,6 +138,7 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
   onOpenHistoryTimeline,
   onAddChild,
   onAddSibling,
+  onAddFreeNode,
   onDeleteNode,
   onToggleFold,
   onUnfoldOneLevel,
@@ -595,24 +598,119 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
 
         <div className="w-px h-4 bg-white/15 mx-1" />
 
-        <button
-          type="button"
-          title="Agregar Nodo Hijo (Tab o Insert)"
-          onClick={onAddChild}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-colors cursor-pointer"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Hijo</span>
-        </button>
-        <button
-          type="button"
-          title="Agregar Nodo Hermano (Enter)"
-          onClick={onAddSibling}
-          className="flex items-center gap-1 px-2 py-1 rounded-full text-emerald-300 hover:bg-white/10 font-semibold text-xs transition-colors cursor-pointer"
-        >
-          <FolderPlus className="w-3.5 h-3.5" />
-          <span className="hidden lg:inline">Hermano</span>
-        </button>
+        <div className="relative shrink-0">
+          <div className="flex items-center rounded-full bg-blue-600 text-white overflow-hidden">
+            <button
+              type="button"
+              title="Agregar Nodo Hijo (Tab o Insert)"
+              onClick={() => {
+                onAddChild();
+                closeAll();
+              }}
+              className="flex items-center gap-1 pl-2.5 pr-2 py-1 hover:bg-blue-500 font-semibold text-xs transition-colors cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Hijo</span>
+            </button>
+            <div className="w-px h-4 bg-white/30" />
+            <button
+              type="button"
+              title="Más tipos de nodo (Hijo, Hermano, Flotante)"
+              aria-expanded={openPopover === 'addNode'}
+              onClick={() => togglePopover('addNode')}
+              className="px-1.5 py-1 hover:bg-blue-500 transition-colors cursor-pointer"
+            >
+              <ChevronDown
+                className={`w-3 h-3 transition-transform duration-150 ${
+                  openPopover === 'addNode' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+          </div>
+
+          {openPopover === 'addNode' && (
+            <div className="absolute top-full left-0 mt-2 w-64 bg-[var(--sp-pop)] backdrop-blur-md text-[var(--sp-text)] rounded-2xl border border-[var(--sp-border)] shadow-2xl p-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <button
+                type="button"
+                onClick={() => {
+                  onAddChild();
+                  closeAll();
+                }}
+                className="w-full px-2.5 py-2 rounded-xl text-left flex items-center justify-between gap-2 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    <Plus className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-bold leading-tight">Nodo Hijo</span>
+                    <span className="block text-[10px] text-[var(--sp-muted)] truncate">
+                      Subrama del nodo activo
+                    </span>
+                  </span>
+                </span>
+                <kbd className="text-[10px] bg-[var(--sp-bg2)] border border-[var(--sp-border)] text-[var(--sp-muted)] px-1.5 py-0.5 rounded font-mono shrink-0">
+                  Tab
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onAddSibling();
+                  closeAll();
+                }}
+                className="w-full px-2.5 py-2 rounded-xl text-left flex items-center justify-between gap-2 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <FolderPlus className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-bold leading-tight">Nodo Hermano</span>
+                    <span className="block text-[10px] text-[var(--sp-muted)] truncate">
+                      Mismo nivel jerárquico
+                    </span>
+                  </span>
+                </span>
+                <kbd className="text-[10px] bg-[var(--sp-bg2)] border border-[var(--sp-border)] text-[var(--sp-muted)] px-1.5 py-0.5 rounded font-mono shrink-0">
+                  Enter
+                </kbd>
+              </button>
+
+              {onAddFreeNode && (
+                <>
+                  <div className="my-1 border-t border-[var(--sp-border)]" />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onAddFreeNode();
+                      closeAll();
+                    }}
+                    className="w-full px-2.5 py-2 rounded-xl text-left flex items-center justify-between gap-2 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <StickyNote className="w-3.5 h-3.5" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-xs font-bold leading-tight">
+                          Nodo Flotante (Post-it)
+                        </span>
+                        <span className="block text-[10px] text-[var(--sp-muted)] truncate">
+                          Libre en el lienzo, sin arista
+                        </span>
+                      </span>
+                    </span>
+                    <kbd className="text-[9.5px] bg-amber-100/80 dark:bg-amber-950/70 border border-amber-300/70 dark:border-amber-800 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded font-mono shrink-0">
+                      Ctrl+Clic
+                    </kbd>
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+        </div>
         <button
           type="button"
           title="Eliminar Nodo Seleccionado (Supr / Delete)"

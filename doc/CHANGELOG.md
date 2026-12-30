@@ -6,6 +6,17 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.2.3] — 2026-12-30: Botón split único `[ + Hijo | ▾ ]` para crear nodos
+
+### 🎯 Objetivo y Motivación
+Ahorrar espacio horizontal en la píldora central de `UnifiedTopBar` y hacer visible el acceso a **`Nodo Flotante (Post-it)`** (implementando `propuesta_boton_unico_nodos.svg`).
+
+### 🚀 Cambios Realizados
+- **`src/components/UnifiedTopBar.tsx` + `src/App.tsx`:** unificados `+ Hijo` y `+ Hermano` en un solo botón split azul **`[ + Hijo | ▾ ]`**. El clic directo crea un hijo; la flecha `▾` despliega **`Nodo Hijo (Tab)`**, **`Nodo Hermano (Enter)`** y **`Nodo Flotante (Post-it · Ctrl+Clic)`**.
+- **`src/components/__tests__/UnifiedTopBar.test.tsx`:** actualizada la aserción de la barra compacta y añadido test del desplegable `Hijo / Hermano / Nodo Flotante`.
+
+---
+
 ## 📌 [Fase 5.2.2] — 2026-12-30: Selector de Layouts unificado (Opción B: Dirección + Ajustes)
 
 ### 🎯 Objetivo y Motivación

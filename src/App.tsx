@@ -381,6 +381,7 @@ export default function App() {
           onOpenHistoryTimeline={() => setIsHistoryModalOpen(true)}
           onAddChild={() => handleAddChild()}
           onAddSibling={() => handleAddSibling()}
+          onAddFreeNode={() => handleAddFreeNode(220, -120)}
           onDeleteNode={() => handleDeleteNode()}
           onToggleFold={() => handleToggleFold()}
           onUnfoldOneLevel={() => handleUnfoldOneLevel()}

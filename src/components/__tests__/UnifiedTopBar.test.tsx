@@ -51,7 +51,8 @@ describe('UnifiedTopBar', () => {
     expect(screen.getByText('Menú')).toBeDefined();
     expect(screen.getByText(baseProps.mindMap.title)).toBeDefined();
     expect(screen.getByText('Hijo')).toBeDefined();
-    expect(screen.getByText('Hermano')).toBeDefined();
+    expect(screen.queryByText('Hermano')).toBeNull();
+    expect(screen.getByTitle(/Más tipos de nodo/)).toBeDefined();
     expect(screen.getByText('Auto-ordenar')).toBeDefined();
     expect(screen.getByText('Vista')).toBeDefined();
     expect(screen.getByText('Presentar')).toBeDefined();
@@ -60,6 +61,34 @@ describe('UnifiedTopBar', () => {
     // No deben existir en la barra superior principal
     expect(screen.queryByText('Esquema')).toBeNull();
     expect(screen.queryByText('Propiedades')).toBeNull();
+  });
+
+  it('el botón split + Hijo | ▾ despliega Hijo, Hermano y Nodo Flotante', () => {
+    const onAddChild = vi.fn();
+    const onAddSibling = vi.fn();
+    const onAddFreeNode = vi.fn();
+
+    render(
+      <UnifiedTopBar
+        {...baseProps}
+        onAddChild={onAddChild}
+        onAddSibling={onAddSibling}
+        onAddFreeNode={onAddFreeNode}
+      />
+    );
+
+    const dropdown = screen.getByTitle(/Más tipos de nodo/);
+    fireEvent.click(dropdown);
+    fireEvent.click(screen.getByText('Nodo Hijo'));
+    expect(onAddChild).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(dropdown);
+    fireEvent.click(screen.getByText('Nodo Hermano'));
+    expect(onAddSibling).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(dropdown);
+    fireEvent.click(screen.getByText('Nodo Flotante (Post-it)'));
+    expect(onAddFreeNode).toHaveBeenCalledTimes(1);
   });
 
   it('el desplegable Menú expone 100% Offline, Archivo, los 8 temas reales de THEMES y paneles', () => {
