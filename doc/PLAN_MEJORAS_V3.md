@@ -32,7 +32,7 @@ flowchart LR
 
 ---
 
-## 2. Release `v3.0` — Pulido, Deuda Técnica y Cierre de Auditoría
+## 2. Release `v3.0` — Pulido, Deuda Técnica y Cierre de Auditoría (`✅ Completado`)
 
 Antes de agregar capacidades nuevas, se cierran los **hallazgos reales detectados en la auditoría de `doc/manual/`** para alinear interfaz, código y documentación al 100%.
 

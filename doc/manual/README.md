@@ -42,14 +42,14 @@ Este es el **índice maestro** del manual técnico y operativo por capítulos de
 
 ## Hallazgos clave verificados durante la auditoría
 
-La lectura directa de `src/` dejó documentadas varias cifras reales y diferencias menores respecto a textos heredados de la interfaz o documentación antigua:
+La lectura directa de `src/` dejó documentadas varias cifras reales y diferencias menores respecto a textos heredados (las marcadas con **✅ Resuelto en `v3.0`** ya fueron alineadas en el código):
 
-- **Iconos vectoriales (`IconPackModal`)**: `TOTAL_VECTOR_ICONS_COUNT` es exactamente **`369` iconos** en 12 categorías (no `500+`/`520+`). Ver [Capítulo 05](05-notas-iconos-nubes-y-mapa.md).
-- **Plantillas (`ALL_TEMPLATES`)**: **`22` plantillas reales** (`74` etiquetas únicas) más `BLANK_MAP` (no `20`), y 4 declaran `themeId` (`'warm'`/`'emerald'`) que hacen fallback a `THEMES.default` en `TemplateMapPreview`. Ver [Capítulo 06](06-filtros-plantillas-y-guardado.md).
+- **Iconos vectoriales (`IconPackModal`)**: `TOTAL_VECTOR_ICONS_COUNT` es exactamente **`369` iconos** en 12 categorías (no `500+`/`520+`). **✅ Resuelto en `v3.0`:** el badge de `UnifiedTopBar` usa `{TOTAL_VECTOR_ICONS_COUNT}` dinámico. Ver [Capítulo 05](05-notas-iconos-nubes-y-mapa.md).
+- **Plantillas (`ALL_TEMPLATES`)**: **`22` plantillas reales** (`74` etiquetas únicas) más `BLANK_MAP` (no `20`). **✅ Resuelto en `v3.0`:** las 4 plantillas con `'warm'`/`'emerald'` se migraron a `'sunset'`/`'forest'` (verificado por test en `TemplatesModal.test.tsx`). Ver [Capítulo 06](06-filtros-plantillas-y-guardado.md).
 - **Galería vectorial (`VectorGalleryModal`)**: **`297` SVGs** en 6 colecciones (`34` temáticas, `10` bocetos, `6` personajes, `48` SVGL, `48` RPG Awesome, `151` doodles). Ver [Capítulo 03](03-texto-tipografias-e-imagenes.md).
-- **Etiquetas de atajos sin handler activo**: `Ctrl+S`, `F11`, `?` y `Ctrl+-/0/+` aparecen en menús/tooltips pero no tienen manejador `keydown` en `useKeyboardShortcuts.ts`. Ver [Capítulo 01](01-interfaz-y-navegacion.md) y [Capítulo 09](09-referencia-rapida-y-atajos.md).
-- **Presentaciones**: en Clásica, el interruptor llamado *«MiniMapa en Esquina Inferior»* posiciona el radar en la parte superior central (`fixed top-2`); en Elaborada 3D, el redimensionado por arrastre permite `0.40×–3.00×` frente al slider `0.50x–2.50x` de `SlideDetailModal`. Ver [Capítulo 07](07-presentaciones.md).
-- **Exportación**: `PdfExportModal` inicia con margen `6 mm` (pese a los 3 botones `4`/`8`/`14 mm`) y `.cut-mark` dibuja marcas de esquina de `15×15 mm` sin solapamiento real de `viewBox`; en `PresentationExportModal`, la animación continua de cámara se activa automáticamente en `dynamic`/`elaborate` con `≥ 2` diapositivas (no existe un switch manual). Ver [Capítulo 08](08-exportacion-e-importacion.md).
+- **Atajos de teclado**: **✅ Resuelto en `v3.0`:** conectados `Ctrl+S`, `F11`, `?` (en `useKeyboardShortcuts.ts` + `App.tsx`) y `Ctrl+-` / `Ctrl+0` / `Ctrl++` (en `MindMapCanvas.tsx`). Ver [Capítulo 01](01-interfaz-y-navegacion.md) y [Capítulo 09](09-referencia-rapida-y-atajos.md).
+- **Presentaciones**: **✅ Resuelto en `v3.0`:** el switch de Clásica ahora dice *«Radar MiniMapa Superior»* (acorde a `fixed top-2`); en Elaborada 3D, el redimensionado por arrastre permite `0.40×–3.00×` frente al slider `0.50x–2.50x` de `SlideDetailModal`. Ver [Capítulo 07](07-presentaciones.md).
+- **Exportación**: **✅ Resuelto en `v3.0`:** `PdfExportModal` inicia en **`8 mm`**, la etiqueta de marcas de corte describe con precisión las guías de esquina de `15 mm`, `ExportImportModal` soporta `onDragOver`/`onDrop` reales y se eliminó `'docs'` muerto en `PresentationExportModal`; en `PresentationExportModal`, la animación continua de cámara sigue siendo automática en `dynamic`/`elaborate` con `≥ 2` diapositivas. Ver [Capítulo 08](08-exportacion-e-importacion.md).
 
 ---
 

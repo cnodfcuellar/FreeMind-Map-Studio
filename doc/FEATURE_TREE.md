@@ -66,7 +66,7 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │   │   ├── Tinte de acento en vivo (8 colores oficiales en bocetos, personajes y RPG Awesome)
 │   │   └── Barra contextual Nodo actual: X/4 (Añadir a #(X+1) / Reemplazar #(idx)) + enlaces GitHub/licencia
 │   │
-│   └── 😀 Iconoteca vectorial (520+ iconos · lucide-icons/lucide · ISC)
+│   └── 😀 Iconoteca vectorial (369 iconos · lucide-icons/lucide · ISC)
 │       ├── 12 categorías + buscador + 8 quick tags + tinte (7 sugeridos + selector) + tamaño (10–36px)
 │       └── Propagación a Hijos / Hermanos + enlace directo al repositorio oficial y licencia ISC
 │
@@ -144,7 +144,7 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │   │   ├── Slides automáticas en 3 fases: Tema (título, cuerpo, imagen, tags, progreso) ·
 │   │   │   Notas Markdown auto-paginadas (~550 caracteres) · Subtemas en cuadrícula 2×3 (hasta 6) + conectores cruzados
 │   │   ├── Navegación: breadcrumb de ancestros, salto a subtemas/conectores con retorno (Backspace),
-│   │   │   salto a siguiente tema hermano y Radar MiniMapa en esquina inferior
+│   │   │   salto a siguiente tema hermano y Radar MiniMapa Superior
 │   │   └── Modal de Ajustes (tecla E): 8 temas (PresentationThemeGrid), 4 tamaños de imagen (Pequeña/Mediana/Grande/Ocultar),
 │   │       4 switches (Notas del Presentador, Sub-Nodos Hijos, Conexiones Cruzadas, MiniMapa),
 │   │       alineación (Centro/Izquierda), escala de título (Compact/Normal/Grande),
@@ -169,7 +169,7 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │
 ├── 💾 Persistencia, plantillas y exportación
 │   ├── Guardado automático en localStorage (mapa actual + índice + mapas individuales)
-│   ├── ~20 plantillas profesionales + mapa en blanco (galería con búsqueda y categorías)
+│   ├── 22 plantillas profesionales + mapa en blanco (galería con búsqueda y categorías)
 │   ├── Exportación de Mapas y Nodos:
 │   │   ├── PDF Vectorial (1 hoja / póster jsPDF / mural multipágina 2×1..3×3 con guías de corte)
 │   │   ├── Imágenes HD (PNG transparente, JPG, SVG vectorial, escalas 1x/2x/4x, portapapeles)
@@ -205,7 +205,7 @@ Interfaz actual de FreeMind Map Studio
 ├── 🔝 UnifiedTopBar (barra superior única)
 │   ├── Izquierda: Logo + [☰ Menú ▾]
 │   │   ├── Archivo: Nuevo Mapa · Plantillas de Ejemplo · Mis Mapas Guardados · Guardar Ahora [Ctrl+S] · Importar Freeplane (.mm)
-│   │   ├── Insertar y Formato: Conector de Relación · Nube de Rama · Pack Iconos Vectoriales [500+] ·
+│   │   ├── Insertar y Formato: Conector de Relación · Nube de Rama · Pack Iconos Vectoriales [369] ·
 │   │   │                       Galería de Imágenes Vectoriales [297] · Catálogo de Tipografías [18] ·
 │   │   │                       Temas del Mapa (acordeón con los 8 temas) · Restablecer Formato
 │   │   └── Ver y Ayuda: Esquema · Panel de Propiedades · Historial Visual · Pantalla Completa · Atajos de Teclado
@@ -340,7 +340,7 @@ Interfaz actual de FreeMind Map Studio
 │   │   ├── Slider Tamaño (10–36px)
 │   │   ├── Propagación: [Copiar a Hijos] · [Copiar a Hermanos]
 │   │   ├── Asignados: chips activos con × y botón [Quitar todos]
-│   │   ├── Buscador sobre 520+ iconos (lucide-icons/lucide · ISC) + 12 categorías + 8 quick tags
+│   │   ├── Buscador sobre 369 iconos (lucide-icons/lucide · ISC) + 12 categorías + 8 quick tags
 │   │   └── Grilla rápida (tope 120) + [Ver Galería Completa de Iconos] (IconPackModal)
 │   │
 │   ├── ☁️ Nubes (CloudsTab.tsx — Switch maestro + 3 secciones plegables)
@@ -397,7 +397,7 @@ Interfaz actual de FreeMind Map Studio
 │   │   ├── Buscador + selector de color de acento (en Todas / Bocetos / Personajes / Videojuegos) +
 │   │   │   pills de categorías temáticas
 │   │   └── Atribución visible por colección (repositorio GitHub + licencia: MIT, CC BY-SA 4.0, SIL OFL 1.1 / CC BY 4.0)
-│   ├── 3. IconPackModal (Explorador de Iconos SVG Vectoriales — 520+ Lucide ISC):
+│   ├── 3. IconPackModal (Explorador de Iconos SVG Vectoriales — 369 Lucide ISC):
 │   │   ├── Barra de estado del nodo seleccionado (nombre + conteo de iconos activos)
 │   │   ├── Sidebar izquierdo con Todos los Iconos + 12 categorías con contador:
 │   │   │   Prioridad y Estado · Negocios y Finanzas · Tecnología y Código · Comunicación · Diseño y Media ·
@@ -423,7 +423,7 @@ Interfaz actual de FreeMind Map Studio
 │   │   ├── 3 márgenes: Mínimo (4 mm) · Estándar (8 mm) · Amplio (14 mm)
 │   │   ├── 5 modos de paginación: 1 Sola Hoja (100%) · Mosaico 2×1 · Mosaico 2×2 · Mosaico 3×2 · Mosaico 3×3
 │   │   ├── 3 checkboxes: incluir fondo y trama · incluir título/autor/pie técnico ·
-│   │   │   marcas de corte y solapamiento de 15 mm (en mosaicos)
+│   │   │   marcas de corte de 15 mm en esquinas (en mosaicos)
 │   │   ├── Panel derecho: simulación SVG vectorial en hoja virtual con rejilla de páginas y dimensiones en mm
 │   │   └── 3 salidas: [Descargar SVG Vectorial (.svg)] · [Imprimir / Guardar como PDF Vectorial] ·
 │   │       [Descargar PDF Directo (.pdf)] (jsPDF)
@@ -461,7 +461,7 @@ Interfaz actual de FreeMind Map Studio
 │   │   └── Acciones: [Eliminar Conector] (en edición) · [Cancelar] · [Crear / Guardar Cambios]
 │   ├── 11. TemplatesModal (Galería de Plantillas — siempre tema claro forceLight):
 │   │   ├── Buscador + filtro por categorías + opción Mapa en Blanco
-│   │   └── ~20 plantillas profesionales con vista previa SVG vectorial generada en vivo con el motor real
+│   │   └── 22 plantillas profesionales con vista previa SVG vectorial generada en vivo con el motor real
 │   │       (TemplateMapPreview), metadatos y carga inmediata
 │   ├── 12. SavedMapsModal (Mis Mapas Guardados en localStorage):
 │   │   ├── Contador de mapas locales + botón [+ Crear Nuevo]
@@ -487,7 +487,7 @@ Interfaz actual de FreeMind Map Studio
 │   │       ├── Tamaño de Imágenes Adjuntas (4 botones): Pequeña · Mediana · Grande · Ocultar
 │   │       ├── Switch Diapositivas de Sub-Nodos Hijos (ON/OFF)
 │   │       ├── Switch Conexiones Cruzadas (ON/OFF)
-│   │       ├── Switch MiniMapa en Esquina Inferior (ON/OFF)
+│   │       ├── Switch Radar MiniMapa Superior (ON/OFF)
 │   │       ├── Alineación del Contenido (Centro · Izquierda) + Escala de Título (Compact · Normal · Grande)
 │   │       ├── Controles Tipográficos (PresentationTypographyControls):
 │   │       │   ├── Slider Tamaño de Título (18–68px, paso 2, Reset 44px)
@@ -543,7 +543,7 @@ Interfaz actual de FreeMind Map Studio
 
 ## 3. Cómo usar estos árboles
 
-- **Onboarding / producto:** §1 muestra de un vistazo el catálogo completo (10 formas, 8 tramas, 6 bordes, 7 aristas, 4 perfiles, 6 sombras, 9 layouts, 18 fuentes, 297 SVGs, 520+ iconos, 12 presets de imagen, 3 presentaciones y suite de exportación).
+- **Onboarding / producto:** §1 muestra de un vistazo el catálogo completo (10 formas, 8 tramas, 6 bordes, 7 aristas, 4 perfiles, 6 sombras, 9 layouts, 18 fuentes, 297 SVGs, 369 iconos, 12 presets de imagen, 3 presentaciones y suite de exportación).
 - **QA por control:** §2 sirve como checklist manual control a control sobre la UI real.
 - **Fuente canónica de detalles:** ver también [DESIGN.md](DESIGN.md), [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md), [MANUAL_DE_USUARIO.md](MANUAL_DE_USUARIO.md) y [CHANGELOG.md](CHANGELOG.md).
 

@@ -92,7 +92,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
   const [includeBackground, setIncludeBackground] = useState(true);
   const [includeHeaderFooter, setIncludeHeaderFooter] = useState(true);
   const [includeCropMarks, setIncludeCropMarks] = useState(true);
-  const [marginMm, setMarginMm] = useState<number>(6);
+  const [marginMm, setMarginMm] = useState<number>(8);
 
   const currentOptions: PdfExportOptions = useMemo(
     () => ({
@@ -339,7 +339,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({ mindMap, isOpen,
                   className="rounded text-blue-600 focus:ring-blue-500"
                 />
                 <span className="flex items-center gap-1">
-                  <Crop className="w-3 h-3 text-purple-600" /> Marcas de corte y solapamiento de 15mm para unir hojas
+                  <Crop className="w-3 h-3 text-purple-600" /> Marcas de corte de 15 mm en esquinas para alinear y unir hojas
                 </span>
               </label>
             )}

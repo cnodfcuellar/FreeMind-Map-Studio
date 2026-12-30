@@ -138,4 +138,52 @@ describe('useKeyboardShortcuts', () => {
     press('h', { ctrlKey: true, shiftKey: true });
     expect(onOpenHistory).toHaveBeenCalledTimes(1);
   });
+
+  it('Ctrl+S guarda, F11 alterna pantalla completa y ? abre atajos', () => {
+    const onSave = vi.fn();
+    const onFullscreen = vi.fn();
+    const onShortcuts = vi.fn();
+    renderHook(() =>
+      useKeyboardShortcuts({
+        isAnyModalOpen: false,
+        onCloseModals: vi.fn(),
+        onSaveMap: onSave,
+        onToggleFullscreen: onFullscreen,
+        onOpenShortcuts: onShortcuts,
+      })
+    );
+
+    press('s', { ctrlKey: true });
+    press('F11');
+    press('?');
+    expect(onSave).toHaveBeenCalledTimes(1);
+    expect(onFullscreen).toHaveBeenCalledTimes(1);
+    expect(onShortcuts).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignora Ctrl+S, F11 y ? mientras se escribe en un input', () => {
+    const onSave = vi.fn();
+    const onFullscreen = vi.fn();
+    const onShortcuts = vi.fn();
+    renderHook(() =>
+      useKeyboardShortcuts({
+        isAnyModalOpen: false,
+        onCloseModals: vi.fn(),
+        onSaveMap: onSave,
+        onToggleFullscreen: onFullscreen,
+        onOpenShortcuts: onShortcuts,
+      })
+    );
+
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    input.focus();
+
+    press('s', { ctrlKey: true });
+    press('F11');
+    press('?');
+    expect(onSave).not.toHaveBeenCalled();
+    expect(onFullscreen).not.toHaveBeenCalled();
+    expect(onShortcuts).not.toHaveBeenCalled();
+  });
 });

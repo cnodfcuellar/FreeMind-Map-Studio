@@ -4,6 +4,7 @@ import type { UiTheme } from '../utils/uiTheme';
 import { THEMES } from '../utils/themes';
 import { VECTOR_GALLERY } from '../utils/vectorGallery';
 import { FONT_CATALOG } from '../utils/fonts';
+import { TOTAL_VECTOR_ICONS_COUNT } from '../utils/vectorIconPack';
 import { ExportMenuItems } from './molecules/ExportMenuItems';
 import {
   Menu,
@@ -335,7 +336,7 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
                     <Sparkles className="w-3.5 h-3.5 text-indigo-500" /> Pack Iconos Vectoriales
                   </span>
                   <span className="text-[9.5px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 px-1.5 py-0.5 rounded-full">
-                    500+
+                    {TOTAL_VECTOR_ICONS_COUNT}
                   </span>
                 </button>
               )}

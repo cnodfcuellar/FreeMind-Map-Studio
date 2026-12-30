@@ -553,6 +553,36 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedConnectorId, onDeleteConnector]);
 
+  // Global keydown for canvas zoom shortcuts (Ctrl/Cmd + '+', '-', '0')
+  useEffect(() => {
+    const handleZoomKeyDown = (e: KeyboardEvent) => {
+      if (isPresentationMode || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+
+      const activeEl = document.activeElement;
+      if (
+        activeEl instanceof HTMLInputElement ||
+        activeEl instanceof HTMLTextAreaElement ||
+        activeEl?.getAttribute('contenteditable') === 'true'
+      ) {
+        return;
+      }
+
+      if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        setZoom((z) => Math.min(2.5, z * 1.15));
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        setZoom((z) => Math.max(0.2, z / 1.15));
+      } else if (e.key === '0') {
+        e.preventDefault();
+        setZoom(1);
+      }
+    };
+
+    window.addEventListener('keydown', handleZoomKeyDown);
+    return () => window.removeEventListener('keydown', handleZoomKeyDown);
+  }, [isPresentationMode]);
+
   // Handle Pan & Drag Events
   const handleMouseDown = (e: React.MouseEvent) => {
     // 1. Drawing Frame in Presentation Editor Mode

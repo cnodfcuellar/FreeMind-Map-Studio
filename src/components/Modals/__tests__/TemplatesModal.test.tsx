@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { TemplatesModal } from '../TemplatesModal';
 import { ALL_TEMPLATES } from '../../../utils/sampleMaps';
+import { THEMES } from '../../../utils/themes';
 
 describe('TemplatesModal integridad', () => {
   const props = {
@@ -59,6 +60,12 @@ describe('TemplatesModal integridad', () => {
     expect(scope.getByText(t.layoutLabel)).toBeDefined();
     for (const tag of t.tags ?? []) {
       expect(scope.getByText(`#${tag}`)).toBeDefined();
+    }
+  });
+
+  it('todas las plantillas usan un themeId existente en THEMES', () => {
+    for (const t of ALL_TEMPLATES) {
+      expect(Object.keys(THEMES)).toContain(t.map.themeId);
     }
   });
 });

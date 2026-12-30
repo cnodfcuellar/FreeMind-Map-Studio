@@ -6,6 +6,24 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.0 — v3.0] — 2026-12-29: Pulido, Deuda Técnica y Cierre de Auditoría
+
+### 🎯 Objetivo y Motivación
+Completar el primer release de [PLAN_MEJORAS_V3.md](PLAN_MEJORAS_V3.md) cerrando los 6 hallazgos detectados durante la auditoría exhaustiva del manual (`doc/manual/`).
+
+### 🚀 Cambios Realizados
+- **3.0.1 Atajos conectados:** `Ctrl+S` (guardar), `F11` (pantalla completa) y `?` (`ShortcutsModal`) en `src/hooks/useKeyboardShortcuts.ts` + `src/App.tsx`; `Ctrl+-` / `Ctrl+0` / `Ctrl++` (zoom del lienzo) en `src/components/MindMapCanvas.tsx` (todos respetando guards de inputs y presentación).
+- **3.0.2 Conteo real de iconos:** `src/components/UnifiedTopBar.tsx` reemplaza `500+` por `{TOTAL_VECTOR_ICONS_COUNT}` (`369`).
+- **3.0.3 Plantillas válidas:** `src/utils/additionalTemplates.ts` migra `'warm'` → `'sunset'` (`map-customer-journey`, `map-content-creator`) y `'emerald'` → `'forest'` (`map-financial-budget`, `map-health-wellness`).
+- **3.0.4 Presentación Clásica:** `PresentationMode.tsx` actualiza la etiqueta del interruptor a *«Radar MiniMapa Superior»*.
+- **3.0.5 PDF e Importación:** `PdfExportModal.tsx` inicia con margen **`8 mm`** (`Estándar`) y corrige la descripción de las marcas de corte de `15 mm`; `ExportImportModal.tsx` implementa `onDragOver`/`onDragLeave`/`onDrop` reales con `processImportFile`.
+- **3.0.6 Limpieza:** eliminada la unión `'docs'` sin usar en `PresentationExportModal.tsx`.
+- **Tests:** nuevos casos en `useKeyboardShortcuts.test.ts`, `ExportImportModal.test.tsx`, `TemplatesModal.test.tsx` y `PdfExportModal.test.tsx`; actualizado `src/App.test.tsx` para verificar `UnifiedTopBar` (`Menú principal` + `BLANK_MAP.title`) en lugar de la antigua `MenuBar`.
+- **Docs sincronizados:** `doc/FEATURE_TREE.md`, `doc/PLAN_MEJORAS_V3.md` y `doc/manual/README.md`.
+- **Verificación:** `tsc --noEmit` (`0` errores), `vite build` (`2411` módulos, `0` errores), **`70/70` suites (`480/480` tests) en verde** (`vitest run --pool=forks`: 69/70 en la corrida completa + `src/App.test.tsx` `3/3` tras actualizarlo).
+
+---
+
 ## 📌 [Fase 4.106] — 2026-12-29: Mock de `jsPDF.save` en `pdfExporter.test.ts` y Limpieza de PDF Temporal
 
 ### 🎯 Objetivo y Motivación

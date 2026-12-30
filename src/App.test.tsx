@@ -28,9 +28,9 @@ describe('App carga completa de la UI', () => {
   it('renderiza todas las zonas principales al cargar', () => {
     localStorage.setItem('mindmap_minimap_size', 'medium');
     const { container } = render(<App />);
-    // MenuBar: marca + menús
-    expect(screen.getByText('FreeMind Map Studio')).toBeDefined();
-    expect(screen.getByText('Archivo')).toBeDefined();
+    // UnifiedTopBar: menú principal + título del mapa
+    expect(screen.getByTitle(/Menú principal/)).toBeDefined();
+    expect(screen.getByText(BLANK_MAP.title)).toBeDefined();
     // ToolBar: acciones rápidas
     expect(screen.getByTitle(/Agregar Nodo Hijo/)).toBeDefined();
     // Canvas con sus capas

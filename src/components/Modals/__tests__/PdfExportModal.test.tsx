@@ -112,6 +112,7 @@ describe('PdfExportModal', () => {
   it('permite cambiar margen de hoja y muestra opciones de margen', () => {
     render(<PdfExportModal {...defaultProps} />);
 
+    expect(screen.getByText('8 mm')).toBeDefined();
     expect(screen.getByText('Mínimo (4 mm)')).toBeDefined();
     expect(screen.getByText('Estándar (8 mm)')).toBeDefined();
 

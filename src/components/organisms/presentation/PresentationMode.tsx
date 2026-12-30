@@ -852,7 +852,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
                   <Compass className="w-4 h-4 text-blue-500" />
                   <div>
                     <span className={`text-xs font-bold block ${isLight ? 'text-slate-800' : 'text-slate-200'}`}>
-                      MiniMapa en Esquina Inferior
+                      Radar MiniMapa Superior
                     </span>
                     <span className={`text-[10.5px] block ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
                       Muestra el minimapa del mapa con el nodo actual resaltado

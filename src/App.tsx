@@ -207,6 +207,15 @@ export default function App() {
     onCloseModals: handleCloseModals,
     onToggleCommandPalette: () => setIsCommandPaletteOpen((prev) => !prev),
     onOpenHistoryTimeline: () => setIsHistoryModalOpen(true),
+    onSaveMap: () => saveCurrentMap(mindMap),
+    onToggleFullscreen: () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    },
+    onOpenShortcuts: () => setIsShortcutsModalOpen(true),
   });
 
   // Tema activo y Filtro

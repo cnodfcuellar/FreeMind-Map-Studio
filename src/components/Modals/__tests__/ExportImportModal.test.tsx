@@ -87,4 +87,25 @@ describe('ExportImportModal', () => {
     fireEvent.click(opmlBtn);
     expect(appendSpy).toHaveBeenCalled();
   });
+
+  it('permite importar un archivo .json mediante arrastrar y soltar (drag-and-drop)', async () => {
+    render(<ExportImportModal {...defaultProps} />);
+
+    fireEvent.click(screen.getByText('Importar Archivo'));
+    const dropZone = screen.getByText('Arrastra o selecciona un archivo .mm o .json').closest('div') as HTMLElement;
+
+    const jsonContent = JSON.stringify(sampleMap);
+    const file = new File([jsonContent], 'mapa_drop.json', { type: 'application/json' });
+
+    fireEvent.dragOver(dropZone);
+    expect(dropZone.className).toContain('border-blue-500');
+
+    fireEvent.drop(dropZone, { dataTransfer: { files: [file] } });
+
+    await vi.waitFor(() => {
+      expect(defaultProps.onImportMap).toHaveBeenCalledTimes(1);
+    });
+    expect(defaultProps.onImportMap.mock.calls[0][0].title).toBe(sampleMap.title);
+    expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
+  });
 });

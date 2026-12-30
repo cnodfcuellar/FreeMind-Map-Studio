@@ -44,6 +44,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'export' | 'import'>('export');
   const [importError, setImportError] = useState<string | null>(null);
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
 
   const downloadFile = (content: string, filename: string, type: string) => {
     const blob = new Blob([content], { type });
@@ -94,10 +95,8 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
     downloadFile(opml, `${safeTitle}.opml`, 'text/xml');
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
+  const processImportFile = (file: File) => {
+    setImportError(null);
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
@@ -120,6 +119,33 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
       }
     };
     reader.readAsText(file);
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    processImportFile(file);
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDraggingFile(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDraggingFile(false);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDraggingFile(false);
+    const file = e.dataTransfer?.files?.[0];
+    if (!file) return;
+    processImportFile(file);
   };
 
   return (
@@ -403,7 +429,16 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center bg-slate-50/50 dark:bg-slate-900/50 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
+            <div
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              className={`border-2 border-dashed rounded-2xl p-8 text-center transition-colors ${
+                isDraggingFile
+                  ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-950/30'
+                  : 'border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-slate-50 dark:hover:bg-slate-900'
+              }`}
+            >
               <Upload className="w-8 h-8 text-slate-400 mx-auto mb-3" />
               <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-200 mb-1">
                 Arrastra o selecciona un archivo .mm o .json

@@ -46,7 +46,7 @@ export interface PresentationExportModalProps {
   mindMap: MindMap;
   isOpen: boolean;
   onClose: () => void;
-  defaultTab?: 'office' | 'video' | 'docs';
+  defaultTab?: 'office' | 'video';
   sourceMode?: PresentationSourceMode;
   dynamicSlides?: SlideFrame[];
   spatialSlides?: SpatialSlideCard[];
@@ -61,7 +61,7 @@ export const PresentationExportModal: React.FC<PresentationExportModalProps> = (
   dynamicSlides,
   spatialSlides,
 }) => {
-  const [activeTab, setActiveTab] = useState<'office' | 'video' | 'docs'>(defaultTab);
+  const [activeTab, setActiveTab] = useState<'office' | 'video'>(defaultTab);
 
   // Office format selection: 'odp' is the default preferred format
   const [officeFormat, setOfficeFormat] = useState<'odp' | 'pptx'>('odp');

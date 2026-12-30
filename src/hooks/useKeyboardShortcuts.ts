@@ -6,6 +6,9 @@ interface UseKeyboardShortcutsProps {
   onCloseModals: () => void;
   onToggleCommandPalette?: () => void;
   onOpenHistoryTimeline?: () => void;
+  onSaveMap?: () => void;
+  onToggleFullscreen?: () => void;
+  onOpenShortcuts?: () => void;
 }
 
 export function useKeyboardShortcuts({
@@ -13,6 +16,9 @@ export function useKeyboardShortcuts({
   onCloseModals,
   onToggleCommandPalette,
   onOpenHistoryTimeline,
+  onSaveMap,
+  onToggleFullscreen,
+  onOpenShortcuts,
 }: UseKeyboardShortcutsProps) {
   const {
     mindMap,
@@ -64,6 +70,27 @@ export function useKeyboardShortcuts({
         if (e.key === 'Escape') {
           onCloseModals();
         }
+        return;
+      }
+
+      // Save Map (Ctrl + S / Cmd + S)
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        onSaveMap?.();
+        return;
+      }
+
+      // Fullscreen toggle (F11)
+      if (e.key === 'F11') {
+        e.preventDefault();
+        onToggleFullscreen?.();
+        return;
+      }
+
+      // Shortcuts help modal (?)
+      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        onOpenShortcuts?.();
         return;
       }
 
@@ -228,6 +255,10 @@ export function useKeyboardShortcuts({
     isAnyModalOpen,
     onCloseModals,
     onToggleCommandPalette,
+    onOpenHistoryTimeline,
+    onSaveMap,
+    onToggleFullscreen,
+    onOpenShortcuts,
     handleAddChild,
     handleAddSibling,
     handleDeleteNode,
