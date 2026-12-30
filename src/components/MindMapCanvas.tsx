@@ -24,12 +24,14 @@ import { NodeComponent } from './NodeComponent';
 import { MiniMap } from './organisms/canvas/MiniMap';
 import { CanvasBackgroundLayer } from './organisms/canvas/CanvasBackgroundLayer';
 import { CanvasCloudsLayer } from './organisms/canvas/CanvasCloudsLayer';
+import { CanvasSummariesLayer } from './organisms/canvas/CanvasSummariesLayer';
 import { CanvasDrawingOverlay } from './organisms/canvas/CanvasDrawingOverlay';
 import { CanvasPresentationHUD } from './organisms/canvas/CanvasPresentationHUD';
 import { CanvasContextMenu } from './organisms/canvas/CanvasContextMenu';
 import { calculateConnectorGeometry, computeConnectorShadowFilter } from '../utils/connectorUtils';
+import { computeNodeNumberingMap } from '../utils/nodeNumbering';
 import { useMindMapStore } from '../hooks/useMindMapStore';
-import { Merge, Paintbrush, ClipboardCheck, Trash2, X } from 'lucide-react';
+import { Merge, Paintbrush, ClipboardCheck, Trash2, X, Braces } from 'lucide-react';
 
 interface MindMapCanvasProps {
   mindMap: MindMap;
@@ -123,6 +125,25 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
   const storeCopyFormat = useMindMapStore((s) => s.handleCopyFormat);
   const storePasteFormat = useMindMapStore((s) => s.handlePasteFormat);
   const storeDeleteNode = useMindMapStore((s) => s.handleDeleteNode);
+  const storeUpdateNode = useMindMapStore((s) => s.updateNode);
+  const storeCreateSummaryNode = useMindMapStore((s) => s.handleCreateSummaryNode);
+  const storeAddFreeNode = useMindMapStore((s) => s.handleAddFreeNode);
+  const storeMoveFreeNode = useMindMapStore((s) => s.handleMoveFreeNode);
+  const storeToggleFreeFloating = useMindMapStore((s) => s.handleToggleFreeFloating);
+
+  const numberingMap = React.useMemo(() => computeNodeNumberingMap(mindMap), [mindMap]);
+  const canCreateSummary = React.useMemo(() => {
+    const valid = Array.from(new Set(storeSelectedNodeIds)).filter((id) => {
+      const n = mindMap.nodes[id];
+      return Boolean(n) && id !== mindMap.rootId && !n.isSummaryNode && !n.isFreeFloating && Boolean(n.parentId);
+    });
+    if (valid.length < 2) return false;
+    const pid = mindMap.nodes[valid[0]].parentId;
+    return valid.every((id) => mindMap.nodes[id].parentId === pid);
+  }, [storeSelectedNodeIds, mindMap]);
+
+  const freeDragRef = useRef<{ offsetX: number; offsetY: number; historyRecorded: boolean } | null>(null);
+  const contextCanvasPosRef = useRef<{ x: number; y: number }>({ x: 200, y: -120 });
 
   // Marquee multi-selection state (Shift + drag on empty canvas)
   const [isMarqueeSelecting, setIsMarqueeSelecting] = useState<boolean>(false);
@@ -621,6 +642,25 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
       return;
     }
 
+    // 1a. Ctrl/Cmd + left click on empty canvas creates a free-floating node (v3.2 #08)
+    if (
+      !isPresentationMode &&
+      e.button === 0 &&
+      (e.ctrlKey || e.metaKey) &&
+      !e.shiftKey &&
+      containerRef.current &&
+      (e.target === containerRef.current ||
+        (e.target as HTMLElement).id === 'svg-edges-layer' ||
+        (e.target as HTMLElement).id === 'canvas-background')
+    ) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const canvasX = (e.clientX - rect.left - pan.x) / zoom;
+      const canvasY = (e.clientY - rect.top - pan.y) / zoom;
+      storeAddFreeNode(canvasX, canvasY);
+      setContextMenu((prev) => ({ ...prev, visible: false }));
+      return;
+    }
+
     // 1b. Marquee Multi-Selection (Shift + drag, or plain drag in Selection Mode)
     if (
       !isPresentationMode &&
@@ -696,6 +736,17 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
     }
 
     if (draggedNodeId) {
+      const draggedNode = mindMap.nodes[draggedNodeId];
+      if (draggedNode?.isFreeFloating && freeDragRef.current && containerRef.current) {
+        const rect = containerRef.current.getBoundingClientRect();
+        const canvasX = (e.clientX - rect.left - pan.x) / zoom;
+        const canvasY = (e.clientY - rect.top - pan.y) / zoom;
+        const nextX = canvasX - freeDragRef.current.offsetX;
+        const nextY = canvasY - freeDragRef.current.offsetY;
+        const shouldRecord = !freeDragRef.current.historyRecorded;
+        freeDragRef.current.historyRecorded = true;
+        storeMoveFreeNode(draggedNodeId, nextX, nextY, shouldRecord);
+      }
       // Find element under cursor
       const el = document.elementFromPoint(e.clientX, e.clientY);
       const nodeEl = el?.closest('[id^="node-"]');
@@ -795,6 +846,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
     if (draggedNodeId && dragOverNodeId && draggedNodeId !== dragOverNodeId) {
       onReparentNode(draggedNodeId, dragOverNodeId);
     }
+    freeDragRef.current = null;
     setDraggedNodeId(null);
     setDragOverNodeId(null);
   };
@@ -839,6 +891,13 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
 
     if (nodeId) {
       onSelectNode(nodeId);
+    }
+    if (containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      contextCanvasPosRef.current = {
+        x: Math.round((e.clientX - rect.left - pan.x) / zoom),
+        y: Math.round((e.clientY - rect.top - pan.y) / zoom),
+      };
     }
 
     // Auto-adjust position so menu never gets cut off at bottom or right screen edges
@@ -1144,11 +1203,14 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
           {/* Group 1: Clouds (rendered behind edges and nodes, outer clouds first) */}
           <CanvasCloudsLayer mindMap={mindMap} theme={theme} layoutMap={layoutMap} />
 
+          {/* Group 1b: Summary Braces (v3.2 #02 Nodos Resumen) */}
+          <CanvasSummariesLayer mindMap={mindMap} layoutMap={layoutMap} theme={theme} />
+
           {/* Group 2: Hierarchical Tree Edges */}
           <g id="tree-edges-group">
             {(Array.from(layoutMap.values()) as CalculatedNodeLayout[]).map((childLayout) => {
               const childNode = mindMap.nodes[childLayout.id];
-              if (!childNode || !childNode.parentId) return null;
+              if (!childNode || !childNode.parentId || childNode.isFreeFloating || childNode.isSummaryNode) return null;
 
               const parentLayout = layoutMap.get(childNode.parentId);
               if (!parentLayout) return null;
@@ -1390,6 +1452,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   isMatch={isMatch}
                   isPresentationMode={isPresentationMode}
                   isStaged={isStaged}
+                  numberPrefix={numberingMap.get(node.id)}
                   onMeasuredSize={handleNodeMeasuredSize}
                   globalVisibility={{
                     hideAllBodies: mindMap.hideAllBodies,
@@ -1457,7 +1520,23 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   onToggleFold={onToggleFoldNode}
                   onAddChild={onAddChildNode}
                   onOpenNote={onOpenNotePanel}
-                  onDragStart={(id) => setDraggedNodeId(id)}
+                  onDragStart={(id, e) => {
+                    const draggedNode = mindMap.nodes[id];
+                    const l = layoutMap.get(id);
+                    if (draggedNode?.isFreeFloating && l && containerRef.current) {
+                      const rect = containerRef.current.getBoundingClientRect();
+                      const canvasX = (e.clientX - rect.left - pan.x) / zoom;
+                      const canvasY = (e.clientY - rect.top - pan.y) / zoom;
+                      freeDragRef.current = {
+                        offsetX: canvasX - l.x,
+                        offsetY: canvasY - l.y,
+                        historyRecorded: false,
+                      };
+                    } else {
+                      freeDragRef.current = null;
+                    }
+                    setDraggedNodeId(id);
+                  }}
                   onDropOnNode={onReparentNode}
                 />
               </div>
@@ -1614,6 +1693,17 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                     ,
                   </button>
                 </div>
+                {canCreateSummary && (
+                  <button
+                    type="button"
+                    title="Crear nodo resumen con llave { sobre los hermanos seleccionados"
+                    onClick={() => storeCreateSummaryNode()}
+                    className="shrink-0 whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
+                  >
+                    <Braces className="w-3.5 h-3.5 text-indigo-500" />
+                    <span className="hidden sm:inline">Resumen</span>
+                  </button>
+                )}
                 <div className="shrink-0 w-px h-4 bg-[var(--sp-border)] mx-0.5" />
                 <button
                   type="button"
@@ -1720,6 +1810,14 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
         onFoldOneLevel={(id) => storeFoldOneLevel(id)}
         onToggleAlwaysUnfolded={(id) => storeToggleAlwaysUnfolded(id)}
         onToggleSelectionMode={() => storeSetIsSelectionMode((v) => !v)}
+        canCreateSummary={canCreateSummary}
+        onCreateSummaryNode={() => storeCreateSummaryNode()}
+        onAddFreeNode={(x, y) => storeAddFreeNode(x ?? contextCanvasPosRef.current.x, y ?? contextCanvasPosRef.current.y)}
+        onToggleFreeFloating={(id) => {
+          const l = layoutMap.get(id);
+          storeToggleFreeFloating(id, l ? { x: l.x, y: l.y } : contextCanvasPosRef.current);
+        }}
+        onResetChildLayout={(id) => storeUpdateNode(id, { childLayout: undefined })}
       />
     </>
   );

@@ -2,12 +2,21 @@ import type { MindMap, MindNode, CalculatedNodeLayout, EdgeProfile } from '../ty
 import { isSquareRotated } from './rectangleCornerUtils';
 import { parseEdgePathPoints, dist, Point2D } from './edgeUtils';
 import { getNodeImages, getImagesForSlot, CORNER_POSITIONS, isCornerPosition } from './nodeImages';
+import { hasAnyChildLayoutOverride, computeHybridMindMapLayout } from './hybridLayout';
 
 const HORIZONTAL_GAP = 54;
 const VERTICAL_GAP = 14;
 
 // Optional synchronous DOM-measured heights active only during a computeMindMapLayout pass
 let activeMeasuredHeights: ReadonlyMap<string, number> | null = null;
+// Nodes excluded from standard tree layout (summary nodes & free-floating nodes)
+let activeExcludedIds: ReadonlySet<string> | null = null;
+
+function isTreeExcluded(nodeId: string, nodes: Record<string, MindNode>): boolean {
+  if (activeExcludedIds?.has(nodeId)) return true;
+  const n = nodes[nodeId];
+  return Boolean(n?.isFreeFloating || n?.isSummaryNode);
+}
 
 function withMeasuredHeight(
   nodeId: string,
@@ -546,7 +555,7 @@ function calculateSubTreeMetrics(
   }
 
   const childrenLayouts = node.children
-    .filter(childId => Boolean(nodes[childId]))
+    .filter(childId => Boolean(nodes[childId]) && !isTreeExcluded(childId, nodes))
     .map(childId => calculateSubTreeMetrics(childId, nodes, verticalGap, mapOptions));
 
   let totalChildrenHeight = 0;
@@ -618,7 +627,7 @@ function calculateSubTreeVerticalMetrics(
   }
 
   const childrenLayouts = node.children
-    .filter(childId => Boolean(nodes[childId]))
+    .filter(childId => Boolean(nodes[childId]) && !isTreeExcluded(childId, nodes))
     .map(childId => calculateSubTreeVerticalMetrics(childId, nodes, horizontalGap, mapOptions));
 
   let totalChildrenWidth = 0;
@@ -656,7 +665,14 @@ export function computeMindMapLayout(
   measuredHeights?: ReadonlyMap<string, number>
 ): Map<string, CalculatedNodeLayout> {
   const prevMeasured = activeMeasuredHeights;
+  const prevExcluded = activeExcludedIds;
   activeMeasuredHeights = measuredHeights && measuredHeights.size > 0 ? measuredHeights : null;
+  const summaryNodeIds = new Set<string>();
+  (mindMap.summaries || []).forEach((s) => summaryNodeIds.add(s.summaryNodeId));
+  Object.values(mindMap.nodes).forEach((n) => {
+    if (n.isSummaryNode) summaryNodeIds.add(n.id);
+  });
+  activeExcludedIds = summaryNodeIds.size > 0 ? summaryNodeIds : null;
   try {
   const layoutMap = new Map<string, CalculatedNodeLayout>();
   const rootNode = mindMap.nodes[mindMap.rootId];
@@ -698,17 +714,32 @@ export function computeMindMapLayout(
   };
   layoutMap.set(rootNode.id, rootLayout);
 
-  if (rootNode.folded || !rootNode.children || rootNode.children.length === 0) {
-    return layoutMap;
-  }
-
-  const validChildren = rootNode.children.filter(id => Boolean(mindMap.nodes[id]));
   const layoutType = mindMap.layout || 'standard';
+  const useHybridEngine =
+    hasAnyChildLayoutOverride(mindMap) && layoutType !== 'radial' && layoutType !== 'circular';
 
+  if (!rootNode.folded && rootNode.children && rootNode.children.length > 0) {
+  const validChildren = rootNode.children.filter(
+    id => Boolean(mindMap.nodes[id]) && !isTreeExcluded(id, mindMap.nodes)
+  );
+
+  // ------------------------------------------------------------------
+  // MODE 0: MOTOR HÍBRIDO DE 2 PASADAS (#11 Layout por Rama y Global)
+  // ------------------------------------------------------------------
+  if (useHybridEngine) {
+    const hybridMap = computeHybridMindMapLayout(
+      mindMap,
+      canvasCenter,
+      summaryNodeIds,
+      { estimateNodeSize, nodeOrDescendantHasCloud },
+      mapOptions
+    );
+    hybridMap.forEach((val, key) => layoutMap.set(key, val));
+  }
   // ------------------------------------------------------------------
   // MODE 1: RADIAL (Hijos agrupados alrededor de su propio padre local)
   // ------------------------------------------------------------------
-  if (layoutType === 'radial') {
+  else if (layoutType === 'radial') {
     layoutRadialTree(rootLayout, validChildren, mindMap.nodes, layoutMap, canvasCenter, hGap, vGap);
   }
   // ------------------------------------------------------------------
@@ -795,13 +826,14 @@ export function computeMindMapLayout(
     // Layout Left Subtrees
     layoutBranchSide(leftChildren, 'left', rootLayout, mindMap.nodes, layoutMap, rootHGap, hGap, vGap);
   }
+  }
 
-  // Layout any free floating nodes
+  // Layout any free floating nodes (and their non-excluded descendants)
   Object.values(mindMap.nodes).forEach(node => {
     if (node.isFreeFloating && !layoutMap.has(node.id)) {
-      const size = estimateNodeSize(node);
+      const size = estimateNodeSize(node, mapOptions);
       const pos = node.freePosition || { x: canvasCenter.x + 200, y: canvasCenter.y - 150 };
-      layoutMap.set(node.id, {
+      const freeLayout: CalculatedNodeLayout = {
         id: node.id,
         x: pos.x,
         y: pos.y,
@@ -810,17 +842,109 @@ export function computeMindMapLayout(
         side: 'right',
         depth: 1,
         branchIndex: 99,
-        bounds: { minX: pos.x, maxX: pos.x + size.width, minY: pos.y, maxY: pos.y + size.height }
-      });
+        bounds: { minX: pos.x, maxX: pos.x + size.width, minY: pos.y, maxY: pos.y + size.height },
+      };
+      layoutMap.set(node.id, freeLayout);
+      if (!node.folded && node.children && node.children.length > 0) {
+        const freeChildren = node.children.filter(
+          (cid) => Boolean(mindMap.nodes[cid]) && !isTreeExcluded(cid, mindMap.nodes)
+        );
+        if (freeChildren.length > 0) {
+          layoutBranchSide(freeChildren, 'right', freeLayout, mindMap.nodes, layoutMap, hGap, hGap, vGap);
+        }
+      }
     }
   });
 
-  // Universal collision resolution pass across all layout types
-  resolveLayoutCollisions(layoutMap, mindMap, canvasCenter, layoutType, hGap, vGap);
+  // Layout Summary Nodes (#02 Nodos Resumen con llave)
+  if (mindMap.summaries && mindMap.summaries.length > 0) {
+    mindMap.summaries.forEach((summary, idx) => {
+      const summaryNode = mindMap.nodes[summary.summaryNodeId];
+      if (!summaryNode || layoutMap.has(summary.summaryNodeId)) return;
+
+      const memberLayouts = summary.childIds
+        .map((cid) => layoutMap.get(cid))
+        .filter((l): l is CalculatedNodeLayout => Boolean(l));
+      if (memberLayouts.length === 0) return;
+
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      memberLayouts.forEach((l) => {
+        minX = Math.min(minX, l.x);
+        maxX = Math.max(maxX, l.x + l.width);
+        minY = Math.min(minY, l.y);
+        maxY = Math.max(maxY, l.y + l.height);
+      });
+
+      const primarySide = memberLayouts[0].side;
+      const size = estimateNodeSize(summaryNode, mapOptions);
+      const braceGap = 52;
+      let sx = maxX + braceGap;
+      let sy = (minY + maxY) / 2 - size.height / 2;
+      let side: CalculatedNodeLayout['side'] = 'right';
+
+      if (primarySide === 'left') {
+        sx = minX - braceGap - size.width;
+        side = 'left';
+      } else if (primarySide === 'bottom') {
+        sx = (minX + maxX) / 2 - size.width / 2;
+        sy = maxY + braceGap;
+        side = 'bottom';
+      } else if (primarySide === 'top') {
+        sx = (minX + maxX) / 2 - size.width / 2;
+        sy = minY - braceGap - size.height;
+        side = 'top';
+      }
+
+      const summaryLayout: CalculatedNodeLayout = {
+        id: summaryNode.id,
+        x: sx,
+        y: sy,
+        width: size.width,
+        height: size.height,
+        side,
+        depth: memberLayouts[0].depth,
+        branchIndex: memberLayouts[0].branchIndex + idx,
+        bounds: {
+          minX: sx,
+          maxX: sx + size.width,
+          minY: sy,
+          maxY: sy + size.height,
+        },
+      };
+      layoutMap.set(summaryNode.id, summaryLayout);
+
+      if (!summaryNode.folded && summaryNode.children && summaryNode.children.length > 0) {
+        const sChildren = summaryNode.children.filter(
+          (cid) => Boolean(mindMap.nodes[cid]) && !isTreeExcluded(cid, mindMap.nodes)
+        );
+        if (sChildren.length > 0) {
+          layoutBranchSide(
+            sChildren,
+            side === 'left' ? 'left' : 'right',
+            summaryLayout,
+            mindMap.nodes,
+            layoutMap,
+            hGap,
+            hGap,
+            vGap
+          );
+        }
+      }
+    });
+  }
+
+  // Universal collision resolution pass across all layout types (hybrid engine is already collision-free)
+  if (!useHybridEngine) {
+    resolveLayoutCollisions(layoutMap, mindMap, canvasCenter, layoutType, hGap, vGap);
+  }
 
   return layoutMap;
   } finally {
     activeMeasuredHeights = prevMeasured;
+    activeExcludedIds = prevExcluded;
   }
 }
 

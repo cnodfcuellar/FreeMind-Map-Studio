@@ -132,6 +132,9 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
 
   const onUpdateMapTheme = props.onUpdateMapTheme ?? store.updateMapTheme;
   const onUpdateMapLayout = props.onUpdateMapLayout ?? store.updateMapLayout;
+  const onUpdateGlobalChildLayout = store.updateGlobalChildLayout;
+  const onResetAllBranchLayouts = store.resetAllBranchLayouts;
+  const onUpdateMapAutoNumbering = store.updateMapAutoNumbering;
   const onUpdateMapEdgeStyle = props.onUpdateMapEdgeStyle ?? store.updateMapEdgeStyle;
   const onUpdateMapEdgeProfile = props.onUpdateMapEdgeProfile ?? store.updateMapEdgeProfile;
   const onUpdateMapEdgeWidth = props.onUpdateMapEdgeWidth ?? store.updateMapEdgeWidth;
@@ -269,6 +272,7 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
             {activeTab === 'format' && selectedNode && (
               <FormatTab
                 selectedNode={selectedNode}
+                globalLayout={layout}
                 onUpdateNode={onUpdateNode}
                 onApplyStyleToChildren={onApplyStyleToChildren}
                 onApplyStyleToSiblings={onApplyStyleToSiblings}
@@ -300,6 +304,9 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
                 mindMap={mindMap}
                 onUpdateMapTheme={onUpdateMapTheme}
                 onUpdateMapLayout={onUpdateMapLayout}
+                onUpdateGlobalChildLayout={onUpdateGlobalChildLayout}
+                onResetAllBranchLayouts={onResetAllBranchLayouts}
+                onUpdateMapAutoNumbering={onUpdateMapAutoNumbering}
                 onUpdateMapEdgeStyle={onUpdateMapEdgeStyle}
                 onUpdateMapEdgeProfile={onUpdateMapEdgeProfile}
                 onUpdateMapEdgeWidth={onUpdateMapEdgeWidth}

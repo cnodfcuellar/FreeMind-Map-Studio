@@ -112,6 +112,9 @@ export default function App() {
     handleToggleAlwaysUnfolded,
     handleCopyFormat,
     handlePasteFormat,
+    handleCreateSummaryNode,
+    handleAddFreeNode,
+    updateMapAutoNumbering,
   } = store;
 
   // Estado local de Modales
@@ -936,6 +939,9 @@ export default function App() {
             onToggleAlwaysUnfolded={() => handleToggleAlwaysUnfolded()}
             onCopyFormat={() => handleCopyFormat()}
             onPasteFormat={() => handlePasteFormat()}
+            onCreateSummaryNode={() => handleCreateSummaryNode()}
+            onAddFreeNode={() => handleAddFreeNode(220, -120)}
+            onSetAutoNumbering={(mode) => updateMapAutoNumbering(mode)}
           />
 
           <PdfExportModal

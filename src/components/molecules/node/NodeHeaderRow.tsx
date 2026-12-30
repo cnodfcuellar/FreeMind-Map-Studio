@@ -28,6 +28,8 @@ export interface NodeHeaderRowProps {
   contentMaxWidth?: string;
   /** Tope en px para imágenes de contenido (ej. '96px' en hexágono). */
   mediaMaxWidth?: string;
+  /** Prefijo numérico jerárquico renderizado sin mutar node.text (v3.2). */
+  numberPrefix?: string;
 }
 
 /**
@@ -100,6 +102,7 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
   children,
   contentMaxWidth,
   mediaMaxWidth,
+  numberPrefix,
 }) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -278,6 +281,14 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
                     className="inline-flex items-center mr-1 align-middle text-emerald-500"
                   >
                     <Pin className="w-3 h-3" />
+                  </span>
+                )}
+                {numberPrefix && (
+                  <span
+                    className="mr-1.5 font-semibold tabular-nums opacity-70"
+                    data-number-prefix={numberPrefix}
+                  >
+                    {numberPrefix}
                   </span>
                 )}
                 {node.text || 'Nuevo Nodo'}

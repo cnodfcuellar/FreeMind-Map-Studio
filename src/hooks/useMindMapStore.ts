@@ -13,6 +13,10 @@ import type {
   NodeJoinSeparator,
   SortChildrenCriterion,
   SortDirection,
+  AutoNumberingMode,
+  NodeChildLayout,
+  SummaryBraceStyle,
+  SummaryNodeGroup,
 } from '../types/mindmap';
 import { loadCurrentMap, saveCurrentMap } from '../utils/storage';
 import { applyThemeRestyle, applyBackgroundUpdate } from '../utils/mapTheme';
@@ -127,6 +131,14 @@ interface MindMapStore {
   // Mutaciones Globales del Mapa y Conexiones (Fase 1: Desacoplamiento)
   updateMapTheme: (themeId: string) => void;
   updateMapLayout: (layout: LayoutType) => void;
+  updateGlobalChildLayout: (childLayout: NodeChildLayout) => void;
+  resetAllBranchLayouts: () => void;
+  updateMapAutoNumbering: (mode: AutoNumberingMode) => void;
+  handleCreateSummaryNode: (childIds?: string[], braceStyle?: SummaryBraceStyle) => void;
+  handleDeleteSummaryNode: (summaryId: string) => void;
+  handleAddFreeNode: (x: number, y: number) => void;
+  handleMoveFreeNode: (nodeId: string, x: number, y: number, recordHistory?: boolean) => void;
+  handleToggleFreeFloating: (nodeId?: string, initialPos?: { x: number; y: number }) => void;
   updateMapEdgeStyle: (edgeStyle: EdgeStyle) => void;
   updateMapEdgeWidth: (width: number) => void;
   updateMapEdgeProfile: (profile: EdgeProfile) => void;
@@ -689,6 +701,13 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         const remainingConnectors = (mindMap.connectors || []).filter(
           (c) => !idsToDelete.has(c.fromId) && !idsToDelete.has(c.toId)
         );
+        const remainingSummaries = (mindMap.summaries || [])
+          .filter((s) => !idsToDelete.has(s.summaryNodeId) && !idsToDelete.has(s.parentId))
+          .map((s) => ({
+            ...s,
+            childIds: s.childIds.filter((cid) => !idsToDelete.has(cid)),
+          }))
+          .filter((s) => s.childIds.length > 0);
 
         const firstParentId = mindMap.nodes[rootTargets[0]]?.parentId;
         const nextSelection =
@@ -699,6 +718,7 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
           updatedAt: Date.now(),
           nodes: remainingNodes,
           connectors: remainingConnectors,
+          ...(mindMap.summaries ? { summaries: remainingSummaries } : {}),
         };
 
         set({
@@ -742,12 +762,20 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
       const remainingConnectors = (mindMap.connectors || []).filter(
         (c) => !idsToDelete.has(c.fromId) && !idsToDelete.has(c.toId)
       );
+      const remainingSummaries = (mindMap.summaries || [])
+        .filter((s) => !idsToDelete.has(s.summaryNodeId) && !idsToDelete.has(s.parentId))
+        .map((s) => ({
+          ...s,
+          childIds: s.childIds.filter((cid) => !idsToDelete.has(cid)),
+        }))
+        .filter((s) => s.childIds.length > 0);
 
       const nextMap: MindMap = {
         ...mindMap,
         updatedAt: Date.now(),
         nodes: remainingNodes,
         connectors: remainingConnectors,
+        ...(mindMap.summaries ? { summaries: remainingSummaries } : {}),
       };
 
       set({
@@ -1430,6 +1458,8 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
             ...draggedNode,
             parentId: targetParent.id,
             side: newSide,
+            isFreeFloating: false,
+            freePosition: undefined,
           },
         },
       };
@@ -1891,9 +1921,298 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
     updateMapLayout: (layout: LayoutType) => {
       const { mindMap, pushHistory } = get();
       pushHistory(mindMap);
-      const nextMap: MindMap = { ...mindMap, layout, updatedAt: Date.now() };
+      const rootNode = mindMap.nodes[mindMap.rootId];
+      const nextNodes = rootNode?.childLayout
+        ? {
+            ...mindMap.nodes,
+            [mindMap.rootId]: {
+              ...rootNode,
+              childLayout: undefined,
+            },
+          }
+        : mindMap.nodes;
+      const nextMap: MindMap = { ...mindMap, layout, nodes: nextNodes, updatedAt: Date.now() };
       saveCurrentMap(nextMap);
       set({ mindMap: nextMap });
+    },
+
+    updateGlobalChildLayout: (childLayout: NodeChildLayout) => {
+      const { mindMap, pushHistory } = get();
+      const rootNode = mindMap.nodes[mindMap.rootId];
+      if (!rootNode) return;
+      pushHistory(mindMap);
+
+      let baseLayout: LayoutType = 'standard';
+      if (childLayout.flow === 'right') baseLayout = 'right';
+      else if (childLayout.flow === 'left') baseLayout = 'left';
+      else if (childLayout.flow === 'down') baseLayout = 'bottom';
+      else if (childLayout.flow === 'up') baseLayout = 'top';
+      else if (childLayout.flow === 'tree-down') baseLayout = 'tree-down';
+      else if (childLayout.flow === 'both-vertical') baseLayout = 'balanced-horizontal';
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        layout: baseLayout,
+        updatedAt: Date.now(),
+        nodes: {
+          ...mindMap.nodes,
+          [mindMap.rootId]: {
+            ...rootNode,
+            childLayout,
+          },
+        },
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    resetAllBranchLayouts: () => {
+      const { mindMap, pushHistory } = get();
+      const hasAny = Object.values(mindMap.nodes).some((n) => Boolean(n?.childLayout));
+      if (!hasAny) return;
+
+      pushHistory(mindMap);
+      const nextNodes: Record<string, MindNode> = {};
+      Object.entries(mindMap.nodes).forEach(([id, node]) => {
+        if (node.childLayout) {
+          nextNodes[id] = { ...node, childLayout: undefined };
+        } else {
+          nextNodes[id] = node;
+        }
+      });
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        nodes: nextNodes,
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    updateMapAutoNumbering: (mode: AutoNumberingMode) => {
+      const { mindMap, pushHistory } = get();
+      pushHistory(mindMap);
+      const nextMap: MindMap = { ...mindMap, autoNumbering: mode, updatedAt: Date.now() };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    handleCreateSummaryNode: (childIds, braceStyle = 'curly') => {
+      const { mindMap, selectedNodeIds, pushHistory } = get();
+      const rawIds = Array.from(new Set(childIds ?? selectedNodeIds)).filter((id) => {
+        const n = mindMap.nodes[id];
+        return Boolean(n) && id !== mindMap.rootId && !n.isSummaryNode && !n.isFreeFloating && Boolean(n.parentId);
+      });
+      if (rawIds.length < 2) return;
+
+      const parentId = mindMap.nodes[rawIds[0]].parentId!;
+      if (!rawIds.every((id) => mindMap.nodes[id].parentId === parentId)) return;
+      const parentNode = mindMap.nodes[parentId];
+      if (!parentNode) return;
+
+      const orderedChildIds = parentNode.children.filter((cid) => rawIds.includes(cid));
+      if (orderedChildIds.length < 2) return;
+
+      pushHistory(mindMap);
+      const now = Date.now();
+      const summaryNodeId = makeNodeId();
+      const summaryId = `summary-${now}-${Math.random().toString(36).slice(2, 6)}`;
+      const firstChild = mindMap.nodes[orderedChildIds[0]];
+
+      const summaryNode: MindNode = {
+        id: summaryNodeId,
+        text: 'Resumen',
+        parentId,
+        children: [],
+        side: firstChild.side || 'right',
+        shape: 'rectangle',
+        isSummaryNode: true,
+        createdAt: now,
+        updatedAt: now,
+      };
+
+      const summaryGroup: SummaryNodeGroup = {
+        id: summaryId,
+        parentId,
+        childIds: orderedChildIds,
+        summaryNodeId,
+        braceStyle,
+      };
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: now,
+        nodes: {
+          ...mindMap.nodes,
+          [summaryNodeId]: summaryNode,
+        },
+        summaries: [...(mindMap.summaries || []), summaryGroup],
+      };
+
+      set({
+        mindMap: nextMap,
+        selectedNodeId: summaryNodeId,
+        selectedNodeIds: [summaryNodeId],
+        editingNodeId: summaryNodeId,
+      });
+      saveCurrentMap(nextMap);
+    },
+
+    handleDeleteSummaryNode: (summaryId: string) => {
+      const { mindMap, pushHistory } = get();
+      const summary = (mindMap.summaries || []).find((s) => s.id === summaryId);
+      if (!summary) return;
+
+      pushHistory(mindMap);
+      const idsToDelete = new Set<string>();
+      const collect = (id: string) => {
+        if (idsToDelete.has(id)) return;
+        idsToDelete.add(id);
+        mindMap.nodes[id]?.children?.forEach(collect);
+      };
+      collect(summary.summaryNodeId);
+
+      const remainingNodes = { ...mindMap.nodes };
+      idsToDelete.forEach((id) => delete remainingNodes[id]);
+
+      const remainingConnectors = (mindMap.connectors || []).filter(
+        (c) => !idsToDelete.has(c.fromId) && !idsToDelete.has(c.toId)
+      );
+      const remainingSummaries = (mindMap.summaries || []).filter((s) => s.id !== summaryId);
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: Date.now(),
+        nodes: remainingNodes,
+        connectors: remainingConnectors,
+        summaries: remainingSummaries,
+      };
+
+      set({
+        mindMap: nextMap,
+        selectedNodeId: mindMap.rootId,
+        selectedNodeIds: [mindMap.rootId],
+      });
+      saveCurrentMap(nextMap);
+    },
+
+    handleAddFreeNode: (x: number, y: number) => {
+      const { mindMap, pushHistory } = get();
+      const rootNode = mindMap.nodes[mindMap.rootId];
+      if (!rootNode) return;
+
+      pushHistory(mindMap);
+      const now = Date.now();
+      const newId = makeNodeId();
+      const newNode: MindNode = {
+        id: newId,
+        text: 'Nota flotante',
+        parentId: mindMap.rootId,
+        children: [],
+        side: 'right',
+        shape: 'rectangle',
+        color: '#fef9c3',
+        borderColor: '#eab308',
+        isFreeFloating: true,
+        freePosition: { x: Math.round(x), y: Math.round(y) },
+        createdAt: now,
+        updatedAt: now,
+      };
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: now,
+        nodes: {
+          ...mindMap.nodes,
+          [newId]: newNode,
+        },
+      };
+
+      set({
+        mindMap: nextMap,
+        selectedNodeId: newId,
+        selectedNodeIds: [newId],
+        editingNodeId: newId,
+      });
+      saveCurrentMap(nextMap);
+    },
+
+    handleMoveFreeNode: (nodeId: string, x: number, y: number, recordHistory = false) => {
+      const { mindMap, pushHistory } = get();
+      const node = mindMap.nodes[nodeId];
+      if (!node || !node.isFreeFloating) return;
+
+      if (recordHistory) {
+        pushHistory(mindMap);
+      }
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: Date.now(),
+        nodes: {
+          ...mindMap.nodes,
+          [nodeId]: {
+            ...node,
+            freePosition: { x: Math.round(x), y: Math.round(y) },
+          },
+        },
+      };
+
+      set({ mindMap: nextMap });
+      saveCurrentMap(nextMap);
+    },
+
+    handleToggleFreeFloating: (nodeId, initialPos) => {
+      const { mindMap, selectedNodeId, pushHistory } = get();
+      const targetId = nodeId || selectedNodeId;
+      if (!targetId || targetId === mindMap.rootId) return;
+      const node = mindMap.nodes[targetId];
+      if (!node) return;
+
+      pushHistory(mindMap);
+      const nextFloating = !node.isFreeFloating;
+      const nextNodes: Record<string, MindNode> = { ...mindMap.nodes };
+
+      if (nextFloating) {
+        // Quitar de children del padre para no dejar huecos ni aristas colgantes
+        if (node.parentId && nextNodes[node.parentId]) {
+          nextNodes[node.parentId] = {
+            ...nextNodes[node.parentId],
+            children: nextNodes[node.parentId].children.filter((cid) => cid !== targetId),
+          };
+        }
+        nextNodes[targetId] = {
+          ...node,
+          isFreeFloating: true,
+          freePosition: initialPos || node.freePosition || { x: 220, y: -120 },
+        };
+      } else {
+        // Reincorporar al árbol bajo su padre (o raíz si el padre ya no existe)
+        const targetParentId =
+          node.parentId && nextNodes[node.parentId] ? node.parentId : mindMap.rootId;
+        const parent = nextNodes[targetParentId];
+        if (parent && !parent.children.includes(targetId)) {
+          nextNodes[targetParentId] = {
+            ...parent,
+            children: [...parent.children, targetId],
+          };
+        }
+        nextNodes[targetId] = {
+          ...node,
+          parentId: targetParentId,
+          isFreeFloating: false,
+          freePosition: undefined,
+        };
+      }
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: Date.now(),
+        nodes: nextNodes,
+      };
+      set({ mindMap: nextMap });
+      saveCurrentMap(nextMap);
     },
 
     updateMapEdgeStyle: (edgeStyle: EdgeStyle) => {

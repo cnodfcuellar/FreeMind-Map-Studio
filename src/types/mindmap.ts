@@ -170,6 +170,35 @@ export type NodeBorderDotShape = 'circle' | 'square' | 'diamond';
 
 // --- MindNode Sub-Configurations (Fase 5: Composición Modular) ---
 
+export type NodeChildLayoutFlow =
+  | 'right'
+  | 'left'
+  | 'both'
+  | 'both-vertical'
+  | 'down'
+  | 'up'
+  | 'tree-down'
+  | 'tree-up';
+
+export interface NodeChildLayout {
+  flow: NodeChildLayoutFlow;
+  align?: 'start' | 'center' | 'end';
+  columns?: 1 | 2;
+}
+
+export type SummaryBraceStyle = 'curly' | 'bracket' | 'line';
+
+export interface SummaryNodeGroup {
+  id: string;
+  parentId: string;
+  childIds: string[];
+  summaryNodeId: string;
+  braceStyle?: SummaryBraceStyle;
+  color?: string;
+}
+
+export type AutoNumberingMode = 'none' | 'decimal' | 'roman' | 'letters';
+
 export interface MindNodeBase {
   id: string;
   text: string;
@@ -185,6 +214,9 @@ export interface MindNodeBase {
   customHeight?: number;
   isFreeFloating?: boolean;
   freePosition?: { x: number; y: number };
+  childLayout?: NodeChildLayout;
+  autoNumbering?: AutoNumberingMode;
+  isSummaryNode?: boolean;
   cloud?: NodeCloud;
 }
 
@@ -522,6 +554,10 @@ export interface MindMap {
   hideAllIcons?: boolean;
   hideAllLinks?: boolean;
   showAllNotesInline?: boolean;
+
+  // v3.2: Nodos resumen (llave) y numeración automática jerárquica
+  summaries?: SummaryNodeGroup[];
+  autoNumbering?: AutoNumberingMode;
 
   // Presentation Mode (Mindomo-style Custom Frames & Storyboard)
   presentationSlides?: SlideFrame[];

@@ -6,6 +6,65 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.2.2] — 2026-12-30: Selector de Layouts unificado (Opción B: Dirección + Ajustes)
+
+### 🎯 Objetivo y Motivación
+Eliminar la saturación de 24 botones pequeños, los 4 iconos `⊞` idénticos en `Mapa → Diseño del Árbol (Layout)` y los posibles conflictos entre `mindMap.layout` y `root.childLayout` (implementando la **Opción B** aprobada en `propuesta_3_alternativas_layouts.svg`).
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/ChildLayoutSelector.tsx`:** rediseñado a **Dirección (8 botones `4×2` con iconos SVG direccionales)** + **Alineación del padre (`Inicio / Centro / Fin`)** + **Densidad (`Simple 1× / Doble 2×`)**, con `mode="global" | "branch"` y helper `layoutTypeToChildLayout`.
+- **`src/hooks/useMindMapStore.ts`:** `updateMapLayout` limpia `root.childLayout = undefined` (evita bloquear `Radial`/`Circular` u otro layout global); nueva acción `updateGlobalChildLayout` que actualiza `root.childLayout` y sincroniza `mindMap.layout` en 1 snapshot.
+- **`src/components/organisms/toolpanel/ThemeTab.tsx` + `ToolPanel.tsx`:** `Mapa → Diseño del Árbol` ahora muestra **`Radial ●` / `Circular ○`** + `<ChildLayoutSelector mode="global" />` (adiós a los 4 iconos `⊞` iguales).
+- **`src/components/organisms/toolpanel/FormatTab.tsx`:** `ChildLayoutSelector` queda exclusivamente en `mode="branch"` (sin switch duplicado `Global / Rama`).
+- **`src/hooks/useMindMapStore.ts` + `ThemeTab.tsx` + `ToolPanel.tsx`:** añadida acción `resetAllBranchLayouts()` y botón **`Restablecer todo el árbol y ramas (N)`** en `Mapa → Diseño del Árbol` para limpiar todos los `childLayout` (raíz y ramas) en 1 snapshot de undo/redo.
+- **`src/utils/hybridLayout.ts`:** corregido reparto en `both` (`Ambos ↔`) y `both-vertical` (`Ambos ↕`): cuando todos los hijos comparten el mismo `side` (p. ej. todos `right`), ahora alterna 50/50 automáticamente entre ambos lados.
+
+---
+
+## 📌 [Fase 5.2.1] — 2026-12-30: `ChildLayoutSelector` ampliado a 24 presets (4 × 6)
+
+### 🎯 Objetivo y Motivación
+Completar la matriz de disposiciones de nodos hijos siguiendo la propuesta aprobada `propuesta_selector_layouts_completo.svg`, incorporando **`Árbol arriba ↑`**, **`Ambos en vertical`**, **`Doble fila arriba`**, **`2 columnas laterales`** y el conmutador **`Global (Raíz) / Solo esta rama`**.
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`:** ampliado `NodeChildLayoutFlow` con `'both-vertical'` y `'tree-up'`.
+- **`src/utils/hybridLayout.ts`:** implementados `flow: 'both-vertical'` (arriba + abajo), `flow: 'tree-up'` (sangría ascendente) y `columns: 2` en `right`/`left` (2 columnas laterales sin colisiones); `'balanced-horizontal'` ahora resuelve a `both-vertical`.
+- **`src/utils/freeplaneConverter.ts`:** soporte bidireccional XML para `BOTH_VERTICAL_*`, `TREE_UP_*` y `RIGHT/LEFT_*_2` (`replace` global `-`/`_`).
+- **`src/components/molecules/ChildLayoutSelector.tsx` + `FormatTab.tsx` + `ToolPanel.tsx`:** rediseñado a **24 presets en 4 filas etiquetadas × 6 columnas** con iconos SVG y switch **`Global (Raíz) | Solo esta rama`**.
+- **`src/utils/__tests__/v32Structures.test.ts`:** añadido test de invariante de 0 colisiones y round-trip `.mm` para los nuevos flujos (`tree-up`, `both-vertical`, `up/right/left` con `columns: 2`).
+
+---
+
+## 📌 [Fase 5.2 — v3.2] — 2026-12-30: Motor de Layouts Híbridos y Estructuras Profesionales
+
+### 🎯 Objetivo y Motivación
+Ejecutar el tercer release de [PLAN_MEJORAS_V3.md](PLAN_MEJORAS_V3.md) incorporando las 4 capacidades estructurales de mayor impacto (`#11`, `#02`, `#07`, `#08`) con retrocompatibilidad total (`undefined` = comportamiento previo).
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`:** añadidos `NodeChildLayoutFlow`, `NodeChildLayout`, `SummaryBraceStyle`, `SummaryNodeGroup` y `AutoNumberingMode`; propiedades `childLayout`, `autoNumbering`, `isSummaryNode` en `MindNodeBase`, y `summaries`, `autoNumbering` en `MindMap`.
+- **`#11` Layout por Rama y Global (mapas híbridos):**
+  - Nuevo `src/utils/hybridLayout.ts` (`hasAnyChildLayoutOverride`, `computeHybridMindMapLayout`) con motor recursivo de 2 pasadas (`measureSubtree` bottom-up + `placeSubtree` top-down) para `right`, `left`, `both`, `down`, `up` (con `columns: 1 | 2`) y `tree-down` sin colisiones.
+  - Integrado en `src/utils/layoutEngine.ts` (solo se activa cuando algún nodo define `childLayout` y el layout no es `radial`/`circular`).
+  - Exportación/importación bidireccional del atributo XML **`CHILD_NODES_LAYOUT`** en `src/utils/freeplaneConverter.ts`.
+  - Nueva molécula `src/components/molecules/ChildLayoutSelector.tsx` (grilla `5×2` con iconos SVG, badge `Hereda:` y botón `Reset`), integrada en `FormatTab.tsx` y `Restablecer Disposición de Rama` en `CanvasContextMenu.tsx`.
+- **`#02` Nodos Resumen (`Summary node`):**
+  - Nueva capa SVG `src/components/organisms/canvas/CanvasSummariesLayer.tsx` (`curly` `{`, `bracket` `[`, `line` `|`).
+  - `layoutEngine.ts` excluye nodos resumen del árbol normal y los ubica fuera de la llave (`braceGap: 52px`).
+  - Store: `handleCreateSummaryNode`, `handleDeleteSummaryNode` y limpieza automática de `mindMap.summaries` en `handleDeleteNode`.
+  - UI: botón **`Resumen`** en la barra flotante superior (`top-3`), **`Crear Nodo Resumen {`** en menú contextual, badge `{` en `NodeComponent` y comando en `⌘K`.
+- **`#07` Numeración automática jerárquica:**
+  - Nueva utilidad pura `src/utils/nodeNumbering.ts` (`toRoman`, `toLetters`, `computeNodeNumberingMap`) que excluye nodos resumen/flotantes y no muta `node.text`.
+  - Store: `updateMapAutoNumbering`; controles globales en `ThemeTab.tsx`, override por rama en `FormatTab.tsx`, renderizado tabular en `NodeHeaderRow.tsx` + `OutlineView.tsx` y comandos en `⌘K`.
+- **`#08` Nodos flotantes libres (Post-it):**
+  - Store: `handleAddFreeNode`, `handleMoveFreeNode` (sin spamear historial durante arrastre), `handleToggleFreeFloating` y limpieza automática de `isFreeFloating`/`freePosition` en `handleReparentNode`.
+  - `layoutEngine.ts` posiciona nodos flotantes (y sus subramas) sin dejar huecos en el árbol padre.
+  - UI: `Ctrl/Cmd+Clic` en fondo vacío, asa de arrastre azul `✥` en `NodeComponent`, opción **`Hacer Nodo Flotante` / `Reincorporar al Árbol`** y **`Nuevo Nodo Flotante`** en menú contextual + `⌘K`.
+- **Tests:** nueva suite `src/utils/__tests__/v32Structures.test.ts` (`6/6`) verificando mapas híbridos sin solapamientos, `CHILD_NODES_LAYOUT` XML round-trip, nodos resumen, numeración (`decimal`/`roman`/`letters` + exclusiones) y nodos flotantes.
+- **Docs sincronizados:** `doc/PLAN_MEJORAS_V3.md` (`v3.2` → `✅ Completado`) y `doc/FEATURE_TREE.md`.
+- **Verificación:** `tsc --noEmit` (`0` errores), `vite build` (`2415` módulos, `0` errores, `14.41s`), **`72/72` suites (`503/503` tests) en verde** (`vitest run --pool=forks --maxWorkers=2`).
+
+---
+
 ## 📌 [Fase 5.1.3] — 2026-12-30: Fusión y División completa de contenido (`Join` / `Split`)
 
 ### 🎯 Objetivo y Motivación

@@ -143,6 +143,9 @@ export interface CommandPaletteModalProps {
   onToggleAlwaysUnfolded?: () => void;
   onCopyFormat?: () => void;
   onPasteFormat?: () => void;
+  onCreateSummaryNode?: () => void;
+  onAddFreeNode?: () => void;
+  onSetAutoNumbering?: (mode: 'none' | 'decimal' | 'roman' | 'letters') => void;
 }
 
 const CATEGORY_TABS: { id: CommandCategory; label: string }[] = [
@@ -220,6 +223,9 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   onToggleAlwaysUnfolded,
   onCopyFormat,
   onPasteFormat,
+  onCreateSummaryNode,
+  onAddFreeNode,
+  onSetAutoNumbering,
 }) => {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<CommandCategory>('todos');
@@ -559,6 +565,67 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         icon: <Tag className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
         keywords: ['siempre', 'desplegado', 'pin', 'fijar', 'always'],
         action: () => onToggleAlwaysUnfolded?.(),
+      },
+      {
+        id: 'action-create-summary',
+        title: 'Crear Nodo Resumen (llave {)',
+        description: 'Agrupa hermanos seleccionados con una llave visual y un nodo conclusión',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <ListTree className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />,
+        keywords: ['resumen', 'summary', 'llave', 'brace', 'agrupar'],
+        action: () => onCreateSummaryNode?.(),
+      },
+      {
+        id: 'action-add-free-node',
+        title: 'Nuevo Nodo Flotante Libre',
+        description: 'Crea un post-it independiente fuera de la jerarquía del árbol',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <FileText className="w-4 h-4 text-amber-500 dark:text-amber-400" />,
+        shortcut: 'Ctrl+Clic',
+        keywords: ['flotante', 'libre', 'postit', 'nota', 'free'],
+        action: () => onAddFreeNode?.(),
+      },
+      {
+        id: 'action-numbering-decimal',
+        title: 'Numeración Jerárquica: Decimal (1.2.3)',
+        description: 'Activa prefijos automáticos 1., 1.1., 1.2. sin modificar el texto real',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <ListTree className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
+        keywords: ['numeracion', 'decimal', 'numeros', '1.2', 'automatica'],
+        action: () => onSetAutoNumbering?.('decimal'),
+      },
+      {
+        id: 'action-numbering-roman',
+        title: 'Numeración Jerárquica: Romana (I.II)',
+        description: 'Activa prefijos romanos automáticos I., I.II.',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <ListTree className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
+        keywords: ['numeracion', 'romana', 'romanos', 'automatica'],
+        action: () => onSetAutoNumbering?.('roman'),
+      },
+      {
+        id: 'action-numbering-letters',
+        title: 'Numeración Jerárquica: Letras (A.B)',
+        description: 'Activa prefijos alfabéticos automáticos A., A.B.',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <ListTree className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
+        keywords: ['numeracion', 'letras', 'alfabetica', 'automatica'],
+        action: () => onSetAutoNumbering?.('letters'),
+      },
+      {
+        id: 'action-numbering-none',
+        title: 'Numeración Jerárquica: Desactivar',
+        description: 'Oculta los prefijos de numeración automática en todo el mapa',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <ListTree className="w-4 h-4 text-slate-500 dark:text-slate-400" />,
+        keywords: ['numeracion', 'ninguna', 'desactivar', 'quitar'],
+        action: () => onSetAutoNumbering?.('none'),
       },
 
       // 2. Formas Geométricas del Nodo
@@ -1147,6 +1214,9 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     onToggleAlwaysUnfolded,
     onCopyFormat,
     onPasteFormat,
+    onCreateSummaryNode,
+    onAddFreeNode,
+    onSetAutoNumbering,
     onChangeShape,
     onToggleNodeShadow,
     onToggleEdgeShadow,

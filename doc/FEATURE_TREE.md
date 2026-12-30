@@ -1,6 +1,6 @@
 # 🌳 Árbol de Características — FreeMind Map Studio
 
-> **Actualizado**: 2026-12-30 · **Estado**: verificado contra el código real de `src/` (**Fases 0–5.1 / v3.1**).
+> **Actualizado**: 2026-12-30 · **Estado**: verificado contra el código real de `src/` (**Fases 0–5.2 / v3.2**).
 > Un *feature tree* es la descomposición jerárquica completa de todo lo que el producto ofrece: raíz = producto, primer nivel = módulos, hojas = capacidades atómicas y controles verificables.
 
 Este documento recoge **2 árboles complementarios**:
@@ -24,6 +24,10 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 │   ├── Unir y Dividir (v3.1): Unir nodos (\n, espacio o ", " preservando hijos y conectores anti-ciclo),
 │   │   Dividir en cursor (Alt+S en edición inline) y Dividir multilínea en hijos
 │   ├── Ordenar hijos (v3.1): alfabético español (numeric), progreso (0–100%) o fecha (asc/desc, opcional recursivo)
+│   ├── Layouts híbridos por rama (v3.2): motor recursivo de 2 pasadas (`ChildLayoutSelector` Opción B: 8 direcciones + Alineación Inicio/Centro/Fin + Densidad Simple/Doble, unificado entre `Mapa` global y `Estilos` por rama + `CHILD_NODES_LAYOUT` en `.mm`)
+│   ├── Nodos Resumen (v3.2): llave SVG (`{`, `[`, `|`) agrupando hermanos seleccionados en un nodo conclusión
+│   ├── Numeración jerárquica automática (v3.2): Decimal (`1.2.3`), Romana (`I.II`) y Letras (`A.B`) global o por rama sin mutar `node.text` (Lienzo y Esquema)
+│   ├── Nodos flotantes libres (v3.2): `Ctrl/Cmd+Clic` en fondo vacío, arrastre libre sin huecos en el árbol y reincorporación por drag-and-drop
 │   ├── Reordenar: arrastrar y soltar para reparentar (guarda anti-ciclo isDescendant)
 │   ├── Portapapeles inteligente (clonado con IDs nuevos):
 │   │   ├── Copiar Rama (Ctrl+C) / Cortar Rama (Ctrl+X)

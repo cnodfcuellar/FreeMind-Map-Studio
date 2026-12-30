@@ -3,6 +3,7 @@ import type { MindMap, MindNode } from '../types/mindmap';
 import { renderNodeIcon } from '../utils/iconMap';
 import { getContrastSafeColor } from '../utils/contrast';
 import { useIsDarkUi } from '../utils/uiTheme';
+import { computeNodeNumberingMap } from '../utils/nodeNumbering';
 import {
   ChevronRight,
   ChevronDown,
@@ -62,6 +63,7 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
 
   const rootNode = mindMap.nodes[mindMap.rootId];
   const totalNodesCount = useMemo(() => Object.keys(mindMap.nodes).length, [mindMap.nodes]);
+  const numberingMap = useMemo(() => computeNodeNumberingMap(mindMap), [mindMap]);
 
   // Compute matched node IDs if search query exists
   const matchedNodeIds = useMemo(() => {
@@ -216,6 +218,11 @@ export const OutlineView: React.FC<OutlineViewProps> = ({
                     isRoot ? 'font-bold text-[13px]' : 'text-xs'
                   }`}
                 >
+                  {numberingMap.get(node.id) && (
+                    <span className="mr-1.5 font-semibold tabular-nums opacity-65">
+                      {numberingMap.get(node.id)}
+                    </span>
+                  )}
                   {node.text}
                 </span>
 

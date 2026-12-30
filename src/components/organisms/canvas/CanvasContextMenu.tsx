@@ -21,6 +21,9 @@ import {
   ChevronsDownUp,
   Pin,
   Crosshair,
+  Braces,
+  StickyNote,
+  RotateCcw,
 } from 'lucide-react';
 import type { MindMap, ContextMenuState, NodeJoinSeparator, SortChildrenCriterion, SortDirection } from '../../../types/mindmap';
 export type { ContextMenuState };
@@ -31,6 +34,7 @@ export interface CanvasContextMenuProps {
   selectedCount?: number;
   hasStyleClipboard?: boolean;
   isSelectionMode?: boolean;
+  canCreateSummary?: boolean;
   onClose: () => void;
   onAddChildNode: (nodeId: string) => void;
   onAddSiblingNode: (nodeId: string) => void;
@@ -55,6 +59,10 @@ export interface CanvasContextMenuProps {
   onFoldOneLevel?: (nodeId: string) => void;
   onToggleAlwaysUnfolded?: (nodeId: string) => void;
   onToggleSelectionMode?: () => void;
+  onCreateSummaryNode?: () => void;
+  onAddFreeNode?: (x?: number, y?: number) => void;
+  onToggleFreeFloating?: (nodeId: string) => void;
+  onResetChildLayout?: (nodeId: string) => void;
 }
 
 export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
@@ -63,6 +71,7 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
   selectedCount = 1,
   hasStyleClipboard = false,
   isSelectionMode = false,
+  canCreateSummary = false,
   onClose,
   onAddChildNode,
   onAddSiblingNode,
@@ -87,6 +96,10 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
   onFoldOneLevel,
   onToggleAlwaysUnfolded,
   onToggleSelectionMode,
+  onCreateSummaryNode,
+  onAddFreeNode,
+  onToggleFreeFloating,
+  onResetChildLayout,
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: contextMenu.x, y: contextMenu.y });
@@ -483,6 +496,46 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
             </button>
           )}
 
+          {canCreateSummary && onCreateSummaryNode && (
+            <button
+              type="button"
+              onClick={() => {
+                onCreateSummaryNode();
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-indigo-50 hover:text-indigo-600 transition-colors cursor-pointer"
+            >
+              <Braces className="w-3.5 h-3.5 text-indigo-600" /> Crear Nodo Resumen {'{'}
+            </button>
+          )}
+
+          {!isRootNode && onToggleFreeFloating && (
+            <button
+              type="button"
+              onClick={() => {
+                onToggleFreeFloating(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-amber-50 hover:text-amber-700 transition-colors cursor-pointer"
+            >
+              <StickyNote className="w-3.5 h-3.5 text-amber-500" />{' '}
+              {activeNode?.isFreeFloating ? 'Reincorporar al Árbol' : 'Hacer Nodo Flotante'}
+            </button>
+          )}
+
+          {activeNode?.childLayout && onResetChildLayout && (
+            <button
+              type="button"
+              onClick={() => {
+                onResetChildLayout(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5 text-blue-500" /> Restablecer Disposición de Rama
+            </button>
+          )}
+
           {onToggleSelectionMode && (
             <button
               type="button"
@@ -535,6 +588,63 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
           >
             <Plus className="w-3.5 h-3.5 text-blue-600" /> Agregar Rama Principal
           </button>
+          {onAddFreeNode && (
+            <button
+              type="button"
+              onClick={() => {
+                onAddFreeNode();
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-amber-50 hover:text-amber-700 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <StickyNote className="w-3.5 h-3.5 text-amber-500" /> Nuevo Nodo Flotante
+              </span>
+              <kbd className="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-mono">
+                Ctrl+Clic
+              </kbd>
+            </button>
+          )}
+          {canCreateSummary && onCreateSummaryNode && (
+            <button
+              type="button"
+              onClick={() => {
+                onCreateSummaryNode();
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-indigo-50 hover:text-indigo-600 transition-colors cursor-pointer"
+            >
+              <Braces className="w-3.5 h-3.5 text-indigo-600" /> Crear Nodo Resumen {'{'}
+            </button>
+          )}
+
+          {!isRootNode && onToggleFreeFloating && (
+            <button
+              type="button"
+              onClick={() => {
+                onToggleFreeFloating(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-amber-50 hover:text-amber-700 transition-colors cursor-pointer"
+            >
+              <StickyNote className="w-3.5 h-3.5 text-amber-500" />{' '}
+              {activeNode?.isFreeFloating ? 'Reincorporar al Árbol' : 'Hacer Nodo Flotante'}
+            </button>
+          )}
+
+          {activeNode?.childLayout && onResetChildLayout && (
+            <button
+              type="button"
+              onClick={() => {
+                onResetChildLayout(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5 text-blue-500" /> Restablecer Disposición de Rama
+            </button>
+          )}
+
           {onToggleSelectionMode && (
             <button
               type="button"

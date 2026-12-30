@@ -3,6 +3,8 @@ import type {
   MindMap,
   MindMapTheme,
   LayoutType,
+  NodeChildLayout,
+  AutoNumberingMode,
   EdgeStyle,
   EdgeBorderStyle,
   EdgeDotShape,
@@ -16,11 +18,11 @@ import { CollapsibleSection } from '../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../atoms/ColorPicker';
 import { SliderInput } from '../../atoms/SliderInput';
 import { Switch } from '../../atoms/Switch';
+import { ChildLayoutSelector, layoutTypeToChildLayout } from '../../molecules/ChildLayoutSelector';
 import {
   Layers,
   Palette,
   Network,
-  LayoutGrid,
   Link,
   MoveHorizontal,
   Compass,
@@ -34,6 +36,7 @@ import {
   Trash2,
   ArrowRight,
   ArrowLeftRight,
+  RotateCcw,
 } from 'lucide-react';
 
 interface ThemeTabProps {
@@ -42,6 +45,9 @@ interface ThemeTabProps {
   mindMap?: MindMap;
   onUpdateMapTheme: (themeId: string) => void;
   onUpdateMapLayout: (layout: LayoutType) => void;
+  onUpdateGlobalChildLayout?: (childLayout: NodeChildLayout) => void;
+  onResetAllBranchLayouts?: () => void;
+  onUpdateMapAutoNumbering?: (mode: AutoNumberingMode) => void;
   onUpdateMapEdgeStyle?: (edgeStyle: EdgeStyle) => void;
   onUpdateMapEdgeProfile?: (edgeProfile: EdgeProfile) => void;
   onUpdateMapEdgeWidth?: (width: number) => void;
@@ -73,14 +79,7 @@ interface ThemeTabProps {
   onResetMapBackground?: () => void;
 }
 
-const LAYOUT_OPTIONS: { id: LayoutType; name: string; icon: React.ReactNode }[] = [
-  { id: 'standard', name: 'Estándar', icon: <GitFork className="w-4 h-4" /> },
-  { id: 'balanced-horizontal', name: 'Balanceado', icon: <MoveHorizontal className="w-4 h-4" /> },
-  { id: 'right', name: 'Derecha', icon: <LayoutGrid className="w-4 h-4" /> },
-  { id: 'left', name: 'Izquierda', icon: <LayoutGrid className="w-4 h-4 scale-x-[-1]" /> },
-  { id: 'top', name: 'Arriba', icon: <LayoutGrid className="w-4 h-4 -rotate-90" /> },
-  { id: 'bottom', name: 'Abajo', icon: <LayoutGrid className="w-4 h-4 rotate-90" /> },
-  { id: 'tree-down', name: 'Árbol ↓', icon: <Network className="w-4 h-4" /> },
+const SPECIAL_LAYOUT_OPTIONS: { id: 'radial' | 'circular'; name: string; icon: React.ReactNode }[] = [
   { id: 'radial', name: 'Radial ●', icon: <CircleDot className="w-4 h-4" /> },
   { id: 'circular', name: 'Circular ○', icon: <Compass className="w-4 h-4" /> },
 ];
@@ -91,6 +90,9 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
   mindMap,
   onUpdateMapTheme,
   onUpdateMapLayout,
+  onUpdateGlobalChildLayout,
+  onResetAllBranchLayouts,
+  onUpdateMapAutoNumbering,
   onUpdateMapEdgeStyle,
   onUpdateMapEdgeProfile,
   onUpdateMapEdgeWidth,
@@ -221,31 +223,127 @@ export const ThemeTab: React.FC<ThemeTabProps> = ({
       {/* 2. Algoritmos de Diseño / Layout */}
       <CollapsibleSection
         title="Diseño del Árbol (Layout)"
-        subtitle="Estructura y distribución del mapa"
+        subtitle="Estructura y distribución global del mapa"
         isOpen={sectionsOpen.layout}
         onToggle={() => toggleSection('layout')}
         icon={<Network className="w-3.5 h-3.5" />}
       >
-        <div className="grid grid-cols-3 gap-1.5">
-          {LAYOUT_OPTIONS.map((opt) => {
-            const isSelected = layout === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => onUpdateMapLayout(opt.id)}
-                className={`flex flex-col items-center justify-center p-2 rounded-xl border transition-all cursor-pointer ${
-                  isSelected
-                    ? 'border-blue-600 dark:border-blue-400 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold shadow-2xs'
-                    : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
-                }`}
-              >
-                {opt.icon}
-                <span className="text-[10px] mt-1 text-center truncate w-full">{opt.name}</span>
-              </button>
-            );
-          })}
+        {/* Modos especiales de eje */}
+        <div className="mb-3 space-y-1.5">
+          <span className="text-[10px] font-semibold text-[var(--sp-muted)] block">
+            Modos especiales
+          </span>
+          <div className="grid grid-cols-2 gap-1.5">
+            {SPECIAL_LAYOUT_OPTIONS.map((opt) => {
+              const isSelected = layout === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onUpdateMapLayout(opt.id)}
+                  className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border transition-all cursor-pointer text-[11px] font-semibold ${
+                    isSelected
+                      ? 'border-blue-600 dark:border-blue-400 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 ring-1 ring-blue-500 shadow-2xs'
+                      : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                  }`}
+                >
+                  {opt.icon}
+                  <span>{opt.name}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Selector unificado Opción B: Dirección + Alineación + Densidad */}
+        <ChildLayoutSelector
+          mode="global"
+          value={
+            layout === 'radial' || layout === 'circular'
+              ? undefined
+              : mindMap?.nodes[mindMap.rootId]?.childLayout || layoutTypeToChildLayout(layout)
+          }
+          onChange={(next) => {
+            if (!next) return;
+            if (onUpdateGlobalChildLayout) {
+              onUpdateGlobalChildLayout(next);
+            } else {
+              const fallback: LayoutType =
+                next.flow === 'right'
+                  ? 'right'
+                  : next.flow === 'left'
+                  ? 'left'
+                  : next.flow === 'down'
+                  ? 'bottom'
+                  : next.flow === 'up'
+                  ? 'top'
+                  : next.flow === 'tree-down'
+                  ? 'tree-down'
+                  : next.flow === 'both-vertical'
+                  ? 'balanced-horizontal'
+                  : 'standard';
+              onUpdateMapLayout(fallback);
+            }
+          }}
+        />
+
+        {onResetAllBranchLayouts && (() => {
+          const overrideCount = Object.values(mindMap?.nodes || {}).filter((n) =>
+            Boolean(n?.childLayout)
+          ).length;
+          return (
+            <button
+              type="button"
+              disabled={overrideCount === 0}
+              onClick={onResetAllBranchLayouts}
+              title={
+                overrideCount > 0
+                  ? 'Elimina todas las disposiciones personalizadas de raíz y ramas para heredar el layout global'
+                  : 'No hay disposiciones personalizadas activas'
+              }
+              className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-input)] text-[11px] font-semibold text-[var(--sp-text)] hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300 disabled:opacity-40 disabled:hover:bg-[var(--sp-input)] disabled:hover:border-[var(--sp-border)] disabled:hover:text-[var(--sp-text)] transition-colors cursor-pointer disabled:cursor-default"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>
+                Restablecer todo el árbol y ramas{overrideCount > 0 ? ` (${overrideCount})` : ''}
+              </span>
+            </button>
+          );
+        })()}
+
+        {onUpdateMapAutoNumbering && (
+          <div className="mt-3 pt-2.5 border-t border-[var(--sp-border)] space-y-1.5">
+            <span className="text-[11px] font-semibold text-[var(--sp-text)] block">
+              Numeración Jerárquica Automática
+            </span>
+            <div className="grid grid-cols-4 gap-1.5">
+              {(
+                [
+                  { id: 'none', label: 'Ninguna' },
+                  { id: 'decimal', label: '1.2.3' },
+                  { id: 'roman', label: 'I.II' },
+                  { id: 'letters', label: 'A.B' },
+                ] as Array<{ id: AutoNumberingMode; label: string }>
+              ).map((opt) => {
+                const active = (mindMap?.autoNumbering || 'none') === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onUpdateMapAutoNumbering(opt.id)}
+                    className={`px-2 py-1.5 rounded-lg border text-[10.5px] font-semibold transition-all cursor-pointer ${
+                      active
+                        ? 'border-blue-600 dark:border-blue-400 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300'
+                        : 'border-[var(--sp-border)] bg-[var(--sp-input)] text-[var(--sp-text)] hover:bg-[var(--sp-hover)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </CollapsibleSection>
 
       {/* 3. Fondo del Lienzo (Canvas Background) */}

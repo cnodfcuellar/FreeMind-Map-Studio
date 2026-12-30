@@ -1,4 +1,50 @@
-import type { MindMap, MindNode, NodeShape } from '../types/mindmap';
+import type { MindMap, MindNode, NodeChildLayout, NodeChildLayoutFlow, NodeShape } from '../types/mindmap';
+
+const VALID_CHILD_LAYOUT_FLOWS = new Set<NodeChildLayoutFlow>([
+  'right',
+  'left',
+  'both',
+  'both-vertical',
+  'down',
+  'up',
+  'tree-down',
+  'tree-up',
+]);
+
+function serializeChildLayout(layout: NodeChildLayout): string {
+  const flow = layout.flow.toUpperCase().replace(/-/g, '_');
+  const align = (layout.align || (layout.flow === 'tree-down' || layout.flow === 'tree-up' ? 'start' : 'center')).toUpperCase();
+  const cols = layout.columns === 2 ? '_2' : '';
+  return `${flow}_${align}${cols}`;
+}
+
+function parseChildLayout(raw: string | null): NodeChildLayout | undefined {
+  if (!raw) return undefined;
+  const upper = raw.trim().toUpperCase();
+  if (!upper) return undefined;
+  let flowToken = upper;
+  let align: 'start' | 'center' | 'end' | undefined;
+  let columns: 1 | 2 | undefined;
+
+  if (flowToken.endsWith('_2')) {
+    columns = 2;
+    flowToken = flowToken.slice(0, -2);
+  }
+  for (const a of ['START', 'CENTER', 'END'] as const) {
+    if (flowToken.endsWith(`_${a}`)) {
+      align = a.toLowerCase() as 'start' | 'center' | 'end';
+      flowToken = flowToken.slice(0, -(a.length + 1));
+      break;
+    }
+  }
+  const normalizedFlow = flowToken.toLowerCase().replace(/_/g, '-') as NodeChildLayoutFlow;
+  if (!VALID_CHILD_LAYOUT_FLOWS.has(normalizedFlow)) return undefined;
+  return {
+    flow: normalizedFlow,
+    ...(align ? { align } : {}),
+    ...(columns ? { columns } : {}),
+  };
+}
 
 // Export to Freeplane / FreeMind .mm XML format
 export function exportToFreeplaneXML(mindMap: MindMap): string {
@@ -41,6 +87,9 @@ export function exportToFreeplaneXML(mindMap: MindMap): string {
     }
     if (node.folded) {
       attrs += ` FOLDED="true"`;
+    }
+    if (node.childLayout) {
+      attrs += ` CHILD_NODES_LAYOUT="${escapeXML(serializeChildLayout(node.childLayout))}"`;
     }
 
     let childrenXML = '';
@@ -126,6 +175,9 @@ export function importFromFreeplaneXML(xmlString: string): MindMap {
     const style = element.getAttribute('STYLE') || element.getAttribute('style');
     const link = element.getAttribute('LINK') || element.getAttribute('link');
     const folded = element.getAttribute('FOLDED') === 'true';
+    const childLayout = parseChildLayout(
+      element.getAttribute('CHILD_NODES_LAYOUT') || element.getAttribute('child_nodes_layout')
+    );
 
     // Parse font
     const fontEl = element.querySelector(':scope > font');
@@ -174,6 +226,7 @@ export function importFromFreeplaneXML(xmlString: string): MindMap {
       children: [],
       side: nodeSide,
       folded,
+      childLayout,
       color: bgColor || undefined,
       textColor: color || undefined,
       shape: (style as NodeShape) || 'bubble',

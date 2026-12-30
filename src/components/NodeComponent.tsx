@@ -29,6 +29,7 @@ export interface NodeComponentProps {
   isMatch?: boolean;
   isPresentationMode?: boolean;
   isStaged?: boolean;
+  numberPrefix?: string;
   globalVisibility?: {
 
     hideAllBodies?: boolean;
@@ -62,6 +63,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
   isMatch,
   isPresentationMode,
   isStaged = false,
+  numberPrefix,
   globalVisibility,
   onSelect,
   onDoubleClick,
@@ -229,6 +231,30 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         </div>
       )}
 
+      {/* Free-Floating Node Drag Handle Indicator (v3.2 #08) */}
+      {node.isFreeFloating && !isPresentationMode && (
+        <div
+          title="Nodo flotante libre (arrastra para mover)"
+          className="absolute -top-2 -left-2 w-4 h-4 rounded-full bg-blue-600 text-white shadow-sm flex items-center justify-center text-[8px] font-bold border border-white cursor-grab active:cursor-grabbing z-40"
+          onMouseDown={(e) => {
+            e.stopPropagation();
+            onDragStart(node.id, e);
+          }}
+        >
+          ✥
+        </div>
+      )}
+
+      {/* Summary Node Badge (v3.2 #02) */}
+      {node.isSummaryNode && (
+        <div
+          title="Nodo resumen"
+          className="absolute -top-2 -right-2 px-1 h-4 rounded-full bg-indigo-600 text-white shadow-sm flex items-center justify-center text-[9px] font-mono font-bold border border-white z-40"
+        >
+          {'{'}
+        </div>
+      )}
+
       {/* 1. SVG Polygon Background (Hexagon, Arrow, Star) */}
       <NodeSvgPolygonBackground
         node={node}
@@ -307,6 +333,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         effectiveFontFamily={effectiveFontFamily}
         contentMaxWidth={shape === 'hexagon' ? '68%' : isSquareRotated(node) ? '65%' : undefined}
         mediaMaxWidth={shape === 'hexagon' ? '96px' : isSquareRotated(node) ? '120px' : undefined}
+        numberPrefix={numberPrefix}
       />
 
       {/* 4. Badges Bar (Right Image, Bottom Image, Note icon/inline, Prominent Link, Tags, Tooltip) */}

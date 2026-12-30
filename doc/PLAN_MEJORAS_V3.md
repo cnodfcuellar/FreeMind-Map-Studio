@@ -100,7 +100,7 @@ Convierte la edición diaria en una experiencia rápida al nivel de Freeplane.
 
 ---
 
-## 4. Release `v3.2` — Motor de Layouts Híbridos y Estructuras Profesionales
+## 4. Release `v3.2` — Motor de Layouts Híbridos y Estructuras Profesionales (`✅ Completado`)
 
 El mayor salto estructural del proyecto: permitir **mapas híbridos** sin colisiones y estructuras de resumen profesionales.
 
