@@ -11,13 +11,26 @@ import {
   GitFork,
   MoveHorizontal,
   Trash2,
+  Paintbrush,
+  ClipboardCheck,
+  Merge,
+  Split,
+  ArrowDownAZ,
+  ListChecks,
+  ChevronsUpDown,
+  ChevronsDownUp,
+  Pin,
+  Crosshair,
 } from 'lucide-react';
-import type { MindMap, ContextMenuState } from '../../../types/mindmap';
+import type { MindMap, ContextMenuState, NodeJoinSeparator, SortChildrenCriterion, SortDirection } from '../../../types/mindmap';
 export type { ContextMenuState };
 
 export interface CanvasContextMenuProps {
   contextMenu: ContextMenuState;
   mindMap: MindMap;
+  selectedCount?: number;
+  hasStyleClipboard?: boolean;
+  isSelectionMode?: boolean;
   onClose: () => void;
   onAddChildNode: (nodeId: string) => void;
   onAddSiblingNode: (nodeId: string) => void;
@@ -33,11 +46,23 @@ export interface CanvasContextMenuProps {
   onToggleCloud: (nodeId: string) => void;
   onApplyStyleToChildren?: (nodeId: string) => void;
   onApplyStyleToSiblings?: (nodeId: string) => void;
+  onCopyFormat?: (nodeId: string) => void;
+  onPasteFormat?: (nodeId: string) => void;
+  onJoinSelectedNodes?: (separator: NodeJoinSeparator) => void;
+  onSplitNodeLines?: (nodeId: string) => void;
+  onSortChildren?: (nodeId: string, criterion: SortChildrenCriterion, direction: SortDirection) => void;
+  onUnfoldOneLevel?: (nodeId: string) => void;
+  onFoldOneLevel?: (nodeId: string) => void;
+  onToggleAlwaysUnfolded?: (nodeId: string) => void;
+  onToggleSelectionMode?: () => void;
 }
 
 export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
   contextMenu,
   mindMap,
+  selectedCount = 1,
+  hasStyleClipboard = false,
+  isSelectionMode = false,
   onClose,
   onAddChildNode,
   onAddSiblingNode,
@@ -53,6 +78,15 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
   onToggleCloud,
   onApplyStyleToChildren,
   onApplyStyleToSiblings,
+  onCopyFormat,
+  onPasteFormat,
+  onJoinSelectedNodes,
+  onSplitNodeLines,
+  onSortChildren,
+  onUnfoldOneLevel,
+  onFoldOneLevel,
+  onToggleAlwaysUnfolded,
+  onToggleSelectionMode,
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: contextMenu.x, y: contextMenu.y });
@@ -79,6 +113,15 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
   const activeNode = contextMenu.nodeId ? mindMap.nodes[contextMenu.nodeId] : null;
   const hasChildren = Boolean(activeNode && activeNode.children.length > 0);
   const isRootNode = contextMenu.nodeId === mindMap.rootId;
+  const canSplitNow = Boolean(
+    activeNode &&
+      (activeNode.text?.includes('\n') ||
+        activeNode.text?.includes(',') ||
+        activeNode.body?.includes('\n') ||
+        activeNode.body?.includes(',') ||
+        activeNode.note?.includes('\n---') ||
+        (activeNode.images && activeNode.images.length >= 2))
+  );
 
   return (
     <div
@@ -286,6 +329,179 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
             </button>
           )}
 
+          {(onCopyFormat || onPasteFormat) && (
+            <>
+              {onCopyFormat && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onCopyFormat(contextMenu.nodeId!);
+                    onClose();
+                  }}
+                  className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <Paintbrush className="w-3.5 h-3.5 text-violet-600" /> Copiar Formato
+                  </span>
+                  <kbd className="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-mono">
+                    Alt+Shift+C
+                  </kbd>
+                </button>
+              )}
+              {onPasteFormat && (
+                <button
+                  type="button"
+                  disabled={!hasStyleClipboard}
+                  onClick={() => {
+                    onPasteFormat(contextMenu.nodeId!);
+                    onClose();
+                  }}
+                  className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 disabled:opacity-40 disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-default"
+                >
+                  <span className="flex items-center gap-2">
+                    <ClipboardCheck className="w-3.5 h-3.5 text-violet-600" /> Pegar Formato
+                  </span>
+                  <kbd className="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-mono">
+                    Alt+Shift+V
+                  </kbd>
+                </button>
+              )}
+            </>
+          )}
+
+          {((selectedCount >= 2 && onJoinSelectedNodes) ||
+            Boolean(onSplitNodeLines) ||
+            (hasChildren && onSortChildren) ||
+            (hasChildren && (onUnfoldOneLevel || onFoldOneLevel || onToggleAlwaysUnfolded))) && (
+            <div className="my-1 border-t border-slate-100" />
+          )}
+
+          {selectedCount >= 2 && onJoinSelectedNodes && (
+            <button
+              type="button"
+              onClick={() => {
+                onJoinSelectedNodes('\n');
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+            >
+              <Merge className="w-3.5 h-3.5 text-sky-600" /> Unir Nodos Seleccionados ({selectedCount})
+            </button>
+          )}
+
+          {onSplitNodeLines && (
+            <button
+              type="button"
+              disabled={!canSplitNow}
+              title={
+                canSplitNow
+                  ? 'Divide el nodo en hijos por líneas, comas, notas o imágenes'
+                  : 'Añade líneas, comas o edita el texto y pulsa Alt+S para dividir en el cursor'
+              }
+              onClick={() => {
+                onSplitNodeLines(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 disabled:opacity-40 disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-default"
+            >
+              <span className="flex items-center gap-2">
+                <Split className="w-3.5 h-3.5 text-teal-600" /> Dividir en Hijos
+              </span>
+              <kbd className="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-mono">
+                Alt+S
+              </kbd>
+            </button>
+          )}
+
+          {hasChildren && onSortChildren && (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  onSortChildren(contextMenu.nodeId!, 'alpha', 'asc');
+                  onClose();
+                }}
+                className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+              >
+                <ArrowDownAZ className="w-3.5 h-3.5 text-slate-600" /> Ordenar Hijos (A→Z)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onSortChildren(contextMenu.nodeId!, 'progress', 'asc');
+                  onClose();
+                }}
+                className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+              >
+                <ListChecks className="w-3.5 h-3.5 text-emerald-600" /> Ordenar Hijos (Progreso)
+              </button>
+            </>
+          )}
+
+          {hasChildren && onUnfoldOneLevel && (
+            <button
+              type="button"
+              onClick={() => {
+                onUnfoldOneLevel(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+            >
+              <ChevronsUpDown className="w-3.5 h-3.5 text-indigo-600" /> Desplegar +1 Nivel
+            </button>
+          )}
+
+          {hasChildren && onFoldOneLevel && (
+            <button
+              type="button"
+              onClick={() => {
+                onFoldOneLevel(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+            >
+              <ChevronsDownUp className="w-3.5 h-3.5 text-indigo-600" /> Plegar −1 Nivel
+            </button>
+          )}
+
+          {hasChildren && onToggleAlwaysUnfolded && (
+            <button
+              type="button"
+              onClick={() => {
+                onToggleAlwaysUnfolded(contextMenu.nodeId!);
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-emerald-50 hover:text-emerald-700 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <Pin className={`w-3.5 h-3.5 ${activeNode?.alwaysUnfolded ? 'text-emerald-600' : 'text-slate-500'}`} />
+                Siempre Desplegado
+              </span>
+              {activeNode?.alwaysUnfolded && (
+                <span className="text-[10px] font-bold text-emerald-600">Activo</span>
+              )}
+            </button>
+          )}
+
+          {onToggleSelectionMode && (
+            <button
+              type="button"
+              onClick={() => {
+                onToggleSelectionMode();
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <Crosshair className={`w-3.5 h-3.5 ${isSelectionMode ? 'text-blue-600' : 'text-slate-500'}`} />
+                Modo Selección
+              </span>
+              {isSelectionMode && (
+                <span className="text-[10px] font-bold text-blue-600">Activo</span>
+              )}
+            </button>
+          )}
+
           {contextMenu.nodeId !== mindMap.rootId && (
             <>
               <div className="my-1 border-t border-slate-100" />
@@ -308,16 +524,36 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
           )}
         </>
       ) : (
-        <button
-          type="button"
-          onClick={() => {
-            onAddChildNode(mindMap.rootId);
-            onClose();
-          }}
-          className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
-        >
-          <Plus className="w-3.5 h-3.5 text-blue-600" /> Agregar Rama Principal
-        </button>
+        <>
+          <button
+            type="button"
+            onClick={() => {
+              onAddChildNode(mindMap.rootId);
+              onClose();
+            }}
+            className="w-full px-3 py-1.5 text-left flex items-center gap-2 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5 text-blue-600" /> Agregar Rama Principal
+          </button>
+          {onToggleSelectionMode && (
+            <button
+              type="button"
+              onClick={() => {
+                onToggleSelectionMode();
+                onClose();
+              }}
+              className="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <Crosshair className={`w-3.5 h-3.5 ${isSelectionMode ? 'text-blue-600' : 'text-slate-500'}`} />
+                Modo Selección
+              </span>
+              {isSelectionMode && (
+                <span className="text-[10px] font-bold text-blue-600">Activo</span>
+              )}
+            </button>
+          )}
+        </>
       )}
     </div>
   );

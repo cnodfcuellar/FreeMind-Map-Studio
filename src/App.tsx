@@ -76,6 +76,8 @@ export default function App() {
     setIsToolPanelOpen,
     isFilterBarOpen,
     setIsFilterBarOpen,
+    isSelectionMode,
+    setIsSelectionMode,
     filterOptions,
     setFilterOptions,
     pushHistory,
@@ -101,6 +103,15 @@ export default function App() {
     handleApplyStyleToChildren,
     handleApplyStyleToSiblings,
     handleRandomizeEdgeColors,
+    selectAllNodes,
+    handleJoinNodes,
+    handleSplitNode,
+    handleSortChildren,
+    handleUnfoldOneLevel,
+    handleFoldOneLevel,
+    handleToggleAlwaysUnfolded,
+    handleCopyFormat,
+    handlePasteFormat,
   } = store;
 
   // Estado local de Modales
@@ -341,6 +352,7 @@ export default function App() {
           canRedo={historyFuture.length > 0}
           isToolPanelOpen={isToolPanelOpen}
           isFilterBarOpen={isFilterBarOpen}
+          isSelectionMode={isSelectionMode}
           historyCount={historyPast.length + historyFuture.length}
           uiTheme={uiTheme}
           onCycleTheme={() => setUiTheme((t) => getNextTheme(t))}
@@ -368,6 +380,8 @@ export default function App() {
           onAddSibling={() => handleAddSibling()}
           onDeleteNode={() => handleDeleteNode()}
           onToggleFold={() => handleToggleFold()}
+          onUnfoldOneLevel={() => handleUnfoldOneLevel()}
+          onFoldOneLevel={() => handleFoldOneLevel()}
           onFoldAll={handleFoldAll}
           onUnfoldAll={handleUnfoldAll}
           onOpenConnectorModal={() => setConnectorSourceId(selectedNodeId || mindMap.rootId)}
@@ -401,6 +415,7 @@ export default function App() {
           onResetFormat={handleResetNodeFormat}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
           onToggleFilterBar={() => setIsFilterBarOpen((f) => !f)}
+          onToggleSelectionMode={() => setIsSelectionMode((v) => !v)}
           onAutoArrange={(mode) => {
             pushHistory(mindMap);
             setMindMap((m) => {
@@ -912,6 +927,15 @@ export default function App() {
             onRandomizeColors={handleRandomizeEdgeColors}
             onApplyStyleToChildren={() => selectedNodeId && handleApplyStyleToChildren(selectedNodeId)}
             onApplyStyleToSiblings={() => selectedNodeId && handleApplyStyleToSiblings(selectedNodeId)}
+            onSelectAllNodes={selectAllNodes}
+            onJoinNodes={(sep) => handleJoinNodes(sep)}
+            onSplitNodeLines={() => handleSplitNode()}
+            onSortChildren={(criterion, dir) => handleSortChildren(undefined, criterion, dir)}
+            onUnfoldOneLevel={() => handleUnfoldOneLevel()}
+            onFoldOneLevel={() => handleFoldOneLevel()}
+            onToggleAlwaysUnfolded={() => handleToggleAlwaysUnfolded()}
+            onCopyFormat={() => handleCopyFormat()}
+            onPasteFormat={() => handlePasteFormat()}
           />
 
           <PdfExportModal

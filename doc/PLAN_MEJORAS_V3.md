@@ -51,7 +51,7 @@ Antes de agregar capacidades nuevas, se cierran los **hallazgos reales detectado
 
 ---
 
-## 3. Release `v3.1` — Productividad Estructural y Edición Masiva
+## 3. Release `v3.1` — Productividad Estructural y Edición Masiva (`✅ Completado`)
 
 Convierte la edición diaria en una experiencia rápida al nivel de Freeplane.
 

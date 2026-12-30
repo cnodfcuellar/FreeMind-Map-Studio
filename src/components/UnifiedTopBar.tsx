@@ -47,6 +47,7 @@ import {
   Type,
   ChevronsDownUp,
   ChevronsUpDown,
+  Crosshair,
 } from 'lucide-react';
 
 export interface UnifiedTopBarProps {
@@ -56,6 +57,7 @@ export interface UnifiedTopBarProps {
   canRedo: boolean;
   isFilterBarOpen: boolean;
   isToolPanelOpen: boolean;
+  isSelectionMode?: boolean;
   historyCount?: number;
   uiTheme?: UiTheme;
   onCycleTheme?: () => void;
@@ -76,6 +78,8 @@ export interface UnifiedTopBarProps {
   onAddSibling: () => void;
   onDeleteNode: () => void;
   onToggleFold?: () => void;
+  onUnfoldOneLevel?: () => void;
+  onFoldOneLevel?: () => void;
   onFoldAll: () => void;
   onUnfoldAll: () => void;
 
@@ -91,6 +95,7 @@ export interface UnifiedTopBarProps {
   // Navegar / Organizar / Vista
   onOpenCommandPalette?: () => void;
   onToggleFilterBar: () => void;
+  onToggleSelectionMode?: () => void;
   onAutoArrange?: (mode: 'balanced' | 'compact' | 'spacious' | 'fit') => void;
   onToggleGlobalVisibility?: (
     key: 'hideAllBodies' | 'hideAllImages' | 'hideAllTags' | 'hideAllIcons' | 'hideAllLinks'
@@ -116,6 +121,7 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
   canUndo,
   canRedo,
   isFilterBarOpen,
+  isSelectionMode = false,
   historyCount,
   uiTheme = 'claro',
   onCycleTheme,
@@ -132,6 +138,8 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
   onAddSibling,
   onDeleteNode,
   onToggleFold,
+  onUnfoldOneLevel,
+  onFoldOneLevel,
   onFoldAll,
   onUnfoldAll,
   onOpenConnectorModal,
@@ -143,6 +151,7 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
   onResetFormat,
   onOpenCommandPalette,
   onToggleFilterBar,
+  onToggleSelectionMode,
   onAutoArrange,
   onToggleGlobalVisibility,
   onToggleOutline,
@@ -464,6 +473,30 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
               >
                 <ChevronsUpDown className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Desplegar Todo el Mapa
               </button>
+              {onUnfoldOneLevel && (
+                <button
+                  type="button"
+                  onClick={() => { onUnfoldOneLevel(); closeAll(); }}
+                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 pl-4 text-[11px]">
+                    Desplegar +1 Nivel
+                  </span>
+                  <span className="text-[9.5px] font-mono text-[var(--sp-muted)]">+1</span>
+                </button>
+              )}
+              {onFoldOneLevel && (
+                <button
+                  type="button"
+                  onClick={() => { onFoldOneLevel(); closeAll(); }}
+                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 pl-4 text-[11px]">
+                    Plegar −1 Nivel
+                  </span>
+                  <span className="text-[9.5px] font-mono text-[var(--sp-muted)]">−1</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => { onFoldAll(); closeAll(); }}
@@ -602,6 +635,26 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
             <Minimize2 className="w-3.5 h-3.5" />
           )}
         </button>
+        {onUnfoldOneLevel && (
+          <button
+            type="button"
+            title="Desplegar +1 nivel progresivamente"
+            onClick={onUnfoldOneLevel}
+            className="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono font-semibold text-indigo-200 hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            +1
+          </button>
+        )}
+        {onFoldOneLevel && (
+          <button
+            type="button"
+            title="Plegar −1 nivel progresivamente"
+            onClick={onFoldOneLevel}
+            className="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono font-semibold text-indigo-200 hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            −1
+          </button>
+        )}
 
         <div className="w-px h-4 bg-white/15 mx-1" />
 
@@ -628,6 +681,21 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
         >
           <Search className="w-3.5 h-3.5" />
         </button>
+        {onToggleSelectionMode && (
+          <button
+            type="button"
+            title="Modo selección múltiple (arrastra para enmarcar o haz clic en nodos)"
+            aria-pressed={isSelectionMode}
+            onClick={onToggleSelectionMode}
+            className={`p-1.5 rounded-full transition-colors cursor-pointer ${
+              isSelectionMode
+                ? 'bg-blue-500 text-white'
+                : 'text-slate-200 hover:bg-white/10'
+            }`}
+          >
+            <Crosshair className="w-3.5 h-3.5" />
+          </button>
+        )}
       </div>
 
       {/* 3. Right Zone: Auto-ordenar · Vista · Presentar · Exportar · Tema UI */}

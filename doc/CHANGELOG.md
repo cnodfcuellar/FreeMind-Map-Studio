@@ -6,6 +6,68 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.1.3] — 2026-12-30: Fusión y División completa de contenido (`Join` / `Split`)
+
+### 🎯 Objetivo y Motivación
+Evitar la pérdida de contenido secundario al **Unir** o **Dividir** nodos: antes solo se fusionaba/dividía el título (`text`).
+
+### 🚀 Cambios Realizados
+- **`src/hooks/useMindMapStore.ts` (`handleJoinNodes`):** ahora fusiona `text`, `body` (con `separator`), `note` (con `\n\n---\n\n`), `tags` e `icons` (sin duplicados), `images`/`imageUrl` (hasta `MAX_NODE_IMAGES = 4` sin URLs repetidas), `link` (conserva o hereda el primero) y `progress` (promedio redondeado).
+- **`src/hooks/useMindMapStore.ts` (`handleSplitNode`):** en modo sin cursor soporta título multilínea (repartiendo `body`, `note` e `images` sin pérdida hacia el último hijo), `body` multilínea (crea un hijo por línea), `note` con bloques separados por `---`, separación por coma (`,`) en `text`/`body` (permite revertir `Unir ,`) y separación por múltiples imágenes (`>= 2`).
+- **`src/components/organisms/canvas/CanvasContextMenu.tsx`:** muestra **siempre** **`Dividir en Hijos`** (con badge `Alt+S`); si el nodo aún no tiene líneas, comas, notas con `---` ni `≥2` imágenes queda deshabilitado con tooltip explicativo.
+- **`src/hooks/__tests__/v31Productivity.test.ts`:** 4 nuevos tests verificando fusión completa, división multilínea con reparto de contenido/imágenes, división desde `body` multilínea y ida y vuelta `Unir (, )` → `Dividir`.
+
+---
+
+## 📌 [Fase 5.1.2] — 2026-12-30: Modo Selección (`Crosshair`) en barra superior y menú contextual
+
+### 🎯 Objetivo y Motivación
+Permitir activar la selección múltiple con un solo clic (sin depender de `Shift`/`Ctrl`) mediante un botón en forma de cruz en la barra central y una entrada en el menú contextual.
+
+### 🚀 Cambios Realizados
+- **`src/hooks/useMindMapStore.ts`:** nuevo estado `isSelectionMode` (`false` por defecto) y acción `setIsSelectionMode`.
+- **`src/hooks/useKeyboardShortcuts.ts`:** `Escape` ahora también desactiva `isSelectionMode`.
+- **`src/components/UnifiedTopBar.tsx` + `src/App.tsx`:** nuevo botón en forma de cruz (`Crosshair`) junto a `⌘K` y la lupa en la píldora central, resaltado en azul cuando está activo.
+- **`src/components/organisms/canvas/CanvasContextMenu.tsx`:** nueva opción **`Modo Selección`** (con badge `Activo`) tanto en el menú de nodo como en el de fondo vacío.
+- **`src/components/MindMapCanvas.tsx`:** cursor `cursor-crosshair`, arrastre de caja *marquee* sin `Shift`, clic simple para alternar selección de nodos y barra superior `top-3` con estado `Modo selección · Arrastra o haz clic en nodos` cuando hay `< 2` seleccionados.
+
+---
+
+## 📌 [Fase 5.1.1] — 2026-12-30: Rediseño visual de la barra flotante de selección múltiple
+
+### 🎯 Objetivo y Motivación
+Corregir el salto de línea en la barra flotante contextual (`left-1/2 -translate-x-1/2` sin `w-max`/`whitespace-nowrap`), eliminar etiquetas crudas como `(\n)` y unificar el estilo visual con los tokens `--sp-*` del editor.
+
+### 🚀 Cambios Realizados
+- **`src/components/MindMapCanvas.tsx`:** barra en píldora `rounded-full` posicionada en `top-3 left-1/2 -translate-x-1/2` (sin colisionar con el MiniMapa/zoom inferior derecho y alineada con los botones flotantes `Esquema`/`Propiedades`), con `w-max max-w-[calc(100%-24px)] overflow-x-auto whitespace-nowrap`, tokens `--sp-pop`/`--sp-text`/`--sp-border`/`--sp-bg2`/`--sp-hover`, todos los controles con `shrink-0 whitespace-nowrap`, grupo compacto **`Unir | ,`** (tooltip `"Unir en líneas nuevas"` / `"Unir separados por coma"`), botones redondeados **`Copiar estilo`**, **`Pegar estilo`**, **`Eliminar`** y cierre `×`.
+
+---
+
+## 📌 [Fase 5.1 — v3.1] — 2026-12-30: Productividad Estructural y Edición Masiva
+
+### 🎯 Objetivo y Motivación
+Ejecutar el segundo release de [PLAN_MEJORAS_V3.md](PLAN_MEJORAS_V3.md) incorporando los 5 bloques de productividad diaria (`#01`, `#04`, `#05`, `#03` y `#06a`) con total retrocompatibilidad y 1 solo snapshot de undo/redo por operación masiva.
+
+### 🚀 Cambios Realizados
+- **`src/types/mindmap.ts`:** añadido `alwaysUnfolded?: boolean` en `MindNodeBase` y exportados `NodeJoinSeparator`, `SortChildrenCriterion` y `SortDirection`.
+- **`src/hooks/useMindMapStore.ts`:**
+  - **#01 Selección múltiple:** estado `selectedNodeIds: string[]` sincronizado con `selectedNodeId`; acciones `setSelectedNodeIds`, `toggleNodeSelection`, `selectRangeSiblings`, `selectAllNodes`, `updateNodesBatch`. `updateNode` enruta automáticamente propiedades no únicas a edición en lote en 1 snapshot (excluyendo `text`, `body`, `note`, `link`, `imageUrl`, `images`); `handleDeleteNode()` borra en lote los no-raíz seleccionados.
+  - **#04 Unir y Dividir:** `handleJoinNodes` (separadores `\n`, `' '`, `', '`; reasigna hijos anti-ciclo/sin duplicados y remapea conectores evitando *self-loops*) y `handleSplitNode` (modo cursor → hermano o hijo si raíz; modo multilínea → hijos).
+  - **#05 Ordenar hijos:** `handleSortChildren` por `alpha` (`localeCompare('es', { numeric: true, sensitivity: 'base' })`), `progress` (`undefined → -1`) y `date` (`updatedAt`/`createdAt`/ID timestamp), `asc`/`desc` y opción recursiva.
+  - **#03 Plegado progresivo y `Siempre desplegado`:** `handleToggleAlwaysUnfolded` (protege contra plegado manual y `handleFoldAll`), `handleUnfoldOneLevel` (`+1` capa más superficial plegada) y `handleFoldOneLevel` (`−1` capa más profunda visible, omitiendo `alwaysUnfolded`).
+  - **#06a Copiar y Pegar formato:** estado `styleClipboard` + `handleCopyFormat` / `handlePasteFormat` reutilizando `extractNodeStyleBundle` sobre 1 nodo o toda la selección múltiple.
+- **Atajos y UI:**
+  - `src/hooks/useKeyboardShortcuts.ts`: `Ctrl/Cmd+A`, `Alt+Shift+C` y `Alt+Shift+V` respetando guards de inputs, modales y presentación.
+  - `src/components/molecules/node/NodeHeaderRow.tsx` y `src/components/NodeComponent.tsx`: `Alt+S` en el `<textarea>` para dividir en cursor, halo azul secundario para selección múltiple e icono pin verde (`Siempre desplegado`).
+  - `src/components/MindMapCanvas.tsx`: selección por `Ctrl/Cmd+clic` y `Shift+clic`, caja *marquee* (`Shift` + arrastre en fondo vacío), barra flotante contextual con ≥2 nodos seleccionados (`Unir (\n)`, `Unir (, )`, `Copiar estilo`, `Pegar estilo`, `Eliminar`, `×`) y cableado al menú contextual.
+  - `src/components/organisms/canvas/CanvasContextMenu.tsx`: opciones condicionales para copiar/pegar formato, unir seleccionados, dividir multilínea en hijos, ordenar hijos (`A→Z` / `Progreso`), desplegar `+1` / plegar `−1` y `Siempre Desplegado`.
+  - `src/components/UnifiedTopBar.tsx`, `src/components/Modals/CommandPaletteModal.tsx` y `src/App.tsx`: botones compactos `+1` / `−1` y comandos `v3.1` registrados en la paleta `⌘K`.
+- **Tests:** nueva suite `src/hooks/__tests__/v31Productivity.test.ts` (`11/11`) y 2 nuevos casos en `src/hooks/__tests__/useKeyboardShortcuts.test.ts` (`12/12`, incluyendo limpieza de `selectedNodeIds`/`styleClipboard` en `resetStore`).
+- **Docs sincronizados:** `doc/PLAN_MEJORAS_V3.md` y `doc/FEATURE_TREE.md`.
+- **Verificación:** `tsc --noEmit` (`0` errores), `vite build` (`2411` módulos, `0` errores, `1m 31s`), **`71/71` suites (`493/493` tests) en verde** (`vitest run --pool=forks --maxWorkers=2`).
+
+---
+
 ## 📌 [Fase 5.0 — v3.0] — 2026-12-29: Pulido, Deuda Técnica y Cierre de Auditoría
 
 ### 🎯 Objetivo y Motivación

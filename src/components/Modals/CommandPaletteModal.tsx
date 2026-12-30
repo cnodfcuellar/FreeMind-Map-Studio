@@ -134,6 +134,15 @@ export interface CommandPaletteModalProps {
   onRandomizeColors?: () => void;
   onApplyStyleToChildren?: () => void;
   onApplyStyleToSiblings?: () => void;
+  onSelectAllNodes?: () => void;
+  onJoinNodes?: (separator?: '\n' | ' ' | ', ') => void;
+  onSplitNodeLines?: () => void;
+  onSortChildren?: (criterion: 'alpha' | 'progress' | 'date', direction: 'asc' | 'desc') => void;
+  onUnfoldOneLevel?: () => void;
+  onFoldOneLevel?: () => void;
+  onToggleAlwaysUnfolded?: () => void;
+  onCopyFormat?: () => void;
+  onPasteFormat?: () => void;
 }
 
 const CATEGORY_TABS: { id: CommandCategory; label: string }[] = [
@@ -202,6 +211,15 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   onRandomizeColors,
   onApplyStyleToChildren,
   onApplyStyleToSiblings,
+  onSelectAllNodes,
+  onJoinNodes,
+  onSplitNodeLines,
+  onSortChildren,
+  onUnfoldOneLevel,
+  onFoldOneLevel,
+  onToggleAlwaysUnfolded,
+  onCopyFormat,
+  onPasteFormat,
 }) => {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<CommandCategory>('todos');
@@ -437,6 +455,110 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         icon: <Sparkles className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />,
         keywords: ['propagar', 'hermanos', 'estilo', 'nivel'],
         action: () => onApplyStyleToSiblings?.(),
+      },
+      {
+        id: 'action-select-all-nodes',
+        title: 'Seleccionar Todos los Nodos',
+        description: 'Activa selección múltiple sobre todo el mapa para edición masiva',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
+        shortcut: 'Ctrl+A',
+        keywords: ['seleccionar', 'todos', 'multiple', 'batch', 'masiva'],
+        action: () => onSelectAllNodes?.(),
+      },
+      {
+        id: 'action-copy-format',
+        title: 'Copiar Formato del Nodo',
+        description: 'Guarda las 75 propiedades visuales del nodo en el portapapeles de estilo',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <Palette className="w-4 h-4 text-violet-600 dark:text-violet-400" />,
+        shortcut: 'Alt+Shift+C',
+        keywords: ['copiar', 'formato', 'estilo', 'brocha', 'pincel'],
+        action: () => onCopyFormat?.(),
+      },
+      {
+        id: 'action-paste-format',
+        title: 'Pegar Formato al Nodo / Selección',
+        description: 'Aplica el estilo copiado a uno o varios nodos seleccionados',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <Palette className="w-4 h-4 text-violet-600 dark:text-violet-400" />,
+        shortcut: 'Alt+Shift+V',
+        keywords: ['pegar', 'formato', 'estilo', 'brocha', 'pincel'],
+        action: () => onPasteFormat?.(),
+      },
+      {
+        id: 'action-join-nodes',
+        title: 'Unir Nodos Seleccionados',
+        description: 'Combina los nodos en uno solo preservando hijos y conectores',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <Link className="w-4 h-4 text-sky-600 dark:text-sky-400" />,
+        keywords: ['unir', 'join', 'fusionar', 'combinar', 'nodos'],
+        action: () => onJoinNodes?.('\n'),
+      },
+      {
+        id: 'action-split-node',
+        title: 'Dividir Nodo en Hijos (por líneas)',
+        description: 'Convierte cada línea de un nodo multilínea en un nodo hijo',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <CornerDownLeft className="w-4 h-4 text-teal-600 dark:text-teal-400" />,
+        shortcut: 'Alt+S',
+        keywords: ['dividir', 'split', 'separar', 'lineas', 'hijos'],
+        action: () => onSplitNodeLines?.(),
+      },
+      {
+        id: 'action-sort-children-alpha',
+        title: 'Ordenar Hijos Alfabéticamente (A→Z)',
+        description: 'Ordena los hijos directos del nodo seleccionado en español (es)',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <ListTree className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+        keywords: ['ordenar', 'sort', 'alfabetico', 'az', 'hijos'],
+        action: () => onSortChildren?.('alpha', 'asc'),
+      },
+      {
+        id: 'action-sort-children-progress',
+        title: 'Ordenar Hijos por Progreso',
+        description: 'Ordena los hijos directos por porcentaje de avance',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <ListTree className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+        keywords: ['ordenar', 'sort', 'progreso', 'avance', 'porcentaje'],
+        action: () => onSortChildren?.('progress', 'asc'),
+      },
+      {
+        id: 'action-unfold-one-level',
+        title: 'Desplegar +1 Nivel',
+        description: 'Expande únicamente la siguiente capa plegada más superficial',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <Zap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />,
+        keywords: ['desplegar', 'nivel', 'unfold', 'progresivo', '+1'],
+        action: () => onUnfoldOneLevel?.(),
+      },
+      {
+        id: 'action-fold-one-level',
+        title: 'Plegar −1 Nivel',
+        description: 'Pliega únicamente la capa visible más profunda del mapa o rama',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <Zap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />,
+        keywords: ['plegar', 'nivel', 'fold', 'progresivo', '-1'],
+        action: () => onFoldOneLevel?.(),
+      },
+      {
+        id: 'action-toggle-always-unfolded',
+        title: 'Alternar Siempre Desplegado',
+        description: 'Fija un nodo con pin verde para impedir plegarlo',
+        category: 'acciones',
+        categoryLabel: 'Acciones',
+        icon: <Tag className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+        keywords: ['siempre', 'desplegado', 'pin', 'fijar', 'always'],
+        action: () => onToggleAlwaysUnfolded?.(),
       },
 
       // 2. Formas Geométricas del Nodo
@@ -1016,6 +1138,15 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     onRandomizeColors,
     onApplyStyleToChildren,
     onApplyStyleToSiblings,
+    onSelectAllNodes,
+    onJoinNodes,
+    onSplitNodeLines,
+    onSortChildren,
+    onUnfoldOneLevel,
+    onFoldOneLevel,
+    onToggleAlwaysUnfolded,
+    onCopyFormat,
+    onPasteFormat,
     onChangeShape,
     onToggleNodeShadow,
     onToggleEdgeShadow,

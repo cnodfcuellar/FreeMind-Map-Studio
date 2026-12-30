@@ -1,6 +1,6 @@
 # 🌳 Árbol de Características — FreeMind Map Studio
 
-> **Actualizado**: 2026-12-28 · **Estado**: verificado contra el código real de `src/` (**Fases 0–4.96**).
+> **Actualizado**: 2026-12-30 · **Estado**: verificado contra el código real de `src/` (**Fases 0–5.1 / v3.1**).
 > Un *feature tree* es la descomposición jerárquica completa de todo lo que el producto ofrece: raíz = producto, primer nivel = módulos, hojas = capacidades atómicas y controles verificables.
 
 Este documento recoge **2 árboles complementarios**:
@@ -18,13 +18,20 @@ Este documento recoge **2 árboles complementarios**:
 FreeMind Map Studio (editor de mapas mentales 100% offline)
 │
 ├── 🗂 Edición de nodos e historial
-│   ├── CRUD: hijo (Tab/Insert), hermano (Enter), borrar nodo/rama (Supr, veto en raíz)
+│   ├── CRUD: hijo (Tab/Insert), hermano (Enter), borrar nodo/rama (Supr, veto en raíz; borrado masivo si ≥2)
+│   ├── Selección múltiple (v3.1): Ctrl/Cmd+clic, Shift+clic (rango de hermanos), Ctrl+A (todo),
+│   │   caja marquee (Shift+arrastre o Modo Selección con botón cruz `Crosshair` y menú contextual) y barra flotante superior (`top-3`, 1 snapshot de undo)
+│   ├── Unir y Dividir (v3.1): Unir nodos (\n, espacio o ", " preservando hijos y conectores anti-ciclo),
+│   │   Dividir en cursor (Alt+S en edición inline) y Dividir multilínea en hijos
+│   ├── Ordenar hijos (v3.1): alfabético español (numeric), progreso (0–100%) o fecha (asc/desc, opcional recursivo)
 │   ├── Reordenar: arrastrar y soltar para reparentar (guarda anti-ciclo isDescendant)
 │   ├── Portapapeles inteligente (clonado con IDs nuevos):
 │   │   ├── Copiar Rama (Ctrl+C) / Cortar Rama (Ctrl+X)
 │   │   ├── Copiar solo Nodo / Cortar solo Nodo (sin hijos)
 │   │   └── Pegar como Hijo (Ctrl+V) / Pegar como Hermano
-│   ├── Plegado: fold/unfold por nodo (Espacio) + Desplegar Todo / Plegar Todo
+│   ├── Portapapeles de formato (v3.1): Copiar formato (Alt+Shift+C) / Pegar formato (Alt+Shift+V) sobre 1 o N nodos
+│   ├── Plegado: fold/unfold por nodo (Espacio), progresivo +1/−1 por nivel, Siempre desplegado (pin verde)
+│   │   y Desplegar Todo / Plegar Todo (respetando alwaysUnfolded)
 │   ├── Edición inline de texto (F2 / doble clic) con sincronización en OutlineView
 │   └── Historial inmutable: 64 pasos (Ctrl+Z / Ctrl+Y) + línea de tiempo visual (Ctrl+Shift+H)
 │

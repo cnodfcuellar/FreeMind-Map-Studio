@@ -28,6 +28,8 @@ import { CanvasDrawingOverlay } from './organisms/canvas/CanvasDrawingOverlay';
 import { CanvasPresentationHUD } from './organisms/canvas/CanvasPresentationHUD';
 import { CanvasContextMenu } from './organisms/canvas/CanvasContextMenu';
 import { calculateConnectorGeometry, computeConnectorShadowFilter } from '../utils/connectorUtils';
+import { useMindMapStore } from '../hooks/useMindMapStore';
+import { Merge, Paintbrush, ClipboardCheck, Trash2, X } from 'lucide-react';
 
 interface MindMapCanvasProps {
   mindMap: MindMap;
@@ -104,6 +106,28 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
   onViewportChange,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const storeSelectedNodeIds = useMindMapStore((s) => s.selectedNodeIds);
+  const storeStyleClipboard = useMindMapStore((s) => s.styleClipboard);
+  const storeIsSelectionMode = useMindMapStore((s) => s.isSelectionMode);
+  const storeSetIsSelectionMode = useMindMapStore((s) => s.setIsSelectionMode);
+  const storeSetSelectedNodeIds = useMindMapStore((s) => s.setSelectedNodeIds);
+  const storeToggleNodeSelection = useMindMapStore((s) => s.toggleNodeSelection);
+  const storeSelectRangeSiblings = useMindMapStore((s) => s.selectRangeSiblings);
+  const storeJoinNodes = useMindMapStore((s) => s.handleJoinNodes);
+  const storeSplitNode = useMindMapStore((s) => s.handleSplitNode);
+  const storeSortChildren = useMindMapStore((s) => s.handleSortChildren);
+  const storeUnfoldOneLevel = useMindMapStore((s) => s.handleUnfoldOneLevel);
+  const storeFoldOneLevel = useMindMapStore((s) => s.handleFoldOneLevel);
+  const storeToggleAlwaysUnfolded = useMindMapStore((s) => s.handleToggleAlwaysUnfolded);
+  const storeCopyFormat = useMindMapStore((s) => s.handleCopyFormat);
+  const storePasteFormat = useMindMapStore((s) => s.handlePasteFormat);
+  const storeDeleteNode = useMindMapStore((s) => s.handleDeleteNode);
+
+  // Marquee multi-selection state (Shift + drag on empty canvas)
+  const [isMarqueeSelecting, setIsMarqueeSelecting] = useState<boolean>(false);
+  const [marqueeStart, setMarqueeStart] = useState<{ x: number; y: number } | null>(null);
+  const [marqueeCurrent, setMarqueeCurrent] = useState<{ x: number; y: number } | null>(null);
 
   // Pan & Zoom state
   const [zoom, setZoom] = useState<number>(1);
@@ -597,6 +621,27 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
       return;
     }
 
+    // 1b. Marquee Multi-Selection (Shift + drag, or plain drag in Selection Mode)
+    if (
+      !isPresentationMode &&
+      e.button === 0 &&
+      (e.shiftKey || storeIsSelectionMode) &&
+      containerRef.current &&
+      (e.target === containerRef.current ||
+        (e.target as HTMLElement).id === 'svg-edges-layer' ||
+        (e.target as HTMLElement).id === 'canvas-background')
+    ) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const canvasX = (e.clientX - rect.left - pan.x) / zoom;
+      const canvasY = (e.clientY - rect.top - pan.y) / zoom;
+      setIsMarqueeSelecting(true);
+      setMarqueeStart({ x: canvasX, y: canvasY });
+      setMarqueeCurrent({ x: canvasX, y: canvasY });
+      setSelectedConnectorId(null);
+      setContextMenu((prev) => ({ ...prev, visible: false }));
+      return;
+    }
+
     // 2. Normal Canvas Pan
     if (
       e.button === 0 &&
@@ -619,6 +664,15 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
       const canvasX = (e.clientX - rect.left - pan.x) / zoom;
       const canvasY = (e.clientY - rect.top - pan.y) / zoom;
       setDrawCurrent({ x: canvasX, y: canvasY });
+      return;
+    }
+
+    // 1b. Marquee selection in progress
+    if (isMarqueeSelecting && marqueeStart && containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const canvasX = (e.clientX - rect.left - pan.x) / zoom;
+      const canvasY = (e.clientY - rect.top - pan.y) / zoom;
+      setMarqueeCurrent({ x: canvasX, y: canvasY });
       return;
     }
 
@@ -699,6 +753,35 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
         };
         updateSlides([...slides, newSlide]);
         setCurrentSlideIndex(slides.length);
+      }
+      return;
+    }
+
+    // 1b. Complete Marquee Multi-Selection
+    if (isMarqueeSelecting && marqueeStart && marqueeCurrent) {
+      const boxX = Math.min(marqueeStart.x, marqueeCurrent.x);
+      const boxY = Math.min(marqueeStart.y, marqueeCurrent.y);
+      const boxW = Math.abs(marqueeCurrent.x - marqueeStart.x);
+      const boxH = Math.abs(marqueeCurrent.y - marqueeStart.y);
+      setIsMarqueeSelecting(false);
+      setMarqueeStart(null);
+      setMarqueeCurrent(null);
+
+      if (boxW >= 4 || boxH >= 4) {
+        const hitIds: string[] = [];
+        layoutMap.forEach((l, nid) => {
+          if (
+            l.x + l.width >= boxX &&
+            l.x <= boxX + boxW &&
+            l.y + l.height >= boxY &&
+            l.y <= boxY + boxH
+          ) {
+            hitIds.push(nid);
+          }
+        });
+        if (hitIds.length > 0) {
+          storeSetSelectedNodeIds(hitIds, hitIds[0]);
+        }
       }
       return;
     }
@@ -971,7 +1054,8 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
         id="canvas-background"
         style={{ backgroundColor: effectiveBgColor }}
         className={`relative flex-1 w-full h-full overflow-hidden select-none ${
-          isPresentationMode && presMode === 'editor' && editorTool === 'draw_frame'
+          (isPresentationMode && presMode === 'editor' && editorTool === 'draw_frame') ||
+          (!isPresentationMode && storeIsSelectionMode)
             ? 'cursor-crosshair'
             : isPresentationMode && presMode === 'editor' && editorTool === 'pick_nodes'
             ? 'cursor-pointer'
@@ -1275,6 +1359,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
             if (!node) return null;
 
             const isSelected = selectedNodeId === node.id;
+            const isMultiSelected = storeSelectedNodeIds.includes(node.id) && !isSelected;
             const isEditing = editingNodeId === node.id;
             const isMatch = searchMatches ? searchMatches.has(node.id) : false;
             const isDimmedByFilter = searchMatches !== undefined && !isMatch;
@@ -1298,6 +1383,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   node={node}
                   layout={layout}
                   isSelected={isSelected}
+                  isMultiSelected={isMultiSelected}
                   isEditing={isEditing}
                   theme={theme}
                   branchColor={branchColor}
@@ -1313,7 +1399,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                     hideAllLinks: mindMap.hideAllLinks,
                     showAllNotesInline: mindMap.showAllNotesInline,
                   }}
-                  onSelect={(id) => {
+                  onSelect={(id, e) => {
                     if (isPresentationMode && presMode === 'editor' && editorTool === 'pick_nodes') {
                       const targetNode = mindMap.nodes[id];
                       const targetLayout = layoutMap.get(id);
@@ -1349,12 +1435,25 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                       setCurrentSlideIndex(slides.length);
                       return;
                     }
+                    if (!isPresentationMode && (e.ctrlKey || e.metaKey)) {
+                      storeToggleNodeSelection(id);
+                      return;
+                    }
+                    if (!isPresentationMode && e.shiftKey) {
+                      storeSelectRangeSiblings(id);
+                      return;
+                    }
+                    if (!isPresentationMode && storeIsSelectionMode) {
+                      storeToggleNodeSelection(id);
+                      return;
+                    }
                     onSelectNode(id);
                   }}
 
                   onDoubleClick={(id) => onStartEditing(id)}
                   onTextChange={onUpdateNodeText}
                   onFinishEditing={onFinishEditing}
+                  onSplitAtCursor={(id, cursorPos, text) => storeSplitNode(id, cursorPos, text)}
                   onToggleFold={onToggleFoldNode}
                   onAddChild={onAddChildNode}
                   onOpenNote={onOpenNotePanel}
@@ -1401,6 +1500,19 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
               {mindMap.connectors?.filter(c => c.layer !== 'below').map(conn => renderConnector(conn, true))}
             </g>
           </svg>
+
+          {/* Marquee Multi-Selection Box (Shift + Drag) */}
+          {isMarqueeSelecting && marqueeStart && marqueeCurrent && (
+            <div
+              className="absolute border-2 border-dashed border-blue-500 bg-blue-500/10 rounded pointer-events-none z-50"
+              style={{
+                left: `${Math.min(marqueeStart.x, marqueeCurrent.x)}px`,
+                top: `${Math.min(marqueeStart.y, marqueeCurrent.y)}px`,
+                width: `${Math.abs(marqueeCurrent.x - marqueeStart.x)}px`,
+                height: `${Math.abs(marqueeCurrent.y - marqueeStart.y)}px`,
+              }}
+            />
+          )}
 
           {/* Presentation Slide Frames Layer (Editor Mode) */}
           {isPresentationMode && presMode === 'editor' && (
@@ -1452,6 +1564,102 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
           />
         )}
 
+        {/* Floating Contextual Batch Toolbar (Multi-Select >= 2 nodes or Selection Mode) */}
+        {!isPresentationMode && (storeSelectedNodeIds.length >= 2 || storeIsSelectionMode) && (
+          <div
+            onClick={(e) => e.stopPropagation()}
+            onMouseDown={(e) => e.stopPropagation()}
+            className="absolute top-3 left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100%-24px)] overflow-x-auto whitespace-nowrap flex items-center gap-1 px-2 py-1.5 rounded-full bg-[var(--sp-pop)]/95 text-[var(--sp-text)] border border-[var(--sp-border)] shadow-xl backdrop-blur-md text-xs font-medium select-none"
+          >
+            {storeSelectedNodeIds.length < 2 ? (
+              <>
+                <span className="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold">
+                  Modo selección
+                </span>
+                <span className="shrink-0 whitespace-nowrap px-2 text-[11px] text-[var(--sp-muted)]">
+                  Arrastra o haz clic en nodos
+                </span>
+                <button
+                  type="button"
+                  title="Salir del modo selección (Esc)"
+                  onClick={() => storeSetIsSelectionMode(false)}
+                  className="shrink-0 p-1.5 rounded-full text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold">
+                  {storeSelectedNodeIds.length} seleccionados
+                </span>
+                <div className="shrink-0 w-px h-4 bg-[var(--sp-border)] mx-0.5" />
+                <div className="shrink-0 inline-flex items-center rounded-full bg-[var(--sp-bg2)] border border-[var(--sp-border)] p-0.5">
+                  <button
+                    type="button"
+                    title="Unir en líneas nuevas"
+                    onClick={() => storeJoinNodes('\n')}
+                    className="shrink-0 whitespace-nowrap flex items-center gap-1 px-2.5 py-0.5 rounded-full hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
+                  >
+                    <Merge className="w-3.5 h-3.5 text-sky-500" />
+                    <span>Unir</span>
+                  </button>
+                  <div className="shrink-0 w-px h-3.5 bg-[var(--sp-border)]" />
+                  <button
+                    type="button"
+                    title="Unir separados por coma"
+                    onClick={() => storeJoinNodes(', ')}
+                    className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full font-semibold text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
+                  >
+                    ,
+                  </button>
+                </div>
+                <div className="shrink-0 w-px h-4 bg-[var(--sp-border)] mx-0.5" />
+                <button
+                  type="button"
+                  title="Copiar formato del nodo principal (Alt+Shift+C)"
+                  onClick={() => storeCopyFormat()}
+                  className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 py-1 rounded-full hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
+                >
+                  <Paintbrush className="w-3.5 h-3.5 text-violet-500" />
+                  <span className="hidden sm:inline">Copiar estilo</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={!storeStyleClipboard}
+                  title="Pegar formato a los nodos seleccionados (Alt+Shift+V)"
+                  onClick={() => storePasteFormat()}
+                  className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 py-1 rounded-full hover:bg-[var(--sp-hover)] disabled:opacity-40 disabled:hover:bg-transparent transition-colors cursor-pointer disabled:cursor-default"
+                >
+                  <ClipboardCheck className="w-3.5 h-3.5 text-violet-500" />
+                  <span className="hidden sm:inline">Pegar estilo</span>
+                </button>
+                <div className="shrink-0 w-px h-4 bg-[var(--sp-border)] mx-0.5" />
+                <button
+                  type="button"
+                  title="Eliminar nodos seleccionados (Supr)"
+                  onClick={() => storeDeleteNode()}
+                  className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 py-1 rounded-full text-rose-600 dark:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Eliminar</span>
+                </button>
+                <button
+                  type="button"
+                  title="Limpiar selección múltiple"
+                  onClick={() => {
+                    storeSetIsSelectionMode(false);
+                    storeSetSelectedNodeIds(selectedNodeId ? [selectedNodeId] : [], selectedNodeId);
+                  }}
+                  className="shrink-0 p-1.5 rounded-full text-[var(--sp-muted)] hover:text-[var(--sp-text)] hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </>
+            )}
+          </div>
+        )}
+
         {/* Interactive Mini-Map & Zoom Controls (Hidden during Presentation Mode) */}
         {!isPresentationMode && (
           <MiniMap
@@ -1479,6 +1687,9 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
       <CanvasContextMenu
         contextMenu={contextMenu}
         mindMap={mindMap}
+        selectedCount={storeSelectedNodeIds.length}
+        hasStyleClipboard={Boolean(storeStyleClipboard)}
+        isSelectionMode={storeIsSelectionMode}
         onClose={() => setContextMenu((prev) => ({ ...prev, visible: false }))}
         onAddChildNode={onAddChildNode}
         onAddSiblingNode={onAddSiblingNode}
@@ -1494,6 +1705,21 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
         onToggleCloud={onToggleCloud}
         onApplyStyleToChildren={onApplyStyleToChildren}
         onApplyStyleToSiblings={onApplyStyleToSiblings}
+        onCopyFormat={storeCopyFormat}
+        onPasteFormat={(id) =>
+          storePasteFormat(
+            storeSelectedNodeIds.length > 1 && storeSelectedNodeIds.includes(id)
+              ? storeSelectedNodeIds
+              : [id]
+          )
+        }
+        onJoinSelectedNodes={(sep) => storeJoinNodes(sep)}
+        onSplitNodeLines={(id) => storeSplitNode(id)}
+        onSortChildren={(id, criterion, dir) => storeSortChildren(id, criterion, dir)}
+        onUnfoldOneLevel={(id) => storeUnfoldOneLevel(id)}
+        onFoldOneLevel={(id) => storeFoldOneLevel(id)}
+        onToggleAlwaysUnfolded={(id) => storeToggleAlwaysUnfolded(id)}
+        onToggleSelectionMode={() => storeSetIsSelectionMode((v) => !v)}
       />
     </>
   );

@@ -11,9 +11,11 @@ function resetStore() {
     historyPast: [],
     historyFuture: [],
     selectedNodeId: 'root',
+    selectedNodeIds: ['root'],
     editingNodeId: null,
     focusTarget: null,
     clipboard: null,
+    styleClipboard: null,
     isPresentationMode: false,
     isFilterBarOpen: false,
   });
@@ -185,5 +187,39 @@ describe('useKeyboardShortcuts', () => {
     expect(onSave).not.toHaveBeenCalled();
     expect(onFullscreen).not.toHaveBeenCalled();
     expect(onShortcuts).not.toHaveBeenCalled();
+  });
+
+  it('Ctrl+A selecciona todos los nodos y Alt+Shift+C / V copian y pegan formato', () => {
+    mount();
+    act(() => {
+      useMindMapStore.getState().updateNode('root', { color: '#224466', bold: true });
+    });
+
+    press('a', { ctrlKey: true });
+    expect(useMindMapStore.getState().selectedNodeIds).toEqual(
+      Object.keys(useMindMapStore.getState().mindMap.nodes)
+    );
+
+    useMindMapStore.getState().setSelectedNodeId('root');
+    press('c', { altKey: true, shiftKey: true });
+    expect(useMindMapStore.getState().styleClipboard?.color).toBe('#224466');
+
+    useMindMapStore.getState().setSelectedNodeId('node-1');
+    press('v', { altKey: true, shiftKey: true });
+    expect(useMindMapStore.getState().mindMap.nodes['node-1'].color).toBe('#224466');
+    expect(useMindMapStore.getState().mindMap.nodes['node-1'].bold).toBe(true);
+  });
+
+  it('ignora Ctrl+A y Alt+Shift+C / V mientras se escribe en un input', () => {
+    mount();
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    input.focus();
+
+    press('a', { ctrlKey: true });
+    expect(useMindMapStore.getState().selectedNodeIds).toEqual(['root']);
+
+    press('c', { altKey: true, shiftKey: true });
+    expect(useMindMapStore.getState().styleClipboard).toBeNull();
   });
 });

@@ -176,6 +176,7 @@ export interface MindNodeBase {
   parentId: string | null;
   children: string[];
   folded?: boolean;
+  alwaysUnfolded?: boolean;
   side?: NodeSide;
   createdAt?: number;
   updatedAt?: number;
@@ -186,6 +187,10 @@ export interface MindNodeBase {
   freePosition?: { x: number; y: number };
   cloud?: NodeCloud;
 }
+
+export type NodeJoinSeparator = '\n' | ' ' | ', ';
+export type SortChildrenCriterion = 'alpha' | 'progress' | 'date';
+export type SortDirection = 'asc' | 'desc';
 
 export interface NodeTailConfig {
   tailLength?: number;

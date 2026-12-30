@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import type { MindNode, MindMapTheme } from '../../../types/mindmap';
 import { renderNodeIcon } from '../../../utils/iconMap';
-import { GripVertical } from 'lucide-react';
+import { GripVertical, Pin } from 'lucide-react';
 import { NodeImagesBlock } from './NodeImagesBlock';
 import { getImagesForSlot } from '../../../utils/nodeImages';
 
@@ -15,6 +15,7 @@ export interface NodeHeaderRowProps {
   setEditText: (val: string) => void;
   onTextChange: (id: string, newText: string) => void;
   onFinishEditing: () => void;
+  onSplitAtCursor?: (id: string, cursorPos: number, currentText: string) => void;
   onDragStart: (id: string, e: React.MouseEvent) => void;
   isImageHidden: boolean;
   isIconsHidden: boolean;
@@ -88,6 +89,7 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
   setEditText,
   onTextChange,
   onFinishEditing,
+  onSplitAtCursor,
   onDragStart,
   isImageHidden,
   isIconsHidden,
@@ -109,6 +111,12 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
   }, [isEditing]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.altKey && e.key.toLowerCase() === 's' && onSplitAtCursor) {
+      e.preventDefault();
+      const cursorPos = e.currentTarget.selectionStart ?? editText.length;
+      onSplitAtCursor(node.id, cursorPos, editText);
+      return;
+    }
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       onTextChange(node.id, editText);
@@ -263,6 +271,15 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
                   textShadow: textShadowStyle,
                 }}
               >
+                {node.alwaysUnfolded && (
+                  <span
+                    title="Siempre desplegado"
+                    aria-label="Siempre desplegado"
+                    className="inline-flex items-center mr-1 align-middle text-emerald-500"
+                  >
+                    <Pin className="w-3 h-3" />
+                  </span>
+                )}
                 {node.text || 'Nuevo Nodo'}
               </div>
 

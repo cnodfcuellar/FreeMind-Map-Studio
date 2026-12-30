@@ -24,12 +24,14 @@ export function useKeyboardShortcuts({
     mindMap,
     selectedNodeId,
     isPresentationMode,
+    isSelectionMode,
     setIsPresentationMode,
     setSelectedNodeId,
     setEditingNodeId,
     setIsOutlineOpen,
     setIsToolPanelOpen,
     setIsFilterBarOpen,
+    setIsSelectionMode,
     handleUndo,
     handleRedo,
     handleCopyNode,
@@ -39,6 +41,9 @@ export function useKeyboardShortcuts({
     handleAddSibling,
     handleToggleFold,
     handleDeleteNode,
+    selectAllNodes,
+    handleCopyFormat,
+    handlePasteFormat,
   } = useMindMapStore();
 
   useEffect(() => {
@@ -124,6 +129,28 @@ export function useKeyboardShortcuts({
         return;
       }
 
+      // Copy / Paste Format (Alt + Shift + C / V)
+      if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey) {
+        const lower = e.key.toLowerCase();
+        if (lower === 'c') {
+          e.preventDefault();
+          handleCopyFormat();
+          return;
+        }
+        if (lower === 'v') {
+          e.preventDefault();
+          handlePasteFormat();
+          return;
+        }
+      }
+
+      // Select All Nodes (Ctrl + A / Cmd + A)
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        selectAllNodes();
+        return;
+      }
+
       // Copy / Cut / Paste
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
         e.preventDefault();
@@ -199,9 +226,12 @@ export function useKeyboardShortcuts({
         return;
       }
 
-      // Escape -> Select Root
+      // Escape -> Exit Selection Mode & Select Root
       if (e.key === 'Escape') {
         e.preventDefault();
+        if (isSelectionMode) {
+          setIsSelectionMode(false);
+        }
         setSelectedNodeId(mindMap.rootId);
         return;
       }
@@ -252,6 +282,7 @@ export function useKeyboardShortcuts({
     selectedNodeId,
     mindMap,
     isPresentationMode,
+    isSelectionMode,
     isAnyModalOpen,
     onCloseModals,
     onToggleCommandPalette,
@@ -268,11 +299,15 @@ export function useKeyboardShortcuts({
     handleCopyNode,
     handleCutNode,
     handlePasteNode,
+    selectAllNodes,
+    handleCopyFormat,
+    handlePasteFormat,
     setIsPresentationMode,
     setEditingNodeId,
     setIsOutlineOpen,
     setIsToolPanelOpen,
     setIsFilterBarOpen,
+    setIsSelectionMode,
     setSelectedNodeId,
   ]);
 }

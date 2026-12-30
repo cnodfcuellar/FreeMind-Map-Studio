@@ -10,9 +10,13 @@ import type {
   LayoutType,
   BackgroundPatternStyle,
   FilterOptions,
+  NodeJoinSeparator,
+  SortChildrenCriterion,
+  SortDirection,
 } from '../types/mindmap';
 import { loadCurrentMap, saveCurrentMap } from '../utils/storage';
 import { applyThemeRestyle, applyBackgroundUpdate } from '../utils/mapTheme';
+import { MAX_NODE_IMAGES, getNodeImages, buildNodeImageUpdates } from '../utils/nodeImages';
 
 export const MAX_HISTORY_STEPS = 64;
 
@@ -35,6 +39,7 @@ interface MindMapStore {
   historyPast: MindMap[];
   historyFuture: MindMap[];
   selectedNodeId: string | null;
+  selectedNodeIds: string[];
   editingNodeId: string | null;
   focusTarget: { nodeId: string; timestamp: number } | null;
 
@@ -44,16 +49,22 @@ interface MindMapStore {
   isPresentationMode: boolean;
   isToolPanelOpen: boolean;
   isFilterBarOpen: boolean;
+  isSelectionMode: boolean;
 
   // Filtro y búsqueda
   filterOptions: FilterOptions;
 
-  // Portapapeles (Copy/Cut/Paste)
+  // Portapapeles (Copy/Cut/Paste) y Formato (Alt+Shift+C / V)
   clipboard: { node: MindNode; subNodes: Record<string, MindNode>; isCut: boolean } | null;
+  styleClipboard: Partial<MindNode> | null;
 
   // Acciones de estado
   setMindMap: (mapOrUpdater: MindMap | ((prev: MindMap) => MindMap)) => void;
   setSelectedNodeId: (id: string | null) => void;
+  setSelectedNodeIds: (ids: string[], primaryId?: string | null) => void;
+  toggleNodeSelection: (id: string) => void;
+  selectRangeSiblings: (id: string) => void;
+  selectAllNodes: () => void;
   setEditingNodeId: (id: string | null) => void;
   setFocusTarget: (target: { nodeId: string; timestamp: number } | null) => void;
   setIsOutlineOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
@@ -61,6 +72,7 @@ interface MindMapStore {
   setIsPresentationMode: (mode: boolean | ((prev: boolean) => boolean)) => void;
   setIsToolPanelOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
   setIsFilterBarOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
+  setIsSelectionMode: (val: boolean | ((prev: boolean) => boolean)) => void;
   setFilterOptions: (optionsOrUpdater: FilterOptions | ((prev: FilterOptions) => FilterOptions)) => void;
 
   // Historial Undo / Redo
@@ -71,10 +83,22 @@ interface MindMapStore {
 
   // CRUD y Mutaciones de nodos
   updateNode: (nodeId: string, updates: Partial<MindNode>) => void;
+  updateNodesBatch: (nodeIds: string[], updates: Partial<MindNode>) => void;
   handleAddChild: (parentId?: string) => void;
   handleAddSibling: (siblingId?: string) => void;
   handleDeleteNode: (nodeIdToDelete?: string) => void;
+  handleJoinNodes: (separator?: NodeJoinSeparator, nodeIds?: string[]) => void;
+  handleSplitNode: (nodeId?: string, cursorPos?: number, overrideText?: string) => void;
+  handleSortChildren: (
+    parentId?: string,
+    criterion?: SortChildrenCriterion,
+    direction?: SortDirection,
+    recursive?: boolean
+  ) => void;
   handleToggleFold: (nodeId?: string) => void;
+  handleToggleAlwaysUnfolded: (nodeId?: string) => void;
+  handleUnfoldOneLevel: (nodeId?: string) => void;
+  handleFoldOneLevel: (nodeId?: string) => void;
   handleFoldAll: () => void;
   handleUnfoldAll: () => void;
   handleReparentNode: (draggedId: string, targetParentId: string) => void;
@@ -86,6 +110,10 @@ interface MindMapStore {
   handleCutSingleNode: (nodeId?: string) => void;
   handlePasteNode: (targetParentId?: string) => void;
   handlePasteAsSibling: (targetSiblingId?: string) => void;
+
+  // Portapapeles de formato (Alt+Shift+C / V)
+  handleCopyFormat: (nodeId?: string) => void;
+  handlePasteFormat: (nodeIds?: string[]) => void;
 
   // Propagación de estilos
   handleApplyStyleToChildren: (nodeId?: string) => void;
@@ -222,6 +250,52 @@ const extractNodeStyleBundle = (sourceNode: MindNode): Partial<MindNode> => {
   };
 };
 
+const CONTENT_UNIQUE_NODE_KEYS = new Set<string>([
+  'text',
+  'body',
+  'note',
+  'link',
+  'imageUrl',
+  'images',
+]);
+
+const makeNodeId = (seed?: number): string => {
+  const ts = Date.now();
+  const rand = Math.random().toString(36).slice(2, 6);
+  return seed !== undefined ? `node-${ts}-${seed}-${rand}` : `node-${ts}-${rand}`;
+};
+
+const parseNodeIdTimestamp = (id: string): number => {
+  const match = id.match(/(\d{10,14})/);
+  return match ? Number(match[1]) : 0;
+};
+
+const getNodeSortDate = (node: MindNode): number => {
+  if (typeof node.updatedAt === 'number') return node.updatedAt;
+  if (typeof node.createdAt === 'number') return node.createdAt;
+  return parseNodeIdTimestamp(node.id);
+};
+
+const isNodeDescendantOf = (
+  nodes: Record<string, MindNode>,
+  ancestorId: string,
+  candidateId: string
+): boolean => {
+  const visited = new Set<string>();
+  const stack = [...(nodes[ancestorId]?.children || [])];
+  while (stack.length > 0) {
+    const current = stack.pop()!;
+    if (current === candidateId) return true;
+    if (visited.has(current)) continue;
+    visited.add(current);
+    const currNode = nodes[current];
+    if (currNode?.children) {
+      stack.push(...currNode.children);
+    }
+  }
+  return false;
+};
+
 export const useMindMapStore = create<MindMapStore>((set, get) => {
   const initialMap = loadCurrentMap();
 
@@ -230,6 +304,7 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
     historyPast: [],
     historyFuture: [],
     selectedNodeId: initialMap.rootId,
+    selectedNodeIds: [initialMap.rootId],
     editingNodeId: null,
     focusTarget: null,
     isOutlineOpen: false,
@@ -237,12 +312,14 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
     isPresentationMode: false,
     isToolPanelOpen: true,
     isFilterBarOpen: false,
+    isSelectionMode: false,
     filterOptions: {
       query: '',
       showAncestors: true,
       showDescendants: true,
     },
     clipboard: null,
+    styleClipboard: null,
 
     setMindMap: (mapOrUpdater) => {
       set((state) => {
@@ -252,7 +329,87 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
       });
     },
 
-    setSelectedNodeId: (id) => set({ selectedNodeId: id }),
+    setSelectedNodeId: (id) =>
+      set({
+        selectedNodeId: id,
+        selectedNodeIds: id ? [id] : [],
+      }),
+
+    setSelectedNodeIds: (ids, primaryId) => {
+      const { mindMap } = get();
+      const uniqueValid = Array.from(new Set(ids)).filter((id) => Boolean(mindMap.nodes[id]));
+      const nextPrimary =
+        primaryId !== undefined
+          ? primaryId && mindMap.nodes[primaryId]
+            ? primaryId
+            : uniqueValid[0] ?? null
+          : uniqueValid[0] ?? null;
+      set({
+        selectedNodeIds: uniqueValid,
+        selectedNodeId: nextPrimary,
+      });
+    },
+
+    toggleNodeSelection: (id) => {
+      const { mindMap, selectedNodeIds, selectedNodeId } = get();
+      if (!mindMap.nodes[id]) return;
+
+      const exists = selectedNodeIds.includes(id);
+      if (exists) {
+        const remaining = selectedNodeIds.filter((x) => x !== id);
+        set({
+          selectedNodeIds: remaining,
+          selectedNodeId:
+            selectedNodeId === id ? remaining[0] ?? null : selectedNodeId ?? remaining[0] ?? null,
+        });
+      } else {
+        const next = [...selectedNodeIds, id];
+        set({
+          selectedNodeIds: next,
+          selectedNodeId: id,
+        });
+      }
+    },
+
+    selectRangeSiblings: (id) => {
+      const { mindMap, selectedNodeId } = get();
+      const targetNode = mindMap.nodes[id];
+      if (!targetNode) return;
+
+      if (!selectedNodeId || !mindMap.nodes[selectedNodeId] || selectedNodeId === id) {
+        set({ selectedNodeId: id, selectedNodeIds: [id] });
+        return;
+      }
+
+      const anchorNode = mindMap.nodes[selectedNodeId];
+      if (anchorNode.parentId && anchorNode.parentId === targetNode.parentId) {
+        const parent = mindMap.nodes[anchorNode.parentId];
+        if (parent) {
+          const idxA = parent.children.indexOf(selectedNodeId);
+          const idxB = parent.children.indexOf(id);
+          if (idxA !== -1 && idxB !== -1) {
+            const start = Math.min(idxA, idxB);
+            const end = Math.max(idxA, idxB);
+            const range = parent.children.slice(start, end + 1);
+            set({ selectedNodeIds: range, selectedNodeId: id });
+            return;
+          }
+        }
+      }
+
+      set({ selectedNodeIds: [selectedNodeId, id], selectedNodeId: id });
+    },
+
+    selectAllNodes: () => {
+      const { mindMap, selectedNodeId } = get();
+      const allIds = Object.keys(mindMap.nodes);
+      const nextPrimary =
+        selectedNodeId && mindMap.nodes[selectedNodeId] ? selectedNodeId : mindMap.rootId;
+      set({
+        selectedNodeIds: allIds,
+        selectedNodeId: allIds.length > 0 ? nextPrimary : null,
+      });
+    },
     setEditingNodeId: (id) => set({ editingNodeId: id }),
     setFocusTarget: (target) => set({ focusTarget: target }),
     setIsOutlineOpen: (val) =>
@@ -265,6 +422,8 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
       set((s) => ({ isToolPanelOpen: typeof val === 'function' ? val(s.isToolPanelOpen) : val })),
     setIsFilterBarOpen: (val) =>
       set((s) => ({ isFilterBarOpen: typeof val === 'function' ? val(s.isFilterBarOpen) : val })),
+    setIsSelectionMode: (val) =>
+      set((s) => ({ isSelectionMode: typeof val === 'function' ? val(s.isSelectionMode) : val })),
     setFilterOptions: (val) =>
       set((s) => ({ filterOptions: typeof val === 'function' ? val(s.filterOptions) : val })),
 
@@ -324,25 +483,63 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         historyPast: newPast,
         historyFuture: newFuture,
         selectedNodeId: newSelectedId,
+        selectedNodeIds: newSelectedId ? [newSelectedId] : [],
         editingNodeId: null,
       });
       saveCurrentMap(targetMap);
     },
 
-    updateNode: (nodeId, updates) => {
+    updateNodesBatch: (nodeIds, updates) => {
       const { mindMap, pushHistory } = get();
-      const existing = mindMap.nodes[nodeId];
-      if (!existing) return;
+      const uniqueIds = Array.from(new Set(nodeIds)).filter((id) => Boolean(mindMap.nodes[id]));
+      if (uniqueIds.length === 0) return;
 
       pushHistory(mindMap);
+      const now = Date.now();
+      const updatedNodes = { ...mindMap.nodes };
+      uniqueIds.forEach((id) => {
+        const existing = updatedNodes[id];
+        if (existing) {
+          updatedNodes[id] = {
+            ...existing,
+            updatedAt: now,
+            ...updates,
+          };
+        }
+      });
 
       const nextMap: MindMap = {
         ...mindMap,
-        updatedAt: Date.now(),
+        updatedAt: now,
+        nodes: updatedNodes,
+      };
+
+      set({ mindMap: nextMap });
+      saveCurrentMap(nextMap);
+    },
+
+    updateNode: (nodeId, updates) => {
+      const { mindMap, selectedNodeIds, pushHistory, updateNodesBatch } = get();
+      const existing = mindMap.nodes[nodeId];
+      if (!existing) return;
+
+      const hasContentUniqueKey = Object.keys(updates).some((k) => CONTENT_UNIQUE_NODE_KEYS.has(k));
+      if (selectedNodeIds.length > 1 && selectedNodeIds.includes(nodeId) && !hasContentUniqueKey) {
+        updateNodesBatch(selectedNodeIds, updates);
+        return;
+      }
+
+      pushHistory(mindMap);
+      const now = Date.now();
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: now,
         nodes: {
           ...mindMap.nodes,
           [nodeId]: {
             ...existing,
+            updatedAt: now,
             ...updates,
           },
         },
@@ -393,7 +590,12 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         },
       };
 
-      set({ mindMap: nextMap, selectedNodeId: newId, editingNodeId: newId });
+      set({
+        mindMap: nextMap,
+        selectedNodeId: newId,
+        selectedNodeIds: [newId],
+        editingNodeId: newId,
+      });
       saveCurrentMap(nextMap);
     },
 
@@ -441,12 +643,73 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         },
       };
 
-      set({ mindMap: nextMap, selectedNodeId: newId, editingNodeId: newId });
+      set({
+        mindMap: nextMap,
+        selectedNodeId: newId,
+        selectedNodeIds: [newId],
+        editingNodeId: newId,
+      });
       saveCurrentMap(nextMap);
     },
 
     handleDeleteNode: (nodeIdToDelete) => {
-      const { mindMap, selectedNodeId, pushHistory } = get();
+      const { mindMap, selectedNodeId, selectedNodeIds, pushHistory } = get();
+
+      // Multi-selection batch delete (when no explicit single ID is passed)
+      if (!nodeIdToDelete && selectedNodeIds.length > 1) {
+        const rootTargets = Array.from(new Set(selectedNodeIds)).filter(
+          (id) => id !== mindMap.rootId && Boolean(mindMap.nodes[id]) && Boolean(mindMap.nodes[id].parentId)
+        );
+        if (rootTargets.length === 0) return;
+
+        pushHistory(mindMap);
+
+        const idsToDelete = new Set<string>();
+        const collect = (id: string) => {
+          if (idsToDelete.has(id)) return;
+          idsToDelete.add(id);
+          const curr = mindMap.nodes[id];
+          if (curr?.children) curr.children.forEach(collect);
+        };
+        rootTargets.forEach(collect);
+
+        const remainingNodes: Record<string, MindNode> = { ...mindMap.nodes };
+        idsToDelete.forEach((id) => delete remainingNodes[id]);
+
+        Object.keys(remainingNodes).forEach((id) => {
+          const n = remainingNodes[id];
+          if (n.children.some((cid) => idsToDelete.has(cid))) {
+            remainingNodes[id] = {
+              ...n,
+              children: n.children.filter((cid) => !idsToDelete.has(cid)),
+            };
+          }
+        });
+
+        const remainingConnectors = (mindMap.connectors || []).filter(
+          (c) => !idsToDelete.has(c.fromId) && !idsToDelete.has(c.toId)
+        );
+
+        const firstParentId = mindMap.nodes[rootTargets[0]]?.parentId;
+        const nextSelection =
+          firstParentId && remainingNodes[firstParentId] ? firstParentId : mindMap.rootId;
+
+        const nextMap: MindMap = {
+          ...mindMap,
+          updatedAt: Date.now(),
+          nodes: remainingNodes,
+          connectors: remainingConnectors,
+        };
+
+        set({
+          mindMap: nextMap,
+          selectedNodeId: nextSelection,
+          selectedNodeIds: [nextSelection],
+        });
+        saveCurrentMap(nextMap);
+        return;
+      }
+
       const targetId = nodeIdToDelete || selectedNodeId;
       if (!targetId || targetId === mindMap.rootId) return;
 
@@ -487,7 +750,513 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         connectors: remainingConnectors,
       };
 
-      set({ mindMap: nextMap, selectedNodeId: parentNode.id });
+      set({
+        mindMap: nextMap,
+        selectedNodeId: parentNode.id,
+        selectedNodeIds: [parentNode.id],
+      });
+      saveCurrentMap(nextMap);
+    },
+
+    handleJoinNodes: (separator: NodeJoinSeparator = '\n', nodeIds) => {
+      const { mindMap, selectedNodeIds, pushHistory } = get();
+      const rawIds = Array.from(new Set(nodeIds ?? selectedNodeIds)).filter((id) =>
+        Boolean(mindMap.nodes[id])
+      );
+      if (rawIds.length < 2) return;
+
+      // Prefer root if included; otherwise first node that is not a descendant of another selected node
+      let targetId = rawIds.includes(mindMap.rootId)
+        ? mindMap.rootId
+        : rawIds.find(
+            (candidate) =>
+              !rawIds.some(
+                (other) => other !== candidate && isNodeDescendantOf(mindMap.nodes, other, candidate)
+              )
+          ) || rawIds[0];
+
+      const absorbedIds = rawIds.filter((id) => id !== targetId);
+      if (absorbedIds.length === 0) return;
+      const absorbedSet = new Set(absorbedIds);
+      const targetNode = mindMap.nodes[targetId];
+      if (!targetNode) return;
+
+      pushHistory(mindMap);
+      const now = Date.now();
+
+      const orderedNodes = [targetId, ...absorbedIds]
+        .map((id) => mindMap.nodes[id])
+        .filter((n): n is MindNode => Boolean(n));
+
+      const combinedText = orderedNodes
+        .map((n) => n.text ?? '')
+        .filter((t) => t.length > 0)
+        .join(separator);
+
+      const combinedBodies = orderedNodes
+        .map((n) => n.body?.trim() ?? '')
+        .filter((b) => b.length > 0);
+      const mergedBody = combinedBodies.length > 0 ? combinedBodies.join(separator) : undefined;
+
+      const combinedNotes = orderedNodes
+        .map((n) => n.note?.trim() ?? '')
+        .filter((nt) => nt.length > 0);
+      const mergedNote = combinedNotes.length > 0 ? combinedNotes.join('\n\n---\n\n') : undefined;
+
+      const mergedTagsSet = new Set<string>();
+      const mergedIconsSet = new Set<string>();
+      orderedNodes.forEach((n) => {
+        (n.tags || []).forEach((tag) => {
+          if (tag) mergedTagsSet.add(tag);
+        });
+        (n.icons || []).forEach((icon) => {
+          if (icon) mergedIconsSet.add(icon);
+        });
+      });
+      const mergedTags = mergedTagsSet.size > 0 ? Array.from(mergedTagsSet) : undefined;
+      const mergedIcons = mergedIconsSet.size > 0 ? Array.from(mergedIconsSet) : undefined;
+
+      const seenImageUrls = new Set<string>();
+      const mergedImages = orderedNodes.flatMap((n) => getNodeImages(n)).filter((img) => {
+        if (seenImageUrls.has(img.url)) return false;
+        seenImageUrls.add(img.url);
+        return true;
+      }).slice(0, MAX_NODE_IMAGES);
+      const mergedImagePatch =
+        mergedImages.length > 0 ? buildNodeImageUpdates(mergedImages) : undefined;
+
+      const mergedLink =
+        targetNode.link?.trim() ||
+        orderedNodes.find((n) => n.link && n.link.trim().length > 0)?.link?.trim() ||
+        undefined;
+
+      const progressValues = orderedNodes
+        .map((n) => n.progress)
+        .filter((p): p is number => typeof p === 'number' && !Number.isNaN(p));
+      const mergedProgress =
+        progressValues.length > 0
+          ? Math.round(progressValues.reduce((acc, v) => acc + v, 0) / progressValues.length)
+          : undefined;
+
+      const nextNodes: Record<string, MindNode> = { ...mindMap.nodes };
+      const reparentedChildren: string[] = [];
+
+      absorbedIds.forEach((absId) => {
+        const absNode = mindMap.nodes[absId];
+        if (!absNode) return;
+        (absNode.children || []).forEach((cid) => {
+          if (
+            cid !== targetId &&
+            !absorbedSet.has(cid) &&
+            nextNodes[cid] &&
+            !targetNode.children.includes(cid) &&
+            !reparentedChildren.includes(cid) &&
+            !isNodeDescendantOf(mindMap.nodes, cid, targetId)
+          ) {
+            reparentedChildren.push(cid);
+            nextNodes[cid] = {
+              ...nextNodes[cid],
+              parentId: targetId,
+              side: targetId === mindMap.rootId ? nextNodes[cid].side || 'right' : targetNode.side,
+            };
+          }
+        });
+      });
+
+      const mergedTargetChildren = [
+        ...targetNode.children.filter((cid) => !absorbedSet.has(cid) && Boolean(nextNodes[cid])),
+        ...reparentedChildren,
+      ];
+
+      absorbedIds.forEach((absId) => {
+        delete nextNodes[absId];
+      });
+
+      // Clean absorbed IDs from surviving parents' children arrays
+      Object.keys(nextNodes).forEach((id) => {
+        if (id === targetId) return;
+        const n = nextNodes[id];
+        if (n.children.some((cid) => absorbedSet.has(cid))) {
+          nextNodes[id] = {
+            ...n,
+            children: n.children.filter((cid) => !absorbedSet.has(cid)),
+          };
+        }
+      });
+
+      nextNodes[targetId] = {
+        ...targetNode,
+        text: combinedText,
+        body: mergedBody,
+        note: mergedNote,
+        tags: mergedTags,
+        icons: mergedIcons,
+        link: mergedLink,
+        progress: mergedProgress,
+        ...(mergedImagePatch || {}),
+        children: mergedTargetChildren,
+        folded: false,
+        updatedAt: now,
+      };
+
+      const seenConnKeys = new Set<string>();
+      const nextConnectors: Connector[] = [];
+      (mindMap.connectors || []).forEach((conn) => {
+        const fromId = absorbedSet.has(conn.fromId) ? targetId : conn.fromId;
+        const toId = absorbedSet.has(conn.toId) ? targetId : conn.toId;
+        if (fromId === toId) return;
+        const key = `${fromId}->${toId}:${conn.label || ''}`;
+        if (seenConnKeys.has(key)) return;
+        seenConnKeys.add(key);
+        nextConnectors.push({
+          ...conn,
+          fromId,
+          toId,
+          ...(conn.fromNodeId ? { fromNodeId: fromId } : {}),
+          ...(conn.toNodeId ? { toNodeId: toId } : {}),
+        });
+      });
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: now,
+        nodes: nextNodes,
+        connectors: nextConnectors,
+      };
+
+      set({
+        mindMap: nextMap,
+        selectedNodeId: targetId,
+        selectedNodeIds: [targetId],
+        editingNodeId: null,
+      });
+      saveCurrentMap(nextMap);
+    },
+
+    handleSplitNode: (nodeId, cursorPos, overrideText) => {
+      const { mindMap, selectedNodeId, pushHistory } = get();
+      const targetId = nodeId || selectedNodeId;
+      if (!targetId) return;
+      const targetNode = mindMap.nodes[targetId];
+      if (!targetNode) return;
+
+      const sourceText = overrideText !== undefined ? overrideText : targetNode.text;
+      const now = Date.now();
+
+      // Modo cursor: divide el texto en dos nodos en la posición exacta del cursor
+      if (typeof cursorPos === 'number' && cursorPos > 0 && cursorPos < sourceText.length) {
+        const before = sourceText.slice(0, cursorPos).trim();
+        const after = sourceText.slice(cursorPos).trim();
+        if (!before || !after) return;
+
+        pushHistory(mindMap);
+        const newId = makeNodeId();
+        const isRoot = targetId === mindMap.rootId || !targetNode.parentId;
+
+        if (isRoot) {
+          const rightCount = targetNode.children.filter((cid) => mindMap.nodes[cid]?.side === 'right').length;
+          const leftCount = targetNode.children.filter((cid) => mindMap.nodes[cid]?.side === 'left').length;
+          const side = rightCount <= leftCount ? 'right' : 'left';
+          const newNode: MindNode = {
+            id: newId,
+            text: after,
+            parentId: targetId,
+            children: [],
+            side,
+            shape: 'bubble',
+            createdAt: now,
+            updatedAt: now,
+          };
+          const nextMap: MindMap = {
+            ...mindMap,
+            updatedAt: now,
+            nodes: {
+              ...mindMap.nodes,
+              [targetId]: {
+                ...targetNode,
+                text: before,
+                folded: false,
+                children: [...targetNode.children, newId],
+                updatedAt: now,
+              },
+              [newId]: newNode,
+            },
+          };
+          set({
+            mindMap: nextMap,
+            selectedNodeId: newId,
+            selectedNodeIds: [newId],
+            editingNodeId: null,
+          });
+          saveCurrentMap(nextMap);
+          return;
+        }
+
+        const parent = mindMap.nodes[targetNode.parentId!];
+        if (!parent) return;
+        const siblingIdx = parent.children.indexOf(targetId);
+        const nextChildren = [...parent.children];
+        nextChildren.splice(siblingIdx + 1, 0, newId);
+
+        const newNode: MindNode = {
+          id: newId,
+          text: after,
+          parentId: parent.id,
+          children: [],
+          side: targetNode.side,
+          shape: targetNode.shape || 'bubble',
+          createdAt: now,
+          updatedAt: now,
+        };
+
+        const nextMap: MindMap = {
+          ...mindMap,
+          updatedAt: now,
+          nodes: {
+            ...mindMap.nodes,
+            [targetId]: {
+              ...targetNode,
+              text: before,
+              updatedAt: now,
+            },
+            [parent.id]: {
+              ...parent,
+              children: nextChildren,
+            },
+            [newId]: newNode,
+          },
+        };
+        set({
+          mindMap: nextMap,
+          selectedNodeId: newId,
+          selectedNodeIds: [newId],
+          editingNodeId: null,
+        });
+        saveCurrentMap(nextMap);
+        return;
+      }
+
+      // Modo sin cursor: divide título multilínea, cuerpo multilínea o notas separadas por "---"
+      const titleLines = sourceText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0);
+      const bodyLines = (targetNode.body || '')
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0);
+      const noteBlocks = (targetNode.note || '')
+        .split(/\r?\n\s*---\s*\r?\n/)
+        .map((block) => block.trim())
+        .filter((block) => block.length > 0);
+      const allImages = getNodeImages(targetNode);
+
+      let parentText = targetNode.text;
+      let parentBody = targetNode.body;
+      let parentNote = targetNode.note;
+      let childrenSpecs: Array<{ text: string; body?: string; note?: string }> = [];
+
+      const commaTitleParts = sourceText.includes(',')
+        ? sourceText
+            .split(',')
+            .map((part) => part.trim())
+            .filter((part) => part.length > 0)
+        : [];
+      const commaBodyParts =
+        targetNode.body && targetNode.body.includes(',')
+          ? targetNode.body
+              .split(',')
+              .map((part) => part.trim())
+              .filter((part) => part.length > 0)
+          : [];
+
+      if (titleLines.length >= 2) {
+        parentText = titleLines[0];
+        if (bodyLines.length > 1) parentBody = bodyLines[0];
+        if (noteBlocks.length > 1) parentNote = noteBlocks[0];
+        childrenSpecs = titleLines.slice(1).map((line, i) => ({
+          text: line,
+          ...(bodyLines.length > 1 && bodyLines[i + 1] ? { body: bodyLines[i + 1] } : {}),
+          ...(noteBlocks.length > 1 && noteBlocks[i + 1] ? { note: noteBlocks[i + 1] } : {}),
+        }));
+      } else if (bodyLines.length >= 2) {
+        parentBody = undefined;
+        if (noteBlocks.length > 1) parentNote = noteBlocks[0];
+        childrenSpecs = bodyLines.map((line, i) => ({
+          text: line,
+          ...(noteBlocks.length > 1 && noteBlocks[i + 1] ? { note: noteBlocks[i + 1] } : {}),
+        }));
+      } else if (commaTitleParts.length >= 2) {
+        parentText = commaTitleParts[0];
+        if (commaBodyParts.length > 1) parentBody = commaBodyParts[0];
+        if (noteBlocks.length > 1) parentNote = noteBlocks[0];
+        childrenSpecs = commaTitleParts.slice(1).map((part, i) => ({
+          text: part,
+          ...(commaBodyParts.length > 1 && commaBodyParts[i + 1]
+            ? { body: commaBodyParts[i + 1] }
+            : {}),
+          ...(noteBlocks.length > 1 && noteBlocks[i + 1] ? { note: noteBlocks[i + 1] } : {}),
+        }));
+      } else if (commaBodyParts.length >= 2) {
+        parentBody = undefined;
+        if (noteBlocks.length > 1) parentNote = noteBlocks[0];
+        childrenSpecs = commaBodyParts.map((part, i) => ({
+          text: part,
+          ...(noteBlocks.length > 1 && noteBlocks[i + 1] ? { note: noteBlocks[i + 1] } : {}),
+        }));
+      } else if (noteBlocks.length >= 2) {
+        parentNote = noteBlocks[0];
+        childrenSpecs = noteBlocks.slice(1).map((block) => {
+          const firstLine = block.split(/\r?\n/).find((l) => l.trim().length > 0)?.trim() || 'Nota';
+          return {
+            text: firstLine.slice(0, 60),
+            note: block,
+          };
+        });
+      } else if (allImages.length >= 2) {
+        childrenSpecs = allImages.slice(1).map((_, i) => ({
+          text: `Imagen ${i + 2}`,
+        }));
+      } else {
+        return;
+      }
+
+      pushHistory(mindMap);
+      const nextNodes: Record<string, MindNode> = { ...mindMap.nodes };
+      const newChildIds: string[] = [];
+
+      const isRoot = targetId === mindMap.rootId;
+      let rightCount = targetNode.children.filter((cid) => mindMap.nodes[cid]?.side === 'right').length;
+      let leftCount = targetNode.children.filter((cid) => mindMap.nodes[cid]?.side === 'left').length;
+
+      const shouldSplitImages = allImages.length >= 2;
+      const parentImagePatch = shouldSplitImages ? buildNodeImageUpdates([allImages[0]]) : undefined;
+      const childCount = childrenSpecs.length;
+
+      childrenSpecs.forEach((spec, idx) => {
+        const newId = makeNodeId(idx);
+        let side = targetNode.side;
+        if (isRoot) {
+          if (rightCount <= leftCount) {
+            side = 'right';
+            rightCount++;
+          } else {
+            side = 'left';
+            leftCount++;
+          }
+        }
+        let childImagePatch: Partial<MindNode> | undefined;
+        if (shouldSplitImages) {
+          const imgsForChild =
+            idx === childCount - 1
+              ? allImages.slice(idx + 1)
+              : allImages[idx + 1]
+              ? [allImages[idx + 1]]
+              : [];
+          if (imgsForChild.length > 0) {
+            childImagePatch = buildNodeImageUpdates(imgsForChild);
+          }
+        }
+        newChildIds.push(newId);
+        nextNodes[newId] = {
+          id: newId,
+          text: spec.text,
+          ...(spec.body !== undefined ? { body: spec.body } : {}),
+          ...(spec.note !== undefined ? { note: spec.note } : {}),
+          ...(childImagePatch || {}),
+          parentId: targetId,
+          children: [],
+          side,
+          shape: targetNode.shape && !isRoot ? targetNode.shape : 'bubble',
+          createdAt: now,
+          updatedAt: now,
+        };
+      });
+
+      nextNodes[targetId] = {
+        ...targetNode,
+        text: parentText,
+        body: parentBody,
+        note: parentNote,
+        ...(parentImagePatch || {}),
+        folded: false,
+        children: [...targetNode.children, ...newChildIds],
+        updatedAt: now,
+      };
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: now,
+        nodes: nextNodes,
+      };
+
+      set({
+        mindMap: nextMap,
+        selectedNodeId: targetId,
+        selectedNodeIds: [targetId],
+        editingNodeId: null,
+      });
+      saveCurrentMap(nextMap);
+    },
+
+    handleSortChildren: (
+      parentId,
+      criterion: SortChildrenCriterion = 'alpha',
+      direction: SortDirection = 'asc',
+      recursive = false
+    ) => {
+      const { mindMap, selectedNodeId, pushHistory } = get();
+      const targetId = parentId || selectedNodeId || mindMap.rootId;
+      const rootTarget = mindMap.nodes[targetId];
+      if (!rootTarget || rootTarget.children.length === 0) return;
+
+      const updatedNodes: Record<string, MindNode> = { ...mindMap.nodes };
+      let changed = false;
+
+      const compareIds = (aId: string, bId: string): number => {
+        const a = updatedNodes[aId];
+        const b = updatedNodes[bId];
+        if (!a || !b) return 0;
+        let cmp = 0;
+        if (criterion === 'alpha') {
+          cmp = (a.text || '').localeCompare(b.text || '', 'es', {
+            numeric: true,
+            sensitivity: 'base',
+          });
+        } else if (criterion === 'progress') {
+          cmp = (a.progress ?? -1) - (b.progress ?? -1);
+        } else {
+          cmp = getNodeSortDate(a) - getNodeSortDate(b);
+        }
+        return direction === 'desc' ? -cmp : cmp;
+      };
+
+      const sortAt = (id: string) => {
+        const node = updatedNodes[id];
+        if (!node || !node.children || node.children.length === 0) return;
+        if (node.children.length > 1) {
+          const sorted = [...node.children].sort(compareIds);
+          const isDifferent = sorted.some((cid, idx) => cid !== node.children[idx]);
+          if (isDifferent) {
+            changed = true;
+            updatedNodes[id] = { ...node, children: sorted };
+          }
+        }
+        if (recursive) {
+          node.children.forEach(sortAt);
+        }
+      };
+
+      sortAt(targetId);
+      if (!changed) return;
+
+      pushHistory(mindMap);
+      const nextMap: MindMap = {
+        ...mindMap,
+        updatedAt: Date.now(),
+        nodes: updatedNodes,
+      };
+      set({ mindMap: nextMap });
       saveCurrentMap(nextMap);
     },
 
@@ -497,8 +1266,99 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
       if (!targetId) return;
       const node = mindMap.nodes[targetId];
       if (!node || !node.children || node.children.length === 0) return;
+      if (node.alwaysUnfolded && !node.folded) return;
 
       updateNode(targetId, { folded: !node.folded });
+    },
+
+    handleToggleAlwaysUnfolded: (nodeId) => {
+      const { mindMap, selectedNodeId, updateNode } = get();
+      const targetId = nodeId || selectedNodeId;
+      if (!targetId) return;
+      const node = mindMap.nodes[targetId];
+      if (!node) return;
+      const next = !node.alwaysUnfolded;
+      updateNode(targetId, {
+        alwaysUnfolded: next,
+        ...(next ? { folded: false } : {}),
+      });
+    },
+
+    handleUnfoldOneLevel: (nodeId) => {
+      const { mindMap, pushHistory } = get();
+      const startId = nodeId && mindMap.nodes[nodeId] ? nodeId : mindMap.rootId;
+      if (!mindMap.nodes[startId]) return;
+
+      const queue: Array<{ id: string; depth: number }> = [{ id: startId, depth: 0 }];
+      const visited = new Set<string>();
+      const foldedCandidates: Array<{ id: string; depth: number }> = [];
+
+      while (queue.length > 0) {
+        const { id, depth } = queue.shift()!;
+        if (visited.has(id)) continue;
+        visited.add(id);
+        const node = mindMap.nodes[id];
+        if (!node || !node.children || node.children.length === 0) continue;
+
+        if (node.folded) {
+          foldedCandidates.push({ id, depth });
+        } else {
+          node.children.forEach((cid) => queue.push({ id: cid, depth: depth + 1 }));
+        }
+      }
+
+      if (foldedCandidates.length === 0) return;
+      const minDepth = Math.min(...foldedCandidates.map((c) => c.depth));
+      const toUnfold = foldedCandidates.filter((c) => c.depth === minDepth);
+
+      pushHistory(mindMap);
+      const updatedNodes = { ...mindMap.nodes };
+      toUnfold.forEach(({ id }) => {
+        updatedNodes[id] = { ...updatedNodes[id], folded: false };
+      });
+
+      const nextMap: MindMap = { ...mindMap, nodes: updatedNodes, updatedAt: Date.now() };
+      set({ mindMap: nextMap });
+      saveCurrentMap(nextMap);
+    },
+
+    handleFoldOneLevel: (nodeId) => {
+      const { mindMap, pushHistory } = get();
+      const startId = nodeId && mindMap.nodes[nodeId] ? nodeId : mindMap.rootId;
+      if (!mindMap.nodes[startId]) return;
+
+      const queue: Array<{ id: string; depth: number }> = [{ id: startId, depth: 0 }];
+      const visited = new Set<string>();
+      const unfoldCandidates: Array<{ id: string; depth: number }> = [];
+
+      while (queue.length > 0) {
+        const { id, depth } = queue.shift()!;
+        if (visited.has(id)) continue;
+        visited.add(id);
+        const node = mindMap.nodes[id];
+        if (!node || !node.children || node.children.length === 0) continue;
+
+        if (!node.folded) {
+          if (id !== mindMap.rootId && !node.alwaysUnfolded) {
+            unfoldCandidates.push({ id, depth });
+          }
+          node.children.forEach((cid) => queue.push({ id: cid, depth: depth + 1 }));
+        }
+      }
+
+      if (unfoldCandidates.length === 0) return;
+      const maxDepth = Math.max(...unfoldCandidates.map((c) => c.depth));
+      const toFold = unfoldCandidates.filter((c) => c.depth === maxDepth);
+
+      pushHistory(mindMap);
+      const updatedNodes = { ...mindMap.nodes };
+      toFold.forEach(({ id }) => {
+        updatedNodes[id] = { ...updatedNodes[id], folded: true };
+      });
+
+      const nextMap: MindMap = { ...mindMap, nodes: updatedNodes, updatedAt: Date.now() };
+      set({ mindMap: nextMap });
+      saveCurrentMap(nextMap);
     },
 
     handleFoldAll: () => {
@@ -506,8 +1366,9 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
       pushHistory(mindMap);
       const updatedNodes = { ...mindMap.nodes };
       Object.keys(updatedNodes).forEach((id) => {
-        if (id !== mindMap.rootId && updatedNodes[id].children.length > 0) {
-          updatedNodes[id] = { ...updatedNodes[id], folded: true };
+        const n = updatedNodes[id];
+        if (id !== mindMap.rootId && n.children.length > 0) {
+          updatedNodes[id] = n.alwaysUnfolded ? { ...n, folded: false } : { ...n, folded: true };
         }
       });
       const nextMap: MindMap = { ...mindMap, nodes: updatedNodes, updatedAt: Date.now() };
@@ -671,6 +1532,7 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         connectors: nextConnectors,
       };
 
+      const nextSelectedCut = node.children[0] || parent.id;
       set({
         clipboard: {
           node: singleNode,
@@ -678,7 +1540,8 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
           isCut: true,
         },
         mindMap: nextMap,
-        selectedNodeId: node.children[0] || parent.id,
+        selectedNodeId: nextSelectedCut,
+        selectedNodeIds: [nextSelectedCut],
       });
       saveCurrentMap(nextMap);
     },
@@ -728,7 +1591,7 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         },
       };
 
-      set({ mindMap: nextMap, selectedNodeId: rootClonedId });
+      set({ mindMap: nextMap, selectedNodeId: rootClonedId, selectedNodeIds: [rootClonedId] });
       saveCurrentMap(nextMap);
     },
 
@@ -792,8 +1655,32 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         },
       };
 
-      set({ mindMap: nextMap, selectedNodeId: rootClonedId });
+      set({ mindMap: nextMap, selectedNodeId: rootClonedId, selectedNodeIds: [rootClonedId] });
       saveCurrentMap(nextMap);
+    },
+
+    handleCopyFormat: (nodeId) => {
+      const { mindMap, selectedNodeId } = get();
+      const targetId = nodeId || selectedNodeId;
+      if (!targetId) return;
+      const sourceNode = mindMap.nodes[targetId];
+      if (!sourceNode) return;
+      set({ styleClipboard: extractNodeStyleBundle(sourceNode) });
+    },
+
+    handlePasteFormat: (nodeIds) => {
+      const { styleClipboard, selectedNodeIds, selectedNodeId, updateNodesBatch } = get();
+      if (!styleClipboard) return;
+      const targets =
+        nodeIds && nodeIds.length > 0
+          ? nodeIds
+          : selectedNodeIds.length > 0
+          ? selectedNodeIds
+          : selectedNodeId
+          ? [selectedNodeId]
+          : [];
+      if (targets.length === 0) return;
+      updateNodesBatch(targets, styleClipboard);
     },
 
     handleApplyStyleToChildren: (nodeId) => {

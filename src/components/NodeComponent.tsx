@@ -22,6 +22,7 @@ export interface NodeComponentProps {
   node: MindNode;
   layout: CalculatedNodeLayout;
   isSelected: boolean;
+  isMultiSelected?: boolean;
   isEditing: boolean;
   theme: MindMapTheme;
   branchColor: string;
@@ -41,6 +42,7 @@ export interface NodeComponentProps {
   onDoubleClick: (id: string) => void;
   onTextChange: (id: string, newText: string) => void;
   onFinishEditing: () => void;
+  onSplitAtCursor?: (id: string, cursorPos: number, currentText: string) => void;
   onToggleFold: (id: string, e: React.MouseEvent) => void;
   onAddChild: (parentId: string) => void;
   onOpenNote: (id: string) => void;
@@ -53,6 +55,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
   node,
   layout,
   isSelected,
+  isMultiSelected = false,
   isEditing,
   theme,
   branchColor,
@@ -64,6 +67,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
   onDoubleClick,
   onTextChange,
   onFinishEditing,
+  onSplitAtCursor,
   onToggleFold,
   onAddChild,
   onOpenNote,
@@ -199,6 +203,8 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
             : node.nodeShadow
             ? 'ring-3 ring-blue-500 ring-offset-2 ring-offset-slate-50 z-30'
             : 'ring-3 ring-blue-500 ring-offset-2 ring-offset-slate-50 shadow-md z-30'
+          : isMultiSelected
+          ? 'ring-2 ring-blue-400/90 ring-offset-1 ring-offset-slate-50 z-20'
           : isSvgShape || shape === 'fork'
           ? 'z-10'
           : node.nodeShadow
@@ -291,6 +297,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         setEditText={setEditText}
         onTextChange={onTextChange}
         onFinishEditing={onFinishEditing}
+        onSplitAtCursor={onSplitAtCursor}
         onDragStart={onDragStart}
         isImageHidden={isImageHidden}
         isIconsHidden={isIconsHidden}
