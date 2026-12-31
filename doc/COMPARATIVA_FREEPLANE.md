@@ -72,13 +72,13 @@
 
 ### Prioridad Media — Potencia para *power-users* (8 ítems)
 
-12. **Fórmulas matemáticas LaTeX (KaTeX):** soporte de `$E=mc^2$` en nodos y notas.
+12. **✅ Implementado (`v3.4 #11b`) — Fórmulas matemáticas LaTeX (KaTeX offline lazy):** soporte de `$E=mc^2$` y `$$...$$` en nodos y notas Markdown con carga diferida y aviso suave ante errores de sintaxis.
     ![11 — Fórmulas matemáticas LaTeX (KaTeX)](img/comparativa-freeplane/11-formulas-latex.svg)
-13. **Fórmulas calculadas tipo hoja de cálculo (`=SUM(hijos)`, `=AVG(...)`, `=COUNT(...)`):** útil para presupuestos, estimaciones de horas y seguimiento de proyectos.
+13. **✅ Implementado (`v3.4 #12`) — Fórmulas calculadas seguras (`=SUM`, `=AVG`, `=COUNT`, `=MIN`, `=MAX`):** evaluador seguro sin `eval`/`Function` sobre hijos, `attr:<Clave>` y `#nodeId`, con detección de ciclos (`#CICLO!`) y badge `fx`.
     ![12 — Fórmulas calculadas tipo hoja de cálculo](img/comparativa-freeplane/12-formulas-calculadas.svg)
-14. **Buscar y Reemplazar (`Ctrl+H`) + Filtros compuestos guardables (`AND`/`OR`) + modo "Ocultar no coincidentes":** hoy `FilterBar` atenúa al `22%` pero no oculta ramas, no guarda filtros ni reemplaza texto masivamente.
+14. **✅ Implementado (`v3.4 #13`) — Buscar y Reemplazar (`Ctrl+H`) + Filtros compuestos guardables (`AND`/`OR`) + modo `Ocultar`:** reemplazo masivo en 1 snapshot de Undo, constructor de reglas, presets en `localStorage` (`freemind_saved_filters_v1`) y podado temporal de ramas en `MindMapCanvas`.
     ![13 — Buscar/Reemplazar y Filtros compuestos](img/comparativa-freeplane/13-buscar-reemplazar-y-filtros.svg)
-15. **Fechas límite y recordatorios (Gestión de Tareas):** asignar fecha de vencimiento a un nodo, icono de alerta visual y una vista/modal consolidado de tareas pendientes.
+15. **✅ Implementado (`v3.4 #14`) — Fechas límite y Gestión de Tareas (`TasksModal`):** campo `dueDate` + `taskCompleted`, badges de estado en lienzo (rojo/ámbar/verde), filtro `Con Fecha` + `Vencimiento`, botón `Tareas` con badge de vencidas y modal consolidado.
     ![14 — Fechas límite y gestor de tareas](img/comparativa-freeplane/14-fechas-limite-y-tareas.svg)
 16. **Protección con contraseña (Web Crypto API — AES-GCM):** cifrar una rama sensible o el mapa completo localmente.
     ![15 — Protección con contraseña (AES-GCM)](img/comparativa-freeplane/15-proteccion-contrasena-aes.svg)

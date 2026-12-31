@@ -4,7 +4,8 @@ import { renderNodeIcon } from '../../../utils/iconMap';
 import { GripVertical, Pin, ChevronDown, ChevronRight } from 'lucide-react';
 import { NodeImagesBlock } from './NodeImagesBlock';
 import { getImagesForSlot } from '../../../utils/nodeImages';
-import { isInternalLinkHref, parseInlineMarkdownLinks } from '../../../utils/internalLinks';
+import { MathText } from '../../atoms/MathText';
+import type { FormulaResult } from '../../../utils/formulaEngine';
 
 export interface NodeHeaderRowProps {
   node: MindNode;
@@ -35,6 +36,10 @@ export interface NodeHeaderRowProps {
   onToggleBodyCollapsed?: (id: string) => void;
   /** v3.3 #09: Navegación a enlace interno (#id / node:id / map:id#nodeId). */
   onNavigateInternalLink?: (href: string) => void;
+  /** v3.4 #12: Resultado de fórmula segura si node.text contiene fórmula (=...). */
+  formulaResult?: FormulaResult;
+  /** v3.4 #12: Resultado de fórmula segura si node.body contiene fórmula (=...). */
+  bodyFormulaResult?: FormulaResult;
 }
 
 /**
@@ -110,33 +115,32 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
   numberPrefix,
   onToggleBodyCollapsed,
   onNavigateInternalLink,
+  formulaResult,
+  bodyFormulaResult,
 }) => {
-  const renderRichText = (text: string) => {
-    if (!text.includes('](')) return text;
-    const segments = parseInlineMarkdownLinks(text);
-    return segments.map((seg, idx) => {
-      if (seg.type === 'text') return <React.Fragment key={idx}>{seg.value}</React.Fragment>;
-      const internal = isInternalLinkHref(seg.href);
-      return (
-        <a
-          key={idx}
-          href={seg.href}
-          target={internal ? undefined : '_blank'}
-          rel={internal ? undefined : 'noopener noreferrer'}
-          onClick={(e) => {
-            e.stopPropagation();
-            if (internal && onNavigateInternalLink) {
-              e.preventDefault();
-              onNavigateInternalLink(seg.href);
-            }
-          }}
-          className="underline decoration-blue-400/70 text-blue-600 dark:text-sky-300 hover:text-blue-800 dark:hover:text-sky-200 cursor-pointer"
-        >
-          {seg.label}
-        </a>
-      );
-    });
-  };
+  const renderRichText = (text: string) => (
+    <MathText text={text} onNavigateInternalLink={onNavigateInternalLink} />
+  );
+  const renderFormulaDisplay = (res: FormulaResult, rawSource: string) => (
+    <span
+      title={`Fórmula: ${rawSource}`}
+      className="inline-flex items-center gap-1.5 flex-wrap"
+    >
+      {res.prefix && <span>{res.prefix}</span>}
+      <span className="font-bold tabular-nums">
+        {res.ok ? res.formatted : res.error}
+      </span>
+      <span
+        className={`text-[9.5px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
+          res.ok
+            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
+            : 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30'
+        }`}
+      >
+        fx
+      </span>
+    </span>
+  );
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -326,9 +330,17 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
                 )}
                 {node.minimized ? (
                   <span className="inline-flex items-center gap-1 max-w-[160px]">
-                    <span className="truncate">{node.text || 'Nuevo Nodo'}</span>
+                    <span className="truncate">
+                      {formulaResult?.isFormula
+                        ? `${formulaResult.prefix || ''}${
+                            formulaResult.ok ? formulaResult.formatted : formulaResult.error
+                          }`
+                        : node.text || 'Nuevo Nodo'}
+                    </span>
                     <span className="text-[10px] opacity-60 shrink-0">•••</span>
                   </span>
+                ) : formulaResult?.isFormula ? (
+                  renderFormulaDisplay(formulaResult, node.text)
                 ) : (
                   renderRichText(node.text || 'Nuevo Nodo')
                 )}
@@ -377,7 +389,9 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
                         textShadow: node.applyTextShadowToBody ? textShadowStyle : undefined,
                       }}
                     >
-                      {renderRichText(node.body)}
+                      {bodyFormulaResult?.isFormula
+                        ? renderFormulaDisplay(bodyFormulaResult, node.body)
+                        : renderRichText(node.body)}
                     </div>
                   )}
                 </div>

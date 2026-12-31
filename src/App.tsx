@@ -53,6 +53,7 @@ import { PdfExportModal } from './components/Modals/PdfExportModal';
 import { HistoryTimelineModal } from './components/Modals/HistoryTimelineModal';
 import { ImageExportModal } from './components/Modals/ImageExportModal';
 import { PresentationExportModal } from './components/Modals/PresentationExportModal';
+import { FindReplaceModal } from './components/Modals/FindReplaceModal';
 import { ElaboratePresentationSystem } from './components/organisms/presentation/ElaboratePresentationSystem';
 
 export default function App() {
@@ -116,6 +117,8 @@ export default function App() {
     handleAddFreeNode,
     handleToggleFreeFloating,
     updateMapAutoNumbering,
+    replaceInMap,
+    navigateToInternalNode,
   } = store;
 
   // Estado local de Modales
@@ -135,6 +138,7 @@ export default function App() {
   const [imageExportInitialTab, setImageExportInitialTab] = useState<'image' | 'outline'>('image');
   const [isPresentationExportOpen, setIsPresentationExportOpen] = useState(false);
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false);
+  const [isFindReplaceOpen, setIsFindReplaceOpen] = useState(false);
   const [connectorSourceId, setConnectorSourceId] = useState<string | null>(null);
   const [editingConnector, setEditingConnector] = useState<Connector | null>(null);
   const [presentationType, setPresentationType] = useState<'classic' | 'dynamic' | 'elaborate'>('dynamic');
@@ -195,6 +199,7 @@ export default function App() {
       isVectorGalleryOpen ||
       isFontGalleryOpen ||
       isCommandPaletteOpen ||
+      isFindReplaceOpen ||
       connectorSourceId ||
       editingConnector
   );
@@ -205,6 +210,7 @@ export default function App() {
     setIsImageExportModalOpen(false);
     setIsPresentationExportOpen(false);
     setIsHistoryModalOpen(false);
+    setIsFindReplaceOpen(false);
     setIsShortcutsModalOpen(false);
     setIsTemplatesModalOpen(false);
     setIsSavedMapsModalOpen(false);
@@ -222,6 +228,11 @@ export default function App() {
     onCloseModals: handleCloseModals,
     onToggleCommandPalette: () => setIsCommandPaletteOpen((prev) => !prev),
     onOpenHistoryTimeline: () => setIsHistoryModalOpen(true),
+    onOpenFindReplace: () => {
+      setConnectorSourceId(null);
+      setEditingConnector(null);
+      setIsFindReplaceOpen(true);
+    },
     onSaveMap: () => saveCurrentMap(mindMap),
     onToggleFullscreen: () => {
       if (!document.fullscreenElement) {
@@ -389,7 +400,10 @@ export default function App() {
           onFoldOneLevel={() => handleFoldOneLevel()}
           onFoldAll={handleFoldAll}
           onUnfoldAll={handleUnfoldAll}
-          onOpenConnectorModal={() => setConnectorSourceId(selectedNodeId || mindMap.rootId)}
+          onOpenConnectorModal={() => {
+            setIsFindReplaceOpen(false);
+            setConnectorSourceId(selectedNodeId || mindMap.rootId);
+          }}
           onToggleCloud={() => {
             if (selectedNodeId) {
               const curr = mindMap.nodes[selectedNodeId];
@@ -480,6 +494,11 @@ export default function App() {
           onClearFilter={() =>
             setFilterOptions({ query: '', showAncestors: true, showDescendants: true })
           }
+          onOpenFindReplace={() => {
+            setConnectorSourceId(null);
+            setEditingConnector(null);
+            setIsFindReplaceOpen(true);
+          }}
         />
       }
       outlineView={
@@ -538,6 +557,7 @@ export default function App() {
               selectedNodeId={selectedNodeId}
               editingNodeId={editingNodeId}
               searchMatches={searchMatches}
+              hideNonMatching={Boolean(filterOptions.hideNonMatching)}
               focusTarget={focusTarget}
               onSelectNode={(id) => setSelectedNodeId(id)}
               onStartEditing={(id) => setEditingNodeId(id)}
@@ -552,8 +572,14 @@ export default function App() {
                 setSelectedNodeId(nid);
                 setIsToolPanelOpen(true);
               }}
-              onOpenConnectorModal={(fromId) => setConnectorSourceId(fromId)}
-              onEditConnector={(conn) => setEditingConnector(conn)}
+              onOpenConnectorModal={(fromId) => {
+                setIsFindReplaceOpen(false);
+                setConnectorSourceId(fromId);
+              }}
+              onEditConnector={(conn) => {
+                setIsFindReplaceOpen(false);
+                setEditingConnector(conn);
+              }}
               onDeleteConnector={(connectorId) => {
                 pushHistory(mindMap);
                 setMindMap((m) => ({
@@ -610,8 +636,14 @@ export default function App() {
         <ToolPanel
           isOpen={isToolPanelOpen}
           onClose={() => setIsToolPanelOpen(false)}
-          onOpenConnectorModal={(fromId) => setConnectorSourceId(fromId || mindMap.rootId)}
-          onEditConnector={(conn) => setEditingConnector(conn)}
+          onOpenConnectorModal={(fromId) => {
+            setIsFindReplaceOpen(false);
+            setConnectorSourceId(fromId || mindMap.rootId);
+          }}
+          onEditConnector={(conn) => {
+            setIsFindReplaceOpen(false);
+            setEditingConnector(conn);
+          }}
           onOpenIconPackModal={() => setIsIconPackModalOpen(true)}
           onOpenVectorGalleryModal={(options) => {
             setVectorGalleryMode(options?.mode || 'add');
@@ -622,38 +654,49 @@ export default function App() {
         />
       }
       rightPanelOverlay={
-        <ConnectorModal
-          mindMap={mindMap}
-          fromNodeId={connectorSourceId}
-          connectorToEdit={editingConnector}
-          isOpen={Boolean(connectorSourceId || editingConnector)}
-          onClose={() => {
-            setConnectorSourceId(null);
-            setEditingConnector(null);
-          }}
-          onSaveConnector={(conn: Connector) => {
-            pushHistory(mindMap);
-            setMindMap((m) => {
-              const existing = m.connectors || [];
-              const isExisting = existing.some((c) => c.id === conn.id);
-              return {
+        <>
+          <ConnectorModal
+            mindMap={mindMap}
+            fromNodeId={connectorSourceId}
+            connectorToEdit={editingConnector}
+            isOpen={Boolean(connectorSourceId || editingConnector)}
+            onClose={() => {
+              setConnectorSourceId(null);
+              setEditingConnector(null);
+            }}
+            onSaveConnector={(conn: Connector) => {
+              pushHistory(mindMap);
+              setMindMap((m) => {
+                const existing = m.connectors || [];
+                const isExisting = existing.some((c) => c.id === conn.id);
+                return {
+                  ...m,
+                  connectors: isExisting
+                    ? existing.map((c) => (c.id === conn.id ? conn : c))
+                    : [...existing, conn],
+                  updatedAt: Date.now(),
+                };
+              });
+            }}
+            onDeleteConnector={(connectorId: string) => {
+              pushHistory(mindMap);
+              setMindMap((m) => ({
                 ...m,
-                connectors: isExisting
-                  ? existing.map((c) => (c.id === conn.id ? conn : c))
-                  : [...existing, conn],
+                connectors: (m.connectors || []).filter((c) => c.id !== connectorId),
                 updatedAt: Date.now(),
-              };
-            });
-          }}
-          onDeleteConnector={(connectorId: string) => {
-            pushHistory(mindMap);
-            setMindMap((m) => ({
-              ...m,
-              connectors: (m.connectors || []).filter((c) => c.id !== connectorId),
-              updatedAt: Date.now(),
-            }));
-          }}
-        />
+              }));
+            }}
+          />
+
+          <FindReplaceModal
+            isOpen={isFindReplaceOpen}
+            mindMap={mindMap}
+            initialQuery={filterOptions.query}
+            onClose={() => setIsFindReplaceOpen(false)}
+            onReplace={(options, targetNodeId) => replaceInMap(options, targetNodeId)}
+            onJumpToNode={(nodeId) => navigateToInternalNode(nodeId)}
+          />
+        </>
       }
       statusBar={
         <StatusBar
@@ -849,7 +892,10 @@ export default function App() {
             onOpenPresentationExportModal={() => setIsPresentationExportOpen(true)}
             onOpenImportModal={() => setIsExportModalOpen(true)}
             onOpenShortcuts={() => setIsShortcutsModalOpen(true)}
-            onOpenConnectorModal={() => setConnectorSourceId(selectedNodeId || mindMap.rootId)}
+            onOpenConnectorModal={() => {
+            setIsFindReplaceOpen(false);
+            setConnectorSourceId(selectedNodeId || mindMap.rootId);
+          }}
             onOpenIconPackModal={() => setIsIconPackModalOpen(true)}
             onOpenVectorGalleryModal={() => setIsVectorGalleryOpen(true)}
             onOpenFontGalleryModal={() => handleOpenFontGallery('title')}

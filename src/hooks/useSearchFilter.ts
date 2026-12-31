@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import type { MindMap, MindNode, FilterOptions } from '../types/mindmap';
+import type { MindMap, MindNode, FilterOptions, FilterRule } from '../types/mindmap';
+import { getNodeDueStatus } from '../utils/tasksUtils';
 
 /**
  * Determina si hay algún filtro activo aplicado en FilterOptions.
@@ -18,9 +19,81 @@ export function isFilterActive(filterOptions: FilterOptions): boolean {
   if (filterOptions.hasCloud) return true;
   if (filterOptions.hasIcon) return true;
   if (filterOptions.hasAttributes) return true;
+  if (filterOptions.hasDueDate) return true;
+  if (filterOptions.dueStatus && filterOptions.dueStatus !== 'all') return true;
+  if (filterOptions.customRules && filterOptions.customRules.length > 0) return true;
   if (filterOptions.dateFilter && filterOptions.dateFilter !== 'all') return true;
   return false;
 }
+
+const evaluateFilterRule = (node: MindNode, rule: FilterRule): boolean => {
+  const val = rule.value.trim().toLowerCase();
+  const op = rule.operator;
+
+  if (rule.field === 'progress') {
+    const p = node.progress;
+    if (op === 'exists') return p !== undefined;
+    if (p === undefined) return false;
+    const num = Number(val);
+    if (Number.isNaN(num)) return false;
+    if (op === 'equals') return p === num;
+    if (op === 'gt') return p > num;
+    if (op === 'lt') return p < num;
+    return String(p).includes(val);
+  }
+
+  if (rule.field === 'dueDate') {
+    const d = node.dueDate || '';
+    if (op === 'exists') return Boolean(d);
+    if (!d) return false;
+    if (op === 'equals') return d === rule.value.trim();
+    if (op === 'gt') return d > rule.value.trim();
+    if (op === 'lt') return d < rule.value.trim();
+    return d.toLowerCase().includes(val);
+  }
+
+  if (rule.field === 'tag') {
+    const tags = node.tags || [];
+    if (op === 'exists') return tags.length > 0;
+    if (!val) return true;
+    if (op === 'equals') return tags.some((t) => t.toLowerCase() === val);
+    return tags.some((t) => t.toLowerCase().includes(val));
+  }
+
+  if (rule.field === 'attribute') {
+    const attrs = node.attributes || [];
+    if (op === 'exists') return attrs.length > 0;
+    if (!val) return true;
+    if (op === 'equals') {
+      return attrs.some(
+        (a) =>
+          `${a.key}=${a.value}`.toLowerCase() === val ||
+          a.key.toLowerCase() === val ||
+          a.value.toLowerCase() === val
+      );
+    }
+    if (op === 'gt' || op === 'lt') {
+      const num = Number(val);
+      if (Number.isNaN(num)) return false;
+      return attrs.some((a) => {
+        const av = Number(a.value);
+        if (Number.isNaN(av)) return false;
+        return op === 'gt' ? av > num : av < num;
+      });
+    }
+    return attrs.some(
+      (a) => a.key.toLowerCase().includes(val) || a.value.toLowerCase().includes(val)
+    );
+  }
+
+  const raw = (node[rule.field] || '').toLowerCase();
+  if (op === 'exists') return raw.trim().length > 0;
+  if (!val) return true;
+  if (op === 'equals') return raw.trim() === val;
+  if (op === 'gt') return raw.length > (Number(val) || 0);
+  if (op === 'lt') return raw.length < (Number(val) || 0);
+  return raw.includes(val);
+};
 
 export function useSearchFilter(mindMap: MindMap, filterOptions: FilterOptions) {
   // Compute Search Matches
@@ -108,6 +181,25 @@ export function useSearchFilter(mindMap: MindMap, filterOptions: FilterOptions) 
       }
       if (filterOptions.hasAttributes && (!n.attributes || n.attributes.length === 0)) {
         isMatch = false;
+      }
+      if (filterOptions.hasDueDate && !n.dueDate) {
+        isMatch = false;
+      }
+      if (filterOptions.dueStatus && filterOptions.dueStatus !== 'all') {
+        const status = getNodeDueStatus(n);
+        if (status !== filterOptions.dueStatus) {
+          isMatch = false;
+        }
+      }
+      if (filterOptions.customRules && filterOptions.customRules.length > 0) {
+        const ruleMode = filterOptions.ruleMode || 'AND';
+        const passed =
+          ruleMode === 'AND'
+            ? filterOptions.customRules.every((rule) => evaluateFilterRule(n, rule))
+            : filterOptions.customRules.some((rule) => evaluateFilterRule(n, rule));
+        if (!passed) {
+          isMatch = false;
+        }
       }
       if (filterOptions.icon && (!n.icons || !n.icons.includes(filterOptions.icon))) {
         isMatch = false;

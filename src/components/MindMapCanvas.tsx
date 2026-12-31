@@ -31,6 +31,7 @@ import { CanvasContextMenu } from './organisms/canvas/CanvasContextMenu';
 import { calculateConnectorGeometry, computeConnectorShadowFilter } from '../utils/connectorUtils';
 import { computeNodeNumberingMap } from '../utils/nodeNumbering';
 import { parseInternalLink } from '../utils/internalLinks';
+import { evaluateFormulaText, evaluateNodeFormula, isFormulaText } from '../utils/formulaEngine';
 import { useMindMapStore } from '../hooks/useMindMapStore';
 import { Merge, Paintbrush, ClipboardCheck, Trash2, X, Braces } from 'lucide-react';
 
@@ -40,6 +41,7 @@ interface MindMapCanvasProps {
   selectedNodeId: string | null;
   editingNodeId: string | null;
   searchMatches?: Set<string>;
+  hideNonMatching?: boolean;
   onSelectNode: (id: string | null) => void;
   onStartEditing: (id: string) => void;
   onFinishEditing: () => void;
@@ -78,6 +80,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
   selectedNodeId,
   editingNodeId,
   searchMatches,
+  hideNonMatching = false,
   onSelectNode,
   onStartEditing,
   onFinishEditing,
@@ -272,10 +275,34 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
     };
   }, []);
 
-  // Compute Layout of all nodes (incorporating real DOM-measured heights only when genuinely overflowing)
+  // Compute Layout of all nodes (podando ramas no coincidentes cuando hideNonMatching está activo)
+  const effectiveMindMap = React.useMemo(() => {
+    if (!searchMatches || !hideNonMatching) return mindMap;
+    const visibleIds = new Set<string>([mindMap.rootId]);
+    searchMatches.forEach((id) => {
+      let curr: string | null | undefined = id;
+      const seen = new Set<string>();
+      while (curr && !seen.has(curr) && mindMap.nodes[curr]) {
+        seen.add(curr);
+        visibleIds.add(curr);
+        curr = mindMap.nodes[curr].parentId;
+      }
+    });
+    const prunedNodes: MindMap['nodes'] = {};
+    visibleIds.forEach((id) => {
+      const node = mindMap.nodes[id];
+      if (!node) return;
+      prunedNodes[id] = {
+        ...node,
+        children: (node.children || []).filter((cid) => visibleIds.has(cid)),
+      };
+    });
+    return { ...mindMap, nodes: prunedNodes };
+  }, [mindMap, searchMatches, hideNonMatching]);
+
   const layoutMap = React.useMemo(() => {
-    return computeMindMapLayout(mindMap, { x: 0, y: 0 }, measuredHeights);
-  }, [mindMap, measuredHeights]);
+    return computeMindMapLayout(effectiveMindMap, { x: 0, y: 0 }, measuredHeights);
+  }, [effectiveMindMap, measuredHeights]);
 
   // Slides state (from mindMap or generated default)
   const slides = React.useMemo(() => {
@@ -1477,6 +1504,14 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   onMeasuredSize={handleNodeMeasuredSize}
                   onToggleBodyCollapsed={storeToggleBodyCollapsed}
                   onNavigateInternalLink={handleNavigateInternalLink}
+                  formulaResult={
+                    isFormulaText(node.text) ? evaluateNodeFormula(node.id, mindMap) : undefined
+                  }
+                  bodyFormulaResult={
+                    node.body && isFormulaText(node.body)
+                      ? evaluateFormulaText(node.body, node.id, mindMap)
+                      : undefined
+                  }
                   globalVisibility={{
                     hideAllBodies: mindMap.hideAllBodies,
                     hideAllImages: mindMap.hideAllImages,

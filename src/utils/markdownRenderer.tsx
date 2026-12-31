@@ -1,4 +1,6 @@
 import React from 'react';
+import { MathText } from '../components/atoms/MathText';
+import { hasLatexDelimiters } from './latexRenderer';
 
 /**
  * Lightweight, zero-dependency, safe Markdown parser & renderer
@@ -20,7 +22,14 @@ export function renderInlineMarkdown(text: string, isDark = false): React.ReactN
   while ((match = tokenRegex.exec(text)) !== null) {
     const matchIndex = match.index;
     if (matchIndex > lastIndex) {
-      nodes.push(text.substring(lastIndex, matchIndex));
+      const chunk = text.substring(lastIndex, matchIndex);
+      nodes.push(
+        hasLatexDelimiters(chunk) ? (
+          <MathText key={`math-${matchIndex}`} text={chunk} disableLinks />
+        ) : (
+          chunk
+        )
+      );
     }
 
     const fullMatch = match[0];
@@ -86,7 +95,14 @@ export function renderInlineMarkdown(text: string, isDark = false): React.ReactN
   }
 
   if (lastIndex < text.length) {
-    nodes.push(text.substring(lastIndex));
+    const tail = text.substring(lastIndex);
+    nodes.push(
+      hasLatexDelimiters(tail) ? (
+        <MathText key={`math-tail-${lastIndex}`} text={tail} disableLinks />
+      ) : (
+        tail
+      )
+    );
   }
 
   return nodes;

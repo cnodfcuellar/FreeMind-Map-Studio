@@ -333,6 +333,8 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
                 onOpenIconPackModal={props.onOpenIconPackModal}
                 onOpenVectorGalleryModal={props.onOpenVectorGalleryModal}
                 onOpenFontGalleryModal={props.onOpenFontGalleryModal}
+                onToggleTaskCompleted={store.toggleNodeTaskCompleted}
+                onJumpToNode={store.navigateToInternalNode}
               />
             )}
 

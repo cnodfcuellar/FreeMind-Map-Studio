@@ -43,7 +43,11 @@ import {
   Minimize2,
   Table2,
   Plus,
+  CheckSquare,
+  Calendar,
+  LocateFixed,
 } from 'lucide-react';
+import { collectMapTasks, formatDueDateShort } from '../../../utils/tasksUtils';
 
 interface ContentTabProps {
   selectedNode: MindNode;
@@ -53,6 +57,8 @@ interface ContentTabProps {
   onOpenIconPackModal?: () => void;
   onOpenVectorGalleryModal?: (options?: { mode?: 'add' | 'replace'; slotIndex?: number }) => void;
   onOpenFontGalleryModal?: (target?: FontGalleryTarget) => void;
+  onToggleTaskCompleted?: (nodeId: string) => void;
+  onJumpToNode?: (nodeId: string) => void;
 }
 
 export const ContentTab: React.FC<ContentTabProps> = ({
@@ -63,6 +69,8 @@ export const ContentTab: React.FC<ContentTabProps> = ({
   onOpenIconPackModal,
   onOpenVectorGalleryModal,
   onOpenFontGalleryModal,
+  onToggleTaskCompleted,
+  onJumpToNode,
 }) => {
   const [sectionsOpen, setSectionsOpen] = React.useState<Record<string, boolean>>({
     title: true,
@@ -70,7 +78,11 @@ export const ContentTab: React.FC<ContentTabProps> = ({
     image: false,
     metadata: false,
     attributes: false,
+    tasks: false,
   });
+  const [taskFilterTab, setTaskFilterTab] = React.useState<
+    'all' | 'overdue' | 'today' | 'upcoming' | 'done'
+  >('all');
 
   const [isVectorGalleryOpen, setIsVectorGalleryOpen] = React.useState(false);
   const [localGalleryMode, setLocalGalleryMode] = React.useState<'add' | 'replace'>('add');
@@ -172,8 +184,19 @@ export const ContentTab: React.FC<ContentTabProps> = ({
       image: expand,
       metadata: expand,
       attributes: expand,
+      tasks: expand,
     });
   };
+
+  const tasksSummary = React.useMemo(
+    () => (mindMap ? collectMapTasks(mindMap) : null),
+    [mindMap]
+  );
+  const filteredTasks = React.useMemo(() => {
+    if (!tasksSummary) return [];
+    if (taskFilterTab === 'all') return tasksSummary.tasks;
+    return tasksSummary.tasks.filter((t) => t.status === taskFilterTab);
+  }, [tasksSummary, taskFilterTab]);
 
   const nodeAttributes: NodeAttribute[] = selectedNode.attributes || [];
   const internalLinkTargets = React.useMemo(() => {
@@ -1034,9 +1057,63 @@ export const ContentTab: React.FC<ContentTabProps> = ({
               step={5}
               unit="%"
               badge={selectedNode.progress !== undefined ? `${selectedNode.progress}%` : 'Sin asignar'}
-              onChange={(p) => onUpdateNode(selectedNode.id, { progress: p })}
-              onReset={() => onUpdateNode(selectedNode.id, { progress: undefined })}
+              onChange={(p) =>
+                onUpdateNode(selectedNode.id, {
+                  progress: p,
+                  taskCompleted: p === 100,
+                })
+              }
+              onReset={() =>
+                onUpdateNode(selectedNode.id, {
+                  progress: undefined,
+                  taskCompleted: undefined,
+                })
+              }
             />
+          </div>
+
+          {/* Fecha límite / Tarea (v3.4 #14) */}
+          <div className="pt-2 border-t border-slate-200/80 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                Fecha límite (Tarea)
+              </span>
+              {selectedNode.dueDate && (
+                <button
+                  type="button"
+                  onClick={() => onUpdateNode(selectedNode.id, { dueDate: undefined })}
+                  className="text-[10px] text-slate-400 hover:text-rose-600 cursor-pointer"
+                >
+                  Limpiar
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="date"
+                aria-label="Fecha límite del nodo"
+                value={selectedNode.dueDate || ''}
+                onChange={(e) =>
+                  onUpdateNode(selectedNode.id, { dueDate: e.target.value || undefined })
+                }
+                className="flex-1 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg px-2 py-1 text-xs text-[var(--sp-text)] outline-none focus:border-blue-500"
+              />
+              <label className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--sp-text)] cursor-pointer shrink-0">
+                <input
+                  type="checkbox"
+                  checked={Boolean(selectedNode.taskCompleted || selectedNode.progress === 100)}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    onUpdateNode(selectedNode.id, {
+                      taskCompleted: checked,
+                      progress: checked ? 100 : 0,
+                    });
+                  }}
+                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                />
+                <span>Completada</span>
+              </label>
+            </div>
           </div>
 
           {/* Iconos Activos y Visibilidad */}
@@ -1221,6 +1298,168 @@ export const ContentTab: React.FC<ContentTabProps> = ({
             >
               <Plus className="w-3.5 h-3.5" /> Añadir atributo
             </button>
+          </div>
+        </CollapsibleSection>
+      )}
+
+      {/* 6. Tareas del Mapa (subpanel consolidado, v3.4 #14 / Fase 5.4.3) */}
+      {tasksSummary && (
+        <CollapsibleSection
+          title="Tareas del Mapa"
+          subtitle="Fechas límite y progreso global"
+          isOpen={sectionsOpen.tasks}
+          onToggle={() => toggleSection('tasks')}
+          icon={<CheckSquare className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />}
+          badge={
+            tasksSummary.stats.overdue > 0 ? (
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-600 text-white">
+                {tasksSummary.stats.overdue}
+              </span>
+            ) : tasksSummary.stats.total > 0 ? (
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+                {tasksSummary.stats.completed}/{tasksSummary.stats.total}
+              </span>
+            ) : undefined
+          }
+        >
+          <div className="space-y-2.5 text-xs">
+            {/* Barra de progreso global */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[10.5px]">
+                <span className="font-semibold text-[var(--sp-text)]">
+                  Progreso: {tasksSummary.stats.completed} / {tasksSummary.stats.total} hechas
+                </span>
+                <span className="font-bold text-amber-600 dark:text-amber-400">
+                  {tasksSummary.stats.completionPct}%
+                </span>
+              </div>
+              <div className="w-full h-1.5 rounded-full bg-[var(--sp-bg2)] border border-[var(--sp-border)] overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300"
+                  style={{ width: `${tasksSummary.stats.completionPct}%` }}
+                />
+              </div>
+            </div>
+
+            {/* 5 chips de filtro */}
+            <div className="flex items-center gap-1 flex-wrap">
+              {(
+                [
+                  { id: 'all', label: 'Todas', count: tasksSummary.stats.total },
+                  { id: 'overdue', label: 'Vencidas', count: tasksSummary.stats.overdue },
+                  { id: 'today', label: 'Hoy', count: tasksSummary.stats.today },
+                  { id: 'upcoming', label: 'Próximas', count: tasksSummary.stats.upcoming },
+                  { id: 'done', label: 'Hechas', count: tasksSummary.stats.completed },
+                ] as const
+              ).map((t) => {
+                const active = taskFilterTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setTaskFilterTab(t.id)}
+                    className={`px-1.5 py-0.5 rounded-full border text-[10px] font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-amber-500 border-amber-500 text-white'
+                        : 'bg-[var(--sp-bg2)] border-[var(--sp-border)] text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
+                    }`}
+                  >
+                    {t.label} ({t.count})
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Lista de tareas */}
+            <div className="rounded-lg border border-[var(--sp-border)] bg-[var(--sp-bg2)] divide-y divide-[var(--sp-border)] max-h-60 overflow-y-auto">
+              {filteredTasks.length === 0 ? (
+                <p className="p-3 text-center text-[10.5px] text-[var(--sp-muted)]">
+                  Sin tareas en esta vista. Asigna una fecha o progreso en{' '}
+                  <strong className="text-[var(--sp-text)]">Metadatos y Visibilidad</strong>.
+                </p>
+              ) : (
+                filteredTasks.map(({ node, status, dueDate }) => {
+                  const isDone = status === 'done';
+                  const statusColor =
+                    status === 'overdue'
+                      ? 'text-rose-600 dark:text-rose-400'
+                      : status === 'today'
+                      ? 'text-amber-700 dark:text-amber-400'
+                      : status === 'done'
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : 'text-sky-600 dark:text-sky-400';
+
+                  return (
+                    <div key={node.id} className="p-2 space-y-1.5 hover:bg-[var(--sp-hover)]">
+                      <div className="flex items-start justify-between gap-1.5">
+                        <label className="flex items-start gap-1.5 flex-1 min-w-0 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={isDone}
+                            onChange={() =>
+                              onToggleTaskCompleted
+                                ? onToggleTaskCompleted(node.id)
+                                : onUpdateNode(node.id, {
+                                    taskCompleted: !isDone,
+                                    progress: !isDone ? 100 : 0,
+                                  })
+                            }
+                            className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div
+                              className={`text-[11px] font-semibold leading-snug break-words ${
+                                isDone
+                                  ? 'line-through text-[var(--sp-muted)]'
+                                  : 'text-[var(--sp-text)]'
+                              }`}
+                            >
+                              {node.text || '(Sin título)'}
+                            </div>
+                            <div className="flex items-center gap-2 text-[9.5px] mt-0.5">
+                              {dueDate && (
+                                <span
+                                  className={`inline-flex items-center gap-0.5 font-semibold ${statusColor}`}
+                                >
+                                  <Calendar className="w-2.5 h-2.5" />
+                                  {status === 'overdue' ? 'Vencida · ' : ''}
+                                  {formatDueDateShort(dueDate)}
+                                </span>
+                              )}
+                              {node.progress !== undefined && (
+                                <span className="text-[var(--sp-muted)]">{node.progress}%</span>
+                              )}
+                            </div>
+                          </div>
+                        </label>
+                        {onJumpToNode && (
+                          <button
+                            type="button"
+                            onClick={() => onJumpToNode(node.id)}
+                            title="Ir al nodo en el mapa"
+                            aria-label={`Ir al nodo ${node.text}`}
+                            className="p-1 rounded-md border border-[var(--sp-border)] bg-[var(--sp-bg)] text-[var(--sp-muted)] hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40 cursor-pointer shrink-0"
+                          >
+                            <LocateFixed className="w-3 h-3" />
+                          </button>
+                        )}
+                      </div>
+                      <div className="pl-4">
+                        <input
+                          type="date"
+                          aria-label={`Cambiar fecha límite de ${node.text}`}
+                          value={dueDate || ''}
+                          onChange={(e) =>
+                            onUpdateNode(node.id, { dueDate: e.target.value || undefined })
+                          }
+                          className="w-full bg-[var(--sp-bg)] border border-[var(--sp-border)] rounded px-1.5 py-0.5 text-[10px] text-[var(--sp-text)] outline-none focus:border-blue-500"
+                        />
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
           </div>
         </CollapsibleSection>
       )}

@@ -6,6 +6,75 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.4.3] — 2026-12-30: `Tareas del Mapa` movido a subpanel en la pestaña `Texto`
+
+### 🎯 Objetivo y Motivación
+Liberar espacio horizontal en `UnifiedTopBar` agrupando el seguimiento de tareas directamente junto a los metadatos y la fecha límite del nodo dentro del Panel de Propiedades.
+
+### 🚀 Cambios Realizados
+- **`src/components/UnifiedTopBar.tsx` + `src/App.tsx`:** eliminado el botón **`Tareas`** de la barra superior y retirada la instancia aparte de `TasksModal` (dejando `rightPanelOverlay` solo para `ConnectorModal` y `FindReplaceModal`).
+- **`src/components/organisms/toolpanel/ContentTab.tsx` + `ToolPanel.tsx`:** añadida la sección plegable **`6. Tareas del Mapa`** (badge rojo de vencidas o `hechas/total`, barra de progreso global, 5 chips de filtro `Todas`/`Vencidas`/`Hoy`/`Próximas`/`Hechas`, checkbox completar, `<input type="date">` inline y botón `Ir al nodo`).
+- **`doc/FEATURE_TREE.md`:** movida la entrada de `Tareas del Mapa` a `ContentTab.tsx` (sección 6) y actualizado el conteo de Modales a `14`.
+
+---
+
+## 📌 [Fase 5.4.2] — 2026-12-30: Fórmulas con etiqueta y en `Cuerpo / Subtexto`
+
+### 🎯 Objetivo y Motivación
+Permitir conservar un título descriptivo junto con el cálculo automático sin perder soporte para fórmulas puras ni interferir con ecuaciones LaTeX (`$E = mc^2$`).
+
+### 🚀 Cambios Realizados
+- **`src/utils/formulaEngine.ts`:** añadidos `splitLabeledFormula`, `prefix` y `evaluateFormulaText` para soportar `=SUM(hijos)`, `Presupuesto: =SUM(hijos)` y fórmulas en `node.body` (incluyendo lectura numérica desde `body` en nodos hijos). Excluye cadenas con `$` y URLs (`http://`/`https://`).
+- **`src/components/MindMapCanvas.tsx` + `NodeComponent.tsx` + `NodeHeaderRow.tsx`:** cableado y renderizado de `bodyFormulaResult` y `prefix` con badge `fx` y tooltip de fórmula original.
+- **`src/utils/__tests__/formulaEngine.test.ts`:** añadido test para etiqueta + fórmula en título, fórmula en cuerpo y no-colisión con LaTeX/URLs.
+
+---
+
+## 📌 [Fase 5.4.1] — 2026-12-30: `FindReplaceModal` y `TasksModal` acoplados como paneles laterales derechos
+
+### 🎯 Objetivo y Motivación
+Dejar el mapa 100% visible e interactivo al usar `Buscar y Reemplazar` y `Tareas del Mapa`, respetando los tamaños (`w-84`), cabecera y orden `z-index` de `ToolPanel`/`ConnectorModal`, y pre-rellenar `Buscar` con la consulta activa de `FilterBar`.
+
+### 🚀 Cambios Realizados
+- **`src/components/Modals/FindReplaceModal.tsx`:** eliminado `<ModalBackdrop>` y convertido en panel lateral derecho (`absolute inset-y-0 right-0 z-20 w-84 h-full`) con cabecera compacta, cierre con `Escape`, inputs apilados, pie fijo y pre-relleno automático (`initialQuery={filterOptions.query}`).
+- **`src/components/Modals/TasksModal.tsx`:** convertido al mismo panel lateral derecho (`w-84`, `z-20`, cierre con `Escape`), y `Ir al nodo` mantiene el panel abierto para saltar entre tareas viendo el mapa en vivo.
+- **`src/App.tsx`:** movidos ambos componentes a `rightPanelOverlay` con exclusión mutua respecto a `ConnectorModal`.
+- **`doc/FEATURE_TREE.md`:** actualizadas entradas 14 y 15 reflejando el slot `rightPanelOverlay`, pre-relleno desde `FilterBar` y salto en vivo.
+
+---
+
+## 📌 [Fase 5.4 — Release `v3.4`] — 2026-12-30: Buscar/Reemplazar, Filtros Compuestos, LaTeX, Fórmulas Seguras y Tareas
+
+### 🎯 Objetivo y Motivación
+Completar la **Release `v3.4`** de `doc/PLAN_MEJORAS_V3.md` cerrando las brechas `#13`, `#11b`, `#12` y `#14` (productividad de búsqueda, matemáticas offline, cálculos automáticos y gestión de fechas límite).
+
+### 🚀 Cambios Realizados
+- **`#13` Buscar y Reemplazar (`Ctrl+H`) + Filtros compuestos (`AND`/`OR`) + Modo Ocultar:**
+  - `src/utils/findReplace.ts` + `src/components/Modals/FindReplaceModal.tsx` + `src/hooks/useKeyboardShortcuts.ts`: reemplazo seguro con regex escapado, flags `Mayús/Minús` y `Palabra completa`, alcances `Títulos`/`Cuerpo`/`Notas`, vista previa con salto al nodo, `[Reemplazar]` individual y `[Reemplazar todo (N)]` en 1 solo snapshot de Deshacer (`replaceInMap`).
+  - `src/components/FilterBar.tsx` + `src/hooks/useSearchFilter.ts`: toggle `[Atenuar | Ocultar]` (`hideNonMatching`), podado temporal en `MindMapCanvas.tsx` recalculando el layout limpio, constructor de reglas compuestas `AND`/`OR` (`Título`/`Cuerpo`/`Nota`/`Etiqueta`/`Atributo`/`Progreso`/`Fecha límite` × `contiene`/`=`/`>`/`<`/`existe`) y presets guardables en `localStorage` (`freemind_saved_filters_v1`).
+- **`#11b` Fórmulas matemáticas LaTeX (`KaTeX` 100% offline con carga diferida):**
+  - Instalados `katex` y `@types/katex` vía `pnpm`.
+  - `src/utils/latexRenderer.ts` + `src/components/atoms/MathText.tsx` + `src/utils/markdownRenderer.tsx` + `NodeHeaderRow.tsx`: parseo seguro de `$...$` y `$$...$$` (respetando `\$` y evitando falsos positivos con precios), chunk diferido vía `import('katex')` + `katex.min.css`, y aviso visual ámbar ante sintaxis inválida sin romper el nodo.
+- **`#12` Fórmulas calculadas seguras (`=SUM`, `=AVG`, `=COUNT`, `=MIN`, `=MAX`):**
+  - `src/utils/formulaEngine.ts` + `MindMapCanvas.tsx` + `NodeHeaderRow.tsx`: parser aritmético seguro sin `eval`/`new Function` soportando `children`/`hijos`, `attr:<Clave>`, referencias `#nodeId`, precedencia `+ - * / ()`, detección de ciclos (`#CICLO!`), división por cero (`#DIV/0!`) y badge `fx` en lienzo con fórmula original en tooltip.
+- **`#14` Fechas límite y Gestor de Tareas:**
+  - `src/types/mindmap.ts` + `src/utils/tasksUtils.ts`: campos `dueDate` (`YYYY-MM-DD`) y `taskCompleted`, clasificación `overdue`/`today`/`upcoming`/`done`.
+  - `ContentTab.tsx` + `NodeBadgesBar.tsx` + `TasksModal.tsx` + `UnifiedTopBar.tsx`: selector de fecha límite y casilla `Completada` sincronizada con `progress`, badges de estado en lienzo, filtro `Con Fecha` + selector `Vencimiento` en `FilterBar`, botón **`Tareas`** (con badge contador de vencidas) en `UnifiedTopBar` y modal consolidado `TasksModal` con barra de progreso global, pestañas, edición inline de fecha y salto al nodo.
+- **Pruebas:** creados `formulaEngine.test.ts`, `findReplace.test.ts`, `tasksUtils.test.ts` y `latexRenderer.test.ts`.
+- **Docs:** actualizados `doc/PLAN_MEJORAS_V3.md`, `doc/COMPARATIVA_FREEPLANE.md` y `doc/FEATURE_TREE.md` (cero resúmenes).
+
+---
+
+## 📌 [Fase 5.3.3] — 2026-12-30: Fix de salto de línea en `CompactTextShadowControl`
+
+### 🎯 Objetivo y Motivación
+Evitar que el selector `[ Off | Suave | Media | Glow ]` saltara a una segunda línea al activar una sombra por aparecer el badge redundante `ON` junto al título `Sombra`.
+
+### 🚀 Cambios Realizados
+- **`src/components/molecules/CompactTextShadowControl.tsx`:** eliminado el badge `ON` y quitado `flex-wrap` de la fila superior para mantener el control fijo en una sola línea sin layout shift.
+
+---
+
 ## 📌 [Fase 5.3.2] — 2026-12-30: `ConnectorModal` acoplado como panel lateral derecho
 
 ### 🎯 Objetivo y Motivación

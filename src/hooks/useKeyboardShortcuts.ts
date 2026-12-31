@@ -6,6 +6,7 @@ interface UseKeyboardShortcutsProps {
   onCloseModals: () => void;
   onToggleCommandPalette?: () => void;
   onOpenHistoryTimeline?: () => void;
+  onOpenFindReplace?: () => void;
   onSaveMap?: () => void;
   onToggleFullscreen?: () => void;
   onOpenShortcuts?: () => void;
@@ -16,6 +17,7 @@ export function useKeyboardShortcuts({
   onCloseModals,
   onToggleCommandPalette,
   onOpenHistoryTimeline,
+  onOpenFindReplace,
   onSaveMap,
   onToggleFullscreen,
   onOpenShortcuts,
@@ -126,6 +128,13 @@ export function useKeyboardShortcuts({
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'h') {
         e.preventDefault();
         onOpenHistoryTimeline?.();
+        return;
+      }
+
+      // Find & Replace (Ctrl + H / Cmd + H)
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'h') {
+        e.preventDefault();
+        onOpenFindReplace?.();
         return;
       }
 
@@ -287,6 +296,7 @@ export function useKeyboardShortcuts({
     onCloseModals,
     onToggleCommandPalette,
     onOpenHistoryTimeline,
+    onOpenFindReplace,
     onSaveMap,
     onToggleFullscreen,
     onOpenShortcuts,

@@ -218,6 +218,8 @@ export interface MindNodeBase {
   autoNumbering?: AutoNumberingMode;
   isSummaryNode?: boolean;
   cloud?: NodeCloud;
+  dueDate?: string; // v3.4 #14: ISO YYYY-MM-DD
+  taskCompleted?: boolean; // v3.4 #14
 }
 
 export type NodeJoinSeparator = '\n' | ' ' | ', ';
@@ -678,6 +680,22 @@ export interface CalculatedNodeLayout {
 export type ProgressFilterMode = 'all' | 'unstarted' | 'in_progress' | 'completed' | 'custom';
 export type TagsMatchMode = 'AND' | 'OR';
 export type DateFilterMode = 'all' | 'today' | 'week' | 'month';
+export type DueFilterStatus = 'all' | 'overdue' | 'today' | 'upcoming'; // v3.4 #14
+export type FilterRuleField = 'text' | 'body' | 'note' | 'tag' | 'attribute' | 'progress' | 'dueDate'; // v3.4 #13
+export type FilterRuleOperator = 'contains' | 'equals' | 'gt' | 'lt' | 'exists'; // v3.4 #13
+
+export interface FilterRule {
+  id: string;
+  field: FilterRuleField;
+  operator: FilterRuleOperator;
+  value: string;
+}
+
+export interface SavedFilterPreset {
+  id: string;
+  name: string;
+  options: FilterOptions;
+}
 
 export interface FilterOptions {
   query: string;
@@ -694,7 +712,12 @@ export interface FilterOptions {
   hasCloud?: boolean;
   hasIcon?: boolean;
   hasAttributes?: boolean; // v3.3 #10
+  hasDueDate?: boolean; // v3.4 #14
+  dueStatus?: DueFilterStatus; // v3.4 #14
   dateFilter?: DateFilterMode;
+  hideNonMatching?: boolean; // v3.4 #13: ocultar ramas en lugar de atenuar
+  ruleMode?: 'AND' | 'OR'; // v3.4 #13: reglas compuestas
+  customRules?: FilterRule[]; // v3.4 #13
   showAncestors: boolean;
   showDescendants: boolean;
   includeAncestors?: boolean;

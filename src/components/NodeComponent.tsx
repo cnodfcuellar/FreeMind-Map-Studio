@@ -17,6 +17,7 @@ import { NodeCornerImages } from './molecules/node/NodeImagesBlock';
 import { isRectangleSvgShape, isSquareRotated, resolveRectangleCorners } from '../utils/rectangleCornerUtils';
 import { isOvalSvgShape, computeOvalPadding, computePillPadding } from '../utils/ovalShapeUtils';
 import { computeArrowContentPadding } from '../utils/arrowShapeUtils';
+import type { FormulaResult } from '../utils/formulaEngine';
 
 export interface NodeComponentProps {
   node: MindNode;
@@ -53,6 +54,8 @@ export interface NodeComponentProps {
   onMeasuredSize?: (id: string, width: number, height: number) => void;
   onToggleBodyCollapsed?: (id: string) => void;
   onNavigateInternalLink?: (href: string) => void;
+  formulaResult?: FormulaResult;
+  bodyFormulaResult?: FormulaResult;
 }
 
 export const NodeComponent: React.FC<NodeComponentProps> = ({
@@ -81,6 +84,8 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
   onMeasuredSize,
   onToggleBodyCollapsed,
   onNavigateInternalLink,
+  formulaResult,
+  bodyFormulaResult,
 }) => {
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [editText, setEditText] = useState<string>(node.text);
@@ -328,6 +333,8 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         setEditText={setEditText}
         onTextChange={onTextChange}
         onFinishEditing={onFinishEditing}
+        formulaResult={formulaResult}
+        bodyFormulaResult={bodyFormulaResult}
         onSplitAtCursor={onSplitAtCursor}
         onDragStart={onDragStart}
         isImageHidden={isImageHidden}

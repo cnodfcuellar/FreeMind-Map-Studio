@@ -22,6 +22,7 @@ import type {
 import { loadCurrentMap, loadMapById, saveCurrentMap } from '../utils/storage';
 import { applyThemeRestyle, applyBackgroundUpdate } from '../utils/mapTheme';
 import { MAX_NODE_IMAGES, getNodeImages, buildNodeImageUpdates } from '../utils/nodeImages';
+import { applyReplaceInMap, type FindReplaceOptions } from '../utils/findReplace';
 
 export const MAX_HISTORY_STEPS = 64;
 
@@ -201,6 +202,9 @@ interface MindMapStore {
   // v3.3 #17: Detalles colapsables y modo Minimizar nodo
   toggleNodeBodyCollapsed: (nodeId: string) => void;
   toggleNodeMinimized: (nodeId?: string) => void;
+  // v3.4 #13 y #14: Buscar/Reemplazar masivo y alternar tarea completada
+  replaceInMap: (options: FindReplaceOptions, targetNodeId?: string) => number;
+  toggleNodeTaskCompleted: (nodeId: string) => void;
 }
 
 const extractNodeStyleBundle = (sourceNode: MindNode): Partial<MindNode> => {
@@ -2758,6 +2762,43 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
         };
       });
       const nextMap: MindMap = { ...mindMap, nodes: nextNodes, updatedAt: Date.now() };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    // ----------------------------------------------------
+    // v3.4 #13 y #14: Buscar/Reemplazar y Tareas
+    // ----------------------------------------------------
+    replaceInMap: (options: FindReplaceOptions, targetNodeId?: string) => {
+      const { mindMap, pushHistory } = get();
+      const { nextMap, replacedCount } = applyReplaceInMap(mindMap, options, targetNodeId);
+      if (replacedCount === 0) return 0;
+      pushHistory(mindMap);
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+      return replacedCount;
+    },
+
+    toggleNodeTaskCompleted: (nodeId: string) => {
+      const { mindMap, pushHistory } = get();
+      const node = mindMap.nodes[nodeId];
+      if (!node) return;
+      const currentlyDone = Boolean(node.taskCompleted || node.progress === 100);
+      const nextDone = !currentlyDone;
+      pushHistory(mindMap);
+      const nextMap: MindMap = {
+        ...mindMap,
+        nodes: {
+          ...mindMap.nodes,
+          [nodeId]: {
+            ...node,
+            taskCompleted: nextDone,
+            progress: nextDone ? 100 : 0,
+            updatedAt: Date.now(),
+          },
+        },
+        updatedAt: Date.now(),
+      };
       saveCurrentMap(nextMap);
       set({ mindMap: nextMap });
     },

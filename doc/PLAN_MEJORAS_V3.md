@@ -201,7 +201,7 @@ El mayor salto estructural del proyecto: permitir **mapas híbridos** sin colisi
 
 ---
 
-## 6. Release `v3.4` — Búsqueda Avanzada, Fórmulas y Gestión de Tareas
+## 6. Release `v3.4` — Búsqueda Avanzada, Fórmulas y Gestión de Tareas (`✅ Completado`)
 
 ### 6.1. `#13` Buscar y Reemplazar (`Ctrl+H`) + Filtros compuestos (`AND`/`OR`) + Modo Ocultar
 - **Referencia visual:** ![13](img/comparativa-freeplane/13-buscar-reemplazar-y-filtros.svg)

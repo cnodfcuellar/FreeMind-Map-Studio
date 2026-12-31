@@ -43,17 +43,12 @@ export const CompactTextShadowControl: React.FC<CompactTextShadowControlProps> =
   return (
     <div className="bg-slate-50 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 rounded-xl p-2.5 space-y-2.5 shadow-2xs">
       {/* Fila 1: Título y Segmented Control de 4 estados */}
-      <div className="flex items-center justify-between gap-1.5 flex-wrap">
+      <div className="flex items-center justify-between gap-1.5">
         <div className="flex items-center gap-1.5 shrink-0">
           <Sparkles className="w-3.5 h-3.5 text-blue-500" />
           <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200">
             Sombra
           </span>
-          {enabled && (
-            <span className="text-[9px] font-bold text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/50 px-1.5 py-0.2 rounded-full">
-              ON
-            </span>
-          )}
         </div>
 
         {/* Segmented Control [ Off | Suave | Media | Glow ] */}

@@ -1,9 +1,10 @@
 import React from 'react';
 import type { MindNode } from '../../../types/mindmap';
 import { MarkdownView } from '../../../utils/markdownRenderer';
-import { FileText, ExternalLink, Link2 } from 'lucide-react';
+import { FileText, ExternalLink, Link2, Calendar, CheckCircle2 } from 'lucide-react';
 import { NodeImagesBlock } from './NodeImagesBlock';
 import { isInternalLinkHref } from '../../../utils/internalLinks';
+import { formatDueDateShort, getNodeDueStatus } from '../../../utils/tasksUtils';
 
 export interface NodeBadgesBarProps {
   node: MindNode;
@@ -240,6 +241,39 @@ export const NodeBadgesBar: React.FC<NodeBadgesBarProps> = ({
           )}
         </div>
       )}
+
+      {/* Due Date Badge (v3.4 #14) */}
+      {!node.minimized && node.dueDate && (() => {
+        const dueStatus = getNodeDueStatus(node);
+        const dateLabel = formatDueDateShort(node.dueDate);
+        const badgeStyle =
+          dueStatus === 'done'
+            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 line-through'
+            : dueStatus === 'overdue'
+            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35'
+            : dueStatus === 'today'
+            ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35'
+            : 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25';
+        const prefix = dueStatus === 'overdue' ? 'Vencida · ' : '';
+        return (
+          <div className="w-full flex justify-center mt-1" style={contentStyle}>
+            <span
+              title={`Fecha límite: ${node.dueDate}`}
+              className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-semibold ${badgeStyle}`}
+            >
+              {dueStatus === 'done' ? (
+                <CheckCircle2 className="w-3 h-3 shrink-0" />
+              ) : (
+                <Calendar className="w-3 h-3 shrink-0" />
+              )}
+              <span>
+                {prefix}
+                {dateLabel}
+              </span>
+            </span>
+          </div>
+        );
+      })()}
 
       {/* Tags in the bottom area of the node (Centrados) */}
       {!isTagsHidden && node.tags && node.tags.length > 0 && (

@@ -255,16 +255,21 @@ Interfaz actual de FreeMind Map Studio
 │
 ├── 🔍 FilterBar (Ctrl+F)
 │   ├── Fila 1 (filtros principales):
-│   │   ├── Input de búsqueda (texto, notas, #tags...) con botón limpiar ×
+│   │   ├── Input de búsqueda (texto, notas, #tags, atributos clave=valor...) con botón limpiar ×
 │   │   ├── Selector de etiqueta (Todas las Etiquetas o cada #tag existente en el mapa)
 │   │   ├── Selector de progreso (7 opciones): Cualquier Progreso · Sin Iniciar (0%) · En Curso (1% - 99%) ·
 │   │   │   Completado (100%) · Progreso ≥ 25% · Progreso ≥ 50% · Progreso ≥ 75%
+│   │   ├── Conmutador de modo de filtro (visible con filtro activo): [Atenuar] (22% opacidad) | [Ocultar] (oculta ramas no coincidentes y recalcula el layout)
+│   │   ├── Botón [Reemplazar] (abre FindReplaceModal · Ctrl+H)
 │   │   ├── Botón [+ Metadatos] / [Menos filtros] (despliega Fila 2)
 │   │   └── Badge contador de coincidencias · [Limpiar filtros] · [× Cerrar (Esc)]
-│   └── Fila 2 (metadatos avanzados desplegables):
-│       ├── 6 pills de presencia de contenido: Con Notas · Con Enlaces · Con Imágenes · En Nube · Con Iconos · Con Atributos
-│       ├── Selector de fecha (4 opciones): Cualquier Fecha · Modificados Hoy · Últimos 7 días · Último Mes
-│       └── Toggle [Árbol Contextual] (mantiene visible el camino de ancestros hasta la raíz)
+│   └── Fila 2 (metadatos avanzados, reglas compuestas AND/OR y presets guardables):
+│       ├── 7 pills de presencia de contenido: Con Notas · Con Enlaces · Con Imágenes · En Nube · Con Iconos · Con Atributos · Con Fecha
+│       ├── Selector Vencimiento (4 opciones): Vencimiento: Todos · Vencidas · Vencen Hoy · Próximas
+│       ├── Selector de fecha de modificación (4 opciones): Cualquier Fecha · Modificados Hoy · Últimos 7 días · Último Mes
+│       ├── Toggle [Árbol Contextual] (mantiene visible el camino de ancestros hasta la raíz)
+│       ├── Reglas compuestas: conmutador [AND] | [OR] + botón [+ Regla] + filas con selector de campo (Título · Cuerpo · Nota · Etiqueta · Atributo · Progreso · Fecha límite), selector de operador (contiene · = · > · < · existe), input Valor (oculto en existe) y botón eliminar regla
+│       └── Presets guardados (localStorage: freemind_saved_filters_v1): chips aplicables con botón [×] eliminar + input "Nombre preset..." + botón [Guardar]
 │
 ├── 🖼 Lienzo (MindMapCanvas)
 │   ├── Interacciones directas: paneo arrastrando el fondo · zoom con rueda centrado en el cursor ·
@@ -339,6 +344,10 @@ Interfaz actual de FreeMind Map Studio
 │   │       ├── Cabecera: ojo hideAttributes (mostrar/ocultar tabla en lienzo) + badge contador
 │   │       ├── Por fila: input Clave · "=" · input Valor (texto/number/date según tipo) · selector Tipo (Texto · Número · Fecha · Enlace) · [↑ Subir] · [↓ Bajar] · [Eliminar]
 │   │       └── Botón [+ Añadir atributo] (sincronizado con <attribute NAME VALUE TYPE/> en .mm, tabla Markdown y FilterBar)
+│   │   └── 6. Tareas del Mapa (subpanel consolidado en ContentTab.tsx; badge rojo de vencidas o hechas/total):
+│   │       ├── Barra de progreso global (completadas / total y porcentaje %)
+│   │       ├── 5 chips de filtro con contador: Todas (N) · Vencidas (N) · Hoy (N) · Próximas (N) · Hechas (N)
+│   │       └── Lista ordenada por urgencia: checkbox completar (sincronizado con progreso 100%/0%) · título · badge fecha límite · porcentaje · selector fecha <input type="date"> inline · botón [Ir al nodo]
 │   │
 │   ├── 🎨 Estilos (FormatTab.tsx — 5 secciones plegables)
 │   │   ├── 1. Forma Geométrica
@@ -468,7 +477,7 @@ Interfaz actual de FreeMind Map Studio
 ├── ⌨️ StatusBar (pie de pantalla)
 │   └── Nodos totales · Seleccionado · Zoom % · Posición (X, Y) · Modo (Editando/Listo)
 │
-├── 🪟 Modales estandarizados (13, sobre ModalBackdrop + ModalHeader)
+├── 🪟 Modales estandarizados (14, sobre ModalBackdrop + ModalHeader; ConnectorModal y FindReplaceModal en slot lateral rightPanelOverlay w-84 sin backdrop)
 │   ├── 1. FontGalleryModal (Catálogo de Tipografías — 18 fuentes offline):
 │   │   ├── Input de texto de vista previa en vivo ("Arquitectura 2026 — 14:30 · Ñandú" o texto del nodo) +
 │   │   │   buscador por nombre / categoría / licencia / repositorio
@@ -563,10 +572,16 @@ Interfaz actual de FreeMind Map Studio
 │   │   ├── Contador de mapas locales + botón [+ Crear Nuevo]
 │   │   └── Lista con título, badge (Actual), fecha/hora de última modificación, conteo de nodos,
 │   │       clic para abrir y [Eliminar] con confirmación (protegiendo el mapa activo)
-│   └── 13. ShortcutsModal (Atajos de Teclado):
-│       └── Referencia rápida de los 17 atajos compatibles con Freeplane/FreeMind (Tab/Insert, Enter,
-│           Shift+Enter, F2 / Doble Clic, Supr, Espacio, ↑↓←→, Esc, Ctrl+Z, Ctrl+Y, Ctrl+C/X/V,
-│           Ctrl+K/⌘K, Ctrl+F, Alt+O, Alt+P, F5, F11)
+│   ├── 13. ShortcutsModal (Atajos de Teclado):
+│   │   └── Referencia rápida de los 18 atajos compatibles con Freeplane/FreeMind (Tab/Insert, Enter,
+│   │       Shift+Enter, F2 / Doble Clic, Supr, Espacio, ↑↓←→, Esc, Ctrl+Z, Ctrl+Y, Ctrl+C/X/V,
+│   │       Ctrl+K/⌘K, Ctrl+F, Ctrl+H, Alt+O, Alt+P, F5, F11)
+│   └── 14. FindReplaceModal (Buscar y Reemplazar — Ctrl+H; panel lateral derecho en slot rightPanelOverlay, w-84, z-20, sin backdrop, cierre con Esc, exclusión mutua con ConnectorModal):
+│       ├── Inputs apilados: Buscar (hereda automáticamente la consulta activa de FilterBar) · Reemplazar por
+│       ├── Flags: checkbox [Mayús/Minús] · checkbox [Palabra completa]
+│       ├── Alcances ("Buscar en:"): [Títulos] · [Cuerpo] · [Notas]
+│       ├── Lista previa de coincidencias: conteo total · ruta/fragmento clicable para saltar al nodo en vivo · botón [Reemplazar este]
+│       └── Pie fijo inferior: [Cerrar] · [Reemplazar todo (N)] (1 solo snapshot de Deshacer Ctrl+Z)
 │
 ├── 🎬 Presentaciones (3 overlays a pantalla completa — todos con [Exportar] fiel)
 │   ├── 1. PresentationMode (Clásica):
