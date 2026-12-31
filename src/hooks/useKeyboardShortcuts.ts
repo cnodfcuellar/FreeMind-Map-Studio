@@ -225,34 +225,36 @@ export function useKeyboardShortcuts({
         }
       }
 
+      const liveState = useMindMapStore.getState();
+
       if (matchesShortcutCombo(e, shortcuts.addChild) || (e.key === 'Insert' && shortcuts.addChild === 'Tab')) {
-        if (selectedNodeId) {
+        if (liveState.selectedNodeId) {
           e.preventDefault();
-          handleAddChild();
+          liveState.handleAddChild();
         }
         return;
       }
 
       if (matchesShortcutCombo(e, shortcuts.addSibling)) {
-        if (selectedNodeId) {
+        if (liveState.selectedNodeId) {
           e.preventDefault();
-          handleAddSibling();
+          liveState.handleAddSibling();
         }
         return;
       }
 
       if (matchesShortcutCombo(e, shortcuts.deleteNode)) {
-        if (selectedNodeId && selectedNodeId !== mindMap.rootId) {
+        if (liveState.selectedNodeId && liveState.selectedNodeId !== liveState.mindMap.rootId) {
           e.preventDefault();
-          handleDeleteNode();
+          liveState.handleDeleteNode();
         }
         return;
       }
 
       if (matchesShortcutCombo(e, shortcuts.toggleFold)) {
-        if (selectedNodeId) {
+        if (liveState.selectedNodeId) {
           e.preventDefault();
-          handleToggleFold();
+          liveState.handleToggleFold();
         }
         return;
       }

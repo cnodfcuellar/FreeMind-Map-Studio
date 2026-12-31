@@ -289,3 +289,13 @@ Archivos de código verificados directamente para redactar cada tabla, atajo, ca
 - `src/hooks/useMindMapStore.ts`
 - `src/types/mindmap.ts`
 - Capítulos cruzados: `doc/manual/01-interfaz-y-navegacion.md`, `02-nodos-esquema-e-historial.md`, `03-texto-tipografias-e-imagenes.md`, `04-estilos-formas-tramas-y-sombras.md`, `05-notas-iconos-nubes-y-mapa.md`, `06-filtros-plantillas-y-guardado.md` y `07-presentaciones.md`
+
+
+---
+
+## Actualizaciones `v3.5` — Editor de Atajos Personalizables
+
+- **Registro centralizado (`src/utils/shortcutsRegistry.ts`):** `20` atajos configurables (incluyendo `Ctrl+H` para Buscar y Reemplazar) compartidos entre `useKeyboardShortcuts.ts` y `ShortcutsModal.tsx`.
+- **Persistencia local:** clave `freemind_custom_shortcuts_v1`.
+- **Perfiles integrados:** **`FreeMind Studio`** (valores por defecto) y **`Freeplane Classic`** (`Insert`, `Ctrl+Shift+P`, `Ctrl+Shift+F`, `Ctrl+Alt+P`).
+- **Edición y conflictos:** captura interactiva por tecla (`Pulsa una tecla...`), detección de conflictos con aviso ámbar e intercambio en 1 clic, y botón **`Restablecer por defecto`**.

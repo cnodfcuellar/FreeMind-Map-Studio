@@ -273,293 +273,302 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
           </button>
 
           {openPopover === 'menu' && (
-            <div className="absolute top-full left-0 mt-1.5 w-72 max-h-[calc(100vh-64px)] overflow-y-auto bg-[var(--sp-pop)] backdrop-blur-md text-[var(--sp-text)] rounded-2xl border border-[var(--sp-border)] shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+            <div className="absolute top-full left-0 mt-1.5 w-[540px] max-w-[calc(100vw-24px)] max-h-[calc(100vh-64px)] overflow-y-auto bg-[var(--sp-pop)] backdrop-blur-md text-[var(--sp-text)] rounded-2xl border border-[var(--sp-border)] shadow-2xl p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
               {/* Brand & Offline Header */}
-              <div className="px-2.5 py-1.5 mb-1 border-b border-[var(--sp-border)] flex items-center justify-between gap-2">
-                <span className="font-bold text-[11.5px] truncate">FreeMind Map Studio</span>
+              <div className="px-2 py-1.5 mb-2 border-b border-[var(--sp-border)] flex items-center justify-between gap-2">
+                <span className="font-bold text-[12px] truncate">FreeMind Map Studio</span>
                 <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-700/60 text-emerald-300 text-[9.5px] font-semibold shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   100% Offline
                 </span>
               </div>
 
-              {/* Archivo */}
-              <div className="px-2.5 pt-1 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
-                Archivo
-              </div>
-              <button
-                type="button"
-                onClick={() => { onNewMap(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5 text-blue-500" /> Nuevo Mapa
-              </button>
-              {onNewTab && (
-                <button
-                  type="button"
-                  onClick={() => { onNewTab(); closeAll(); }}
-                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5 text-indigo-500" /> Nueva Pestaña
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => { onOpenTemplates(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <LayoutTemplate className="w-3.5 h-3.5 text-indigo-500" /> Plantillas de Ejemplo
-              </button>
-              <button
-                type="button"
-                onClick={() => { onOpenSavedMaps(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <FolderOpen className="w-3.5 h-3.5 text-amber-500" /> Mis Mapas Guardados
-              </button>
-              <button
-                type="button"
-                onClick={() => { onSaveMap(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <Save className="w-3.5 h-3.5 text-emerald-500" /> Guardar Ahora
-                </span>
-                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">Ctrl+S</kbd>
-              </button>
-              <button
-                type="button"
-                onClick={() => { onOpenImportModal(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <FileUp className="w-3.5 h-3.5 text-purple-500" /> Importar Freeplane (.mm)
-              </button>
-
-              <div className="my-1.5 border-t border-[var(--sp-border)]" />
-
-              {/* Insertar y Formato */}
-              <div className="px-2.5 pt-0.5 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
-                Insertar y Formato
-              </div>
-              <button
-                type="button"
-                onClick={() => { onOpenConnectorModal(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <Link className="w-3.5 h-3.5 text-cyan-500" /> Conector de Relación
-              </button>
-              <button
-                type="button"
-                onClick={() => { onToggleCloud(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <Cloud className="w-3.5 h-3.5 text-amber-500" /> Nube de Rama
-              </button>
-              {onOpenIconPackModal && (
-                <button
-                  type="button"
-                  onClick={() => { onOpenIconPackModal(); closeAll(); }}
-                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-                >
-                  <span className="flex items-center gap-2">
-                    <Sparkles className="w-3.5 h-3.5 text-indigo-500" /> Pack Iconos Vectoriales
-                  </span>
-                  <span className="text-[9.5px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 px-1.5 py-0.5 rounded-full">
-                    {TOTAL_VECTOR_ICONS_COUNT}
-                  </span>
-                </button>
-              )}
-              {onOpenVectorGalleryModal && (
-                <button
-                  type="button"
-                  onClick={() => { onOpenVectorGalleryModal(); closeAll(); }}
-                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-                >
-                  <span className="flex items-center gap-2">
-                    <ImageIcon className="w-3.5 h-3.5 text-emerald-500" /> Galería de Imágenes Vectoriales
-                  </span>
-                  <span className="text-[9.5px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 px-1.5 py-0.5 rounded-full">
-                    {VECTOR_GALLERY.length}
-                  </span>
-                </button>
-              )}
-              {onOpenFontGalleryModal && (
-                <button
-                  type="button"
-                  onClick={() => { onOpenFontGalleryModal(); closeAll(); }}
-                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-                >
-                  <span className="flex items-center gap-2">
-                    <Type className="w-3.5 h-3.5 text-blue-500" /> Catálogo de Tipografías
-                  </span>
-                  <span className="text-[9.5px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 px-1.5 py-0.5 rounded-full">
-                    {FONT_CATALOG.length}
-                  </span>
-                </button>
-              )}
-              {onChangeTheme && (
-                <div>
+              {/* 2-Column Mega-Menu Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 items-start">
+                {/* Columna Izquierda: Archivo + Ver y Paneles */}
+                <div className="space-y-0.5">
+                  <div className="px-2 pt-0.5 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                    Archivo
+                  </div>
                   <button
                     type="button"
-                    onClick={() => setIsThemesOpen((o) => !o)}
-                    className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+                    onClick={() => { onNewMap(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
                   >
-                    <span className="flex items-center gap-2 font-medium">
-                      <Palette className="w-3.5 h-3.5 text-blue-500" /> Temas del Mapa ({themeEntries.length})
-                    </span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 text-[var(--sp-muted)] transition-transform duration-150 ${
-                        isThemesOpen ? 'rotate-180' : ''
-                      }`}
-                    />
+                    <Plus className="w-3.5 h-3.5 text-blue-500 shrink-0" /> Nuevo Mapa
                   </button>
-                  {isThemesOpen && (
-                    <div className="mx-1 my-1 p-1.5 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-bg2)] grid grid-cols-1 gap-0.5">
-                      {themeEntries.map((t) => (
-                        <button
-                          key={t.id}
-                          type="button"
-                          onClick={() => { onChangeTheme(t.id); closeAll(); }}
-                          className={`w-full px-2 py-1 rounded-lg text-left flex items-center justify-between text-[11px] hover:bg-[var(--sp-hover)] cursor-pointer ${
-                            mindMap.themeId === t.id ? 'font-bold text-blue-600 dark:text-blue-400' : ''
+                  {onNewTab && (
+                    <button
+                      type="button"
+                      onClick={() => { onNewTab(); closeAll(); }}
+                      className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5 text-indigo-500 shrink-0" /> Nueva Pestaña
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => { onOpenTemplates(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <LayoutTemplate className="w-3.5 h-3.5 text-indigo-500 shrink-0" /> Plantillas de Ejemplo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { onOpenSavedMaps(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <FolderOpen className="w-3.5 h-3.5 text-amber-500 shrink-0" /> Mis Mapas Guardados
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { onSaveMap(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <Save className="w-3.5 h-3.5 text-emerald-500 shrink-0" /> Guardar Ahora
+                    </span>
+                    <kbd className="text-[9.5px] text-[var(--sp-muted)] font-mono shrink-0">Ctrl+S</kbd>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { onOpenImportModal(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <FileUp className="w-3.5 h-3.5 text-purple-500 shrink-0" /> Importar Freeplane (.mm)
+                  </button>
+
+                  <div className="my-1.5 border-t border-[var(--sp-border)]" />
+
+                  <div className="px-2 pt-0.5 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                    Ver y Paneles
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => { onToggleOutline(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <ListTree className="w-3.5 h-3.5 text-indigo-500 shrink-0" /> Panel de Esquema
+                    </span>
+                    <kbd className="text-[9.5px] text-[var(--sp-muted)] font-mono shrink-0">Alt+O</kbd>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { onToggleToolPanel(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <Sliders className="w-3.5 h-3.5 text-blue-500 shrink-0" /> Panel de Propiedades
+                    </span>
+                    <kbd className="text-[9.5px] text-[var(--sp-muted)] font-mono shrink-0">Alt+P</kbd>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { onToggleFilterBar(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <Search className="w-3.5 h-3.5 text-[var(--sp-muted)] shrink-0" /> Buscar y Filtrar
+                    </span>
+                    <kbd className="text-[9.5px] text-[var(--sp-muted)] font-mono shrink-0">Ctrl+F</kbd>
+                  </button>
+                  {onToggleSplitView && (
+                    <button
+                      type="button"
+                      onClick={() => { onToggleSplitView(); closeAll(); }}
+                      className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        <Columns2 className="w-3.5 h-3.5 text-cyan-500 shrink-0" /> Vista Dividida
+                      </span>
+                      {isSplitView && (
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300 shrink-0">
+                          Activa
+                        </span>
+                      )}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => { onToggleFullscreen(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <Maximize className="w-3.5 h-3.5 text-[var(--sp-muted)] shrink-0" /> Pantalla Completa
+                    </span>
+                    <kbd className="text-[9.5px] text-[var(--sp-muted)] font-mono shrink-0">F11</kbd>
+                  </button>
+                </div>
+
+                {/* Columna Derecha: Insertar y Formato + Ramas y Ayuda */}
+                <div className="space-y-0.5 sm:border-l sm:border-[var(--sp-border)] sm:pl-3">
+                  <div className="px-2 pt-0.5 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                    Insertar y Formato
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => { onOpenConnectorModal(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <Link className="w-3.5 h-3.5 text-cyan-500 shrink-0" /> Conector de Relación
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { onToggleCloud(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <Cloud className="w-3.5 h-3.5 text-amber-500 shrink-0" /> Nube de Rama
+                  </button>
+                  {onOpenIconPackModal && (
+                    <button
+                      type="button"
+                      onClick={() => { onOpenIconPackModal(); closeAll(); }}
+                      className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        <Sparkles className="w-3.5 h-3.5 text-indigo-500 shrink-0" /> Pack Iconos Vectoriales
+                      </span>
+                      <span className="text-[9.5px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 px-1.5 py-0.5 rounded-full shrink-0">
+                        {TOTAL_VECTOR_ICONS_COUNT}
+                      </span>
+                    </button>
+                  )}
+                  {onOpenVectorGalleryModal && (
+                    <button
+                      type="button"
+                      onClick={() => { onOpenVectorGalleryModal(); closeAll(); }}
+                      className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        <ImageIcon className="w-3.5 h-3.5 text-emerald-500 shrink-0" /> Galería de Imágenes Vectoriales
+                      </span>
+                      <span className="text-[9.5px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 px-1.5 py-0.5 rounded-full shrink-0">
+                        {VECTOR_GALLERY.length}
+                      </span>
+                    </button>
+                  )}
+                  {onOpenFontGalleryModal && (
+                    <button
+                      type="button"
+                      onClick={() => { onOpenFontGalleryModal(); closeAll(); }}
+                      className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        <Type className="w-3.5 h-3.5 text-blue-500 shrink-0" /> Catálogo de Tipografías
+                      </span>
+                      <span className="text-[9.5px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 px-1.5 py-0.5 rounded-full shrink-0">
+                        {FONT_CATALOG.length}
+                      </span>
+                    </button>
+                  )}
+                  {onChangeTheme && (
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setIsThemesOpen((o) => !o)}
+                        className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2 font-medium truncate">
+                          <Palette className="w-3.5 h-3.5 text-blue-500 shrink-0" /> Temas del Mapa ({themeEntries.length})
+                        </span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 text-[var(--sp-muted)] transition-transform duration-150 shrink-0 ${
+                            isThemesOpen ? 'rotate-180' : ''
                           }`}
-                        >
-                          <span className="flex items-center gap-2 truncate">
-                            <span
-                              className="w-3 h-3 rounded-full border border-black/15 shrink-0"
-                              style={{ backgroundColor: t.rootBg }}
-                            />
-                            <span className="truncate">{t.name}</span>
-                          </span>
-                          {mindMap.themeId === t.id && (
-                            <span className="text-[9px] font-bold">Activo</span>
-                          )}
-                        </button>
-                      ))}
+                        />
+                      </button>
+                      {isThemesOpen && (
+                        <div className="mx-0.5 my-1 p-1.5 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-bg2)] grid grid-cols-2 gap-1">
+                          {themeEntries.map((t) => (
+                            <button
+                              key={t.id}
+                              type="button"
+                              onClick={() => { onChangeTheme(t.id); closeAll(); }}
+                              className={`w-full px-1.5 py-1 rounded-lg text-left flex items-center gap-1.5 text-[10.5px] hover:bg-[var(--sp-hover)] cursor-pointer ${
+                                mindMap.themeId === t.id ? 'font-bold text-blue-600 dark:text-blue-400 bg-[var(--sp-hover)]' : ''
+                              }`}
+                            >
+                              <span
+                                className="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
+                                style={{ backgroundColor: t.rootBg }}
+                              />
+                              <span className="truncate">{t.name}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
-                </div>
-              )}
-              {onResetFormat && (
-                <button
-                  type="button"
-                  onClick={() => { onResetFormat(); closeAll(); }}
-                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
-                >
-                  <Eraser className="w-3.5 h-3.5" /> Restablecer Formato del Nodo
-                </button>
-              )}
-
-              <div className="my-1.5 border-t border-[var(--sp-border)]" />
-
-              {/* Ver y Ayuda */}
-              <div className="px-2.5 pt-0.5 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
-                Ver y Ayuda
-              </div>
-              <button
-                type="button"
-                onClick={() => { onToggleOutline(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <ListTree className="w-3.5 h-3.5 text-indigo-500" /> Panel de Esquema
-                </span>
-                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">Alt+O</kbd>
-              </button>
-              <button
-                type="button"
-                onClick={() => { onToggleToolPanel(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <Sliders className="w-3.5 h-3.5 text-blue-500" /> Panel de Propiedades
-                </span>
-                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">Alt+P</kbd>
-              </button>
-              <button
-                type="button"
-                onClick={() => { onToggleFilterBar(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <Search className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Buscar y Filtrar
-                </span>
-                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">Ctrl+F</kbd>
-              </button>
-              <button
-                type="button"
-                onClick={() => { onUnfoldAll(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <ChevronsUpDown className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Desplegar Todo el Mapa
-              </button>
-              {onUnfoldOneLevel && (
-                <button
-                  type="button"
-                  onClick={() => { onUnfoldOneLevel(); closeAll(); }}
-                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-                >
-                  <span className="flex items-center gap-2 pl-4 text-[11px]">
-                    Desplegar +1 Nivel
-                  </span>
-                  <span className="text-[9.5px] font-mono text-[var(--sp-muted)]">+1</span>
-                </button>
-              )}
-              {onFoldOneLevel && (
-                <button
-                  type="button"
-                  onClick={() => { onFoldOneLevel(); closeAll(); }}
-                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-                >
-                  <span className="flex items-center gap-2 pl-4 text-[11px]">
-                    Plegar −1 Nivel
-                  </span>
-                  <span className="text-[9.5px] font-mono text-[var(--sp-muted)]">−1</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => { onFoldAll(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <ChevronsDownUp className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Plegar Todas las Ramas
-              </button>
-              {onToggleSplitView && (
-                <button
-                  type="button"
-                  onClick={() => { onToggleSplitView(); closeAll(); }}
-                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-                >
-                  <span className="flex items-center gap-2">
-                    <Columns2 className="w-3.5 h-3.5 text-cyan-500" /> Vista Dividida
-                  </span>
-                  {isSplitView && (
-                    <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300">
-                      Activa
-                    </span>
+                  {onResetFormat && (
+                    <button
+                      type="button"
+                      onClick={() => { onResetFormat(); closeAll(); }}
+                      className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center gap-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                    >
+                      <Eraser className="w-3.5 h-3.5 shrink-0" /> Restablecer Formato del Nodo
+                    </button>
                   )}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => { onToggleFullscreen(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <Maximize className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Pantalla Completa
-                </span>
-                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">F11</kbd>
-              </button>
-              <button
-                type="button"
-                onClick={() => { onOpenShortcuts(); closeAll(); }}
-                className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <HelpCircle className="w-3.5 h-3.5 text-blue-500" /> Atajos de Teclado
-                </span>
-                <kbd className="text-[10px] text-[var(--sp-muted)] font-mono">?</kbd>
-              </button>
+
+                  <div className="my-1.5 border-t border-[var(--sp-border)]" />
+
+                  <div className="px-2 pt-0.5 pb-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[var(--sp-muted)]">
+                    Ramas y Ayuda
+                  </div>
+                  <div className="grid grid-cols-2 gap-1 px-0.5 pb-1">
+                    <button
+                      type="button"
+                      title="Desplegar Todo el Mapa"
+                      onClick={() => { onUnfoldAll(); closeAll(); }}
+                      className="px-2 py-1.5 rounded-lg text-[10.5px] font-medium border border-[var(--sp-border)] bg-[var(--sp-bg2)] hover:bg-[var(--sp-hover)] flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <ChevronsUpDown className="w-3 h-3 text-[var(--sp-muted)] shrink-0" />
+                      <span className="truncate">Desplegar todo</span>
+                    </button>
+                    <button
+                      type="button"
+                      title="Plegar Todas las Ramas"
+                      onClick={() => { onFoldAll(); closeAll(); }}
+                      className="px-2 py-1.5 rounded-lg text-[10.5px] font-medium border border-[var(--sp-border)] bg-[var(--sp-bg2)] hover:bg-[var(--sp-hover)] flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <ChevronsDownUp className="w-3 h-3 text-[var(--sp-muted)] shrink-0" />
+                      <span className="truncate">Plegar todo</span>
+                    </button>
+                    {onUnfoldOneLevel && (
+                      <button
+                        type="button"
+                        title="Desplegar +1 Nivel"
+                        onClick={() => { onUnfoldOneLevel(); closeAll(); }}
+                        className="px-2 py-1 rounded-lg text-[10.5px] font-medium border border-[var(--sp-border)] bg-[var(--sp-bg2)] hover:bg-[var(--sp-hover)] flex items-center justify-center gap-1 cursor-pointer"
+                      >
+                        <span className="font-mono text-[10px] text-[var(--sp-muted)]">+1</span>
+                        <span>Nivel</span>
+                      </button>
+                    )}
+                    {onFoldOneLevel && (
+                      <button
+                        type="button"
+                        title="Plegar −1 Nivel"
+                        onClick={() => { onFoldOneLevel(); closeAll(); }}
+                        className="px-2 py-1 rounded-lg text-[10.5px] font-medium border border-[var(--sp-border)] bg-[var(--sp-bg2)] hover:bg-[var(--sp-hover)] flex items-center justify-center gap-1 cursor-pointer"
+                      >
+                        <span className="font-mono text-[10px] text-[var(--sp-muted)]">−1</span>
+                        <span>Nivel</span>
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => { onOpenShortcuts(); closeAll(); }}
+                    className="w-full px-2 py-1.5 rounded-lg text-left text-[11.5px] flex items-center justify-between gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <HelpCircle className="w-3.5 h-3.5 text-blue-500 shrink-0" /> Atajos de Teclado
+                    </span>
+                    <kbd className="text-[9.5px] text-[var(--sp-muted)] font-mono shrink-0">?</kbd>
+                  </button>
+                </div>
+              </div>
             </div>
           )}
         </div>

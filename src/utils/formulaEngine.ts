@@ -33,7 +33,20 @@ export const splitLabeledFormula = (
   );
   const labeled = raw.match(labeledRegex);
   if (labeled && labeled[2].trim().length > 0) {
-    return { prefix: labeled[1], formula: labeled[2].trim() };
+    const candidate = labeled[2].trim();
+    // Evitar falsos positivos en prosa como "CLS = 0 y accesibilidad WCAG 2.1 AA":
+    // en fórmulas con etiqueta, solo aceptar llamadas a funciones conocidas, referencias #id
+    // o expresiones puramente aritméticas (números, operadores y paréntesis).
+    const isKnownCall = new RegExp(`^${KNOWN_FN_PATTERN}`, 'i').test(candidate) && candidate.endsWith(')');
+    const isPureMathOrRef = /^[0-9#a-zA-Z_+\-*/(),.\s:]+$/.test(candidate) && !/\b[a-zA-Z]{2,}\b/.test(
+      candidate
+        .replace(/#[a-zA-Z0-9_-]+/g, '')
+        .replace(/\b(?:SUM|SUMA|AVG|PROMEDIO|COUNT|CONTAR|MIN|MAX|children|hijos)\b/gi, '')
+        .replace(/attr:[a-zA-Z0-9_-]+/gi, '')
+    );
+    if (isKnownCall || isPureMathOrRef) {
+      return { prefix: labeled[1], formula: candidate };
+    }
   }
 
   return null;

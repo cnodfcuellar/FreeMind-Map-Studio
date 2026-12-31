@@ -6,6 +6,65 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.5.4] — 2026-12-31: Mega-Menú en 2 Columnas en `UnifiedTopBar`
+
+### 🎯 Objetivo y Motivación
+Eliminar la saturación vertical y el scroll del desplegable `☰ Menú` (~21 opciones apiladas en una sola columna) aplicando la **Alternativa B (Mega-Menú en 2 Columnas)** elegida por el usuario.
+
+### 🚀 Cambios Realizados
+- **`src/components/UnifiedTopBar.tsx`:** rediseñado el popover `openPopover === 'menu'` de `w-72` a `w-[540px]` responsive (`grid-cols-1 sm:grid-cols-2`, cabecera de marca + pill `100% Offline` a todo el ancho):
+  - **Columna Izquierda:** `Archivo` (`Nuevo Mapa`, `Nueva Pestaña`, `Plantillas de Ejemplo`, `Mis Mapas Guardados`, `Guardar Ahora`, `Importar Freeplane (.mm)`) + `Ver y Paneles` (`Panel de Esquema`, `Panel de Propiedades`, `Buscar y Filtrar`, `Vista Dividida`, `Pantalla Completa`).
+  - **Columna Derecha:** `Insertar y Formato` (`Conector de Relación`, `Nube de Rama`, `Pack Iconos Vectoriales`, `Galería de Imágenes Vectoriales`, `Catálogo de Tipografías`, acordeón `Temas del Mapa (8)` en `grid-cols-2`, `Restablecer Formato del Nodo`) + `Ramas y Ayuda` (cuadrícula 2×2 `Desplegar todo` / `Plegar todo` / `+1 Nivel` / `−1 Nivel` + `Atajos de Teclado`).
+- **`src/components/__tests__/UnifiedTopBar.test.tsx`:** verificadas las 4 cabeceras de sección y los 4 botones compactos de plegado.
+- **`doc/FEATURE_TREE.md`:** actualizada la entrada `[☰ Menú ▾]` enumerando literalmente las 2 columnas y cada opción/control sin resúmenes.
+
+---
+
+## 📌 [Fase 5.5.3] — 2026-12-31: Botón `Vaciar guardados` con advertencia en `SavedMapsModal`
+
+### 🎯 Objetivo y Motivación
+Permitir limpiar rápidamente todos los mapas locales almacenados en `localStorage` (protegiendo el mapa abierto actualmente) mediante una advertencia explícita de confirmación.
+
+### 🚀 Cambios Realizados
+- **`src/utils/storage.ts`:** añadida `clearSavedMaps(keepMapId?: string): number` que elimina los slots `freemind_map_*` y actualiza `freemind_saved_maps_index_v1`.
+- **`src/components/Modals/SavedMapsModal.tsx`:** añadido botón **`Vaciar guardados`** (deshabilitado cuando no hay otros mapas) y banner inline `role="alertdialog"` con advertencia de acción irreversible, botones **`Cancelar`** y **`Sí, vaciar (N)`**.
+- **`src/utils/__tests__/storage.test.ts`:** test unitario cubriendo `clearSavedMaps('map-b')` y `clearSavedMaps()`.
+- **`doc/FEATURE_TREE.md`:** actualizado `12. SavedMapsModal` con `Vaciar guardados` y la confirmación.
+
+---
+
+## 📌 [Fase 5.5.2] — 2026-12-31: Las 22 plantillas enriquecidas con capacidades `v3.1–v3.5`
+
+### 🎯 Objetivo y Motivación
+Hacer que cada una de las 22 plantillas de la galería (incluyendo el mapa tutorial inicial) muestre en la práctica las nuevas capacidades del editor (`v3.1–v3.5`) sin alterar sus IDs ni romper compatibilidad.
+
+### 🚀 Cambios Realizados
+- **`src/utils/templateEnricher.ts`:** nuevo enriquecedor puro y determinista por dominio (`enrichTemplateMap`) con perfiles para las **22 plantillas**:
+  - `customStyles` (3 estilos nombrados por plantilla) y `levelStyles`.
+  - `autoNumbering` (`decimal`/`roman`/`letters`) en plantillas estructuradas.
+  - `childLayout` híbrido en mapas no polares (`radial`/`circular` intactos).
+  - `attributes` (`clave = valor`), enlaces internos (`#id`), `alwaysUnfolded` y `bodyCollapsed`.
+  - Fórmulas seguras `fx` (`=SUM(attr:...)` / `=AVG(attr:...)`) verificadas en 8 plantillas cuantitativas y ecuaciones LaTeX (`$...$`) en plantillas científicas/técnicas/financieras.
+  - Fechas límite realistas (`dueDate` + `taskCompleted`) para el subpanel `Tareas del Mapa`, nodo flotante post-it (`isFreeFloating`) y `summaries` con llave `{` (`curly`).
+- **`src/utils/sampleMaps.ts`:** aplicado `enrichTemplateMap` a todas las entradas de `ALL_TEMPLATES`.
+- **`src/utils/__tests__/templateEnricher.test.ts`:** validación automática de las 22 plantillas (integridad, estilos, atributos, tareas, enlaces internos, evaluación `ok: true` de todas las fórmulas, LaTeX y `computeMindMapLayout`).
+- **`doc/FEATURE_TREE.md`:** anotado el enriquecimiento `v3.1–v3.5` en la entrada `TemplatesModal`.
+
+---
+
+## 📌 [Fase 5.5.1] — 2026-12-31: Regresión completa 100% verde (`83/83`) y sincronización de docs `v3.3–v3.5`
+
+### 🎯 Objetivo y Motivación
+Corregir los 4 tests que fallaban en la pasada completa `vitest run --pool=forks` (incluyendo un bug real de closure obsoleto en secuencias rápidas de teclado) y actualizar `README.md`, `doc/PROJECT_ARCHITECTURE.md` y los capítulos impactados de `doc/manual/`.
+
+### 🚀 Cambios Realizados
+- **`src/hooks/useKeyboardShortcuts.ts`:** `addChild`, `addSibling`, `deleteNode` y `toggleFold` ahora leen `useMindMapStore.getState()` en vivo para evitar closures obsoletos en secuencias rápidas (`Tab → Enter → Supr`).
+- **`src/components/__tests__/UnifiedTopBar.test.tsx`:** actualizado conteo de toggles `Visible` de `4` a `5` tras incorporar `Atributos (clave=valor)` en `v3.3`.
+- **`src/components/__tests__/MindMapCanvas.test.tsx`:** actualizadas las consultas del menú contextual al diseño `B + C + Buscador` (`getByRole('button', { name: ... })`).
+- **Docs actualizados:** `README.md`, `doc/PROJECT_ARCHITECTURE.md` y `doc/manual/` (`01`, `03`, `06`, `09`) con las novedades `v3.3–v3.5`.
+
+---
+
 ## 📌 [Fase 5.5 — Release `v3.5`] — 2026-12-30: Cifrado local AES-GCM, Pestañas/Split View y Editor de Atajos
 
 ### 🎯 Objetivo y Motivación

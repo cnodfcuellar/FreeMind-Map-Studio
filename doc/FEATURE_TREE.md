@@ -235,12 +235,13 @@ FreeMind Map Studio (editor de mapas mentales 100% offline)
 Interfaz actual de FreeMind Map Studio
 │
 ├── 🔝 UnifiedTopBar (barra superior única)
-│   ├── Izquierda: Logo + [☰ Menú ▾]
-│   │   ├── Archivo: Nuevo Mapa · Plantillas de Ejemplo · Mis Mapas Guardados · Guardar Ahora [Ctrl+S] · Importar Freeplane (.mm)
-│   │   ├── Insertar y Formato: Conector de Relación · Nube de Rama · Pack Iconos Vectoriales [369] ·
-│   │   │                       Galería de Imágenes Vectoriales [297] · Catálogo de Tipografías [18] ·
-│   │   │                       Temas del Mapa (acordeón con los 8 temas) · Restablecer Formato
-│   │   └── Ver y Ayuda: Esquema · Panel de Propiedades · Historial Visual · Pantalla Completa · Atajos de Teclado
+│   ├── Izquierda: Logo + [☰ Menú ▾] (Mega-Menú responsive de 2 columnas, 540px en escritorio, cabecera "FreeMind Map Studio" + badge "100% Offline")
+│   │   ├── Columna Izquierda:
+│   │   │   ├── Archivo: Nuevo Mapa · Nueva Pestaña (condicional) · Plantillas de Ejemplo · Mis Mapas Guardados · Guardar Ahora [Ctrl+S] · Importar Freeplane (.mm)
+│   │   │   └── Ver y Paneles: Panel de Esquema [Alt+O] · Panel de Propiedades [Alt+P] · Buscar y Filtrar [Ctrl+F] · Vista Dividida (condicional; badge "Activa" si está encendida) · Pantalla Completa [F11]
+│   │   └── Columna Derecha:
+│   │       ├── Insertar y Formato: Conector de Relación · Nube de Rama · Pack Iconos Vectoriales [369] · Galería de Imágenes Vectoriales [297] · Catálogo de Tipografías [18] · Temas del Mapa (8) (acordeón inline en grilla 2×4: Clásico Azul · Arcoíris Vibrante · Modo Oscuro · Bosque Esmeralda · Atardecer Cálido · Minimalista Mono · Plano Técnico Blueprint · Panal Creativo) · Restablecer Formato del Nodo
+│   │       └── Ramas y Ayuda: cuadrícula compacta 2×2 de plegado (Desplegar todo [title="Desplegar Todo el Mapa"] · Plegar todo [title="Plegar Todas las Ramas"] · +1 Nivel [condicional; title="Desplegar +1 Nivel"] · −1 Nivel [condicional; title="Plegar −1 Nivel"]) · Atajos de Teclado [?]
 │   ├── Título del mapa editable inline
 │   ├── Píldora central: Deshacer · Rehacer · Historial (badge pasos) ·
 │   │   ├── Botón split [ + Hijo | ▾ ] (clic directo crea hijo; desplegable):
@@ -567,9 +568,9 @@ Interfaz actual de FreeMind Map Studio
 │   │       ├── 13. Marco de Ciberseguridad NIST & Zero-Trust · 14. Mapa de Experiencia de Cliente (Customer Journey & UX) · 15. Estructura Maestra de Pitch Deck para Inversores
 │   │       ├── 16. Ruta Desarrollador Fullstack & DevOps 2026 · 17. Plan Financiero Corporativo, Presupuesto & Cash Flow · 18. Sistema de Diseño UI/UX & Tokens de Componentes
 │   │       └── 19. Sistema de Creación de Contenido Multimedia & Redes · 20. Plan Integral de Salud, Hábitos & Biohacking · 21. Pipeline de Lanzamiento & Cronograma por Fechas 2026 · 22. Manual de Usuario Completo (16 Secciones)
-│   │       (TemplateMapPreview), metadatos y carga inmediata
+│   │       (TemplateMapPreview), metadatos, enriquecimiento automático v3.1–v3.5 por dominio (templateEnricher.ts: estilos nombrados/por nivel, atributos clave=valor, tareas/fechas límite, enlaces internos #id, nodos flotantes, numeración, layouts híbridos, nodos resumen {, fórmulas fx y ecuaciones LaTeX) y carga inmediata
 │   ├── 12. SavedMapsModal (Mis Mapas Guardados en localStorage):
-│   │   ├── Contador de mapas locales + botón [+ Crear Nuevo]
+│   │   ├── Contador de mapas locales · botón [Vaciar guardados] (deshabilitado si no hay otros mapas; despliega advertencia inline role="alertdialog" de acción irreversible con [Cancelar] y [Sí, vaciar (N)], conservando solo el mapa actual) · botón [+ Crear Nuevo]
 │   │   └── Lista con título, badge (Actual), fecha/hora de última modificación, conteo de nodos,
 │   │       clic para abrir, botón [Abrir en nueva pestaña] (v3.5 #16) y [Eliminar] con confirmación (protegiendo el mapa activo)
 │   ├── 13. ShortcutsModal (Editor de Atajos Personalizables — v3.5 #18; persistencia localStorage: freemind_custom_shortcuts_v1):

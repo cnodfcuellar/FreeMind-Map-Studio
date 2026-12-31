@@ -230,3 +230,26 @@ export function deleteMapById(id: string): void {
     console.error(`Error deleting map ${id}:`, err);
   }
 }
+
+export function clearSavedMaps(keepMapId?: string): number {
+  try {
+    const list = getSavedMapsIndex();
+    let removed = 0;
+    const remaining: SavedMapMeta[] = [];
+
+    for (const item of list) {
+      if (keepMapId && item.id === keepMapId) {
+        remaining.push(item);
+      } else {
+        localStorage.removeItem(`freemind_map_${item.id}`);
+        removed++;
+      }
+    }
+
+    localStorage.setItem(SAVED_MAPS_INDEX_KEY, JSON.stringify(remaining));
+    return removed;
+  } catch (err) {
+    console.error('Error clearing saved maps:', err);
+    return 0;
+  }
+}

@@ -120,8 +120,8 @@ describe('MindMapCanvas Component Tests', () => {
     render(<MindMapCanvas {...defaultProps} />);
     const nodeEl = screen.getByText('Rama Principal 1');
     fireEvent.contextMenu(nodeEl, { clientX: 300, clientY: 200 });
-    expect(screen.getByText(/Agregar Nodo Hijo/)).toBeDefined();
-    expect(screen.getByText(/Agregar Nodo Hermano/)).toBeDefined();
+    expect(screen.getByRole('button', { name: /Agregar Nodo Hijo/ })).toBeDefined();
+    expect(screen.getByRole('button', { name: /Agregar Nodo Hermano/ })).toBeDefined();
   });
 
   it('no vuelve a centrar la cámara en el focusTarget al editar un nodo hijo con el mismo timestamp', () => {
@@ -184,7 +184,7 @@ describe('MindMapCanvas Component Tests', () => {
       const nodeEl = screen.getByText('Rama Principal 1');
       fireEvent.contextMenu(nodeEl, { clientX: 200, clientY: 580 });
 
-      const deleteBtn = screen.getByText(/Eliminar Nodo/);
+      const deleteBtn = screen.getByRole('button', { name: /Eliminar Nodo/ });
       const menuContainer = deleteBtn.closest('div.fixed') as HTMLElement;
       expect(menuContainer).not.toBeNull();
       const topValue = parseFloat(menuContainer.style.top);

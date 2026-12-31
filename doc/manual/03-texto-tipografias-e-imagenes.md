@@ -375,3 +375,15 @@ Archivos de código verificados directamente para redactar cada control, rango, 
 - `src/components/Modals/VectorGalleryModal.tsx`
 - `src/utils/vectorGallery.ts`
 - `src/assets/gallery/` (conteo exacto de archivos `.svg` en las 6 subcarpetas)
+
+
+---
+
+## Actualizaciones `v3.3–v3.5`
+
+- **Atributos estructurados (`clave = valor`):** tipos `Texto`, `Número`, `Fecha` y `Enlace` en `Texto → Atributos`, reordenables, toggle `hideAttributes` por nodo y `hideAllAttributes` en `[Vista ▾]`, round-trip XML `<attribute NAME VALUE TYPE/>` en `.mm` y tabla Markdown.
+- **Enlaces internos y Markdown inline:** `Fijar Ancla de Enlace` → `Enlazar hacia Ancla`, selector rápido en `Texto`, salto entre mapas (`map:<id>#<nodeId>`) y enlaces clicables `[texto](url|#id)` con despliegue automático de ancestros.
+- **Detalles colapsables y `Minimizar nodo`:** triángulo `▾`/`▸` individual sobre `body` y modo compacto truncado (`•••`) con tooltip completo en hover.
+- **Fórmulas matemáticas LaTeX (`KaTeX` offline lazy):** `$...$` y `$$...$$` en nodos y notas Markdown (con aviso ámbar si hay error de sintaxis y sin confundir precios `$100`).
+- **Fórmulas calculadas seguras (`=SUM`, `=AVG`, `=COUNT`, `=MIN`, `=MAX`):** válidas como fórmula pura (`=SUM(hijos)`), con etiqueta (`Presupuesto: =SUM(hijos)`) o en `Cuerpo / Subtexto`, con detección de ciclos (`#CICLO!`) y badge `fx`.
+- **Fechas límite y subpanel `Tareas del Mapa`:** selector `Fecha límite (Tarea)` y casilla `Completada` en `Metadatos y Visibilidad`, badges en lienzo (rojo/ámbar/verde) y sección plegable consolidada al final de la pestaña `Texto`.

@@ -90,16 +90,24 @@ flowchart TD
         end
 
         subgraph Algorithms["Motores Matemáticos Puros"]
-            LayoutEngine["⚙️ layoutEngine.ts (9 layouts)"]
+            LayoutEngine["⚙️ layoutEngine.ts + hybridLayout.ts (10 layouts + híbrido 2 pasadas)"]
+            Numbering["🔢 nodeNumbering.ts (1.2.3 / I.II / A.B)"]
+            FormulaEng["🧮 formulaEngine.ts (=SUM/=AVG/#CICLO!)"]
+            LatexRend["∑ latexRenderer.ts (KaTeX offline lazy)"]
+            FindRep["🔎 findReplace.ts (regex seguro)"]
+            TasksUtil["✅ tasksUtils.ts (vencimientos y progreso)"]
+            CryptoUtil["🔒 cryptoUtils.ts (AES-GCM 256-bit)"]
+            ShortcutsReg["⌨️ shortcutsRegistry.ts (20 atajos + presets)"]
+            InternalLinks["🔗 internalLinks.ts (#id / map:id#nodeId)"]
             ConnectorUtils["🔗 connectorUtils.ts (Bézier & Nubes)"]
             PresGen["🎬 presentationGenerator.ts + spatialPresentationGenerator.ts"]
-            FreeplaneConv["📂 freeplaneConverter.ts (XML .mm)"]
+            FreeplaneConv["📂 freeplaneConverter.ts (XML .mm + attribute)"]
             HtmlExport["🌐 htmlExporter.ts (Visor Autónomo)"]
         end
 
         subgraph Content["Contenido y Recursos"]
-            Templates["📚 sampleMaps + additionalTemplates (~20 plantillas)"]
-            Icons["🎨 iconMap + vectorIconPack (520+ iconos)"]
+            Templates["📚 sampleMaps + additionalTemplates (22 plantillas)"]
+            Icons["🎨 iconMap + vectorIconPack (369 iconos)"]
         end
 
         subgraph Storage["Persistencia Local"]

@@ -109,10 +109,16 @@ describe('UnifiedTopBar', () => {
 
     fireEvent.click(screen.getByText('Menú'));
     expect(screen.getByText('100% Offline')).toBeDefined();
+    expect(screen.getByText('Archivo')).toBeDefined();
+    expect(screen.getByText('Ver y Paneles')).toBeDefined();
+    expect(screen.getByText('Insertar y Formato')).toBeDefined();
+    expect(screen.getByText('Ramas y Ayuda')).toBeDefined();
     expect(screen.getByText('Nuevo Mapa')).toBeDefined();
     expect(screen.getByText('Guardar Ahora')).toBeDefined();
     expect(screen.getByText('Panel de Esquema')).toBeDefined();
     expect(screen.getByText('Panel de Propiedades')).toBeDefined();
+    expect(screen.getByText('Desplegar todo')).toBeDefined();
+    expect(screen.getByText('Plegar todo')).toBeDefined();
 
     // Submenú dinámico de los 8 temas
     const totalThemes = Object.keys(THEMES).length;
@@ -123,6 +129,39 @@ describe('UnifiedTopBar', () => {
 
     fireEvent.click(screen.getByText(THEMES.forest.name));
     expect(onChangeTheme).toHaveBeenCalledWith('forest');
+  });
+
+  it('en el mega-menú expone los 4 botones compactos de plegado cuando hay callbacks de nivel', () => {
+    const onUnfoldAll = vi.fn();
+    const onFoldAll = vi.fn();
+    const onUnfoldOneLevel = vi.fn();
+    const onFoldOneLevel = vi.fn();
+
+    render(
+      <UnifiedTopBar
+        {...baseProps}
+        onUnfoldAll={onUnfoldAll}
+        onFoldAll={onFoldAll}
+        onUnfoldOneLevel={onUnfoldOneLevel}
+        onFoldOneLevel={onFoldOneLevel}
+      />
+    );
+
+    fireEvent.click(screen.getByText('Menú'));
+    fireEvent.click(screen.getByRole('button', { name: 'Desplegar todo' }));
+    expect(onUnfoldAll).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByText('Menú'));
+    fireEvent.click(screen.getByRole('button', { name: 'Plegar todo' }));
+    expect(onFoldAll).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByText('Menú'));
+    fireEvent.click(screen.getByTitle('Desplegar +1 Nivel'));
+    expect(onUnfoldOneLevel).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByText('Menú'));
+    fireEvent.click(screen.getByTitle('Plegar −1 Nivel'));
+    expect(onFoldOneLevel).toHaveBeenCalledTimes(1);
   });
 
   it('Exportar abre el menú unificado con las 5 opciones y dispara cada callback', () => {
@@ -178,7 +217,7 @@ describe('UnifiedTopBar', () => {
 
     fireEvent.click(screen.getByTitle(/Visibilidad de elementos/));
     expect(screen.getByText('Oculto')).toBeDefined();
-    expect(screen.getAllByText('Visible').length).toBe(4);
+    expect(screen.getAllByText('Visible').length).toBe(5);
     fireEvent.click(screen.getByText('Cuerpos / Explicación'));
     expect(onToggleGlobalVisibility).toHaveBeenCalledWith('hideAllBodies');
   });

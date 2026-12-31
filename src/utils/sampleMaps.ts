@@ -14,6 +14,7 @@ import {
   PRODUCT_RELEASE_TIMELINE_MAP,
 } from './additionalTemplates';
 import { USER_MANUAL_MAP } from './userManualTemplate';
+import { enrichTemplateMap } from './templateEnricher';
 
 export {
   AI_PRODUCT_ROADMAP_MAP,
@@ -4259,7 +4260,7 @@ export const BLANK_MAP: MindMap = {
 // ============================================================================
 // COLECCIÓN COMPLETA DE LAS 20 PLANTILLAS
 // ============================================================================
-export const ALL_TEMPLATES = [
+const RAW_TEMPLATES = [
   {
     map: TUTORIAL_MAP,
     id: 'tutorial',
@@ -4548,3 +4549,8 @@ export const ALL_TEMPLATES = [
     badgeColor: 'bg-blue-100 text-blue-800 border border-blue-200',
   },
 ];
+
+export const ALL_TEMPLATES = RAW_TEMPLATES.map((tpl) => ({
+  ...tpl,
+  map: enrichTemplateMap(tpl.id, tpl.map),
+}));

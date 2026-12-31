@@ -6,6 +6,7 @@ import {
   updateSavedMapsIndex,
   loadMapById,
   deleteMapById,
+  clearSavedMaps,
   normalizeNode,
   normalizeMindMap,
   safeLocalStorageSetItem,
@@ -106,5 +107,23 @@ describe('storage', () => {
     expect(failed).toBe(false);
 
     setItemSpy.mockRestore();
+  });
+
+  it('clearSavedMaps vacía los demás mapas conservando el indicado o todos sin argumento', () => {
+    updateSavedMapsIndex({ ...BLANK_MAP, id: 'map-a', title: 'A' });
+    updateSavedMapsIndex({ ...BLANK_MAP, id: 'map-b', title: 'B' });
+    updateSavedMapsIndex({ ...BLANK_MAP, id: 'map-c', title: 'C' });
+
+    const removed = clearSavedMaps('map-b');
+    expect(removed).toBe(3); // incluye la entrada inicial TUTORIAL_MAP + map-a + map-c
+    expect(getSavedMapsIndex().map((m) => m.id)).toEqual(['map-b']);
+    expect(loadMapById('map-a')).toBeNull();
+    expect(loadMapById('map-c')).toBeNull();
+    expect(loadMapById('map-b')).not.toBeNull();
+
+    const removedAll = clearSavedMaps();
+    expect(removedAll).toBe(1);
+    expect(localStorage.getItem('freemind_saved_maps_index_v1')).toBe('[]');
+    expect(loadMapById('map-b')).toBeNull();
   });
 });

@@ -329,3 +329,12 @@ Archivos de código verificados directamente para redactar cada control, plantil
 - `src/components/UnifiedTopBar.tsx`
 - `src/components/Modals/CommandPaletteModal.tsx`
 - `src/App.tsx`
+
+
+---
+
+## Actualizaciones `v3.3–v3.5`
+
+- **Buscar y Reemplazar (`Ctrl+H` / `FindReplaceModal`):** panel lateral derecho sobre `ToolPanel` (hereda el texto activo de `FilterBar`), flags `Mayús/Minús` y `Palabra completa`, alcances `Títulos`/`Cuerpo`/`Notas`, salto en vivo, `[Reemplazar este]` y `[Reemplazar todo (N)]` en 1 solo paso de Deshacer (`Ctrl+Z`).
+- **Modo `Ocultar`, reglas `AND/OR` y presets guardados (`FilterBar.tsx`):** conmutador **`[Atenuar | Ocultar]`** que poda temporalmente las ramas fuera del filtro, pill **`Con Fecha`**, selector **`Vencimiento`**, constructor de reglas compuestas y presets en `localStorage` (`freemind_saved_filters_v1`).
+- **Protección con contraseña local (`PasswordModal`):** cifrado `AES-GCM 256-bit` (`PBKDF2` SHA-256 `100,000` iteraciones) por rama desde clic derecho → `Enlace → Bloquear con Contraseña` y badge interactivo `Cifrada` 🔒.

@@ -456,3 +456,13 @@ Archivos fuente verificados directamente para redactar cada control, tooltip, l�
 - `src/utils/themes.ts` (los 8 temas del mapa)
 - `src/utils/fonts.ts` (`FONT_CATALOG.length = 18`)
 - `src/utils/vectorGallery.ts` (`VECTOR_GALLERY.length = 297`: `146` en `GALLERY_METADATA` + `151` doodles SVG)
+
+
+---
+
+## Actualizaciones `v3.3–v3.5`
+
+- **Menú contextual híbrido `B + C + Buscador` (`CanvasContextMenu.tsx`):** buscador global superior insensible a tildes (`↑`/`↓`, `Enter`, `Esc`), fila de **7 iconos rápidos** (`Hijo`, `Herm.`, `Editar`, `Copiar`, `Cortar`, `Pegar`, `Elim.`) y **4 pestañas sin flyouts** (`Rama`, `Estilo`, `Enlace`, `Portap.`).
+- **Paneles laterales contextuales (`rightPanelOverlay` en `MainEditorLayout.tsx`):** `ConnectorModal` y `FindReplaceModal` se acoplan sobre `ToolPanel` (`w-84`, `z-20`, entre `UnifiedTopBar`/`FilterBar` y `StatusBar`, cierre con `Esc`), dejando el mapa visible e interactivo.
+- **Modo del inspector (`ToolPanel.tsx`):** conmutador **`[Básico | Avanzado]`** persistido en `freemind_inspector_mode_v1` (en `Básico` se ocultan `Nubes`, bordes avanzados, aristas locales y atributos).
+- **Pestañas múltiples y Vista Dividida (`WorkspaceTabsBar.tsx`):** barra compacta visible con `≥ 2` pestañas o `Split view`, **`Nueva Pestaña`** en `☰ Menú`, **`Abrir en nueva pestaña`** en `SavedMapsModal` y divisor arrastrable con un segundo `MindMapCanvas`.
