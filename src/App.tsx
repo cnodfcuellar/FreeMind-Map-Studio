@@ -54,6 +54,8 @@ import { HistoryTimelineModal } from './components/Modals/HistoryTimelineModal';
 import { ImageExportModal } from './components/Modals/ImageExportModal';
 import { PresentationExportModal } from './components/Modals/PresentationExportModal';
 import { FindReplaceModal } from './components/Modals/FindReplaceModal';
+import { PasswordModal } from './components/Modals/PasswordModal';
+import { WorkspaceTabsBar } from './components/organisms/WorkspaceTabsBar';
 import { ElaboratePresentationSystem } from './components/organisms/presentation/ElaboratePresentationSystem';
 
 export default function App() {
@@ -119,6 +121,19 @@ export default function App() {
     updateMapAutoNumbering,
     replaceInMap,
     navigateToInternalNode,
+    lockBranchWithPassword,
+    unlockBranchWithPassword,
+    openTabs,
+    activeTabId,
+    isSplitView,
+    splitRatio,
+    secondaryTabId,
+    openMapInNewTab,
+    switchTab,
+    closeTab,
+    toggleSplitView,
+    setSplitRatio,
+    setSecondaryTabId,
   } = store;
 
   // Estado local de Modales
@@ -139,6 +154,7 @@ export default function App() {
   const [isPresentationExportOpen, setIsPresentationExportOpen] = useState(false);
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false);
   const [isFindReplaceOpen, setIsFindReplaceOpen] = useState(false);
+  const [passwordNodeId, setPasswordNodeId] = useState<string | null>(null);
   const [connectorSourceId, setConnectorSourceId] = useState<string | null>(null);
   const [editingConnector, setEditingConnector] = useState<Connector | null>(null);
   const [presentationType, setPresentationType] = useState<'classic' | 'dynamic' | 'elaborate'>('dynamic');
@@ -200,6 +216,7 @@ export default function App() {
       isFontGalleryOpen ||
       isCommandPaletteOpen ||
       isFindReplaceOpen ||
+      passwordNodeId ||
       connectorSourceId ||
       editingConnector
   );
@@ -211,6 +228,7 @@ export default function App() {
     setIsPresentationExportOpen(false);
     setIsHistoryModalOpen(false);
     setIsFindReplaceOpen(false);
+    setPasswordNodeId(null);
     setIsShortcutsModalOpen(false);
     setIsTemplatesModalOpen(false);
     setIsSavedMapsModalOpen(false);
@@ -384,6 +402,17 @@ export default function App() {
             });
             setSelectedNodeId('root');
           }}
+          onNewTab={() =>
+            openMapInNewTab({
+              ...BLANK_MAP,
+              id: `map-${Date.now()}`,
+              title: `Mapa ${openTabs.length + 1}`,
+              createdAt: Date.now(),
+              updatedAt: Date.now(),
+            })
+          }
+          isSplitView={isSplitView}
+          onToggleSplitView={toggleSplitView}
           onOpenTemplates={() => setIsTemplatesModalOpen(true)}
           onOpenSavedMaps={() => setIsSavedMapsModalOpen(true)}
           onSaveMap={() => saveCurrentMap(mindMap)}
@@ -483,6 +512,25 @@ export default function App() {
           onOpenPresentationExportModal={() => setIsPresentationExportOpen(true)}
         />
       }
+      tabsBar={
+        <WorkspaceTabsBar
+          openTabs={openTabs}
+          activeTabId={activeTabId}
+          isSplitView={isSplitView}
+          onSwitchTab={switchTab}
+          onCloseTab={closeTab}
+          onNewTab={() =>
+            openMapInNewTab({
+              ...BLANK_MAP,
+              id: `map-${Date.now()}`,
+              title: `Mapa ${openTabs.length + 1}`,
+              createdAt: Date.now(),
+              updatedAt: Date.now(),
+            })
+          }
+          onToggleSplitView={toggleSplitView}
+        />
+      }
       filterBar={
         <FilterBar
           filterOptions={filterOptions}
@@ -550,86 +598,169 @@ export default function App() {
             </button>
           )}
 
-          {!isOutlineFullscreen && (
-            <MindMapCanvas
-              mindMap={mindMap}
-              theme={currentTheme}
-              selectedNodeId={selectedNodeId}
-              editingNodeId={editingNodeId}
-              searchMatches={searchMatches}
-              hideNonMatching={Boolean(filterOptions.hideNonMatching)}
-              focusTarget={focusTarget}
-              onSelectNode={(id) => setSelectedNodeId(id)}
-              onStartEditing={(id) => setEditingNodeId(id)}
-              onFinishEditing={() => setEditingNodeId(null)}
-              onUpdateNodeText={(id, text) => updateNode(id, { text })}
-              onAddChildNode={(pid) => handleAddChild(pid)}
-              onAddSiblingNode={(sid) => handleAddSibling(sid)}
-              onDeleteNode={(nid) => handleDeleteNode(nid)}
-              onToggleFoldNode={(fid) => handleToggleFold(fid)}
-              onReparentNode={handleReparentNode}
-              onOpenNotePanel={(nid) => {
-                setSelectedNodeId(nid);
-                setIsToolPanelOpen(true);
-              }}
-              onOpenConnectorModal={(fromId) => {
-                setIsFindReplaceOpen(false);
-                setConnectorSourceId(fromId);
-              }}
-              onEditConnector={(conn) => {
-                setIsFindReplaceOpen(false);
-                setEditingConnector(conn);
-              }}
-              onDeleteConnector={(connectorId) => {
-                pushHistory(mindMap);
-                setMindMap((m) => ({
-                  ...m,
-                  connectors: (m.connectors || []).filter((c) => c.id !== connectorId),
-                  updatedAt: Date.now(),
-                }));
-              }}
-              onToggleCloud={(nid) => {
-                const curr = mindMap.nodes[nid];
-                updateNode(nid, {
-                  cloud: curr?.cloud?.enabled
-                    ? undefined
-                    : {
-                        enabled: true,
-                        color: '#3b82f6',
-                        shape: 'cloud-scallop',
-                        opacity: 0.08,
-                        bgType: 'color',
-                        borderColor: '#3b82f6',
-                        borderWidth: 1.5,
-                        borderDash: 'dashed',
-                        shadow: true,
-                      },
-                });
-              }}
-              onCopyNode={handleCopyNode}
-              onCopySingleNode={handleCopySingleNode}
-              onCutNode={handleCutNode}
-              onCutSingleNode={handleCutSingleNode}
-              onPasteNode={handlePasteNode}
-              onPasteAsSibling={handlePasteAsSibling}
-              onApplyStyleToChildren={handleApplyStyleToChildren}
-              onApplyStyleToSiblings={handleApplyStyleToSiblings}
-              isPresentationMode={isPresentationMode && presentationType === 'dynamic'}
-              onClosePresentation={() => setIsPresentationMode(false)}
-              onUpdateMindMap={(updated) => setMindMap(updated)}
-              onViewportChange={setViewport}
-              onUpdateConnector={(connectorId, updates) => {
-                pushHistory(mindMap);
-                setMindMap((m) => ({
-                  ...m,
-                  connectors: (m.connectors || []).map((c) =>
-                    c.id === connectorId ? { ...c, ...updates } : c
-                  ),
-                  updatedAt: Date.now(),
-                }));
-              }}
-            />
-          )}
+          {!isOutlineFullscreen && (() => {
+            const secondaryTab = openTabs.find((t) => t.id === secondaryTabId) || openTabs[0];
+            const secondaryMap = secondaryTab?.id === activeTabId ? mindMap : secondaryTab?.map || mindMap;
+            const secondaryTheme = THEMES[secondaryMap.themeId] || THEMES.default;
+
+            return (
+              <div className="flex-1 flex w-full h-full min-h-0 overflow-hidden relative">
+                <div
+                  className="relative h-full min-w-0 flex flex-col overflow-hidden"
+                  style={isSplitView ? { width: `${splitRatio * 100}%` } : { width: '100%' }}
+                >
+                  <MindMapCanvas
+                    mindMap={mindMap}
+                    theme={currentTheme}
+                    selectedNodeId={selectedNodeId}
+                    editingNodeId={editingNodeId}
+                    searchMatches={searchMatches}
+                    hideNonMatching={Boolean(filterOptions.hideNonMatching)}
+                    focusTarget={focusTarget}
+                    onSelectNode={(id) => setSelectedNodeId(id)}
+                    onStartEditing={(id) => setEditingNodeId(id)}
+                    onFinishEditing={() => setEditingNodeId(null)}
+                    onUpdateNodeText={(id, text) => updateNode(id, { text })}
+                    onAddChildNode={(pid) => handleAddChild(pid)}
+                    onAddSiblingNode={(sid) => handleAddSibling(sid)}
+                    onDeleteNode={(nid) => handleDeleteNode(nid)}
+                    onToggleFoldNode={(fid) => handleToggleFold(fid)}
+                    onReparentNode={handleReparentNode}
+                    onOpenNotePanel={(nid) => {
+                      setSelectedNodeId(nid);
+                      setIsToolPanelOpen(true);
+                    }}
+                    onOpenConnectorModal={(fromId) => {
+                      setIsFindReplaceOpen(false);
+                      setConnectorSourceId(fromId);
+                    }}
+                    onOpenPasswordModal={(nid) => setPasswordNodeId(nid)}
+                    onEditConnector={(conn) => {
+                      setIsFindReplaceOpen(false);
+                      setEditingConnector(conn);
+                    }}
+                    onDeleteConnector={(connectorId) => {
+                      pushHistory(mindMap);
+                      setMindMap((m) => ({
+                        ...m,
+                        connectors: (m.connectors || []).filter((c) => c.id !== connectorId),
+                        updatedAt: Date.now(),
+                      }));
+                    }}
+                    onToggleCloud={(nid) => {
+                      const curr = mindMap.nodes[nid];
+                      updateNode(nid, {
+                        cloud: curr?.cloud?.enabled
+                          ? undefined
+                          : {
+                              enabled: true,
+                              color: '#3b82f6',
+                              shape: 'cloud-scallop',
+                              opacity: 0.08,
+                              bgType: 'color',
+                              borderColor: '#3b82f6',
+                              borderWidth: 1.5,
+                              borderDash: 'dashed',
+                              shadow: true,
+                            },
+                      });
+                    }}
+                    onCopyNode={handleCopyNode}
+                    onCopySingleNode={handleCopySingleNode}
+                    onCutNode={handleCutNode}
+                    onCutSingleNode={handleCutSingleNode}
+                    onPasteNode={handlePasteNode}
+                    onPasteAsSibling={handlePasteAsSibling}
+                    onApplyStyleToChildren={handleApplyStyleToChildren}
+                    onApplyStyleToSiblings={handleApplyStyleToSiblings}
+                    isPresentationMode={isPresentationMode && presentationType === 'dynamic'}
+                    onClosePresentation={() => setIsPresentationMode(false)}
+                    onUpdateMindMap={(updated) => setMindMap(updated)}
+                    onViewportChange={setViewport}
+                    onUpdateConnector={(connectorId, updates) => {
+                      pushHistory(mindMap);
+                      setMindMap((m) => ({
+                        ...m,
+                        connectors: (m.connectors || []).map((c) =>
+                          c.id === connectorId ? { ...c, ...updates } : c
+                        ),
+                        updatedAt: Date.now(),
+                      }));
+                    }}
+                  />
+                </div>
+
+                {isSplitView && (
+                  <>
+                    <div
+                      role="separator"
+                      aria-orientation="vertical"
+                      aria-label="Redimensionar vista dividida"
+                      title="Arrastra para ajustar el ancho"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        const parentRect = e.currentTarget.parentElement?.getBoundingClientRect();
+                        if (!parentRect || parentRect.width === 0) return;
+                        const onMove = (ev: MouseEvent) => {
+                          setSplitRatio((ev.clientX - parentRect.left) / parentRect.width);
+                        };
+                        const onUp = () => {
+                          window.removeEventListener('mousemove', onMove);
+                          window.removeEventListener('mouseup', onUp);
+                        };
+                        window.addEventListener('mousemove', onMove);
+                        window.addEventListener('mouseup', onUp);
+                      }}
+                      className="w-1.5 bg-[var(--sp-border)] hover:bg-blue-500/70 cursor-col-resize shrink-0 transition-colors z-10"
+                    />
+                    <div className="flex-1 h-full min-w-0 flex flex-col overflow-hidden bg-[var(--sp-bg)]">
+                      <div className="h-8 px-2.5 border-b border-[var(--sp-border)] bg-[var(--sp-bg2)] flex items-center justify-between gap-2 text-[11px] shrink-0">
+                        <span className="font-semibold text-[var(--sp-muted)] shrink-0">
+                          Vista secundaria:
+                        </span>
+                        <select
+                          aria-label="Mapa en vista secundaria"
+                          value={secondaryTab?.id || activeTabId}
+                          onChange={(e) => setSecondaryTabId(e.target.value)}
+                          className="flex-1 min-w-0 bg-[var(--sp-bg)] border border-[var(--sp-border)] rounded px-1.5 py-0.5 text-[10.5px] text-[var(--sp-text)] outline-none"
+                        >
+                          {openTabs.map((t) => (
+                            <option key={t.id} value={t.id}>
+                              {t.title || 'Sin título'}
+                              {t.id === activeTabId ? ' (Actual)' : ''}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="flex-1 relative overflow-hidden">
+                        <MindMapCanvas
+                          mindMap={secondaryMap}
+                          theme={secondaryTheme}
+                          selectedNodeId={null}
+                          editingNodeId={null}
+                          onSelectNode={() => {}}
+                          onStartEditing={() => {}}
+                          onFinishEditing={() => {}}
+                          onUpdateNodeText={() => {}}
+                          onAddChildNode={() => {}}
+                          onAddSiblingNode={() => {}}
+                          onDeleteNode={() => {}}
+                          onToggleFoldNode={() => {}}
+                          onReparentNode={() => {}}
+                          onOpenNotePanel={() => {}}
+                          onOpenConnectorModal={() => {}}
+                          onToggleCloud={() => {}}
+                          onCopyNode={() => {}}
+                          onCutNode={() => {}}
+                          onPasteNode={() => {}}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            );
+          })()}
         </>
       }
       toolPanel={
@@ -834,6 +965,7 @@ export default function App() {
               setMindMap(loaded);
               setSelectedNodeId(loaded.rootId);
             }}
+            onOpenInNewTab={(loaded) => openMapInNewTab(loaded)}
             onNewMap={() => {
               pushHistory(mindMap);
               setMindMap({
@@ -843,6 +975,27 @@ export default function App() {
                 updatedAt: Date.now(),
               });
               setSelectedNodeId('root');
+            }}
+          />
+
+          <PasswordModal
+            isOpen={Boolean(passwordNodeId)}
+            mode={
+              passwordNodeId && mindMap.nodes[passwordNodeId]?.encryptedBranch
+                ? 'unlock'
+                : 'lock'
+            }
+            nodeTitle={
+              (passwordNodeId && mindMap.nodes[passwordNodeId]?.text) || 'Rama seleccionada'
+            }
+            onClose={() => setPasswordNodeId(null)}
+            onConfirm={async (password) => {
+              if (!passwordNodeId) return;
+              if (mindMap.nodes[passwordNodeId]?.encryptedBranch) {
+                await unlockBranchWithPassword(passwordNodeId, password);
+              } else {
+                await lockBranchWithPassword(passwordNodeId, password);
+              }
             }}
           />
 

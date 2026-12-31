@@ -477,7 +477,7 @@ Interfaz actual de FreeMind Map Studio
 ├── ⌨️ StatusBar (pie de pantalla)
 │   └── Nodos totales · Seleccionado · Zoom % · Posición (X, Y) · Modo (Editando/Listo)
 │
-├── 🪟 Modales estandarizados (14, sobre ModalBackdrop + ModalHeader; ConnectorModal y FindReplaceModal en slot lateral rightPanelOverlay w-84 sin backdrop)
+├── 🪟 Modales estandarizados (15, sobre ModalBackdrop + ModalHeader; ConnectorModal y FindReplaceModal en slot lateral rightPanelOverlay w-84 sin backdrop)
 │   ├── 1. FontGalleryModal (Catálogo de Tipografías — 18 fuentes offline):
 │   │   ├── Input de texto de vista previa en vivo ("Arquitectura 2026 — 14:30 · Ñandú" o texto del nodo) +
 │   │   │   buscador por nombre / categoría / licencia / repositorio
@@ -571,17 +571,20 @@ Interfaz actual de FreeMind Map Studio
 │   ├── 12. SavedMapsModal (Mis Mapas Guardados en localStorage):
 │   │   ├── Contador de mapas locales + botón [+ Crear Nuevo]
 │   │   └── Lista con título, badge (Actual), fecha/hora de última modificación, conteo de nodos,
-│   │       clic para abrir y [Eliminar] con confirmación (protegiendo el mapa activo)
-│   ├── 13. ShortcutsModal (Atajos de Teclado):
-│   │   └── Referencia rápida de los 18 atajos compatibles con Freeplane/FreeMind (Tab/Insert, Enter,
-│   │       Shift+Enter, F2 / Doble Clic, Supr, Espacio, ↑↓←→, Esc, Ctrl+Z, Ctrl+Y, Ctrl+C/X/V,
-│   │       Ctrl+K/⌘K, Ctrl+F, Ctrl+H, Alt+O, Alt+P, F5, F11)
-│   └── 14. FindReplaceModal (Buscar y Reemplazar — Ctrl+H; panel lateral derecho en slot rightPanelOverlay, w-84, z-20, sin backdrop, cierre con Esc, exclusión mutua con ConnectorModal):
-│       ├── Inputs apilados: Buscar (hereda automáticamente la consulta activa de FilterBar) · Reemplazar por
-│       ├── Flags: checkbox [Mayús/Minús] · checkbox [Palabra completa]
-│       ├── Alcances ("Buscar en:"): [Títulos] · [Cuerpo] · [Notas]
-│       ├── Lista previa de coincidencias: conteo total · ruta/fragmento clicable para saltar al nodo en vivo · botón [Reemplazar este]
-│       └── Pie fijo inferior: [Cerrar] · [Reemplazar todo (N)] (1 solo snapshot de Deshacer Ctrl+Z)
+│   │       clic para abrir, botón [Abrir en nueva pestaña] (v3.5 #16) y [Eliminar] con confirmación (protegiendo el mapa activo)
+│   ├── 13. ShortcutsModal (Editor de Atajos Personalizables — v3.5 #18; persistencia localStorage: freemind_custom_shortcuts_v1):
+│   │   ├── Barra de perfiles: [FreeMind Studio] · [Freeplane Classic] (Insert, Ctrl+Shift+P, Ctrl+Shift+F, Ctrl+Alt+P) · [Restablecer por defecto]
+│   │   ├── Detector de conflictos en vivo con aviso ámbar y botones [Cancelar] · [Intercambiar]
+│   │   └── 20 atajos editables por captura de tecla ("Pulsa una tecla...", Esc cancela): Crear nuevo nodo hijo (Tab) · Crear nuevo nodo hermano (Enter) · Eliminar nodo seleccionado (Delete) · Plegar o desplegar rama (Space) · Deshacer última acción (Ctrl+Z) · Rehacer acción deshecha (Ctrl+Y) · Abrir línea de tiempo del historial (Ctrl+Shift+H) · Copiar nodo o rama (Ctrl+C) · Cortar nodo o rama (Ctrl+X) · Pegar como hijo (Ctrl+V) · Seleccionar todos los nodos (Ctrl+A) · Abrir paleta de comandos (Ctrl+K) · Mostrar u ocultar filtros (Ctrl+F) · Abrir Buscar y Reemplazar (Ctrl+H) · Mostrar u ocultar panel Esquema (Alt+O) · Mostrar u ocultar Propiedades (Alt+P) · Alternar modo Presentación (F5) · Guardar mapa localmente (Ctrl+S) · Alternar pantalla completa (F11) · Abrir ayuda de atajos (Shift+?)
+│   ├── 14. FindReplaceModal (Buscar y Reemplazar — Ctrl+H; panel lateral derecho en slot rightPanelOverlay, w-84, z-20, sin backdrop, cierre con Esc, exclusión mutua con ConnectorModal):
+│   │   ├── Inputs apilados: Buscar (hereda automáticamente la consulta activa de FilterBar) · Reemplazar por
+│   │   ├── Flags: checkbox [Mayús/Minús] · checkbox [Palabra completa]
+│   │   ├── Alcances ("Buscar en:"): [Títulos] · [Cuerpo] · [Notas]
+│   │   ├── Lista previa de coincidencias: conteo total · ruta/fragmento clicable para saltar al nodo en vivo · botón [Reemplazar este]
+│   │   └── Pie fijo inferior: [Cerrar] · [Reemplazar todo (N)] (1 solo snapshot de Deshacer Ctrl+Z)
+│   └── 15. PasswordModal (Protección con Contraseña Local — v3.5 #15; Web Crypto API PBKDF2 SHA-256 100,000 iteraciones + AES-GCM 256-bit):
+│       ├── Modo Bloquear Rama: aviso ámbar de recuperación imposible si se olvida · input Contraseña (mín. 4) · input Confirmar contraseña · [Cancelar] · [Cifrar y Bloquear]
+│       └── Modo Desbloquear Rama: input Contraseña · error en línea si es incorrecta · [Cancelar] · [Desbloquear Rama] (accesible desde badge 🔒 Cifrada en el nodo y menú contextual → Enlace)
 │
 ├── 🎬 Presentaciones (3 overlays a pantalla completa — todos con [Exportar] fiel)
 │   ├── 1. PresentationMode (Clásica):

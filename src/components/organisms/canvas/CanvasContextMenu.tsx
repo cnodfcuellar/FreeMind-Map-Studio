@@ -29,6 +29,8 @@ import {
   Maximize2,
   Search,
   X,
+  Lock,
+  Unlock,
 } from 'lucide-react';
 import type { MindMap, ContextMenuState, NodeJoinSeparator, SortChildrenCriterion, SortDirection } from '../../../types/mindmap';
 export type { ContextMenuState };
@@ -97,6 +99,7 @@ export interface CanvasContextMenuProps {
   onSetLinkAnchor?: (nodeId: string) => void;
   onLinkToAnchor?: (sourceNodeId: string) => void;
   onToggleMinimized?: (nodeId: string) => void;
+  onOpenPasswordModal?: (nodeId: string) => void;
 }
 
 const TABS: Array<{ id: MenuTabId; label: string }> = [
@@ -145,6 +148,7 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
   onSetLinkAnchor,
   onLinkToAnchor,
   onToggleMinimized,
+  onOpenPasswordModal,
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -445,6 +449,24 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
         onSelect: () => onToggleSelectionMode(),
       });
     }
+    if (onOpenPasswordModal) {
+      const isLocked = Boolean(activeNode?.encryptedBranch);
+      link.push({
+        id: 'toggle-password-lock',
+        label: isLocked ? 'Desbloquear Rama' : 'Bloquear con Contraseña',
+        category: 'link',
+        categoryLabel: 'Enlace',
+        icon: isLocked ? (
+          <Unlock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+        ) : (
+          <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+        ),
+        badge: isLocked ? 'AES' : undefined,
+        badgeClassName: 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+        keywords: 'cifrar seguridad password proteger candado',
+        onSelect: () => onOpenPasswordModal(nodeId),
+      });
+    }
 
     const clipboard: MenuActionItem[] = [
       {
@@ -544,6 +566,7 @@ export const CanvasContextMenu: React.FC<CanvasContextMenuProps> = ({
     onSetLinkAnchor,
     onLinkToAnchor,
     onToggleMinimized,
+    onOpenPasswordModal,
     onToggleSelectionMode,
     onCopyNode,
     onCopySingleNode,

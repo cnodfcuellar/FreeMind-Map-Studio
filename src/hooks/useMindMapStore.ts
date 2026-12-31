@@ -18,11 +18,19 @@ import type {
   SummaryBraceStyle,
   SummaryNodeGroup,
   NamedNodeStyle,
+  MapTabItem,
 } from '../types/mindmap';
 import { loadCurrentMap, loadMapById, saveCurrentMap } from '../utils/storage';
 import { applyThemeRestyle, applyBackgroundUpdate } from '../utils/mapTheme';
 import { MAX_NODE_IMAGES, getNodeImages, buildNodeImageUpdates } from '../utils/nodeImages';
 import { applyReplaceInMap, type FindReplaceOptions } from '../utils/findReplace';
+import {
+  encryptJsonPayload,
+  decryptJsonPayload,
+  extractBranchSecret,
+  restoreBranchSecret,
+  type EncryptedBranchSecret,
+} from '../utils/cryptoUtils';
 
 export const MAX_HISTORY_STEPS = 64;
 
@@ -65,6 +73,12 @@ interface MindMapStore {
   styleClipboard: Partial<MindNode> | null;
   // v3.3 #09: Ancla rápida para enlaces internos (#nodeId)
   linkAnchorNodeId: string | null;
+  // v3.5 #16: Pestañas múltiples y Vista Dividida (Split view)
+  openTabs: MapTabItem[];
+  activeTabId: string;
+  isSplitView: boolean;
+  splitRatio: number;
+  secondaryTabId: string | null;
 
   // Acciones de estado
   setMindMap: (mapOrUpdater: MindMap | ((prev: MindMap) => MindMap)) => void;
@@ -205,6 +219,16 @@ interface MindMapStore {
   // v3.4 #13 y #14: Buscar/Reemplazar masivo y alternar tarea completada
   replaceInMap: (options: FindReplaceOptions, targetNodeId?: string) => number;
   toggleNodeTaskCompleted: (nodeId: string) => void;
+  // v3.5 #15: Cifrado local con contraseña (AES-GCM 256-bit)
+  lockBranchWithPassword: (nodeId: string, password: string) => Promise<void>;
+  unlockBranchWithPassword: (nodeId: string, password: string) => Promise<void>;
+  // v3.5 #16: Pestañas múltiples y Vista Dividida
+  openMapInNewTab: (map: MindMap) => void;
+  switchTab: (tabId: string) => void;
+  closeTab: (tabId: string) => void;
+  toggleSplitView: () => void;
+  setSplitRatio: (ratio: number) => void;
+  setSecondaryTabId: (tabId: string | null) => void;
 }
 
 const extractNodeStyleBundle = (sourceNode: MindNode): Partial<MindNode> => {
@@ -335,6 +359,7 @@ const isNodeDescendantOf = (
 
 export const useMindMapStore = create<MindMapStore>((set, get) => {
   const initialMap = loadCurrentMap();
+  const initialTabId = `tab-${initialMap.id}`;
 
   return {
     mindMap: initialMap,
@@ -358,12 +383,29 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
     clipboard: null,
     styleClipboard: null,
     linkAnchorNodeId: null,
+    openTabs: [
+      {
+        id: initialTabId,
+        mapId: initialMap.id,
+        title: initialMap.title || 'Sin título',
+        map: initialMap,
+      },
+    ],
+    activeTabId: initialTabId,
+    isSplitView: false,
+    splitRatio: 0.5,
+    secondaryTabId: null,
 
     setMindMap: (mapOrUpdater) => {
       set((state) => {
         const nextMap = typeof mapOrUpdater === 'function' ? mapOrUpdater(state.mindMap) : mapOrUpdater;
         saveCurrentMap(nextMap);
-        return { mindMap: nextMap };
+        const nextTabs = state.openTabs.map((t) =>
+          t.id === state.activeTabId
+            ? { ...t, mapId: nextMap.id, title: nextMap.title || 'Sin título', map: nextMap }
+            : t
+        );
+        return { mindMap: nextMap, openTabs: nextTabs };
       });
     },
 
@@ -2802,5 +2844,185 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
       saveCurrentMap(nextMap);
       set({ mindMap: nextMap });
     },
+
+    // ----------------------------------------------------
+    // v3.5 #15: Cifrado local con contraseña (AES-GCM 256-bit)
+    // ----------------------------------------------------
+    lockBranchWithPassword: async (nodeId: string, password: string) => {
+      const { mindMap, pushHistory } = get();
+      const target = mindMap.nodes[nodeId];
+      if (!target) throw new Error('El nodo no existe.');
+      if (target.encryptedBranch) throw new Error('Esta rama ya está cifrada.');
+
+      const { secret, lockedMap } = extractBranchSecret(mindMap, nodeId);
+      const payload = await encryptJsonPayload(secret, password);
+      const nextMap: MindMap = {
+        ...lockedMap,
+        nodes: {
+          ...lockedMap.nodes,
+          [nodeId]: {
+            ...lockedMap.nodes[nodeId],
+            encryptedBranch: payload,
+            updatedAt: Date.now(),
+          },
+        },
+        updatedAt: Date.now(),
+      };
+
+      pushHistory(mindMap);
+      saveCurrentMap(nextMap);
+      set((state) => ({
+        mindMap: nextMap,
+        selectedNodeId: nodeId,
+        selectedNodeIds: [nodeId],
+        openTabs: state.openTabs.map((t) =>
+          t.id === state.activeTabId ? { ...t, map: nextMap } : t
+        ),
+      }));
+    },
+
+    unlockBranchWithPassword: async (nodeId: string, password: string) => {
+      const { mindMap, pushHistory } = get();
+      const target = mindMap.nodes[nodeId];
+      if (!target || !target.encryptedBranch) {
+        throw new Error('Esta rama no está cifrada.');
+      }
+
+      const secret = await decryptJsonPayload<EncryptedBranchSecret>(
+        target.encryptedBranch,
+        password
+      );
+      const nextMap = restoreBranchSecret(mindMap, nodeId, secret);
+      pushHistory(mindMap);
+      saveCurrentMap(nextMap);
+      set((state) => ({
+        mindMap: nextMap,
+        openTabs: state.openTabs.map((t) =>
+          t.id === state.activeTabId ? { ...t, map: nextMap } : t
+        ),
+      }));
+    },
+
+    // ----------------------------------------------------
+    // v3.5 #16: Pestañas múltiples y Vista Dividida (Split view)
+    // ----------------------------------------------------
+    openMapInNewTab: (map: MindMap) => {
+      const state = get();
+      const syncedTabs = state.openTabs.map((t) =>
+        t.id === state.activeTabId
+          ? { ...t, mapId: state.mindMap.id, title: state.mindMap.title || 'Sin título', map: state.mindMap }
+          : t
+      );
+      const existing = syncedTabs.find((t) => t.mapId === map.id);
+      if (existing) {
+        saveCurrentMap(existing.map);
+        set({
+          openTabs: syncedTabs,
+          activeTabId: existing.id,
+          mindMap: existing.map,
+          historyPast: [],
+          historyFuture: [],
+          selectedNodeId: existing.map.rootId,
+          selectedNodeIds: [existing.map.rootId],
+          editingNodeId: null,
+        });
+        return;
+      }
+
+      const newTabId = `tab-${map.id}-${Date.now()}`;
+      const newTab: MapTabItem = {
+        id: newTabId,
+        mapId: map.id,
+        title: map.title || 'Sin título',
+        map,
+      };
+      saveCurrentMap(map);
+      set({
+        openTabs: [...syncedTabs, newTab],
+        activeTabId: newTabId,
+        secondaryTabId: state.secondaryTabId || state.activeTabId,
+        mindMap: map,
+        historyPast: [],
+        historyFuture: [],
+        selectedNodeId: map.rootId,
+        selectedNodeIds: [map.rootId],
+        editingNodeId: null,
+      });
+    },
+
+    switchTab: (tabId: string) => {
+      const state = get();
+      if (tabId === state.activeTabId) return;
+      const syncedTabs = state.openTabs.map((t) =>
+        t.id === state.activeTabId
+          ? { ...t, mapId: state.mindMap.id, title: state.mindMap.title || 'Sin título', map: state.mindMap }
+          : t
+      );
+      const target = syncedTabs.find((t) => t.id === tabId);
+      if (!target) return;
+
+      saveCurrentMap(target.map);
+      set({
+        openTabs: syncedTabs,
+        activeTabId: target.id,
+        mindMap: target.map,
+        historyPast: [],
+        historyFuture: [],
+        selectedNodeId: target.map.rootId,
+        selectedNodeIds: [target.map.rootId],
+        editingNodeId: null,
+      });
+    },
+
+    closeTab: (tabId: string) => {
+      const state = get();
+      if (state.openTabs.length <= 1) return;
+      const syncedTabs = state.openTabs.map((t) =>
+        t.id === state.activeTabId
+          ? { ...t, mapId: state.mindMap.id, title: state.mindMap.title || 'Sin título', map: state.mindMap }
+          : t
+      );
+      const idx = syncedTabs.findIndex((t) => t.id === tabId);
+      if (idx === -1) return;
+      const nextTabs = syncedTabs.filter((t) => t.id !== tabId);
+      const nextSecondary =
+        state.secondaryTabId === tabId
+          ? nextTabs.find((t) => t.id !== (state.activeTabId === tabId ? nextTabs[0].id : state.activeTabId))?.id || null
+          : state.secondaryTabId;
+
+      if (state.activeTabId === tabId) {
+        const nextActive = nextTabs[Math.max(0, idx - 1)];
+        saveCurrentMap(nextActive.map);
+        set({
+          openTabs: nextTabs,
+          activeTabId: nextActive.id,
+          secondaryTabId: nextSecondary,
+          mindMap: nextActive.map,
+          historyPast: [],
+          historyFuture: [],
+          selectedNodeId: nextActive.map.rootId,
+          selectedNodeIds: [nextActive.map.rootId],
+          editingNodeId: null,
+        });
+      } else {
+        set({ openTabs: nextTabs, secondaryTabId: nextSecondary });
+      }
+    },
+
+    toggleSplitView: () =>
+      set((s) => {
+        const next = !s.isSplitView;
+        const fallbackSecondary =
+          s.openTabs.find((t) => t.id !== s.activeTabId)?.id || s.activeTabId;
+        return {
+          isSplitView: next,
+          secondaryTabId: next ? s.secondaryTabId || fallbackSecondary : s.secondaryTabId,
+        };
+      }),
+
+    setSplitRatio: (ratio: number) =>
+      set({ splitRatio: Math.max(0.25, Math.min(0.75, ratio)) }),
+
+    setSecondaryTabId: (tabId: string | null) => set({ secondaryTabId: tabId }),
   };
 });

@@ -49,6 +49,7 @@ import {
   ChevronsUpDown,
   Crosshair,
   StickyNote,
+  Columns2,
 } from 'lucide-react';
 
 export interface UnifiedTopBarProps {
@@ -66,6 +67,9 @@ export interface UnifiedTopBarProps {
 
   // Archivo
   onNewMap: () => void;
+  onNewTab?: () => void;
+  onToggleSplitView?: () => void;
+  isSplitView?: boolean;
   onOpenTemplates: () => void;
   onOpenSavedMaps: () => void;
   onSaveMap: () => void;
@@ -129,6 +133,9 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
   onCycleTheme,
   onTitleChange,
   onNewMap,
+  onNewTab,
+  onToggleSplitView,
+  isSplitView = false,
   onOpenTemplates,
   onOpenSavedMaps,
   onSaveMap,
@@ -287,6 +294,15 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
               >
                 <Plus className="w-3.5 h-3.5 text-blue-500" /> Nuevo Mapa
               </button>
+              {onNewTab && (
+                <button
+                  type="button"
+                  onClick={() => { onNewTab(); closeAll(); }}
+                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 hover:bg-[var(--sp-hover)] cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5 text-indigo-500" /> Nueva Pestaña
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => { onOpenTemplates(); closeAll(); }}
@@ -508,6 +524,22 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
               >
                 <ChevronsDownUp className="w-3.5 h-3.5 text-[var(--sp-muted)]" /> Plegar Todas las Ramas
               </button>
+              {onToggleSplitView && (
+                <button
+                  type="button"
+                  onClick={() => { onToggleSplitView(); closeAll(); }}
+                  className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between hover:bg-[var(--sp-hover)] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <Columns2 className="w-3.5 h-3.5 text-cyan-500" /> Vista Dividida
+                  </span>
+                  {isSplitView && (
+                    <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300">
+                      Activa
+                    </span>
+                  )}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => { onToggleFullscreen(); closeAll(); }}

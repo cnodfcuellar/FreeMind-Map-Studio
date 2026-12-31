@@ -6,6 +6,27 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.5 — Release `v3.5`] — 2026-12-30: Cifrado local AES-GCM, Pestañas/Split View y Editor de Atajos
+
+### 🎯 Objetivo y Motivación
+Completar el **Release `v3.5`** (último bloque de `doc/PLAN_MEJORAS_V3.md`) cerrando las brechas `#15`, `#16` y `#18` frente a Freeplane 1.7 con 100% compatibilidad offline y cero librerías externas de criptografía.
+
+### 🚀 Cambios Realizados
+- **`#15` Protección con contraseña local (`Web Crypto API · AES-GCM 256-bit`):**
+  - `src/utils/cryptoUtils.ts` + `src/types/mindmap.ts`: `EncryptedBranchPayload` (`PBKDF2` SHA-256 `100,000` iteraciones, `salt` 16 bytes, `AES-GCM` 256-bit, `iv` 12 bytes), `extractBranchSecret` y `restoreBranchSecret`.
+  - `src/hooks/useMindMapStore.ts` + `src/components/Modals/PasswordModal.tsx`: acciones `lockBranchWithPassword` y `unlockBranchWithPassword`, modal con confirmación y advertencia explícita de recuperación imposible si se olvida la contraseña (nunca se guarda en `localStorage`).
+  - `NodeHeaderRow.tsx` + `CanvasContextMenu.tsx`: badge interactivo **`Cifrada`** 🔒 para desbloquear y acción **`Bloquear con Contraseña` / `Desbloquear Rama`** en la pestaña `Enlace`.
+- **`#16` Pestañas múltiples y Vista Dividida (`Split view`):**
+  - `src/hooks/useMindMapStore.ts`: `openTabs`, `activeTabId`, `isSplitView`, `splitRatio`, `secondaryTabId`, `openMapInNewTab`, `switchTab`, `closeTab`, `toggleSplitView`, `setSplitRatio` y `setSecondaryTabId` (sincronizando ediciones del mapa activo).
+  - `src/components/organisms/WorkspaceTabsBar.tsx` + `MainEditorLayout.tsx` + `UnifiedTopBar.tsx` + `SavedMapsModal.tsx` + `App.tsx`: barra compacta de pestañas (visible cuando hay `≥ 2` pestañas o `Split view`), botón **`Nueva Pestaña`**, botón **`Abrir en nueva pestaña`** en `SavedMapsModal`, toggle **`Vista Dividida`** y divisor arrastrable entre el mapa activo y un segundo `MindMapCanvas` seleccionable.
+- **`#18` Editor de Atajos Personalizables:**
+  - `src/utils/shortcutsRegistry.ts`: única fuente de verdad (`20` atajos configurables, persistencia `freemind_custom_shortcuts_v1`, presets `FreeMind Studio` y `Freeplane Classic`, detección de conflictos y evento `freemind-shortcuts-changed`).
+  - `src/hooks/useKeyboardShortcuts.ts` + `src/components/Modals/ShortcutsModal.tsx`: escucha dinámica de atajos personalizados, captura interactiva de teclas, aviso de conflicto con intercambio en 1 clic y botón **`Restablecer por defecto`**.
+- **Pruebas:** creados `cryptoUtils.test.ts`, `shortcutsRegistry.test.ts` y `workspaceTabs.test.ts`.
+- **Docs:** actualizados `doc/PLAN_MEJORAS_V3.md`, `doc/COMPARATIVA_FREEPLANE.md` y `doc/FEATURE_TREE.md` (cero resúmenes).
+
+---
+
 ## 📌 [Fase 5.4.3] — 2026-12-30: `Tareas del Mapa` movido a subpanel en la pestaña `Texto`
 
 ### 🎯 Objetivo y Motivación

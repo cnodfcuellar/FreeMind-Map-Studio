@@ -220,6 +220,22 @@ export interface MindNodeBase {
   cloud?: NodeCloud;
   dueDate?: string; // v3.4 #14: ISO YYYY-MM-DD
   taskCompleted?: boolean; // v3.4 #14
+  encryptedBranch?: EncryptedBranchPayload; // v3.5 #15: AES-GCM 256-bit local
+}
+
+export interface EncryptedBranchPayload {
+  alg: 'AES-GCM';
+  iterations: number;
+  salt: string;
+  iv: string;
+  ciphertext: string;
+}
+
+export interface MapTabItem {
+  id: string;
+  mapId: string;
+  title: string;
+  map: MindMap;
 }
 
 export type NodeJoinSeparator = '\n' | ' ' | ', ';

@@ -53,6 +53,7 @@ interface MindMapCanvasProps {
   onReparentNode: (draggedId: string, targetParentId: string) => void;
   onOpenNotePanel: (id: string) => void;
   onOpenConnectorModal: (fromId: string) => void;
+  onOpenPasswordModal?: (nodeId: string) => void;
   onToggleCloud: (nodeId: string) => void;
   onCopyNode: (id: string) => void;
   onCopySingleNode?: (id: string) => void;
@@ -92,6 +93,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
   onReparentNode,
   onOpenNotePanel,
   onOpenConnectorModal,
+  onOpenPasswordModal,
   onToggleCloud,
   onCopyNode,
   onCopySingleNode,
@@ -1504,6 +1506,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   onMeasuredSize={handleNodeMeasuredSize}
                   onToggleBodyCollapsed={storeToggleBodyCollapsed}
                   onNavigateInternalLink={handleNavigateInternalLink}
+                  onOpenPasswordModal={onOpenPasswordModal}
                   formulaResult={
                     isFormulaText(node.text) ? evaluateNodeFormula(node.id, mindMap) : undefined
                   }
@@ -1881,6 +1884,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
         onSetLinkAnchor={(id) => storeSetLinkAnchorNodeId(id)}
         onLinkToAnchor={(id) => storeLinkNodeToAnchor(id)}
         onToggleMinimized={(id) => storeToggleMinimized(id)}
+        onOpenPasswordModal={onOpenPasswordModal}
       />
     </>
   );

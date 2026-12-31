@@ -3,6 +3,7 @@ import React from 'react';
 export interface MainEditorLayoutProps {
   menuBar?: React.ReactNode;
   toolBar?: React.ReactNode;
+  tabsBar?: React.ReactNode;
   filterBar?: React.ReactNode;
   canvas: React.ReactNode;
   toolPanel?: React.ReactNode;
@@ -21,6 +22,7 @@ export interface MainEditorLayoutProps {
 export const MainEditorLayout: React.FC<MainEditorLayoutProps> = ({
   menuBar,
   toolBar,
+  tabsBar,
   filterBar,
   canvas,
   toolPanel,
@@ -42,6 +44,9 @@ export const MainEditorLayout: React.FC<MainEditorLayoutProps> = ({
 
       {/* 2. Main ToolBar */}
       {!isPresentationMode && toolBar}
+
+      {/* 2b. Optional Workspace Tabs Bar (v3.5 #16) */}
+      {!isPresentationMode && tabsBar}
 
       {/* 3. Filter Bar (Collapsible) */}
       {!isPresentationMode && isFilterBarOpen && filterBar}

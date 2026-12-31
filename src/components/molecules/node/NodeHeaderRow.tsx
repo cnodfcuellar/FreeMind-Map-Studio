@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import type { MindNode, MindMapTheme } from '../../../types/mindmap';
 import { renderNodeIcon } from '../../../utils/iconMap';
-import { GripVertical, Pin, ChevronDown, ChevronRight } from 'lucide-react';
+import { GripVertical, Pin, ChevronDown, ChevronRight, Lock } from 'lucide-react';
 import { NodeImagesBlock } from './NodeImagesBlock';
 import { getImagesForSlot } from '../../../utils/nodeImages';
 import { MathText } from '../../atoms/MathText';
@@ -40,6 +40,8 @@ export interface NodeHeaderRowProps {
   formulaResult?: FormulaResult;
   /** v3.4 #12: Resultado de fórmula segura si node.body contiene fórmula (=...). */
   bodyFormulaResult?: FormulaResult;
+  /** v3.5 #15: Abrir diálogo de contraseña para desbloquear rama cifrada. */
+  onOpenPasswordModal?: (id: string) => void;
 }
 
 /**
@@ -117,6 +119,7 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
   onNavigateInternalLink,
   formulaResult,
   bodyFormulaResult,
+  onOpenPasswordModal,
 }) => {
   const renderRichText = (text: string) => (
     <MathText text={text} onNavigateInternalLink={onNavigateInternalLink} />
@@ -327,6 +330,21 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
                   >
                     {numberPrefix}
                   </span>
+                )}
+                {node.encryptedBranch && (
+                  <button
+                    type="button"
+                    title="Rama cifrada (AES-GCM) — clic para desbloquear"
+                    aria-label="Desbloquear rama cifrada"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenPasswordModal?.(node.id);
+                    }}
+                    className="inline-flex items-center gap-0.5 mr-1.5 px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40 text-[9.5px] font-bold align-middle cursor-pointer hover:bg-amber-500/30"
+                  >
+                    <Lock className="w-2.5 h-2.5" />
+                    <span>Cifrada</span>
+                  </button>
                 )}
                 {node.minimized ? (
                   <span className="inline-flex items-center gap-1 max-w-[160px]">

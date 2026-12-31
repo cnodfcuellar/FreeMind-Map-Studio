@@ -78,15 +78,15 @@
     ![12 — Fórmulas calculadas tipo hoja de cálculo](img/comparativa-freeplane/12-formulas-calculadas.svg)
 14. **✅ Implementado (`v3.4 #13`) — Buscar y Reemplazar (`Ctrl+H`) + Filtros compuestos guardables (`AND`/`OR`) + modo `Ocultar`:** reemplazo masivo en 1 snapshot de Undo, constructor de reglas, presets en `localStorage` (`freemind_saved_filters_v1`) y podado temporal de ramas en `MindMapCanvas`.
     ![13 — Buscar/Reemplazar y Filtros compuestos](img/comparativa-freeplane/13-buscar-reemplazar-y-filtros.svg)
-15. **✅ Implementado (`v3.4 #14`) — Fechas límite y Gestión de Tareas (`TasksModal`):** campo `dueDate` + `taskCompleted`, badges de estado en lienzo (rojo/ámbar/verde), filtro `Con Fecha` + `Vencimiento`, botón `Tareas` con badge de vencidas y modal consolidado.
+15. **✅ Implementado (`v3.4 #14`) — Fechas límite y Gestión de Tareas (`ContentTab → Tareas del Mapa`):** campo `dueDate` + `taskCompleted`, badges de estado en lienzo (rojo/ámbar/verde), filtro `Con Fecha` + `Vencimiento` y subpanel consolidado en la pestaña `Texto`.
     ![14 — Fechas límite y gestor de tareas](img/comparativa-freeplane/14-fechas-limite-y-tareas.svg)
-16. **Protección con contraseña (Web Crypto API — AES-GCM):** cifrar una rama sensible o el mapa completo localmente.
+16. **✅ Implementado (`v3.5 #15`) — Protección con contraseña (Web Crypto API — AES-GCM 256-bit):** cifrado/descifrado local por rama (`PBKDF2` SHA-256 `100,000` iteraciones), modal `PasswordModal`, badge 🔒 `Cifrada` y opción en menú contextual.
     ![15 — Protección con contraseña (AES-GCM)](img/comparativa-freeplane/15-proteccion-contrasena-aes.svg)
-17. **Múltiples pestañas de mapas abiertos y Vista Dividida (`Split view`):** comparar dos mapas o trabajar en dos zonas de un mapa grande a la vez.
+17. **✅ Implementado (`v3.5 #16`) — Múltiples pestañas de mapas abiertos y Vista Dividida (`Split view`):** barra compacta `WorkspaceTabsBar`, apertura en pestaña desde `UnifiedTopBar` / `SavedMapsModal` y divisor arrastrable con segundo `MindMapCanvas`.
     ![16 — Pestañas múltiples y Vista Dividida](img/comparativa-freeplane/16-pestanas-y-vista-dividida.svg)
 18. **✅ Implementado (`v3.3 #17`) — Detalles colapsables por nodo (`bodyCollapsed`) + modo `Minimizar nodo` (tooltip en hover):** botón `▾`/`▸` en nodos con `body`, switch `Minimizar nodo (tooltip)` en `ContentTab`, opción `Minimizar Nodo / Restaurar Nodo` en menú contextual y tooltip flotante completo.
     ![17 — Detalles colapsables y Minimizar nodo](img/comparativa-freeplane/17-detalles-colapsables-y-tooltip.svg)
-19. **🟡 Parcial (`v3.0` conectó `Ctrl+S`/`F11`/`?`/`Ctrl+-/0/+`, pendiente `v3.5 #18` personalización):** todos los atajos mostrados ya tienen listener real; falta la UI para reasignar atajos.
+19. **✅ Implementado (`v3.5 #18`) — Editor de Atajos Personalizables (`shortcutsRegistry.ts`):** `20` atajos editables por captura de tecla en `ShortcutsModal`, presets `FreeMind Studio` / `Freeplane Classic`, detección de conflictos con intercambio y persistencia `freemind_custom_shortcuts_v1`.
     ![18 — Atajos personalizables y conexión real](img/comparativa-freeplane/18-atajos-personalizables.svg)
 
 ### Prioridad Baja / No Aplica en Arquitectura Web Offline

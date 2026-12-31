@@ -1,5 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useMindMapStore } from './useMindMapStore';
+import {
+  loadShortcuts,
+  matchesShortcutCombo,
+  SHORTCUTS_CHANGED_EVENT,
+  type ShortcutId,
+} from '../utils/shortcutsRegistry';
 
 interface UseKeyboardShortcutsProps {
   isAnyModalOpen: boolean;
@@ -48,13 +54,25 @@ export function useKeyboardShortcuts({
     handlePasteFormat,
   } = useMindMapStore();
 
+  const [shortcuts, setShortcuts] = useState<Record<ShortcutId, string>>(() => loadShortcuts());
+
+  useEffect(() => {
+    const sync = () => setShortcuts(loadShortcuts());
+    window.addEventListener(SHORTCUTS_CHANGED_EVENT, sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(SHORTCUTS_CHANGED_EVENT, sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const activeEl = document.activeElement;
       const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
 
-      // Command Palette (Ctrl + K / Cmd + K)
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      // Command Palette (siempre accesible incluso escribiendo)
+      if (matchesShortcutCombo(e, shortcuts.commandPalette)) {
         e.preventDefault();
         if (isTyping) {
           (activeEl as HTMLElement).blur();
@@ -80,59 +98,54 @@ export function useKeyboardShortcuts({
         return;
       }
 
-      // Save Map (Ctrl + S / Cmd + S)
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      if (matchesShortcutCombo(e, shortcuts.save)) {
         e.preventDefault();
         onSaveMap?.();
         return;
       }
 
-      // Fullscreen toggle (F11)
-      if (e.key === 'F11') {
+      if (matchesShortcutCombo(e, shortcuts.fullscreen)) {
         e.preventDefault();
         onToggleFullscreen?.();
         return;
       }
 
-      // Shortcuts help modal (?)
-      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (matchesShortcutCombo(e, shortcuts.shortcuts)) {
         e.preventDefault();
         onOpenShortcuts?.();
         return;
       }
 
-      // Presentation Mode toggle (F5)
-      if (e.key === 'F5') {
+      if (matchesShortcutCombo(e, shortcuts.presentation)) {
         e.preventDefault();
         setIsPresentationMode((p) => !p);
         return;
       }
 
-      // Presentation Mode active guard
       if (isPresentationMode) return;
 
-      // Undo / Redo
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      // Undo / Redo (además de Ctrl+Shift+Z estándar)
+      if (matchesShortcutCombo(e, shortcuts.undo)) {
         e.preventDefault();
-        if (e.shiftKey) handleRedo();
-        else handleUndo();
+        handleUndo();
         return;
       }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+      if (
+        matchesShortcutCombo(e, shortcuts.redo) ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z')
+      ) {
         e.preventDefault();
         handleRedo();
         return;
       }
 
-      // History Timeline (Ctrl + Shift + H / Cmd + Shift + H)
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'h') {
+      if (matchesShortcutCombo(e, shortcuts.historyTimeline)) {
         e.preventDefault();
         onOpenHistoryTimeline?.();
         return;
       }
 
-      // Find & Replace (Ctrl + H / Cmd + H)
-      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'h') {
+      if (matchesShortcutCombo(e, shortcuts.findReplace)) {
         e.preventDefault();
         onOpenFindReplace?.();
         return;
@@ -153,89 +166,103 @@ export function useKeyboardShortcuts({
         }
       }
 
-      // Select All Nodes (Ctrl + A / Cmd + A)
-      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'a') {
+      if (matchesShortcutCombo(e, shortcuts.selectAll)) {
         e.preventDefault();
         selectAllNodes();
         return;
       }
 
-      // Copy / Cut / Paste
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
+      if (matchesShortcutCombo(e, shortcuts.copy)) {
         e.preventDefault();
         handleCopyNode();
         return;
       }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'x') {
+      if (matchesShortcutCombo(e, shortcuts.cut)) {
         e.preventDefault();
         handleCutNode();
         return;
       }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') {
+      if (matchesShortcutCombo(e, shortcuts.paste)) {
         e.preventDefault();
         handlePasteNode();
         return;
       }
 
-      // Search & Filter (Ctrl + F)
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+      if (matchesShortcutCombo(e, shortcuts.filterBar)) {
         e.preventDefault();
         setIsFilterBarOpen((f) => !f);
         return;
       }
 
-      // Outline Side Panel Toggle (Alt + O)
-      if (e.altKey && e.key.toLowerCase() === 'o') {
+      if (matchesShortcutCombo(e, shortcuts.outline)) {
         e.preventDefault();
         setIsOutlineOpen((o) => !o);
         return;
       }
 
-      // ToolPanel Toggle (Alt + P)
-      if (e.altKey && e.key.toLowerCase() === 'p') {
+      if (matchesShortcutCombo(e, shortcuts.toolPanel)) {
         e.preventDefault();
         setIsToolPanelOpen((t) => !t);
         return;
       }
 
-      // Add Child (Tab / Insert)
-      if (e.key === 'Tab' || e.key === 'Insert') {
-        e.preventDefault();
-        handleAddChild();
-        return;
+      // Zoom keyboard shortcuts (Ctrl + =/+, Ctrl + -, Ctrl + 0)
+      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        if (e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          window.dispatchEvent(new CustomEvent('mindmap-zoom', { detail: 'in' }));
+          return;
+        }
+        if (e.key === '-' || e.key === '_') {
+          e.preventDefault();
+          window.dispatchEvent(new CustomEvent('mindmap-zoom', { detail: 'out' }));
+          return;
+        }
+        if (e.key === '0') {
+          e.preventDefault();
+          window.dispatchEvent(new CustomEvent('mindmap-zoom', { detail: 'reset' }));
+          return;
+        }
       }
 
-      // Add Sibling (Enter)
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        handleAddSibling();
-        return;
-      }
-
-      // Edit Text (F2)
-      if (e.key === 'F2') {
-        e.preventDefault();
+      if (matchesShortcutCombo(e, shortcuts.addChild) || (e.key === 'Insert' && shortcuts.addChild === 'Tab')) {
         if (selectedNodeId) {
-          setEditingNodeId(selectedNodeId);
+          e.preventDefault();
+          handleAddChild();
         }
         return;
       }
 
-      // Fold / Unfold (Space)
-      if (e.key === ' ') {
-        e.preventDefault();
-        handleToggleFold();
+      if (matchesShortcutCombo(e, shortcuts.addSibling)) {
+        if (selectedNodeId) {
+          e.preventDefault();
+          handleAddSibling();
+        }
         return;
       }
 
-      // Delete Node (Delete / Backspace)
-      if (e.key === 'Delete' || e.key === 'Backspace') {
-        e.preventDefault();
-        handleDeleteNode();
+      if (matchesShortcutCombo(e, shortcuts.deleteNode)) {
+        if (selectedNodeId && selectedNodeId !== mindMap.rootId) {
+          e.preventDefault();
+          handleDeleteNode();
+        }
         return;
       }
 
-      // Escape -> Exit Selection Mode & Select Root
+      if (matchesShortcutCombo(e, shortcuts.toggleFold)) {
+        if (selectedNodeId) {
+          e.preventDefault();
+          handleToggleFold();
+        }
+        return;
+      }
+
+      if (e.key === 'F2' && selectedNodeId) {
+        e.preventDefault();
+        setEditingNodeId(selectedNodeId);
+        return;
+      }
+
       if (e.key === 'Escape') {
         e.preventDefault();
         if (isSelectionMode) {
@@ -288,6 +315,7 @@ export function useKeyboardShortcuts({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [
+    shortcuts,
     selectedNodeId,
     mindMap,
     isPresentationMode,

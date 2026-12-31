@@ -235,7 +235,7 @@ El mayor salto estructural del proyecto: permitir **mapas híbridos** sin colisi
 
 ---
 
-## 7. Release `v3.5` — Seguridad Local, Multitarea y Personalización
+## 7. Release `v3.5` — Seguridad Local, Multitarea y Personalización (`✅ Completado`)
 
 ### 7.1. `#15` Protección con contraseña (`Web Crypto API · AES-GCM 256-bit`)
 - **Referencia visual:** ![15](img/comparativa-freeplane/15-proteccion-contrasena-aes.svg)

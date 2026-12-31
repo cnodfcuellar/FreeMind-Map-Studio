@@ -1,7 +1,7 @@
 import React from 'react';
 import { SavedMapMeta, getSavedMapsIndex, loadMapById, deleteMapById } from '../../utils/storage';
 import type { MindMap } from '../../types/mindmap';
-import { FolderOpen, Trash2, Clock, Plus, Map } from 'lucide-react';
+import { FolderOpen, Trash2, Clock, Plus, Map, ExternalLink } from 'lucide-react';
 import { ModalBackdrop } from '../atoms/ModalBackdrop';
 import { ModalHeader } from '../molecules/ModalHeader';
 import { Button } from '../atoms/Button';
@@ -11,6 +11,7 @@ interface SavedMapsModalProps {
   currentMapId: string;
   onClose: () => void;
   onSelectMap: (map: MindMap) => void;
+  onOpenInNewTab?: (map: MindMap) => void;
   onNewMap: () => void;
 }
 
@@ -19,6 +20,7 @@ export const SavedMapsModal: React.FC<SavedMapsModalProps> = ({
   currentMapId,
   onClose,
   onSelectMap,
+  onOpenInNewTab,
   onNewMap,
 }) => {
   const [mapsList, setMapsList] = React.useState<SavedMapMeta[]>([]);
@@ -110,16 +112,36 @@ export const SavedMapsModal: React.FC<SavedMapsModalProps> = ({
                   </div>
                 </div>
 
-                {!isCurrent && (
-                  <button
-                    type="button"
-                    title="Eliminar mapa"
-                    onClick={(e) => handleDelete(m.id, e)}
-                    className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition-colors cursor-pointer"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                )}
+                <div className="flex items-center gap-1 shrink-0">
+                  {onOpenInNewTab && (
+                    <button
+                      type="button"
+                      title="Abrir en nueva pestaña"
+                      aria-label={`Abrir ${m.title} en nueva pestaña`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const loaded = loadMapById(m.id);
+                        if (loaded) {
+                          onOpenInNewTab(loaded);
+                          onClose();
+                        }
+                      }}
+                      className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30 rounded-lg transition-colors cursor-pointer"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  {!isCurrent && (
+                    <button
+                      type="button"
+                      title="Eliminar mapa"
+                      onClick={(e) => handleDelete(m.id, e)}
+                      className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
               </div>
             );
           })

@@ -56,6 +56,7 @@ export interface NodeComponentProps {
   onNavigateInternalLink?: (href: string) => void;
   formulaResult?: FormulaResult;
   bodyFormulaResult?: FormulaResult;
+  onOpenPasswordModal?: (id: string) => void;
 }
 
 export const NodeComponent: React.FC<NodeComponentProps> = ({
@@ -86,6 +87,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
   onNavigateInternalLink,
   formulaResult,
   bodyFormulaResult,
+  onOpenPasswordModal,
 }) => {
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [editText, setEditText] = useState<string>(node.text);
@@ -335,6 +337,7 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         onFinishEditing={onFinishEditing}
         formulaResult={formulaResult}
         bodyFormulaResult={bodyFormulaResult}
+        onOpenPasswordModal={onOpenPasswordModal}
         onSplitAtCursor={onSplitAtCursor}
         onDragStart={onDragStart}
         isImageHidden={isImageHidden}
