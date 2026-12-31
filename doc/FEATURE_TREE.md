@@ -248,7 +248,7 @@ Interfaz actual de FreeMind Map Studio
 │   │   └── Eliminar [Supr] · Plegar/Desplegar [Espacio] · +1 (desplegar 1 nivel) · −1 (plegar 1 nivel) · Buscar [Ctrl+F] · Paleta [⌘K] · Modo Selección (Crosshair)
 │   └── Derecha:
 │       ├── [Auto-ordenar ▾]: Equilibrado · Compacto · Espacioso · Ajustar vista
-│       ├── [Vista ▾]: toggles de visibilidad global (Cuerpos · Imágenes · Etiquetas · Iconos · Enlaces) + Esquema / Panel
+│       ├── [Vista ▾]: toggles de visibilidad global (Cuerpos · Imágenes · Etiquetas · Iconos · Enlaces · Atributos) + Esquema / Panel
 │       ├── [Presentar ▾]: Clásica · Dinámica (Lienzo) · Elaborada 3D (Espacial)
 │       ├── [Exportar ▾]: menú unificado (ExportMenuItems → PDF · Imagen HD · Esquema · Diapositivas/Video · .mm/HTML/JSON)
 │       └── Botón tema UI: cicla Claro → Oscuro → Sepia (persiste en freemind_ui_theme_v1)
@@ -262,7 +262,7 @@ Interfaz actual de FreeMind Map Studio
 │   │   ├── Botón [+ Metadatos] / [Menos filtros] (despliega Fila 2)
 │   │   └── Badge contador de coincidencias · [Limpiar filtros] · [× Cerrar (Esc)]
 │   └── Fila 2 (metadatos avanzados desplegables):
-│       ├── 5 pills de presencia de contenido: Con Notas · Con Enlaces · Con Imágenes · En Nube · Con Iconos
+│       ├── 6 pills de presencia de contenido: Con Notas · Con Enlaces · Con Imágenes · En Nube · Con Iconos · Con Atributos
 │       ├── Selector de fecha (4 opciones): Cualquier Fecha · Modificados Hoy · Últimos 7 días · Último Mes
 │       └── Toggle [Árbol Contextual] (mantiene visible el camino de ancestros hasta la raíz)
 │
@@ -270,17 +270,15 @@ Interfaz actual de FreeMind Map Studio
 │   ├── Interacciones directas: paneo arrastrando el fondo · zoom con rueda centrado en el cursor ·
 │   │   drag-and-drop de nodos para re-parenting con protección anti-ciclos (isDescendant)
 │   ├── Nodos: clic selecciona · doble clic edita · hover muestra asa de arrastre, plegado (−/+) y botón +
-│   ├── Menú contextual de nodo (clic derecho; etiquetas dinámicas Nodo/Rama, auto-ajuste al viewport):
-│   │   ├── Agregar Nodo Hijo [Tab] · Agregar Nodo Hermano [Enter] · Editar Texto [F2]
-│   │   ├── Copiar Nodo/Rama [Ctrl+C] · Cortar Nodo/Rama [Ctrl+X] · Pegar como Hijo [Ctrl+V] · Pegar como Hermano
-│   │   ├── Crear Conector a otro nodo · Alternar Nube de Rama
-│   │   ├── Aplicar Estilo a Hijos · Aplicar Estilo a Hermanos (oculto en raíz) · Copiar/Pegar Formato [Alt+Shift+C/V]
-│   │   ├── Unir Nodos Seleccionados (≥2) · Dividir en Hijos [Alt+S] · Ordenar Hijos (A→Z / Progreso)
-│   │   ├── Desplegar +1 / Plegar −1 Nivel · Siempre Desplegado (pin verde) · Crear Nodo Resumen {
-│   │   ├── Hacer Nodo Flotante / Reincorporar · Restablecer Disposición de Rama · Modo Selección (Crosshair)
-│   │   └── Eliminar Nodo (oculto en raíz)
+│   ├── Menú contextual de nodo (clic derecho; rediseño híbrido B + C + Buscador en tokens --sp-* Claro/Oscuro/Sepia, ancho 296px, auto-ajuste al viewport):
+│   │   ├── Buscador superior ("Buscar acción...", autofocus al abrir): filtro global insensible a mayúsculas y tildes sobre todas las acciones visibles (incluyendo las 4 acciones de categoría "Rápidas": Agregar Nodo Hijo [Tab] · Agregar Nodo Hermano [Enter] · Editar Texto [F2] · Eliminar Nodo [Supr]); al escribir oculta fila de iconos y pestañas, muestra contador de resultados + categoría y soporta navegación por teclado (↑ / ↓ entre habilitados · Enter ejecuta y cierra · Esc limpia búsqueda o cierra menú · botón [×] "Limpiar búsqueda")
+│   │   ├── Fila de 7 iconos rápidos (visible cuando la búsqueda está vacía): [Hijo] ("Agregar Nodo Hijo (Tab)") · [Herm.] ("Agregar Nodo Hermano (Enter)") · [Editar] ("Editar Texto (F2)") · [Copiar] ("Copiar Rama/Nodo (Ctrl+C)") · [Cortar] ("Cortar Rama/Nodo (Ctrl+X)"; deshabilitado en raíz) · [Pegar] ("Pegar como Hijo (Ctrl+V)") · [Elim.] ("Eliminar Nodo (Supr)"; deshabilitado en raíz)
+│   │   ├── Pestaña 1 — Rama (por defecto): Desplegar +1 Nivel (si tiene hijos) · Plegar −1 Nivel (si tiene hijos) · Siempre Desplegado (si tiene hijos; badge "Activo") · Ordenar Hijos (A→Z) (si tiene hijos) · Ordenar Hijos (Progreso) (si tiene hijos) · Unir Nodos Seleccionados (N) (si ≥2 seleccionados) · Dividir en Hijos [Alt+S] (deshabilitado si no es divisible) · Crear Nodo Resumen { (condicional) · Hacer Nodo Flotante / Reincorporar al Árbol (oculto en raíz) · Restablecer Disposición de Rama (si tiene childLayout)
+│   │   ├── Pestaña 2 — Estilo: Alternar Nube de Rama · Copiar Formato [Alt+Shift+C] · Pegar Formato [Alt+Shift+V] (deshabilitado si no hay formato copiado) · Aplicar Estilo a Hijos · Aplicar Estilo a Hermanos (oculto en raíz)
+│   │   ├── Pestaña 3 — Enlace: Crear Conector a otro nodo · Fijar Ancla de Enlace (badge "Anclada" si el nodo actual es el ancla) · Enlazar hacia Ancla (si existe ancla distinta al nodo actual) · Minimizar Nodo / Restaurar Nodo · Modo Selección (badge "Activo" si está encendido)
+│   │   └── Pestaña 4 — Portap.: Copiar Rama / Copiar Nodo [Ctrl+C] · Copiar solo Nodo (si tiene hijos) · Cortar Rama / Cortar Nodo [Ctrl+X] (oculto en raíz) · Cortar solo Nodo (si tiene hijos y no es raíz) · Pegar como Hijo [Ctrl+V] · Pegar como Hermano (oculto en raíz)
 │   ├── Menú contextual en lienzo vacío:
-│   │   └── Agregar Rama Principal · Nuevo Nodo Flotante [Ctrl+Clic] · Crear Nodo Resumen { (condicional) · Modo Selección (Crosshair)
+│   │   └── Agregar Rama Principal · Nuevo Nodo Flotante [Ctrl+Clic] · Crear Nodo Resumen { (condicional) · Modo Selección (badge "Activo" si está encendido)
 │   ├── Barra flotante de selección múltiple (top-3, cuando Modo Selección o ≥2 nodos seleccionados):
 │   │   └── N seleccionados · [Unir (\n) | , (", ")] · [Resumen {] (si hermanos válidos) ·
 │   │       [Copiar estilo (Alt+Shift+C)] · [Pegar estilo (Alt+Shift+V)] · [Eliminar (Supr)] · [× Limpiar]
@@ -300,7 +298,7 @@ Interfaz actual de FreeMind Map Studio
 │       ├── Divisor punteado ámbar + cabecera colapsable: chevron desplegar/plegar · icono StickyNote · etiqueta "Nodos Flotantes" · badge contador · etiqueta "Sin numerar"
 │       └── Lista recursiva de cada nodo flotante raíz y sus descendientes (integrada con el buscador interno y clic para enfocar en el lienzo)
 │
-├── 🧭 ToolPanel (panel derecho; Alt+P — "Panel de Propiedades", botón ×, 6 pestañas y "Desplegar todo | Plegar todo")
+├── 🧭 ToolPanel (panel derecho; Alt+P — "Panel de Propiedades", conmutador [Básico | Avanzado] persistido en freemind_inspector_mode_v1, botón ×, 6 pestañas en Avanzado / 5 en Básico sin Nubes, y "Desplegar todo | Plegar todo")
 │   │
 │   ├── 📝 Texto (ContentTab.tsx — 4 secciones plegables)
 │   │   ├── 1. Título del Nodo
@@ -331,11 +329,16 @@ Interfaz actual de FreeMind Map Studio
 │   │   │   ├── Sliders: Ancho del bloque (60–500px, Agrupado) o Tamaño (28–240px) + Rotación (-45°..+45°, Por ranura)
 │   │   │   └── Subpanel Sombra en Imagen (Sombra #2) → Switch ON/OFF, 4 presets (Suave/Media/3D/Glow),
 │   │   │       Slider Desenfoque (2–24px) y ColorPicker
-│   │   └── 4. Metadatos
-│   │       ├── TagManager → input + Enter/Plus, chips con × y ojo hideTags
-│   │       ├── Input Enlace Web (https://, mailto:, #nodeId) + ojo hideLink
-│   │       ├── Slider Progreso (0–100%, step 5, Reset) + ojo hideProgress
-│   │       └── Conteo de Iconos activos + ojo hideIcons + [Abrir Galería de Iconos]
+│   │   ├── 4. Metadatos
+│   │   │   ├── TagManager → input + Enter/Plus, chips con × y ojo hideTags
+│   │   │   ├── Input Enlace Web (https://..., #nodeId, map:id#nodeId) + ojo hideLink + selector rápido "Enlazar a nodo interno..."
+│   │   │   ├── Switch Minimizar nodo (tooltip): trunca título a 160px con "•••" y muestra tooltip completo en hover
+│   │   │   ├── Slider Progreso (0–100%, step 5, Reset) + ojo hideProgress
+│   │   │   └── Conteo de Iconos activos + ojo hideIcons + [Abrir Galería de Iconos]
+│   │   └── 5. Atributos (Clave = Valor) (v3.3 #10; oculto en modo Básico)
+│   │       ├── Cabecera: ojo hideAttributes (mostrar/ocultar tabla en lienzo) + badge contador
+│   │       ├── Por fila: input Clave · "=" · input Valor (texto/number/date según tipo) · selector Tipo (Texto · Número · Fecha · Enlace) · [↑ Subir] · [↓ Bajar] · [Eliminar]
+│   │       └── Botón [+ Añadir atributo] (sincronizado con <attribute NAME VALUE TYPE/> en .mm, tabla Markdown y FilterBar)
 │   │
 │   ├── 🎨 Estilos (FormatTab.tsx — 5 secciones plegables)
 │   │   ├── 1. Forma Geométrica
@@ -384,14 +387,18 @@ Interfaz actual de FreeMind Map Studio
 │   │   │   ├── Sombra de Rama Local (Sombra #5) → Switch ON/OFF, 3 presets (Suave/3D/Glow),
 │   │   │   │   Slider Desenfoque (1–20px), Desplazamiento Y (0–16px) y ColorPicker
 │   │   │   └── Propagación en lote: [Aplicar Estilo a Hijos] (DFS) · [Aplicar Estilo a Hermanos]
-│   │   └── 5. Disposición de Hijos y Numeración (v3.2 #11 y #07 — ChildLayoutSelector mode="branch")
-│   │       ├── Cabecera de herencia: badge [Hereda: <layout global>] o botón [↶ Heredar] (limpia childLayout de la rama)
-│   │       ├── Dirección de esta rama (cuadrícula 4×2):
-│   │       │   ├── Izquierda (left) · Derecha (right) · Ambos ↔ (both) · Ambos ↕ (both-vertical)
-│   │       │   └── Arriba ↑ (up) · Abajo ↓ (down) · Árbol ↑ (tree-up) · Árbol ↓ (tree-down)
-│   │       ├── Alineación del padre (oculta en Árbol ↑ / Árbol ↓): Inicio (start) · Centro (center) · Fin (end)
-│   │       ├── Densidad (filas / columnas; solo en left, right, up, down): Simple (1×) · Doble (2×)
-│   │       └── Numeración de esta rama (5 botones): Her. (heredar) · No (none) · 1.2 (decimal) · I.II (roman) · A.B (letters)
+│   │   ├── 5. Disposición de Hijos y Numeración (v3.2 #11 y #07 — ChildLayoutSelector mode="branch")
+│   │   │   ├── Cabecera de herencia: badge [Hereda: <layout global>] o botón [↶ Heredar] (limpia childLayout de la rama)
+│   │   │   ├── Dirección de esta rama (cuadrícula 4×2):
+│   │   │   │   ├── Izquierda (left) · Derecha (right) · Ambos ↔ (both) · Ambos ↕ (both-vertical)
+│   │   │   │   └── Arriba ↑ (up) · Abajo ↓ (down) · Árbol ↑ (tree-up) · Árbol ↓ (tree-down)
+│   │   │   ├── Alineación del padre (oculta en Árbol ↑ / Árbol ↓): Inicio (start) · Centro (center) · Fin (end)
+│   │   │   ├── Densidad (filas / columnas; solo en left, right, up, down): Simple (1×) · Doble (2×)
+│   │   │   └── Numeración de esta rama (5 botones): Her. (heredar) · No (none) · 1.2 (decimal) · I.II (roman) · A.B (letters)
+│   │   └── 6. Estilos Nombrados y por Nivel (v3.3 #06b)
+│   │       ├── Crear estilo desde selección: input nombre + botón [Guardar] (usa extractNodeStyleBundle)
+│   │       ├── Lista de estilos guardados: botón aplicar (1 clic sobre nodo o selección múltiple) + botón [×] eliminar
+│   │       └── Estilos por nivel ("Capturar estilo para nivel:"): 4 botones capturar/actualizar [Raíz] · [N1] · [N2] · [N3+] (muestran visto ✓ si tienen plantilla guardada; el clic actualiza el estilo con el nodo actual y, cuando están marcados, muestran botón [×] interior a la derecha "Quitar estilo de Raíz / N1 / N2 / N3+" para quitar solo ese nivel con Undo/Redo) + fila de acciones con [Aplicar por Nivel al Mapa] (deshabilitado si no hay ningún nivel guardado) + [Limpiar] (deshabilitado si no hay ningún nivel guardado; borra todos los estilos por nivel con Undo/Redo)
 │   │
 │   ├── 📒 Notas (NotesTab.tsx)
 │   │   ├── Toggle "Mostrar en Nodo" (showNoteInline: render Markdown inline vs tooltip)

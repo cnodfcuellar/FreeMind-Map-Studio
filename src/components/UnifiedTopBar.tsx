@@ -100,7 +100,7 @@ export interface UnifiedTopBarProps {
   onToggleSelectionMode?: () => void;
   onAutoArrange?: (mode: 'balanced' | 'compact' | 'spacious' | 'fit') => void;
   onToggleGlobalVisibility?: (
-    key: 'hideAllBodies' | 'hideAllImages' | 'hideAllTags' | 'hideAllIcons' | 'hideAllLinks'
+    key: 'hideAllBodies' | 'hideAllImages' | 'hideAllTags' | 'hideAllIcons' | 'hideAllLinks' | 'hideAllAttributes'
   ) => void;
   onToggleOutline: () => void;
   onToggleToolPanel: () => void;
@@ -213,7 +213,8 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
       mindMap?.hideAllImages ||
       mindMap?.hideAllTags ||
       mindMap?.hideAllIcons ||
-      mindMap?.hideAllLinks
+      mindMap?.hideAllLinks ||
+      mindMap?.hideAllAttributes
   );
 
   const canDeleteSelected = Boolean(selectedNode && selectedNode.parentId !== null);
@@ -911,6 +912,7 @@ export const UnifiedTopBar: React.FC<UnifiedTopBarProps> = ({
                 { key: 'hideAllTags' as const, label: 'Etiquetas (#Tags)', Icon: Tag, color: 'text-amber-600', badge: 'bg-amber-100 text-amber-700' },
                 { key: 'hideAllIcons' as const, label: 'Iconos temáticos', Icon: Sparkles, color: 'text-blue-600', badge: 'bg-blue-100 text-blue-700' },
                 { key: 'hideAllLinks' as const, label: 'Insignias de enlace', Icon: Link, color: 'text-cyan-600', badge: 'bg-cyan-100 text-cyan-700' },
+                { key: 'hideAllAttributes' as const, label: 'Atributos (clave=valor)', Icon: FileText, color: 'text-indigo-600', badge: 'bg-indigo-100 text-indigo-700' },
               ].map((item) => {
                 const isHidden = Boolean(mindMap?.[item.key]);
                 return (

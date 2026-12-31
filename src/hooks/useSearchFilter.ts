@@ -17,6 +17,7 @@ export function isFilterActive(filterOptions: FilterOptions): boolean {
   if (filterOptions.hasImage) return true;
   if (filterOptions.hasCloud) return true;
   if (filterOptions.hasIcon) return true;
+  if (filterOptions.hasAttributes) return true;
   if (filterOptions.dateFilter && filterOptions.dateFilter !== 'all') return true;
   return false;
 }
@@ -35,13 +36,16 @@ export function useSearchFilter(mindMap: MindMap, filterOptions: FilterOptions) 
     (Object.values(mindMap.nodes || {}) as MindNode[]).forEach((n) => {
       let isMatch = true;
 
-      // 1. Text Query (título, nota markdown, cuerpo/subtexto o etiquetas)
+      // 1. Text Query (título, nota markdown, cuerpo/subtexto, etiquetas o atributos clave=valor)
       if (q) {
         const textMatch = n.text?.toLowerCase().includes(q);
         const bodyMatch = n.body?.toLowerCase().includes(q);
         const noteMatch = n.note?.toLowerCase().includes(q);
         const tagMatch = n.tags?.some((t) => t.toLowerCase().includes(q));
-        if (!textMatch && !bodyMatch && !noteMatch && !tagMatch) {
+        const attrMatch = n.attributes?.some(
+          (a) => a.key.toLowerCase().includes(q) || a.value.toLowerCase().includes(q)
+        );
+        if (!textMatch && !bodyMatch && !noteMatch && !tagMatch && !attrMatch) {
           isMatch = false;
         }
       }
@@ -100,6 +104,9 @@ export function useSearchFilter(mindMap: MindMap, filterOptions: FilterOptions) 
         isMatch = false;
       }
       if (filterOptions.hasIcon && (!n.icons || n.icons.length === 0)) {
+        isMatch = false;
+      }
+      if (filterOptions.hasAttributes && (!n.attributes || n.attributes.length === 0)) {
         isMatch = false;
       }
       if (filterOptions.icon && (!n.icons || !n.icons.includes(filterOptions.icon))) {

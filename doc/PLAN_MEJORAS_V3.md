@@ -163,7 +163,7 @@ El mayor salto estructural del proyecto: permitir **mapas híbridos** sin colisi
 
 ---
 
-## 5. Release `v3.3` — Estilos Reutilizables, Datos Estructurados y Enlaces Internos
+## 5. Release `v3.3` — Estilos Reutilizables, Datos Estructurados y Enlaces Internos (`✅ Completado`)
 
 ### 5.1. `#06b` Estilos nombrados reutilizables + Estilos por Nivel + Modo Básico/Avanzado
 - **Referencia visual:** ![06](img/comparativa-freeplane/06-estilos-nombrados-y-nivel.svg)

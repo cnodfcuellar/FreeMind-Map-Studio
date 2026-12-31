@@ -133,6 +133,20 @@ export function exportToMarkdown(
       lines.push(formattedBody);
     }
 
+    // Contenido adicional: Atributos clave = valor (v3.3 #10)
+    if (node.attributes && node.attributes.length > 0) {
+      const tablePad = indentSpace || '';
+      lines.push(`${tablePad}| Atributo | Valor |`);
+      lines.push(`${tablePad}| --- | --- |`);
+      node.attributes.forEach((attr) => {
+        if (attr.key || attr.value) {
+          lines.push(
+            `${tablePad}| ${attr.key.replace(/\|/g, '\\|')} | ${attr.value.replace(/\|/g, '\\|')} |`
+          );
+        }
+      });
+    }
+
     // Contenido adicional: Nota en bloque de cita
     if (includeNotes && node.note) {
       const notePrefix = indentSpace ? `${indentSpace}> ` : '> ';

@@ -1,8 +1,9 @@
 import React from 'react';
 import type { MindNode } from '../../../types/mindmap';
 import { MarkdownView } from '../../../utils/markdownRenderer';
-import { FileText, ExternalLink } from 'lucide-react';
+import { FileText, ExternalLink, Link2 } from 'lucide-react';
 import { NodeImagesBlock } from './NodeImagesBlock';
+import { isInternalLinkHref } from '../../../utils/internalLinks';
 
 export interface NodeBadgesBarProps {
   node: MindNode;
@@ -15,8 +16,10 @@ export interface NodeBadgesBarProps {
   isDarkNodeBackground: boolean;
   side?: string;
   onOpenNote: (id: string) => void;
+  onNavigateInternalLink?: (href: string) => void;
   globalVisibility?: {
     showAllNotesInline?: boolean;
+    hideAllAttributes?: boolean;
   };
   /** Acota tags/enlace/nota (ej. '68%' en hexágono). */
   contentMaxWidth?: string;
@@ -35,10 +38,19 @@ export const NodeBadgesBar: React.FC<NodeBadgesBarProps> = ({
   isDarkNodeBackground,
   side,
   onOpenNote,
+  onNavigateInternalLink,
   globalVisibility,
   contentMaxWidth,
   mediaMaxWidth,
 }) => {
+  const isInternalLink = isInternalLinkHref(node.link);
+  const handleLinkClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (isInternalLink && node.link && onNavigateInternalLink) {
+      e.preventDefault();
+      onNavigateInternalLink(node.link);
+    }
+  };
   const contentStyle: React.CSSProperties | undefined = contentMaxWidth
     ? { maxWidth: contentMaxWidth, marginLeft: 'auto', marginRight: 'auto' }
     : undefined;
@@ -75,13 +87,13 @@ export const NodeBadgesBar: React.FC<NodeBadgesBarProps> = ({
       {!isLinkHidden && node.link && (
         <a
           href={node.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={`Abrir enlace: ${node.link}`}
-          onClick={(e) => e.stopPropagation()}
+          target={isInternalLink ? undefined : '_blank'}
+          rel={isInternalLink ? undefined : 'noopener noreferrer'}
+          title={isInternalLink ? `Ir al nodo: ${node.link}` : `Abrir enlace: ${node.link}`}
+          onClick={handleLinkClick}
           className="shrink-0 p-0.5 text-slate-400 hover:text-blue-600 transition-colors"
         >
-          <ExternalLink className="w-3.5 h-3.5" />
+          {isInternalLink ? <Link2 className="w-3.5 h-3.5" /> : <ExternalLink className="w-3.5 h-3.5" />}
         </a>
       )}
 
@@ -112,21 +124,120 @@ export const NodeBadgesBar: React.FC<NodeBadgesBarProps> = ({
       <NodeImagesBlock node={node} slot="bottom" isImageHidden={isImageHidden} mediaStyle={mediaStyle} />
 
       {/* Dedicated Prominent Link Badge */}
-      {!isLinkHidden && node.link && node.link.trim().length > 0 && (
+      {!isLinkHidden && !node.minimized && node.link && node.link.trim().length > 0 && (
         <div className="w-full flex justify-center" style={contentStyle}>
         <a
           href={node.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={`Abrir enlace: ${node.link}`}
-          onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-sky-400 hover:bg-blue-600 hover:text-white border border-blue-500/20 text-[11px] font-semibold transition-all max-w-full truncate shadow-2xs z-10 select-none cursor-pointer"
+          target={isInternalLink ? undefined : '_blank'}
+          rel={isInternalLink ? undefined : 'noopener noreferrer'}
+          title={isInternalLink ? `Ir al enlace interno: ${node.link}` : `Abrir enlace: ${node.link}`}
+          onClick={handleLinkClick}
+          className={`inline-flex items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-md border text-[11px] font-semibold transition-all max-w-full truncate shadow-2xs z-10 select-none cursor-pointer ${
+            isInternalLink
+              ? 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-600 hover:text-white border-cyan-500/25'
+              : 'bg-blue-500/10 text-blue-600 dark:text-sky-400 hover:bg-blue-600 hover:text-white border-blue-500/20'
+          }`}
         >
-          <ExternalLink className="w-3 h-3 shrink-0" />
+          {isInternalLink ? <Link2 className="w-3 h-3 shrink-0" /> : <ExternalLink className="w-3 h-3 shrink-0" />}
           <span className="truncate">
             {node.link.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')}
           </span>
         </a>
+        </div>
+      )}
+
+      {/* Compact Attributes Table (v3.3 #10) */}
+      {!node.minimized &&
+        !node.hideAttributes &&
+        !globalVisibility?.hideAllAttributes &&
+        node.attributes &&
+        node.attributes.length > 0 && (
+          <div
+            style={contentStyle}
+            onClick={(e) => e.stopPropagation()}
+            className={`mt-1.5 w-full rounded-md border overflow-hidden text-[10px] ${
+              isDarkNodeBackground
+                ? 'border-white/20 bg-black/25 text-slate-100'
+                : 'border-slate-200/90 bg-slate-50/90 text-slate-700'
+            }`}
+          >
+            <table className="w-full border-collapse">
+              <tbody>
+                {node.attributes.map((attr) => {
+                  const isAttrLink =
+                    attr.type === 'link' ||
+                    isInternalLinkHref(attr.value) ||
+                    /^https?:\/\//i.test(attr.value || '');
+                  const attrInternal = isInternalLinkHref(attr.value);
+                  return (
+                    <tr
+                      key={attr.id}
+                      className={
+                        isDarkNodeBackground
+                          ? 'border-b last:border-b-0 border-white/10'
+                          : 'border-b last:border-b-0 border-slate-200/70'
+                      }
+                    >
+                      <td className="px-1.5 py-0.5 font-semibold opacity-80 whitespace-nowrap border-r border-current/10">
+                        {attr.key || '—'}
+                      </td>
+                      <td className="px-1.5 py-0.5 break-all">
+                        {isAttrLink && attr.value ? (
+                          <a
+                            href={attr.value}
+                            target={attrInternal ? undefined : '_blank'}
+                            rel={attrInternal ? undefined : 'noopener noreferrer'}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (attrInternal && onNavigateInternalLink) {
+                                e.preventDefault();
+                                onNavigateInternalLink(attr.value);
+                              }
+                            }}
+                            className="underline text-blue-600 dark:text-sky-300 cursor-pointer"
+                          >
+                            {attr.value}
+                          </a>
+                        ) : (
+                          attr.value || '—'
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+      {/* Minimized Node Full Hover Tooltip (v3.3 #17) */}
+      {node.minimized && isHovered && !isEditing && !isPresentationMode && (
+        <div
+          className={`absolute left-1/2 -translate-x-1/2 w-max min-w-[200px] max-w-[340px] bg-slate-900/95 text-slate-100 p-3 rounded-xl shadow-2xl border border-slate-700/80 backdrop-blur-md text-left z-50 pointer-events-none select-none ${
+            side === 'top' ? 'top-full mt-2' : 'bottom-full mb-2'
+          }`}
+        >
+          <div className="font-bold text-xs text-white mb-1">{node.text || 'Nuevo Nodo'}</div>
+          {node.body && <p className="text-[11px] text-slate-300 whitespace-pre-wrap mb-1">{node.body}</p>}
+          {node.note && (
+            <p className="text-[10px] text-amber-300/90 border-t border-slate-700/60 pt-1 mt-1 line-clamp-3">
+              {node.note}
+            </p>
+          )}
+          {node.attributes && node.attributes.length > 0 && (
+            <div className="border-t border-slate-700/60 pt-1 mt-1 space-y-0.5 text-[10px] text-slate-300">
+              {node.attributes.map((a) => (
+                <div key={a.id}>
+                  <span className="font-semibold text-indigo-300">{a.key}:</span> {a.value}
+                </div>
+              ))}
+            </div>
+          )}
+          {node.link && (
+            <div className="border-t border-slate-700/60 pt-1 mt-1 text-[10px] text-cyan-300 truncate">
+              {node.link}
+            </div>
+          )}
         </div>
       )}
 

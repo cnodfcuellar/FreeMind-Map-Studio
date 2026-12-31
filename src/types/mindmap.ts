@@ -405,6 +405,22 @@ export interface NodeEdgeConfig {
   edgeShadowColor?: string;
 }
 
+export type NodeAttributeType = 'text' | 'number' | 'date' | 'link';
+
+export interface NodeAttribute {
+  id: string;
+  key: string;
+  value: string;
+  type?: NodeAttributeType;
+}
+
+export interface NamedNodeStyle {
+  id: string;
+  name: string;
+  style: Partial<MindNode>;
+  isSystem?: boolean;
+}
+
 export interface NodeMetadataConfig {
   icons?: string[];
   iconPosition?: 'left' | 'top';
@@ -413,10 +429,12 @@ export interface NodeMetadataConfig {
   tags?: string[];
   progress?: number; // 0 to 100
   progressPosition?: 'left' | 'top';
-  link?: string; // URL, mailto:, #nodeId
+  link?: string; // URL, mailto:, #nodeId, map:<id>#<nodeId>
   note?: string; // Rich Markdown note
   showNoteInline?: boolean; // When true, displays the note inline below the body instead of only in tooltips
   details?: string; // Additional details
+  attributes?: NodeAttribute[]; // v3.3 #10: pares clave = valor estructurados
+  styleId?: string; // v3.3 #06b: referencia a NamedNodeStyle
 }
 
 export interface NodeVisibilityConfig {
@@ -426,6 +444,9 @@ export interface NodeVisibilityConfig {
   hideIcons?: boolean;
   hideLink?: boolean;
   hideProgress?: boolean;
+  hideAttributes?: boolean; // v3.3 #10
+  bodyCollapsed?: boolean; // v3.3 #17: pliega detalle (body) individualmente
+  minimized?: boolean; // v3.3 #17: modo compacto con tooltip completo
 }
 
 /**
@@ -553,11 +574,17 @@ export interface MindMap {
   hideAllTags?: boolean;
   hideAllIcons?: boolean;
   hideAllLinks?: boolean;
+  hideAllAttributes?: boolean; // v3.3 #10
   showAllNotesInline?: boolean;
 
   // v3.2: Nodos resumen (llave) y numeración automática jerárquica
   summaries?: SummaryNodeGroup[];
   autoNumbering?: AutoNumberingMode;
+
+  // v3.3 #06b: Estilos nombrados reutilizables y estilos automáticos por nivel
+  customStyles?: NamedNodeStyle[];
+  levelStylesEnabled?: boolean;
+  levelStyles?: Record<number, Partial<MindNode>>;
 
   // Presentation Mode (Mindomo-style Custom Frames & Storyboard)
   presentationSlides?: SlideFrame[];
@@ -666,6 +693,7 @@ export interface FilterOptions {
   hasImage?: boolean;
   hasCloud?: boolean;
   hasIcon?: boolean;
+  hasAttributes?: boolean; // v3.3 #10
   dateFilter?: DateFilterMode;
   showAncestors: boolean;
   showDescendants: boolean;

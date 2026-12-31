@@ -1,4 +1,4 @@
-import type { MindMap, MindNode, NodeChildLayout, NodeChildLayoutFlow, NodeShape } from '../types/mindmap';
+import type { MindMap, MindNode, NodeAttribute, NodeAttributeType, NodeChildLayout, NodeChildLayoutFlow, NodeShape } from '../types/mindmap';
 
 const VALID_CHILD_LAYOUT_FLOWS = new Set<NodeChildLayoutFlow>([
   'right',
@@ -119,6 +119,15 @@ export function exportToFreeplaneXML(mindMap: MindMap): string {
       childrenXML += `\n${indent}  <hook NAME="accessories/plugins/NodeNote.properties">\n${indent}    <text>${escapeXML(node.note)}</text>\n${indent}  </hook>`;
     }
 
+    // Attributes (v3.3 #10)
+    if (node.attributes && node.attributes.length > 0) {
+      node.attributes.forEach(attr => {
+        if (!attr.key && !attr.value) return;
+        const typeAttr = attr.type && attr.type !== 'text' ? ` TYPE="${escapeXML(attr.type)}"` : '';
+        childrenXML += `\n${indent}  <attribute NAME="${escapeXML(attr.key)}" VALUE="${escapeXML(attr.value)}"${typeAttr}/>`;
+      });
+    }
+
     // Children nodes
     if (node.children && node.children.length > 0) {
       node.children.forEach(childId => {
@@ -208,6 +217,24 @@ export function importFromFreeplaneXML(xmlString: string): MindMap {
     const noteEl = element.querySelector(':scope > hook[NAME*="NodeNote"] > text, :scope > hook > text');
     const note = noteEl?.textContent || undefined;
 
+    // Parse attributes (v3.3 #10)
+    const attributeEls = element.querySelectorAll(':scope > attribute');
+    const attributes: NodeAttribute[] = [];
+    const validAttrTypes = new Set<NodeAttributeType>(['text', 'number', 'date', 'link']);
+    attributeEls.forEach((attrEl, idx) => {
+      const key = attrEl.getAttribute('NAME') || attrEl.getAttribute('name') || '';
+      const value = attrEl.getAttribute('VALUE') || attrEl.getAttribute('value') || '';
+      const rawType = (attrEl.getAttribute('TYPE') || attrEl.getAttribute('type') || 'text').toLowerCase() as NodeAttributeType;
+      if (key || value) {
+        attributes.push({
+          id: `attr_${rawId}_${idx + 1}`,
+          key,
+          value,
+          type: validAttrTypes.has(rawType) ? rawType : 'text',
+        });
+      }
+    });
+
     const childElements = Array.from(element.querySelectorAll(':scope > node'));
     const childrenIds: string[] = [];
 
@@ -237,6 +264,7 @@ export function importFromFreeplaneXML(xmlString: string): MindMap {
       cloud,
       link: link || undefined,
       note: note || undefined,
+      attributes: attributes.length > 0 ? attributes : undefined,
     };
 
     nodes[rawId] = mindNode;
@@ -295,6 +323,15 @@ export function exportToMarkdown(mindMap: MindMap): string {
 
     if (node.note) {
       md += `${indent}  > ${node.note.replace(/\n/g, `\n${indent}  > `)}\n`;
+    }
+
+    if (node.attributes && node.attributes.length > 0) {
+      md += `${indent}  | Atributo | Valor |\n${indent}  | --- | --- |\n`;
+      node.attributes.forEach(attr => {
+        if (attr.key || attr.value) {
+          md += `${indent}  | ${attr.key.replace(/\|/g, '\\|')} | ${attr.value.replace(/\|/g, '\\|')} |\n`;
+        }
+      });
     }
 
     if (node.children && node.children.length > 0) {

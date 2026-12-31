@@ -37,6 +37,7 @@ export interface NodeComponentProps {
     hideAllTags?: boolean;
     hideAllIcons?: boolean;
     hideAllLinks?: boolean;
+    hideAllAttributes?: boolean;
     showAllNotesInline?: boolean;
   };
   onSelect: (id: string, e: React.MouseEvent) => void;
@@ -50,6 +51,8 @@ export interface NodeComponentProps {
   onDragStart: (id: string, e: React.MouseEvent) => void;
   onDropOnNode: (draggedId: string, targetId: string) => void;
   onMeasuredSize?: (id: string, width: number, height: number) => void;
+  onToggleBodyCollapsed?: (id: string) => void;
+  onNavigateInternalLink?: (href: string) => void;
 }
 
 export const NodeComponent: React.FC<NodeComponentProps> = ({
@@ -76,6 +79,8 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
   onDragStart,
   onDropOnNode,
   onMeasuredSize,
+  onToggleBodyCollapsed,
+  onNavigateInternalLink,
 }) => {
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [editText, setEditText] = useState<string>(node.text);
@@ -334,20 +339,23 @@ export const NodeComponent: React.FC<NodeComponentProps> = ({
         contentMaxWidth={shape === 'hexagon' ? '68%' : isSquareRotated(node) ? '65%' : undefined}
         mediaMaxWidth={shape === 'hexagon' ? '96px' : isSquareRotated(node) ? '120px' : undefined}
         numberPrefix={numberPrefix}
+        onToggleBodyCollapsed={onToggleBodyCollapsed}
+        onNavigateInternalLink={onNavigateInternalLink}
       />
 
-      {/* 4. Badges Bar (Right Image, Bottom Image, Note icon/inline, Prominent Link, Tags, Tooltip) */}
+      {/* 4. Badges Bar (Right Image, Bottom Image, Note icon/inline, Prominent Link, Attributes, Tags, Tooltip) */}
       <NodeBadgesBar
         node={node}
         isHovered={isHovered}
         isEditing={isEditing}
         isPresentationMode={isPresentationMode}
-        isImageHidden={isImageHidden}
+        isImageHidden={isImageHidden || Boolean(node.minimized)}
         isLinkHidden={isLinkHidden}
-        isTagsHidden={isTagsHidden}
+        isTagsHidden={isTagsHidden || Boolean(node.minimized)}
         isDarkNodeBackground={isDarkBg}
         side={layout.side}
         onOpenNote={onOpenNote}
+        onNavigateInternalLink={onNavigateInternalLink}
         globalVisibility={globalVisibility}
         contentMaxWidth={shape === 'hexagon' ? '68%' : isSquareRotated(node) ? '65%' : undefined}
         mediaMaxWidth={shape === 'hexagon' ? '96px' : isSquareRotated(node) ? '120px' : undefined}

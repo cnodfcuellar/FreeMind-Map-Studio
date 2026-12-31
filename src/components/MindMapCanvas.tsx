@@ -30,6 +30,7 @@ import { CanvasPresentationHUD } from './organisms/canvas/CanvasPresentationHUD'
 import { CanvasContextMenu } from './organisms/canvas/CanvasContextMenu';
 import { calculateConnectorGeometry, computeConnectorShadowFilter } from '../utils/connectorUtils';
 import { computeNodeNumberingMap } from '../utils/nodeNumbering';
+import { parseInternalLink } from '../utils/internalLinks';
 import { useMindMapStore } from '../hooks/useMindMapStore';
 import { Merge, Paintbrush, ClipboardCheck, Trash2, X, Braces } from 'lucide-react';
 
@@ -130,6 +131,26 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
   const storeAddFreeNode = useMindMapStore((s) => s.handleAddFreeNode);
   const storeMoveFreeNode = useMindMapStore((s) => s.handleMoveFreeNode);
   const storeToggleFreeFloating = useMindMapStore((s) => s.handleToggleFreeFloating);
+  const storeLinkAnchorNodeId = useMindMapStore((s) => s.linkAnchorNodeId);
+  const storeSetLinkAnchorNodeId = useMindMapStore((s) => s.setLinkAnchorNodeId);
+  const storeLinkNodeToAnchor = useMindMapStore((s) => s.linkNodeToAnchor);
+  const storeNavigateToInternalNode = useMindMapStore((s) => s.navigateToInternalNode);
+  const storeNavigateToMapLink = useMindMapStore((s) => s.navigateToMapLink);
+  const storeToggleBodyCollapsed = useMindMapStore((s) => s.toggleNodeBodyCollapsed);
+  const storeToggleMinimized = useMindMapStore((s) => s.toggleNodeMinimized);
+
+  const handleNavigateInternalLink = React.useCallback(
+    (href: string) => {
+      const parsed = parseInternalLink(href);
+      if (!parsed) return;
+      if (parsed.kind === 'node') {
+        storeNavigateToInternalNode(parsed.nodeId);
+      } else if (parsed.kind === 'map-node') {
+        storeNavigateToMapLink(parsed.mapId, parsed.nodeId);
+      }
+    },
+    [storeNavigateToInternalNode, storeNavigateToMapLink]
+  );
 
   const numberingMap = React.useMemo(() => computeNodeNumberingMap(mindMap), [mindMap]);
   const canCreateSummary = React.useMemo(() => {
@@ -1454,12 +1475,15 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
                   isStaged={isStaged}
                   numberPrefix={numberingMap.get(node.id)}
                   onMeasuredSize={handleNodeMeasuredSize}
+                  onToggleBodyCollapsed={storeToggleBodyCollapsed}
+                  onNavigateInternalLink={handleNavigateInternalLink}
                   globalVisibility={{
                     hideAllBodies: mindMap.hideAllBodies,
                     hideAllImages: mindMap.hideAllImages,
                     hideAllTags: mindMap.hideAllTags,
                     hideAllIcons: mindMap.hideAllIcons,
                     hideAllLinks: mindMap.hideAllLinks,
+                    hideAllAttributes: mindMap.hideAllAttributes,
                     showAllNotesInline: mindMap.showAllNotesInline,
                   }}
                   onSelect={(id, e) => {
@@ -1818,6 +1842,10 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
           storeToggleFreeFloating(id, l ? { x: l.x, y: l.y } : contextCanvasPosRef.current);
         }}
         onResetChildLayout={(id) => storeUpdateNode(id, { childLayout: undefined })}
+        linkAnchorNodeId={storeLinkAnchorNodeId}
+        onSetLinkAnchor={(id) => storeSetLinkAnchorNodeId(id)}
+        onLinkToAnchor={(id) => storeLinkNodeToAnchor(id)}
+        onToggleMinimized={(id) => storeToggleMinimized(id)}
       />
     </>
   );

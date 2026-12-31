@@ -13,6 +13,7 @@ import {
   Calendar,
   SlidersHorizontal,
   GitBranch,
+  Table2,
 } from 'lucide-react';
 
 interface FilterBarProps {
@@ -128,6 +129,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               filterOptions.hasImage ||
               filterOptions.hasCloud ||
               filterOptions.hasIcon ||
+              filterOptions.hasAttributes ||
               filterOptions.dateFilter ||
               filterOptions.includeAncestors
                 ? 'bg-blue-900/50 border-blue-600 text-blue-300'
@@ -238,6 +240,19 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             >
               <Star className="w-3 h-3" />
               <span>Con Iconos</span>
+            </button>
+
+            {/* Has Attributes (v3.3 #10) */}
+            <button
+              onClick={() => onUpdateFilter({ hasAttributes: !filterOptions.hasAttributes })}
+              className={`flex items-center gap-1 px-2 py-0.5 rounded-md border transition-colors ${
+                filterOptions.hasAttributes
+                  ? 'bg-indigo-600 border-indigo-500 text-white font-medium shadow-xs'
+                  : 'bg-slate-800/80 border-slate-700/80 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Table2 className="w-3 h-3" />
+              <span>Con Atributos</span>
             </button>
           </div>
 

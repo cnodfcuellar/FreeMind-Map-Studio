@@ -56,15 +56,15 @@
    ![04 — Unir (Join) y Dividir (Split) nodos](img/comparativa-freeplane/04-unir-y-dividir-nodos.svg)
 5. **✅ Implementado (`v3.1`) — Ordenar hijos (`Sort children`):** criterios `alpha` (español numérico), `progress` y `date`, ascendente/descendente y recursivo opcional.
    ![05 — Ordenar hijos (Sort children)](img/comparativa-freeplane/05-ordenar-hijos.svg)
-6. **🟡 Parcial (`v3.1` completó `#06a`, pendiente `v3.3 #06b`) — Estilos nombrados reutilizables + Estilos por Nivel + Copiar/Pegar formato (`Alt+Shift+C` / `Alt+Shift+V`):** copiar/pegar formato ya está activo; faltan estilos nombrados y automáticos por nivel.
+6. **✅ Implementado (`v3.1 #06a` + `v3.3 #06b`) — Estilos nombrados reutilizables + Estilos por Nivel + Copiar/Pegar formato (`Alt+Shift+C` / `Alt+Shift+V`):** paleta de estilos nombrados, captura/aplicación por nivel (`Raíz`/`N1`/`N2`/`N3+`) y conmutador `Básico / Avanzado` en `ToolPanel`.
    ![06 — Estilos nombrados, por nivel y copiar formato](img/comparativa-freeplane/06-estilos-nombrados-y-nivel.svg)
 7. **✅ Implementado (`v3.2`) — Numeración automática jerárquica (`1.2.3`, `I.II`, `A.B`):** `nodeNumbering.ts` global o por rama sin mutar `node.text`.
    ![07 — Numeración automática jerárquica](img/comparativa-freeplane/07-numeracion-automatica.svg)
 8. **✅ Implementado (`v3.2`) — Nodos flotantes libres (`Free nodes / Post-it`):** botón en `[ + Hijo | ▾ ]`, `Ctrl/Cmd+Clic` en fondo vacío, asa de arrastre libre y reincorporación al soltar.
    ![08 — Nodos flotantes libres (Post-it)](img/comparativa-freeplane/08-nodos-flotantes-libres.svg)
-9. **⏳ Pendiente (`v3.3`) — Enlaces internos entre nodos (`#NodeID` / ancla / salto rápido) y múltiples enlaces en el texto:** hoy cada nodo solo admite 1 URL externa; falta enlazar un nodo con otro nodo del mismo mapa (o con otro mapa guardado en `localStorage`).
+9. **✅ Implementado (`v3.3 #09`) — Enlaces internos entre nodos (`#NodeID`, `node:<id>`, `map:<mapId>#<nodeId>`) y múltiples enlaces inline:** resolución con despliegue de ancestros y vuelo de cámara (`focusTarget`), selector rápido en `ContentTab`, ancla rápida en menú contextual y enlaces Markdown inline `[texto](url|#id)`.
    ![09 — Enlaces internos y múltiples enlaces](img/comparativa-freeplane/09-enlaces-internos.svg)
-10. **⏳ Pendiente (`v3.3`) — Atributos estructurados (`clave = valor`) en tabla dentro del nodo:** clave para mapas técnicos, presupuestos, fichas y fidelidad total al importar/exportar `.mm` de Freeplane.
+10. **✅ Implementado (`v3.3 #10`) — Atributos estructurados (`clave = valor`) en tabla dentro del nodo:** sección `Atributos (Clave = Valor)` en `ContentTab` (`Texto`/`Número`/`Fecha`/`Enlace`, reordenar y visibilidad), tabla compacta en lienzo, toggle global en `[Vista ▾]`, filtro `Con Atributos` en `FilterBar`, tabla Markdown y `<attribute NAME="..." VALUE="..."/>` en `.mm`.
     ![10 — Atributos estructurados (clave = valor)](img/comparativa-freeplane/10-atributos-clave-valor.svg)
 11. **✅ Implementado (`v3.2`) — Layout por Rama y Global (Mapas Híbridos / `Child Nodes Layout`):** motor recursivo de 2 pasadas (`hybridLayout.ts`), selector unificado Opción B (`4×2` + Alineación + Densidad `1×/2×`), reset global `Restablecer todo el árbol y ramas` y persistencia XML `CHILD_NODES_LAYOUT` en `.mm`.
     ![19 — Layout por Rama y Global (Mapas Híbridos)](img/comparativa-freeplane/19-layout-por-rama-hibrido.svg)
@@ -84,7 +84,7 @@
     ![15 — Protección con contraseña (AES-GCM)](img/comparativa-freeplane/15-proteccion-contrasena-aes.svg)
 17. **Múltiples pestañas de mapas abiertos y Vista Dividida (`Split view`):** comparar dos mapas o trabajar en dos zonas de un mapa grande a la vez.
     ![16 — Pestañas múltiples y Vista Dividida](img/comparativa-freeplane/16-pestanas-y-vista-dividida.svg)
-18. **Detalles colapsables por nodo + modo Minimizar nodo (tooltip en hover):** hoy `body` se muestra o se oculta globalmente, sin triángulo individual por nodo ni vista compacta en tooltip.
+18. **✅ Implementado (`v3.3 #17`) — Detalles colapsables por nodo (`bodyCollapsed`) + modo `Minimizar nodo` (tooltip en hover):** botón `▾`/`▸` en nodos con `body`, switch `Minimizar nodo (tooltip)` en `ContentTab`, opción `Minimizar Nodo / Restaurar Nodo` en menú contextual y tooltip flotante completo.
     ![17 — Detalles colapsables y Minimizar nodo](img/comparativa-freeplane/17-detalles-colapsables-y-tooltip.svg)
 19. **🟡 Parcial (`v3.0` conectó `Ctrl+S`/`F11`/`?`/`Ctrl+-/0/+`, pendiente `v3.5 #18` personalización):** todos los atajos mostrados ya tienen listener real; falta la UI para reasignar atajos.
     ![18 — Atajos personalizables y conexión real](img/comparativa-freeplane/18-atajos-personalizables.svg)

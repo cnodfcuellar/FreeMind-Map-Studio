@@ -1,9 +1,10 @@
 import React, { useRef, useEffect } from 'react';
 import type { MindNode, MindMapTheme } from '../../../types/mindmap';
 import { renderNodeIcon } from '../../../utils/iconMap';
-import { GripVertical, Pin } from 'lucide-react';
+import { GripVertical, Pin, ChevronDown, ChevronRight } from 'lucide-react';
 import { NodeImagesBlock } from './NodeImagesBlock';
 import { getImagesForSlot } from '../../../utils/nodeImages';
+import { isInternalLinkHref, parseInlineMarkdownLinks } from '../../../utils/internalLinks';
 
 export interface NodeHeaderRowProps {
   node: MindNode;
@@ -30,6 +31,10 @@ export interface NodeHeaderRowProps {
   mediaMaxWidth?: string;
   /** Prefijo numérico jerárquico renderizado sin mutar node.text (v3.2). */
   numberPrefix?: string;
+  /** v3.3 #17: Alternar colapso individual del detalle (body). */
+  onToggleBodyCollapsed?: (id: string) => void;
+  /** v3.3 #09: Navegación a enlace interno (#id / node:id / map:id#nodeId). */
+  onNavigateInternalLink?: (href: string) => void;
 }
 
 /**
@@ -103,7 +108,35 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
   contentMaxWidth,
   mediaMaxWidth,
   numberPrefix,
+  onToggleBodyCollapsed,
+  onNavigateInternalLink,
 }) => {
+  const renderRichText = (text: string) => {
+    if (!text.includes('](')) return text;
+    const segments = parseInlineMarkdownLinks(text);
+    return segments.map((seg, idx) => {
+      if (seg.type === 'text') return <React.Fragment key={idx}>{seg.value}</React.Fragment>;
+      const internal = isInternalLinkHref(seg.href);
+      return (
+        <a
+          key={idx}
+          href={seg.href}
+          target={internal ? undefined : '_blank'}
+          rel={internal ? undefined : 'noopener noreferrer'}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (internal && onNavigateInternalLink) {
+              e.preventDefault();
+              onNavigateInternalLink(seg.href);
+            }
+          }}
+          className="underline decoration-blue-400/70 text-blue-600 dark:text-sky-300 hover:text-blue-800 dark:hover:text-sky-200 cursor-pointer"
+        >
+          {seg.label}
+        </a>
+      );
+    });
+  };
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -291,30 +324,62 @@ export const NodeHeaderRow: React.FC<NodeHeaderRowProps> = ({
                     {numberPrefix}
                   </span>
                 )}
-                {node.text || 'Nuevo Nodo'}
+                {node.minimized ? (
+                  <span className="inline-flex items-center gap-1 max-w-[160px]">
+                    <span className="truncate">{node.text || 'Nuevo Nodo'}</span>
+                    <span className="text-[10px] opacity-60 shrink-0">•••</span>
+                  </span>
+                ) : (
+                  renderRichText(node.text || 'Nuevo Nodo')
+                )}
               </div>
 
               {/* Between Image(s) (between title and body) */}
-              <NodeImagesBlock node={node} slot="between" isImageHidden={isImageHidden} mediaStyle={mediaStyle} />
+              {!node.minimized && (
+                <NodeImagesBlock node={node} slot="between" isImageHidden={isImageHidden} mediaStyle={mediaStyle} />
+              )}
 
-              {/* Body (Cuerpo del nodo) */}
-              {!isBodyHidden && node.body && node.body.trim().length > 0 && (
-                <div
-                  className="mt-1 pt-0.5 leading-relaxed break-words whitespace-pre-wrap select-text border-t border-black/5 dark:border-white/5 w-full"
-                  style={{
-                    color: node.bodyColor || (isRoot ? 'rgba(255,255,255,0.88)' : (theme.nodeText ? `${theme.nodeText}cc` : '#475569')),
-                    fontSize: `${node.bodyFontSize || (isRoot ? 13 : 12)}px`,
-                    fontWeight: node.bodyBold ? 700 : 400,
-                    fontStyle: node.bodyItalic ? 'italic' : 'normal',
-                    textAlign: node.bodyAlign || (centeredShape ? 'center' : 'left'),
-                    fontFamily: node.bodyFontFamily || effectiveFontFamily,
-                    wordBreak: 'break-word',
-                    overflowWrap: 'break-word',
-                    hyphens: 'auto',
-                    textShadow: node.applyTextShadowToBody ? textShadowStyle : undefined,
-                  }}
-                >
-                  {node.body}
+              {/* Body (Cuerpo del nodo) + triángulo colapsable v3.3 #17 */}
+              {!isBodyHidden && !node.minimized && node.body && node.body.trim().length > 0 && (
+                <div className="mt-1 pt-0.5 border-t border-black/5 dark:border-white/5 w-full">
+                  {onToggleBodyCollapsed && (
+                    <button
+                      type="button"
+                      aria-label={node.bodyCollapsed ? 'Desplegar detalle' : 'Colapsar detalle'}
+                      title={node.bodyCollapsed ? 'Desplegar detalle' : 'Colapsar detalle'}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleBodyCollapsed(node.id);
+                      }}
+                      className="inline-flex items-center gap-0.5 text-[9.5px] opacity-60 hover:opacity-100 cursor-pointer mb-0.5"
+                    >
+                      {node.bodyCollapsed ? (
+                        <ChevronRight className="w-3 h-3" />
+                      ) : (
+                        <ChevronDown className="w-3 h-3" />
+                      )}
+                      <span>{node.bodyCollapsed ? 'Detalle oculto' : 'Detalle'}</span>
+                    </button>
+                  )}
+                  {!node.bodyCollapsed && (
+                    <div
+                      className="leading-relaxed break-words whitespace-pre-wrap select-text w-full"
+                      style={{
+                        color: node.bodyColor || (isRoot ? 'rgba(255,255,255,0.88)' : (theme.nodeText ? `${theme.nodeText}cc` : '#475569')),
+                        fontSize: `${node.bodyFontSize || (isRoot ? 13 : 12)}px`,
+                        fontWeight: node.bodyBold ? 700 : 400,
+                        fontStyle: node.bodyItalic ? 'italic' : 'normal',
+                        textAlign: node.bodyAlign || (centeredShape ? 'center' : 'left'),
+                        fontFamily: node.bodyFontFamily || effectiveFontFamily,
+                        wordBreak: 'break-word',
+                        overflowWrap: 'break-word',
+                        hyphens: 'auto',
+                        textShadow: node.applyTextShadowToBody ? textShadowStyle : undefined,
+                      }}
+                    >
+                      {renderRichText(node.body)}
+                    </div>
+                  )}
                 </div>
               )}
 

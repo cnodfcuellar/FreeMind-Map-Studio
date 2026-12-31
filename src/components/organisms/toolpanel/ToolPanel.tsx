@@ -96,9 +96,36 @@ export interface ToolPanelProps {
 }
 
 export type TabType = 'content' | 'format' | 'notes' | 'icons' | 'clouds' | 'theme';
+export type InspectorMode = 'basic' | 'advanced';
+
+const INSPECTOR_MODE_KEY = 'freemind_inspector_mode_v1';
 
 export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
   const store = useMindMapStore();
+  const [inspectorMode, setInspectorMode] = useState<InspectorMode>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = window.localStorage.getItem(INSPECTOR_MODE_KEY);
+        if (saved === 'basic' || saved === 'advanced') return saved;
+      } catch {
+        // ignore storage errors
+      }
+    }
+    return 'advanced';
+  });
+  const isBasicMode = inspectorMode === 'basic';
+
+  const handleSetInspectorMode = (mode: InspectorMode) => {
+    setInspectorMode(mode);
+    if (mode === 'basic' && activeTab === 'clouds') {
+      setActiveTab('format');
+    }
+    try {
+      window.localStorage.setItem(INSPECTOR_MODE_KEY, mode);
+    } catch {
+      // ignore storage errors
+    }
+  };
   const [activeTab, setActiveTab] = useState<TabType>(() => {
     if (typeof window !== 'undefined' && window.location?.search) {
       const p = new URLSearchParams(window.location.search).get('tab');
@@ -154,22 +181,58 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
   return (
     <aside className="w-84 bg-[var(--sp-bg)] border-l border-[var(--sp-border)] shadow-xl flex flex-col z-10 h-full overflow-hidden transition-all select-none">
       {/* 1. Header del panel */}
-      <div className="px-4 py-3 border-b border-[var(--sp-border)] flex items-center justify-between bg-[var(--sp-bg2)]">
-        <div className="flex items-center gap-2">
-          <Sliders className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-          <h2 className="font-semibold text-sm text-[var(--sp-text)]">Panel de Propiedades</h2>
+      <div className="px-3.5 py-2.5 border-b border-[var(--sp-border)] flex items-center justify-between gap-2 bg-[var(--sp-bg2)]">
+        <div className="flex items-center gap-2 min-w-0">
+          <Sliders className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+          <h2 className="font-semibold text-sm text-[var(--sp-text)] truncate">Panel de Propiedades</h2>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="p-1 text-[var(--sp-muted)] hover:text-[var(--sp-text)] rounded-lg hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <div
+            role="group"
+            aria-label="Modo del inspector"
+            className="inline-flex p-0.5 rounded-lg bg-[var(--sp-bg)] border border-[var(--sp-border)] text-[9.5px] font-semibold"
+          >
+            <button
+              type="button"
+              onClick={() => handleSetInspectorMode('basic')}
+              title="Muestra solo los controles esenciales"
+              className={`px-1.5 py-0.5 rounded-md transition-colors cursor-pointer ${
+                isBasicMode
+                  ? 'bg-blue-600 text-white shadow-2xs'
+                  : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
+              }`}
+            >
+              Básico
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSetInspectorMode('advanced')}
+              title="Muestra el inspector completo"
+              className={`px-1.5 py-0.5 rounded-md transition-colors cursor-pointer ${
+                !isBasicMode
+                  ? 'bg-blue-600 text-white shadow-2xs'
+                  : 'text-[var(--sp-muted)] hover:text-[var(--sp-text)]'
+              }`}
+            >
+              Avanzado
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1 text-[var(--sp-muted)] hover:text-[var(--sp-text)] rounded-lg hover:bg-[var(--sp-hover)] transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       {/* 2. Navegación de pestañas en grid / scroll adaptable */}
-      <div className="grid grid-cols-6 border-b border-[var(--sp-border)] bg-[var(--sp-bg2)] text-[11px] font-medium divide-x divide-[var(--sp-border)] select-none">
+      <div
+        className={`grid ${
+          isBasicMode ? 'grid-cols-5' : 'grid-cols-6'
+        } border-b border-[var(--sp-border)] bg-[var(--sp-bg2)] text-[11px] font-medium divide-x divide-[var(--sp-border)] select-none`}
+      >
         <button
           type="button"
           onClick={() => setActiveTab('content')}
@@ -222,19 +285,21 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
           <Smile className="w-3.5 h-3.5 mb-0.5" />
           <span className="truncate w-full text-center">Iconos</span>
         </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('clouds')}
-          title="Nubes de agrupación"
-          className={`flex flex-col items-center justify-center py-2 px-1 transition-all cursor-pointer ${
-            activeTab === 'clouds'
-              ? 'bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 shadow-2xs'
-              : 'text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
-          }`}
-        >
-          <Cloud className="w-3.5 h-3.5 mb-0.5" />
-          <span className="truncate w-full text-center">Nubes</span>
-        </button>
+        {!isBasicMode && (
+          <button
+            type="button"
+            onClick={() => setActiveTab('clouds')}
+            title="Nubes de agrupación"
+            className={`flex flex-col items-center justify-center py-2 px-1 transition-all cursor-pointer ${
+              activeTab === 'clouds'
+                ? 'bg-[var(--sp-bg)] text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 shadow-2xs'
+                : 'text-[var(--sp-muted)] hover:bg-[var(--sp-hover)] hover:text-[var(--sp-text)]'
+            }`}
+          >
+            <Cloud className="w-3.5 h-3.5 mb-0.5" />
+            <span className="truncate w-full text-center">Nubes</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setActiveTab('theme')}
@@ -262,6 +327,8 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
             {activeTab === 'content' && selectedNode && (
               <ContentTab
                 selectedNode={selectedNode}
+                mindMap={mindMap}
+                isBasicMode={isBasicMode}
                 onUpdateNode={onUpdateNode}
                 onOpenIconPackModal={props.onOpenIconPackModal}
                 onOpenVectorGalleryModal={props.onOpenVectorGalleryModal}
@@ -272,10 +339,19 @@ export const ToolPanel: React.FC<ToolPanelProps> = (props) => {
             {activeTab === 'format' && selectedNode && (
               <FormatTab
                 selectedNode={selectedNode}
+                mindMap={mindMap}
+                isBasicMode={isBasicMode}
                 globalLayout={layout}
                 onUpdateNode={onUpdateNode}
                 onApplyStyleToChildren={onApplyStyleToChildren}
                 onApplyStyleToSiblings={onApplyStyleToSiblings}
+                onCreateNamedStyle={store.createNamedStyleFromNode}
+                onApplyNamedStyle={store.applyNamedStyle}
+                onDeleteNamedStyle={store.deleteNamedStyle}
+                onSaveLevelStyle={store.saveLevelStyleFromNode}
+                onClearLevelStyle={store.clearLevelStyle}
+                onClearAllLevelStyles={store.clearAllLevelStyles}
+                onApplyLevelStylesToMap={store.applyLevelStylesToMap}
               />
             )}
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import type { MindNode, NodeImageGroupPreset } from '../../../types/mindmap';
+import type { MindMap, MindNode, NodeAttribute, NodeAttributeType, NodeImageGroupPreset } from '../../../types/mindmap';
 import { CollapsibleSection } from '../../atoms/CollapsibleSection';
 import { ColorPicker } from '../../atoms/ColorPicker';
 import { SliderInput } from '../../atoms/SliderInput';
@@ -40,10 +40,15 @@ import {
   ArrowRight,
   FoldVertical,
   Maximize2,
+  Minimize2,
+  Table2,
+  Plus,
 } from 'lucide-react';
 
 interface ContentTabProps {
   selectedNode: MindNode;
+  mindMap?: MindMap;
+  isBasicMode?: boolean;
   onUpdateNode: (nodeId: string, updates: Partial<MindNode>) => void;
   onOpenIconPackModal?: () => void;
   onOpenVectorGalleryModal?: (options?: { mode?: 'add' | 'replace'; slotIndex?: number }) => void;
@@ -52,6 +57,8 @@ interface ContentTabProps {
 
 export const ContentTab: React.FC<ContentTabProps> = ({
   selectedNode,
+  mindMap,
+  isBasicMode = false,
   onUpdateNode,
   onOpenIconPackModal,
   onOpenVectorGalleryModal,
@@ -62,6 +69,7 @@ export const ContentTab: React.FC<ContentTabProps> = ({
     body: false,
     image: false,
     metadata: false,
+    attributes: false,
   });
 
   const [isVectorGalleryOpen, setIsVectorGalleryOpen] = React.useState(false);
@@ -163,8 +171,17 @@ export const ContentTab: React.FC<ContentTabProps> = ({
       body: expand,
       image: expand,
       metadata: expand,
+      attributes: expand,
     });
   };
+
+  const nodeAttributes: NodeAttribute[] = selectedNode.attributes || [];
+  const internalLinkTargets = React.useMemo(() => {
+    if (!mindMap) return [];
+    return Object.values(mindMap.nodes)
+      .filter((n) => n.id !== selectedNode.id)
+      .map((n) => ({ id: n.id, text: (n.text || 'Nodo').replace(/\n/g, ' ').slice(0, 40) }));
+  }, [mindMap, selectedNode.id]);
 
   return (
     <div className="space-y-3.5">
@@ -283,21 +300,38 @@ export const ContentTab: React.FC<ContentTabProps> = ({
         icon={<FileText className="w-3.5 h-3.5" />}
         action={
           selectedNode.body ? (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onUpdateNode(selectedNode.id, { hideBody: !selectedNode.hideBody });
-              }}
-              title={selectedNode.hideBody ? 'Mostrar cuerpo en el lienzo' : 'Ocultar cuerpo en el lienzo'}
-              className={`p-1 rounded-md transition-colors cursor-pointer ${
-                selectedNode.hideBody
-                  ? 'bg-amber-100 text-amber-700 hover:bg-amber-200'
-                  : 'text-slate-400 hover:text-slate-600 hover:bg-slate-200/60'
-              }`}
-            >
-              {selectedNode.hideBody ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onUpdateNode(selectedNode.id, { bodyCollapsed: !selectedNode.bodyCollapsed });
+                }}
+                title={selectedNode.bodyCollapsed ? 'Desplegar detalle en el nodo' : 'Colapsar detalle en el nodo'}
+                className={`p-1 rounded-md transition-colors cursor-pointer ${
+                  selectedNode.bodyCollapsed
+                    ? 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200'
+                    : 'text-slate-400 hover:text-slate-600 hover:bg-slate-200/60'
+                }`}
+              >
+                <FoldVertical className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onUpdateNode(selectedNode.id, { hideBody: !selectedNode.hideBody });
+                }}
+                title={selectedNode.hideBody ? 'Mostrar cuerpo en el lienzo' : 'Ocultar cuerpo en el lienzo'}
+                className={`p-1 rounded-md transition-colors cursor-pointer ${
+                  selectedNode.hideBody
+                    ? 'bg-amber-100 text-amber-700 hover:bg-amber-200'
+                    : 'text-slate-400 hover:text-slate-600 hover:bg-slate-200/60'
+                }`}
+              >
+                {selectedNode.hideBody ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              </button>
+            </div>
           ) : undefined
         }
         badge={
@@ -926,12 +960,52 @@ export const ContentTab: React.FC<ContentTabProps> = ({
               <LinkIcon className="w-4 h-4 text-slate-400 shrink-0" />
               <input
                 type="text"
-                placeholder="https://ejemplo.com"
+                placeholder="https://..., #nodeId o map:id#nodeId"
                 value={selectedNode.link || ''}
                 onChange={(e) => onUpdateNode(selectedNode.id, { link: e.target.value || undefined })}
                 className="flex-1 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--sp-text)] placeholder:text-[var(--sp-muted)] outline-none focus:border-blue-500 shadow-2xs"
               />
             </div>
+            {internalLinkTargets.length > 0 && (
+              <select
+                aria-label="Enlazar a nodo interno"
+                value=""
+                onChange={(e) => {
+                  if (e.target.value) {
+                    onUpdateNode(selectedNode.id, { link: `#${e.target.value}` });
+                  }
+                }}
+                className="w-full bg-[var(--sp-input)] border border-[var(--sp-border)] rounded-lg px-2 py-1 text-[11px] text-[var(--sp-muted)] outline-none focus:border-blue-500 cursor-pointer"
+              >
+                <option value="">Enlazar a nodo interno...</option>
+                {internalLinkTargets.map((target) => (
+                  <option key={target.id} value={target.id}>
+                    #{target.id} — {target.text}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+
+          {/* Modo Minimizar nodo (v3.3 #17) */}
+          <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+            <div>
+              <span className="text-[11px] font-semibold text-[var(--sp-text)] flex items-center gap-1">
+                {selectedNode.minimized ? (
+                  <Minimize2 className="w-3 h-3 text-indigo-500" />
+                ) : (
+                  <Maximize2 className="w-3 h-3 text-slate-400" />
+                )}
+                Minimizar nodo (tooltip)
+              </span>
+              <span className="text-[9.5px] text-[var(--sp-muted)] block">
+                Trunca el título y muestra el detalle al pasar el cursor
+              </span>
+            </div>
+            <Switch
+              checked={Boolean(selectedNode.minimized)}
+              onChange={(val) => onUpdateNode(selectedNode.id, { minimized: val })}
+            />
           </div>
 
           {/* Progreso */}
@@ -1000,6 +1074,156 @@ export const ContentTab: React.FC<ContentTabProps> = ({
           )}
         </div>
       </CollapsibleSection>
+
+      {/* 5. Atributos estructurados clave = valor (v3.3 #10, oculto en modo Básico) */}
+      {!isBasicMode && (
+        <CollapsibleSection
+          title="Atributos (Clave = Valor)"
+          subtitle="Datos estructurados e importación .mm"
+          isOpen={sectionsOpen.attributes}
+          onToggle={() => toggleSection('attributes')}
+          icon={<Table2 className="w-3.5 h-3.5" />}
+          action={
+            nodeAttributes.length > 0 ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onUpdateNode(selectedNode.id, { hideAttributes: !selectedNode.hideAttributes });
+                }}
+                title={selectedNode.hideAttributes ? 'Mostrar atributos en lienzo' : 'Ocultar atributos en lienzo'}
+                className={`p-1 rounded-md transition-colors cursor-pointer ${
+                  selectedNode.hideAttributes
+                    ? 'bg-amber-100 text-amber-700 hover:bg-amber-200'
+                    : 'text-slate-400 hover:text-slate-600 hover:bg-slate-200/60'
+                }`}
+              >
+                {selectedNode.hideAttributes ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              </button>
+            ) : undefined
+          }
+          badge={
+            nodeAttributes.length > 0 ? (
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+                {nodeAttributes.length}
+              </span>
+            ) : undefined
+          }
+        >
+          <div className="space-y-2">
+            {nodeAttributes.map((attr, idx) => (
+              <div
+                key={attr.id}
+                className="p-2 rounded-lg border border-[var(--sp-border)] bg-[var(--sp-bg2)] space-y-1.5"
+              >
+                <div className="flex items-center gap-1">
+                  <input
+                    type="text"
+                    placeholder="Clave"
+                    value={attr.key}
+                    onChange={(e) => {
+                      const next = nodeAttributes.map((a) =>
+                        a.id === attr.id ? { ...a, key: e.target.value } : a
+                      );
+                      onUpdateNode(selectedNode.id, { attributes: next });
+                    }}
+                    className="w-24 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded px-1.5 py-1 text-[11px] font-semibold text-[var(--sp-text)] outline-none focus:border-blue-500"
+                  />
+                  <span className="text-[var(--sp-muted)] text-[10px] font-bold">=</span>
+                  <input
+                    type={attr.type === 'number' ? 'number' : attr.type === 'date' ? 'date' : 'text'}
+                    placeholder="Valor"
+                    value={attr.value}
+                    onChange={(e) => {
+                      const next = nodeAttributes.map((a) =>
+                        a.id === attr.id ? { ...a, value: e.target.value } : a
+                      );
+                      onUpdateNode(selectedNode.id, { attributes: next });
+                    }}
+                    className="flex-1 min-w-0 bg-[var(--sp-input)] border border-[var(--sp-border)] rounded px-1.5 py-1 text-[11px] text-[var(--sp-text)] outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-1">
+                  <select
+                    aria-label={`Tipo de atributo ${attr.key || idx + 1}`}
+                    value={attr.type || 'text'}
+                    onChange={(e) => {
+                      const next = nodeAttributes.map((a) =>
+                        a.id === attr.id ? { ...a, type: e.target.value as NodeAttributeType } : a
+                      );
+                      onUpdateNode(selectedNode.id, { attributes: next });
+                    }}
+                    className="bg-[var(--sp-input)] border border-[var(--sp-border)] rounded px-1.5 py-0.5 text-[10px] text-[var(--sp-muted)] outline-none"
+                  >
+                    <option value="text">Texto</option>
+                    <option value="number">Número</option>
+                    <option value="date">Fecha</option>
+                    <option value="link">Enlace</option>
+                  </select>
+                  <div className="flex items-center gap-0.5">
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      title="Subir atributo"
+                      onClick={() => {
+                        const next = [...nodeAttributes];
+                        [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                        onUpdateNode(selectedNode.id, { attributes: next });
+                      }}
+                      className="p-0.5 text-[var(--sp-muted)] hover:text-[var(--sp-text)] disabled:opacity-30 cursor-pointer"
+                    >
+                      <ArrowUp className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === nodeAttributes.length - 1}
+                      title="Bajar atributo"
+                      onClick={() => {
+                        const next = [...nodeAttributes];
+                        [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
+                        onUpdateNode(selectedNode.id, { attributes: next });
+                      }}
+                      className="p-0.5 text-[var(--sp-muted)] hover:text-[var(--sp-text)] disabled:opacity-30 cursor-pointer"
+                    >
+                      <ArrowDown className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      title="Eliminar atributo"
+                      onClick={() => {
+                        const next = nodeAttributes.filter((a) => a.id !== attr.id);
+                        onUpdateNode(selectedNode.id, {
+                          attributes: next.length > 0 ? next : undefined,
+                        });
+                      }}
+                      className="p-0.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded cursor-pointer"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                const newAttr: NodeAttribute = {
+                  id: `attr_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+                  key: '',
+                  value: '',
+                  type: 'text',
+                };
+                onUpdateNode(selectedNode.id, {
+                  attributes: [...nodeAttributes, newAttr],
+                });
+              }}
+              className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl border border-dashed border-indigo-400/80 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-[11px] font-semibold transition-colors cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" /> Añadir atributo
+            </button>
+          </div>
+        </CollapsibleSection>
+      )}
 
       {!onOpenFontGalleryModal && (
         <FontGalleryModal

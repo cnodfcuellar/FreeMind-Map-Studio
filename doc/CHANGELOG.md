@@ -6,6 +6,47 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.3.1] — 2026-12-30: Rediseño del Menú Contextual (B + C + Buscador)
+
+### 🎯 Objetivo y Motivación
+Descongestionar `CanvasContextMenu.tsx` (que había crecido hasta ~27 filas verticales) manteniendo el 100% de sus acciones y eliminando flyouts laterales, siguiendo el diseño aprobado en `propuesta_menu_contextual_b_c_buscador.svg`.
+
+### 🚀 Cambios Realizados
+- **`src/components/organisms/canvas/CanvasContextMenu.tsx`:**
+  - **Tokens de tema UI (`--sp-*`):** soporte nativo para temas Claro, Oscuro y Sepia.
+  - **Buscador instantáneo superior (`autofocus`):** filtrado en vivo insensible a mayúsculas y tildes en todas las categorías, ocultando iconos y pestañas al escribir; navegación por teclado (`↑`/`↓` entre acciones habilitadas, `Enter` para ejecutar y cerrar, `Esc` para limpiar búsqueda o cerrar el menú).
+  - **Fila de 7 iconos rápidos (patrón B):** `Hijo (Tab)`, `Herm. (Enter)`, `Editar (F2)`, `Copiar (Ctrl+C)`, `Cortar (Ctrl+X, deshabilitado en raíz)`, `Pegar (Ctrl+V)` y `Elim. (Supr, deshabilitado en raíz)`.
+  - **4 pestañas compactas sin flyouts (patrón C):** `Rama`, `Estilo`, `Enlace` y `Portap.` con auto-ajuste al viewport en `useLayoutEffect`.
+  - **Fix en lienzo vacío (`nodeId: null`):** eliminadas las ramas condicionales inválidas (`Hacer Nodo Flotante` y `Restablecer Disposición de Rama`) que pasaban `nodeId = null`; ahora solo muestra `Agregar Rama Principal`, `Nuevo Nodo Flotante (Ctrl+Clic)`, `Crear Nodo Resumen {` (condicional) y `Modo Selección`.
+- **`src/components/organisms/canvas/__tests__/CanvasContextMenu.test.tsx`:** 6 tests unitarios cubriendo iconos rápidos, bloqueo en raíz, cambio de pestañas, búsqueda sin tildes, teclado (`Enter`/`Esc`) y lienzo vacío.
+- **`doc/FEATURE_TREE.md`:** actualizado literalmente el bloque del menú contextual (cero resúmenes).
+
+---
+
+## 📌 [Fase 5.3 — Release `v3.3`] — 2026-12-30: Estilos reutilizables, atributos, enlaces internos y detalles colapsables
+
+### 🎯 Objetivo y Motivación
+Completar la **Release `v3.3`** de `doc/PLAN_MEJORAS_V3.md` cerrando las brechas `#06b`, `#10`, `#09` y `#17` frente a Freeplane 1.7 sin romper compatibilidad con mapas existentes.
+
+### 🚀 Cambios Realizados
+- **`#06b` Estilos nombrados, por nivel y modo Básico/Avanzado:**
+  - `src/types/mindmap.ts` + `src/hooks/useMindMapStore.ts`: `NamedNodeStyle`, `customStyles`, `levelStylesEnabled`, `levelStyles`, acciones `createNamedStyleFromNode`, `applyNamedStyle`, `deleteNamedStyle`, `saveLevelStyleFromNode`, `clearLevelStyle`, `clearAllLevelStyles`, `applyLevelStylesToMap` y `toggleLevelStyles`.
+  - `src/components/organisms/toolpanel/ToolPanel.tsx` + `FormatTab.tsx`: conmutador `[Básico | Avanzado]` persistido en `freemind_inspector_mode_v1` (en `Básico` oculta `Nubes`, bordes avanzados, aristas locales y atributos) y nueva sección **`Estilos Nombrados y por Nivel`** (incluye botón `×` por nivel marcado para quitar el visto `✓` sin afectar a los demás y botón **`Limpiar`** junto a `Aplicar por Nivel al Mapa`, ambos reversibles con Undo/Redo).
+- **`#10` Atributos estructurados (`clave = valor`):**
+  - `src/types/mindmap.ts`, `ContentTab.tsx`: `NodeAttribute` (`text`/`number`/`date`/`link`), sección **`Atributos (Clave = Valor)`** con reordenamiento, tipo y visibilidad `hideAttributes`.
+  - `NodeBadgesBar.tsx`, `UnifiedTopBar.tsx`, `FilterBar.tsx`, `useSearchFilter.ts`: tabla compacta en lienzo (enlaces clicables), toggle global `hideAllAttributes` en `[Vista ▾]`, pill **`Con Atributos`** y búsqueda por clave/valor.
+  - `freeplaneConverter.ts` + `outlineExporter.ts`: round-trip XML `<attribute NAME VALUE TYPE/>` en `.mm` y tabla Markdown.
+- **`#09` Enlaces internos (`#NodeID`, `node:<id>`, `map:<mapId>#<nodeId>`) y enlaces inline:**
+  - Nuevo helper `src/utils/internalLinks.ts` (`parseInternalLink`, `isInternalLinkHref`, `parseInlineMarkdownLinks`).
+  - `useMindMapStore.ts` + `MindMapCanvas.tsx` + `CanvasContextMenu.tsx`: `linkAnchorNodeId`, `Fijar Ancla de Enlace`, `Enlazar hacia Ancla`, despliegue automático de ancestros + vuelo de cámara (`navigateToInternalNode`) y salto entre mapas guardados (`navigateToMapLink` vía `loadMapById`).
+  - `ContentTab.tsx` + `NodeHeaderRow.tsx` + `NodeBadgesBar.tsx`: selector rápido *"Enlazar a nodo interno..."* y enlaces Markdown inline `[texto](url|#id)` clicables en título y cuerpo.
+- **`#17` Detalles colapsables por nodo y modo `Minimizar nodo`:**
+  - `bodyCollapsed` (triángulo `▾`/`▸` individual sobre `body` + botón en `ContentTab`) y `minimized` (título truncado `•••` + tooltip flotante completo en hover, switch en `ContentTab` y opción en `CanvasContextMenu`).
+- **Tests:** creado `src/utils/__tests__/v33Features.test.ts` (cubriendo `#06b`, `#10`, `#09` y `#17`).
+- **Docs:** actualizados `doc/PLAN_MEJORAS_V3.md`, `doc/COMPARATIVA_FREEPLANE.md` y `doc/FEATURE_TREE.md` (cero resúmenes).
+
+---
+
 ## 📌 [Fase 5.2.5] — 2026-12-30: Sección colapsable `Nodos Flotantes` en `OutlineView`
 
 ### 🎯 Objetivo y Motivación

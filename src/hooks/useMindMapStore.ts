@@ -17,8 +17,9 @@ import type {
   NodeChildLayout,
   SummaryBraceStyle,
   SummaryNodeGroup,
+  NamedNodeStyle,
 } from '../types/mindmap';
-import { loadCurrentMap, saveCurrentMap } from '../utils/storage';
+import { loadCurrentMap, loadMapById, saveCurrentMap } from '../utils/storage';
 import { applyThemeRestyle, applyBackgroundUpdate } from '../utils/mapTheme';
 import { MAX_NODE_IMAGES, getNodeImages, buildNodeImageUpdates } from '../utils/nodeImages';
 
@@ -61,6 +62,8 @@ interface MindMapStore {
   // Portapapeles (Copy/Cut/Paste) y Formato (Alt+Shift+C / V)
   clipboard: { node: MindNode; subNodes: Record<string, MindNode>; isCut: boolean } | null;
   styleClipboard: Partial<MindNode> | null;
+  // v3.3 #09: Ancla rápida para enlaces internos (#nodeId)
+  linkAnchorNodeId: string | null;
 
   // Acciones de estado
   setMindMap: (mapOrUpdater: MindMap | ((prev: MindMap) => MindMap)) => void;
@@ -174,12 +177,30 @@ interface MindMapStore {
     hideAllTags?: boolean;
     hideAllIcons?: boolean;
     hideAllLinks?: boolean;
+    hideAllAttributes?: boolean;
     showAllNotesInline?: boolean;
   }) => void;
   deleteConnector: (connectorId: string) => void;
   updateConnector: (connectorId: string, updates: Partial<Connector>) => void;
   applyEdgeStyleToAllNodes: (edgeStyle: EdgeStyle) => void;
   applyEdgeProfileToAllNodes: (edgeProfile: EdgeProfile) => void;
+  // v3.3 #06b: Estilos nombrados reutilizables y estilos por nivel
+  createNamedStyleFromNode: (name: string, nodeId?: string) => void;
+  applyNamedStyle: (styleId: string, targetIds?: string[]) => void;
+  deleteNamedStyle: (styleId: string) => void;
+  saveLevelStyleFromNode: (level: number, nodeId?: string) => void;
+  clearLevelStyle: (level: number) => void;
+  clearAllLevelStyles: () => void;
+  applyLevelStylesToMap: () => void;
+  toggleLevelStyles: (enabled: boolean) => void;
+  // v3.3 #09: Enlaces internos (#NodeID y map:<id>#<nodeId>) y ancla rápida
+  setLinkAnchorNodeId: (id: string | null) => void;
+  linkNodeToAnchor: (sourceNodeId?: string) => void;
+  navigateToInternalNode: (nodeId: string) => void;
+  navigateToMapLink: (mapId: string, nodeId?: string) => boolean;
+  // v3.3 #17: Detalles colapsables y modo Minimizar nodo
+  toggleNodeBodyCollapsed: (nodeId: string) => void;
+  toggleNodeMinimized: (nodeId?: string) => void;
 }
 
 const extractNodeStyleBundle = (sourceNode: MindNode): Partial<MindNode> => {
@@ -332,6 +353,7 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
     },
     clipboard: null,
     styleClipboard: null,
+    linkAnchorNodeId: null,
 
     setMindMap: (mapOrUpdater) => {
       set((state) => {
@@ -2415,6 +2437,329 @@ export const useMindMapStore = create<MindMapStore>((set, get) => {
 
     applyEdgeProfileToAllNodes: (edgeProfile: EdgeProfile) => {
       get().updateMapEdgeProfile(edgeProfile);
+    },
+
+    // ----------------------------------------------------
+    // v3.3 #06b: Estilos nombrados reutilizables y por nivel
+    // ----------------------------------------------------
+    createNamedStyleFromNode: (name: string, nodeId?: string) => {
+      const trimmed = name.trim();
+      if (!trimmed) return;
+      const { mindMap, selectedNodeId, pushHistory } = get();
+      const targetId = nodeId || selectedNodeId;
+      if (!targetId) return;
+      const sourceNode = mindMap.nodes[targetId];
+      if (!sourceNode) return;
+
+      pushHistory(mindMap);
+      const newStyle: NamedNodeStyle = {
+        id: `style_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name: trimmed,
+        style: extractNodeStyleBundle(sourceNode),
+      };
+      const nextMap: MindMap = {
+        ...mindMap,
+        customStyles: [...(mindMap.customStyles || []), newStyle],
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    applyNamedStyle: (styleId: string, targetIds?: string[]) => {
+      const { mindMap, selectedNodeId, selectedNodeIds, pushHistory } = get();
+      const styleDef = (mindMap.customStyles || []).find((s) => s.id === styleId);
+      if (!styleDef) return;
+
+      const resolvedTargets = (
+        targetIds && targetIds.length > 0
+          ? targetIds
+          : selectedNodeIds.length >= 2
+          ? selectedNodeIds
+          : selectedNodeId
+          ? [selectedNodeId]
+          : []
+      ).filter((id) => Boolean(mindMap.nodes[id]));
+      if (resolvedTargets.length === 0) return;
+
+      pushHistory(mindMap);
+      const nextNodes = { ...mindMap.nodes };
+      resolvedTargets.forEach((id) => {
+        nextNodes[id] = {
+          ...nextNodes[id],
+          ...styleDef.style,
+          styleId: styleDef.id,
+          updatedAt: Date.now(),
+        };
+      });
+      const nextMap: MindMap = {
+        ...mindMap,
+        nodes: nextNodes,
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    deleteNamedStyle: (styleId: string) => {
+      const { mindMap, pushHistory } = get();
+      const existing = mindMap.customStyles || [];
+      if (!existing.some((s) => s.id === styleId)) return;
+
+      pushHistory(mindMap);
+      const nextNodes = { ...mindMap.nodes };
+      Object.keys(nextNodes).forEach((id) => {
+        if (nextNodes[id].styleId === styleId) {
+          nextNodes[id] = { ...nextNodes[id], styleId: undefined };
+        }
+      });
+      const nextMap: MindMap = {
+        ...mindMap,
+        customStyles: existing.filter((s) => s.id !== styleId),
+        nodes: nextNodes,
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    saveLevelStyleFromNode: (level: number, nodeId?: string) => {
+      const { mindMap, selectedNodeId, pushHistory } = get();
+      const targetId = nodeId || selectedNodeId;
+      if (!targetId || !mindMap.nodes[targetId]) return;
+      const clampedLevel = Math.max(0, Math.min(3, Math.floor(level)));
+
+      pushHistory(mindMap);
+      const nextLevelStyles = {
+        ...(mindMap.levelStyles || {}),
+        [clampedLevel]: extractNodeStyleBundle(mindMap.nodes[targetId]),
+      };
+      const nextMap: MindMap = {
+        ...mindMap,
+        levelStyles: nextLevelStyles,
+        levelStylesEnabled: true,
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    clearLevelStyle: (level: number) => {
+      const { mindMap, pushHistory } = get();
+      const clampedLevel = Math.max(0, Math.min(3, Math.floor(level)));
+      if (!mindMap.levelStyles?.[clampedLevel]) return;
+
+      pushHistory(mindMap);
+      const nextLevelStyles = { ...(mindMap.levelStyles || {}) };
+      delete nextLevelStyles[clampedLevel];
+      const nextMap: MindMap = {
+        ...mindMap,
+        levelStyles: nextLevelStyles,
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    clearAllLevelStyles: () => {
+      const { mindMap, pushHistory } = get();
+      if (!mindMap.levelStyles || Object.keys(mindMap.levelStyles).length === 0) return;
+
+      pushHistory(mindMap);
+      const nextMap: MindMap = {
+        ...mindMap,
+        levelStyles: {},
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    applyLevelStylesToMap: () => {
+      const { mindMap, pushHistory } = get();
+      const levelStyles = mindMap.levelStyles;
+      if (!levelStyles || Object.keys(levelStyles).length === 0) return;
+      const rootNode = mindMap.nodes[mindMap.rootId];
+      if (!rootNode) return;
+
+      pushHistory(mindMap);
+      const nextNodes = { ...mindMap.nodes };
+      const visited = new Set<string>();
+      const walk = (id: string, depth: number) => {
+        if (visited.has(id) || !nextNodes[id]) return;
+        visited.add(id);
+        const bucket = Math.min(depth, 3);
+        const lvlStyle = levelStyles[bucket];
+        if (lvlStyle && !nextNodes[id].isFreeFloating) {
+          nextNodes[id] = { ...nextNodes[id], ...lvlStyle, updatedAt: Date.now() };
+        }
+        (nextNodes[id].children || []).forEach((cid) => walk(cid, depth + 1));
+      };
+      walk(mindMap.rootId, 0);
+
+      const nextMap: MindMap = {
+        ...mindMap,
+        nodes: nextNodes,
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    toggleLevelStyles: (enabled: boolean) => {
+      const { mindMap, pushHistory } = get();
+      pushHistory(mindMap);
+      const nextMap: MindMap = {
+        ...mindMap,
+        levelStylesEnabled: enabled,
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    // ----------------------------------------------------
+    // v3.3 #09: Enlaces internos (#NodeID / map:<id>#<nodeId>)
+    // ----------------------------------------------------
+    setLinkAnchorNodeId: (id: string | null) => set({ linkAnchorNodeId: id }),
+
+    linkNodeToAnchor: (sourceNodeId?: string) => {
+      const { mindMap, selectedNodeId, linkAnchorNodeId, pushHistory } = get();
+      const targetSource = sourceNodeId || selectedNodeId;
+      if (!linkAnchorNodeId || !targetSource || targetSource === linkAnchorNodeId) return;
+      if (!mindMap.nodes[targetSource] || !mindMap.nodes[linkAnchorNodeId]) return;
+
+      pushHistory(mindMap);
+      const nextNodes = {
+        ...mindMap.nodes,
+        [targetSource]: {
+          ...mindMap.nodes[targetSource],
+          link: `#${linkAnchorNodeId}`,
+          updatedAt: Date.now(),
+        },
+      };
+      const nextMap: MindMap = { ...mindMap, nodes: nextNodes, updatedAt: Date.now() };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    navigateToInternalNode: (nodeId: string) => {
+      const { mindMap } = get();
+      if (!mindMap.nodes[nodeId]) return;
+
+      // Desplegar todos los ancestros que estén plegados para que el destino sea visible
+      const nextNodes = { ...mindMap.nodes };
+      let changed = false;
+      let curr = nextNodes[nodeId].parentId;
+      const visited = new Set<string>([nodeId]);
+      while (curr && !visited.has(curr) && nextNodes[curr]) {
+        visited.add(curr);
+        if (nextNodes[curr].folded) {
+          nextNodes[curr] = { ...nextNodes[curr], folded: false };
+          changed = true;
+        }
+        curr = nextNodes[curr].parentId;
+      }
+
+      if (changed) {
+        const nextMap: MindMap = { ...mindMap, nodes: nextNodes, updatedAt: Date.now() };
+        saveCurrentMap(nextMap);
+        set({
+          mindMap: nextMap,
+          selectedNodeId: nodeId,
+          selectedNodeIds: [nodeId],
+          focusTarget: { nodeId, timestamp: Date.now() },
+        });
+      } else {
+        set({
+          selectedNodeId: nodeId,
+          selectedNodeIds: [nodeId],
+          focusTarget: { nodeId, timestamp: Date.now() },
+        });
+      }
+    },
+
+    navigateToMapLink: (mapId: string, nodeId?: string) => {
+      const loaded = loadMapById(mapId);
+      if (!loaded) return false;
+      const targetId = nodeId && loaded.nodes[nodeId] ? nodeId : loaded.rootId;
+
+      const nextNodes = { ...loaded.nodes };
+      let curr = nextNodes[targetId]?.parentId;
+      const visited = new Set<string>([targetId]);
+      while (curr && !visited.has(curr) && nextNodes[curr]) {
+        visited.add(curr);
+        if (nextNodes[curr].folded) {
+          nextNodes[curr] = { ...nextNodes[curr], folded: false };
+        }
+        curr = nextNodes[curr].parentId;
+      }
+
+      const nextMap: MindMap = { ...loaded, nodes: nextNodes };
+      saveCurrentMap(nextMap);
+      set({
+        mindMap: nextMap,
+        historyPast: [],
+        historyFuture: [],
+        selectedNodeId: targetId,
+        selectedNodeIds: [targetId],
+        editingNodeId: null,
+        focusTarget: { nodeId: targetId, timestamp: Date.now() },
+      });
+      return true;
+    },
+
+    // ----------------------------------------------------
+    // v3.3 #17: Detalles colapsables y Minimizar nodo
+    // ----------------------------------------------------
+    toggleNodeBodyCollapsed: (nodeId: string) => {
+      const { mindMap, pushHistory } = get();
+      const node = mindMap.nodes[nodeId];
+      if (!node) return;
+      pushHistory(mindMap);
+      const nextMap: MindMap = {
+        ...mindMap,
+        nodes: {
+          ...mindMap.nodes,
+          [nodeId]: {
+            ...node,
+            bodyCollapsed: !node.bodyCollapsed,
+            updatedAt: Date.now(),
+          },
+        },
+        updatedAt: Date.now(),
+      };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
+    },
+
+    toggleNodeMinimized: (nodeId?: string) => {
+      const { mindMap, selectedNodeId, selectedNodeIds, pushHistory } = get();
+      const targetIds = (
+        nodeId
+          ? [nodeId]
+          : selectedNodeIds.length >= 2
+          ? selectedNodeIds
+          : selectedNodeId
+          ? [selectedNodeId]
+          : []
+      ).filter((id) => Boolean(mindMap.nodes[id]));
+      if (targetIds.length === 0) return;
+
+      const primary = mindMap.nodes[targetIds[0]];
+      const nextVal = !primary.minimized;
+      pushHistory(mindMap);
+      const nextNodes = { ...mindMap.nodes };
+      targetIds.forEach((id) => {
+        nextNodes[id] = {
+          ...nextNodes[id],
+          minimized: nextVal,
+          updatedAt: Date.now(),
+        };
+      });
+      const nextMap: MindMap = { ...mindMap, nodes: nextNodes, updatedAt: Date.now() };
+      saveCurrentMap(nextMap);
+      set({ mindMap: nextMap });
     },
   };
 });
