@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 820" width="1360" height="820" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="cardSh" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="hdrGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <style>
+      .p-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .p-sub { font-size: 10.5px; fill: #475569; }
+      .box-t { font-size: 11px; font-weight: 700; }
+      .box-s { font-size: 9.5px; fill: #475569; }
+      .q-ttl { font-size: 10.5px; font-weight: 700; fill: #0F172A; }
+      .q-txt { font-size: 9.8px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1360" height="820" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <rect x="28" y="18" width="1304" height="62" rx="14" fill="url(#hdrGrad2)"/>
+  <text x="52" y="45" font-size="19" font-weight="800" fill="#FFFFFF">Arquitectura Técnica v3.6 → v4.0 y Matriz de Decisiones</text>
+  <text x="52" y="65" font-size="11.5" fill="#CBD5E1">Flujos de datos, cachés, compatibilidad de navegadores y preguntas abiertas antes de comenzar a codificar</text>
+
+  <!-- ==================== PANEL 1: PWA (Top-Left) ==================== -->
+  <g transform="translate(28, 98)">
+    <rect width="640" height="340" rx="12" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.4" filter="url(#cardSh)"/>
+    <rect width="640" height="48" rx="12" fill="#F5F3FF"/>
+    <rect y="34" width="640" height="14" fill="#F5F3FF"/>
+    <line x1="0" y1="48" x2="640" y2="48" stroke="#DDD6FE"/>
+    <rect x="14" y="12" width="24" height="24" rx="6" fill="#7C3AED"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">1</text>
+    <text x="48" y="24" class="p-title">Arquitectura PWA 100% Offline (v3.7)</text>
+    <text x="48" y="39" class="p-sub">Estrategia Cache-First sin red + aviso seguro de actualización</text>
+
+    <!-- App Box -->
+    <rect x="26" y="84" width="152" height="86" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+    <text x="102" y="110" text-anchor="middle" class="box-t" fill="#1D4ED8">FreeMind App</text>
+    <text x="102" y="128" text-anchor="middle" class="box-s">React 19 + Zustand</text>
+    <text x="102" y="143" text-anchor="middle" class="box-s">manifest.webmanifest</text>
+    <text x="102" y="158" text-anchor="middle" class="box-s">pwa.ts (registro prod)</text>
+
+    <!-- Arrow App -> SW -->
+    <line x1="178" y1="127" x2="232" y2="127" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrV)"/>
+    <text x="205" y="118" text-anchor="middle" font-size="8.8" font-weight="700" fill="#6D28D9">fetch()</text>
+
+    <!-- Service Worker Box -->
+    <rect x="236" y="76" width="176" height="102" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="324" y="102" text-anchor="middle" class="box-t" fill="#5B21B6">Service Worker (sw.js)</text>
+    <text x="324" y="121" text-anchor="middle" class="box-s">1. ¿Está en Cache Storage?</text>
+    <text x="324" y="137" text-anchor="middle" class="box-s">2. Sí → respuesta instantánea</text>
+    <text x="324" y="153" text-anchor="middle" class="box-s">3. No → red y guardar copia</text>
+    <text x="324" y="168" text-anchor="middle" font-size="9" font-weight="700" fill="#7C3AED">Versión: fms-cache-vX</text>
+
+    <!-- Arrow SW -> Cache -->
+    <line x1="412" y1="127" x2="458" y2="127" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrV)"/>
+
+    <!-- Cache Storage Box -->
+    <rect x="462" y="76" width="154" height="102" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+    <text x="539" y="100" text-anchor="middle" class="box-t" fill="#065F46">Cache Storage</text>
+    <text x="539" y="119" text-anchor="middle" class="box-s">index.html + assets/js</text>
+    <text x="539" y="134" text-anchor="middle" class="box-s">assets/css + KaTeX lazy</text>
+    <text x="539" y="149" text-anchor="middle" class="box-s">18 fuentes .woff2</text>
+    <text x="539" y="164" text-anchor="middle" class="box-s">297 SVGs + 369 iconos</text>
+
+    <!-- Bottom flow: Install & Update -->
+    <rect x="26" y="206" width="286" height="108" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="40" y="226" class="box-t" fill="#1E293B">Flujo de Instalación (Desktop)</text>
+    <text x="40" y="246" class="box-s">1. Navegador dispara beforeinstallprompt</text>
+    <text x="40" y="263" class="box-s">2. TopBarMainMenu muestra «Instalar App»</text>
+    <text x="40" y="280" class="box-s">3. Icono nativo en Windows / macOS / Linux</text>
+    <text x="40" y="297" class="box-s">4. Abre en ventana propia (display: standalone)</text>
+
+    <rect x="330" y="206" width="286" height="108" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="344" y="226" class="box-t" fill="#1E293B">Flujo de Actualización Segura</text>
+    <text x="344" y="246" class="box-s">1. Detecta nuevo SW en estado waiting</text>
+    <text x="344" y="263" class="box-s">2. Toast discreto «Nueva versión lista»</text>
+    <text x="344" y="280" class="box-s">3. Usuario pulsa Recargar (sin perder mapa)</text>
+    <text x="344" y="297" class="box-s">4. Limpia cachés viejas al activar</text>
+  </g>
+
+  <!-- ==================== PANEL 2: LOCAL FILES (Top-Right) ==================== -->
+  <g transform="translate(692, 98)">
+    <rect width="640" height="340" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4" filter="url(#cardSh)"/>
+    <rect width="640" height="48" rx="12" fill="#FFFBEB"/>
+    <rect y="34" width="640" height="14" fill="#FFFBEB"/>
+    <line x1="0" y1="48" x2="640" y2="48" stroke="#FDE68A"/>
+    <rect x="14" y="12" width="24" height="24" rx="6" fill="#D97706"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">2</text>
+    <text x="48" y="24" class="p-title">Puente de Archivos Locales (v3.8)</text>
+    <text x="48" y="39" class="p-sub">File System Access API en Chromium + fallback automático + respaldo localStorage</text>
+
+    <!-- Disk Box -->
+    <rect x="26" y="84" width="144" height="90" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="98" y="110" text-anchor="middle" class="box-t" fill="#92400E">Disco del Usuario</text>
+    <text x="98" y="130" text-anchor="middle" class="box-s">proyecto.mm (XML)</text>
+    <text x="98" y="146" text-anchor="middle" class="box-s">mapa.json (completo)</text>
+    <text x="98" y="162" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">Carpetas locales / nube</text>
+
+    <!-- Arrow -->
+    <line x1="170" y1="129" x2="218" y2="129" stroke="#D97706" stroke-width="2" marker-end="url(#arrO)"/>
+    <text x="194" y="120" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B45309">Handle</text>
+
+    <!-- Bridge Box -->
+    <rect x="222" y="76" width="184" height="106" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+    <text x="314" y="100" text-anchor="middle" class="box-t" fill="#B45309">localFileBridge.ts</text>
+    <text x="314" y="119" text-anchor="middle" class="box-s">isFileSystemAccessSupported()</text>
+    <text x="314" y="135" text-anchor="middle" class="box-s">openLocalMapFile()</text>
+    <text x="314" y="151" text-anchor="middle" class="box-s">saveToLinkedHandle(map)</text>
+    <text x="314" y="167" text-anchor="middle" class="box-s">saveAsLocalMapFile(map)</text>
+
+    <!-- Arrow -->
+    <line x1="406" y1="129" x2="452" y2="129" stroke="#D97706" stroke-width="2" marker-end="url(#arrO)"/>
+
+    <!-- Store Box -->
+    <rect x="456" y="76" width="160" height="106" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+    <text x="536" y="100" text-anchor="middle" class="box-t" fill="#1D4ED8">Zustand Store</text>
+    <text x="536" y="120" text-anchor="middle" class="box-s">tab.fileName</text>
+    <text x="536" y="136" text-anchor="middle" class="box-s">tab.fileFormat (.mm/.json)</text>
+    <text x="536" y="152" text-anchor="middle" class="box-s">tab.isDirty (punto ●)</text>
+    <text x="536" y="168" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">+ localStorage backup</text>
+
+    <!-- Browser Compatibility Matrix -->
+    <rect x="26" y="206" width="290" height="108" rx="9" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="40" y="226" class="box-t" fill="#065F46">Chrome / Edge / Brave / Opera</text>
+    <text x="40" y="246" class="box-s">✓ Abrir archivo real vinculado a la pestaña</text>
+    <text x="40" y="263" class="box-s">✓ Ctrl+S sobrescribe el mismo .mm / .json</text>
+    <text x="40" y="280" class="box-s">✓ Indicador ● cuando hay cambios pendientes</text>
+    <text x="40" y="297" class="box-s">✓ Aviso al cerrar pestaña sin guardar</text>
+
+    <rect x="330" y="206" width="286" height="108" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="344" y="226" class="box-t" fill="#334155">Firefox / Safari (Fallback clásico)</text>
+    <text x="344" y="246" class="box-s">• Detección automática sin errores</text>
+    <text x="344" y="263" class="box-s">• Abrir usa &lt;input type="file"&gt; estándar</text>
+    <text x="344" y="280" class="box-s">• Guardar usa descarga Blob tradicional</text>
+    <text x="344" y="297" class="box-s">• Auto-guardado en localStorage intacto</text>
+  </g>
+
+  <!-- ==================== PANEL 3: PERFORMANCE PIPELINE (Bottom-Left) ==================== -->
+  <g transform="translate(28, 456)">
+    <rect width="640" height="340" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4" filter="url(#cardSh)"/>
+    <rect width="640" height="48" rx="12" fill="#F0FDFA"/>
+    <rect y="34" width="640" height="14" fill="#F0FDFA"/>
+    <line x1="0" y1="48" x2="640" y2="48" stroke="#99F6E4"/>
+    <rect x="14" y="12" width="24" height="24" rx="6" fill="#0F766E"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">3</text>
+    <text x="48" y="24" class="p-title">Pipeline de Rendimiento 1,000+ Nodos (v4.0)</text>
+    <text x="48" y="39" class="p-sub">4 capas acumulativas sin tocar la fidelidad visual ni las exportaciones completas</text>
+
+    <!-- 4-step Horizontal Pipeline -->
+    <rect x="22" y="76" width="134" height="96" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+    <text x="89" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F766E">CAPA 1</text>
+    <text x="89" y="114" text-anchor="middle" class="box-t" fill="#134E4A">Layout Cache</text>
+    <text x="89" y="132" text-anchor="middle" class="box-s">Solo recalcula si</text>
+    <text x="89" y="146" text-anchor="middle" class="box-s">cambia estructura o</text>
+    <text x="89" y="160" text-anchor="middle" class="box-s">texto (no pan/zoom)</text>
+
+    <line x1="156" y1="124" x2="174" y2="124" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+
+    <rect x="178" y="76" width="134" height="96" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+    <text x="245" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F766E">CAPA 2</text>
+    <text x="245" y="114" text-anchor="middle" class="box-t" fill="#134E4A">AABB Culling</text>
+    <text x="245" y="132" text-anchor="middle" class="box-s">Descarta nodos fuera</text>
+    <text x="245" y="146" text-anchor="middle" class="box-s">del viewport + margen</text>
+    <text x="245" y="160" text-anchor="middle" class="box-s">seguro de 240 px</text>
+
+    <line x1="312" y1="124" x2="330" y2="124" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+
+    <rect x="334" y="76" width="134" height="96" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+    <text x="401" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F766E">CAPA 3</text>
+    <text x="401" y="114" text-anchor="middle" class="box-t" fill="#134E4A">LOD &lt; 0.45x</text>
+    <text x="401" y="132" text-anchor="middle" class="box-s">Oculta sombras,</text>
+    <text x="401" y="146" text-anchor="middle" class="box-s">badges y KaTeX en</text>
+    <text x="401" y="160" text-anchor="middle" class="box-s">zoom panorámico</text>
+
+    <line x1="468" y1="124" x2="486" y2="124" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+
+    <rect x="490" y="76" width="128" height="96" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+    <text x="554" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F766E">CAPA 4</text>
+    <text x="554" y="114" text-anchor="middle" class="box-t" fill="#134E4A">React.memo</text>
+    <text x="554" y="132" text-anchor="middle" class="box-s">Solo re-renderiza el</text>
+    <text x="554" y="146" text-anchor="middle" class="box-s">nodo editado o que</text>
+    <text x="554" y="160" text-anchor="middle" class="box-s">cambió de selección</text>
+
+    <!-- Before vs After Mini Bar Chart -->
+    <rect x="22" y="198" width="596" height="118" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="36" y="218" class="box-t" fill="#1E293B">Nodos montados en DOM (mapa de 1,000 nodos) — Impacto estimado</text>
+
+    <text x="36" y="246" font-size="10.5" fill="#475569">Actual (sin culling)</text>
+    <rect x="180" y="233" width="380" height="19" rx="5" fill="#FCA5A5"/>
+    <text x="568" y="247" font-size="10" font-weight="700" fill="#991B1B">1,000</text>
+
+    <text x="36" y="276" font-size="10.5" fill="#475569">Con Culling (zoom 1.0x)</text>
+    <rect x="180" y="263" width="46" height="19" rx="5" fill="#14B8A6"/>
+    <text x="234" y="277" font-size="10" font-weight="700" fill="#0F766E">~60–120 nodos (~10× menos DOM)</text>
+
+    <text x="36" y="303" font-size="9.5" fill="#64748B">✓ Exportaciones PDF / PNG / SVG / HTML desactivan el culling automáticamente para salir al 100%.</text>
+  </g>
+
+  <!-- ==================== PANEL 4: MATRIX + DECISIONS (Bottom-Right) ==================== -->
+  <g transform="translate(692, 456)">
+    <rect width="640" height="340" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#cardSh)"/>
+    <rect width="640" height="48" rx="12" fill="#F1F5F9"/>
+    <rect y="34" width="640" height="14" fill="#F1F5F9"/>
+    <line x1="0" y1="48" x2="640" y2="48" stroke="#CBD5E1"/>
+    <rect x="14" y="12" width="24" height="24" rx="6" fill="#334155"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">4</text>
+    <text x="48" y="24" class="p-title">Matriz Impacto vs. Esfuerzo y Decisiones</text>
+    <text x="48" y="39" class="p-sub">Qué abordar primero y qué definir antes de arrancar cada fase</text>
+
+    <!-- 2x2 Quadrant Chart -->
+    <g transform="translate(36, 70)">
+      <rect width="268" height="218" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <!-- Cross lines -->
+      <line x1="134" y1="0" x2="134" y2="218" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+      <line x1="0" y1="109" x2="268" y2="109" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+      <!-- Quadrant tints -->
+      <rect x="2" y="2" width="131" height="106" rx="6" fill="#ECFDF5" fill-opacity="0.55"/>
+      <text x="10" y="17" font-size="8.5" font-weight="800" fill="#065F46">QUICK WINS</text>
+      <text x="142" y="17" font-size="8.5" font-weight="800" fill="#1D4ED8">ESTRATÉGICAS</text>
+      <text x="10" y="124" font-size="8.5" font-weight="800" fill="#64748B">MANTENIMIENTO</text>
+      <text x="142" y="124" font-size="8.5" font-weight="800" fill="#94A3B8">DIFERIR</text>
+
+      <!-- Axis labels -->
+      <text x="134" y="236" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">ESFUERZO → (Bajo a Alto)</text>
+      <text x="-109" y="-12" transform="rotate(-90)" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">IMPACTO UX →</text>
+
+      <!-- Bubbles -->
+      <circle cx="52" cy="158" r="22" fill="#2563EB" fill-opacity="0.9"/>
+      <text x="52" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">v3.6</text>
+
+      <circle cx="90" cy="64" r="25" fill="#7C3AED" fill-opacity="0.9"/>
+      <text x="90" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">v3.7</text>
+
+      <circle cx="174" cy="48" r="27" fill="#D97706" fill-opacity="0.9"/>
+      <text x="174" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">v3.8</text>
+
+      <circle cx="222" cy="84" r="25" fill="#0F766E" fill-opacity="0.9"/>
+      <text x="222" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">v4.0</text>
+    </g>
+
+    <!-- Open Decisions Box -->
+    <g transform="translate(322, 68)">
+      <rect width="298" height="248" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="14" y="22" class="box-t" fill="#0F172A">4 Decisiones para Confirmar</text>
+      <line x1="12" y1="31" x2="286" y2="31" stroke="#E2E8F0"/>
+
+      <text x="14" y="52" class="q-ttl">1. Implementación PWA (v3.7)</text>
+      <text x="14" y="66" class="q-txt">¿Service Worker propio (0 deps) o instalar</text>
+      <text x="14" y="79" class="q-txt">vite-plugin-pwa (Workbox automático)?</text>
+
+      <text x="14" y="106" class="q-ttl">2. Formato por defecto al guardar (v3.8)</text>
+      <text x="14" y="120" class="q-txt">¿.json (pérdida cero) o .mm (compatible</text>
+      <text x="14" y="133" class="q-txt">con Freeplane de escritorio)?</text>
+
+      <text x="14" y="160" class="q-ttl">3. Umbral LOD panorámico (v4.0)</text>
+      <text x="14" y="174" class="q-txt">¿Activar modo simplificado en zoom &lt; 0.45x</text>
+      <text x="14" y="187" class="q-txt">o hacerlo configurable en Mapa / Vista?</text>
+
+      <text x="14" y="214" class="q-ttl">4. Orden de ejecución</text>
+      <text x="14" y="228" class="q-txt">¿Seguimos secuencial (v3.6 → v3.7 → v3.8</text>
+      <text x="14" y="241" class="q-txt">→ v4.0) o priorizas alguna fase?</text>
+    </g>
+  </g>
+</svg>

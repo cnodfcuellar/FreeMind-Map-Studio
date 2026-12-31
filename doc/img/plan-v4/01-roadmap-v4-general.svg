@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 880" width="1360" height="880" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .sec-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.7px; fill: #64748B; }
+      .card-ver { font-size: 13px; font-weight: 800; fill: #FFFFFF; }
+      .card-ttl { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .card-sub { font-size: 10.5px; fill: #475569; }
+      .bullet-ttl { font-size: 11px; font-weight: 700; fill: #1E293B; }
+      .bullet-txt { font-size: 10.5px; fill: #475569; }
+      .code-pill { font-size: 9.5px; font-family: ui-monospace, SFMono-Regular, monospace; fill: #334155; }
+      .kpi-lbl { font-size: 9.5px; font-weight: 700; fill: #64748B; }
+      .kpi-val { font-size: 11px; font-weight: 700; fill: #0F172A; }
+      .tbl-hdr { font-size: 10.5px; font-weight: 700; fill: #334155; }
+      .tbl-cel { font-size: 10.5px; fill: #1E293B; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1360" height="880" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <rect x="28" y="18" width="1304" height="72" rx="14" fill="url(#hdrGrad)"/>
+  <text x="52" y="48" font-size="21" font-weight="800" fill="#FFFFFF">Mapa de Ruta v3.6 → v4.0 — FreeMind Map Studio</text>
+  <text x="52" y="70" font-size="12" fill="#CBD5E1">Base actual: v3.5 (commit 2644aa6 · 83 suites / 547 tests · 0 errores TS) → 4 pilares de evolución para análisis y decisión</text>
+  <rect x="1116" y="34" width="194" height="36" rx="18" fill="#0F172A" fill-opacity="0.55" stroke="#475569"/>
+  <circle cx="1136" cy="52" r="4.5" fill="#10B981"/>
+  <text x="1148" y="56" font-size="11.5" font-weight="700" fill="#E2E8F0">100% Offline · Cero Backend</text>
+
+  <!-- Dependency Timeline Strip -->
+  <rect x="28" y="106" width="1304" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#shadow)"/>
+  <text x="48" y="126" class="sec-lbl">FLUJO DE DEPENDENCIAS Y ORDEN RECOMENDADO</text>
+
+  <!-- Timeline Node 0: Base v3.5 -->
+  <rect x="48" y="135" width="176" height="32" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+  <text x="136" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">✓ Base v3.5 (Actual)</text>
+  <line x1="224" y1="151" x2="262" y2="151" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- Timeline Node 1: v3.6 -->
+  <rect x="266" y="135" width="224" height="32" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="378" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">1. v3.6 Pulido y Modularización</text>
+  <line x1="490" y1="151" x2="528" y2="151" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- Timeline Node 2: v3.7 -->
+  <rect x="532" y="135" width="224" height="32" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="644" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9">2. v3.7 PWA Instalable Offline</text>
+  <line x1="756" y1="151" x2="794" y2="151" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- Timeline Node 3: v3.8 -->
+  <rect x="798" y="135" width="232" height="32" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="914" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">3. v3.8 Archivos Locales (.mm/.json)</text>
+  <line x1="1030" y1="151" x2="1068" y2="151" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- Timeline Node 4: v4.0 -->
+  <rect x="1072" y="135" width="240" height="32" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="1192" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">4. v4.0 Motor 60 FPS (1,000+ nodos)</text>
+
+  <!-- ==================== COLUMN 1: v3.6 ==================== -->
+  <g transform="translate(28, 196)">
+    <rect width="314" height="494" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#shadow)"/>
+    <rect width="314" height="58" rx="12" fill="#2563EB"/>
+    <rect y="44" width="314" height="14" fill="#2563EB"/>
+    <text x="16" y="25" class="card-ver">v3.6 · PULIDO Y CIERRE v3.5</text>
+    <text x="16" y="44" font-size="11" fill="#DBEAFE">Limpieza técnica, modularización y build</text>
+    <rect x="234" y="14" width="66" height="22" rx="11" fill="#1D4ED8"/>
+    <text x="267" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">BAJO RIESGO</text>
+
+    <!-- Objetivo -->
+    <rect x="14" y="72" width="286" height="48" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="24" y="90" font-size="9.5" font-weight="700" fill="#1D4ED8">OBJETIVO</text>
+    <text x="24" y="106" font-size="10.5" fill="#1E3A8A">Dejar la base sin código muerto y auditar</text>
+    <text x="24" y="116" font-size="10.5" fill="#1E3A8A" opacity="0">.</text>
+
+    <!-- Entregables -->
+    <text x="16" y="142" class="sec-lbl">ENTREGABLES EXACTOS</text>
+
+    <circle cx="22" cy="160" r="3" fill="#2563EB"/>
+    <text x="32" y="163" class="bullet-ttl">4.0.1 Eliminar TasksModal.tsx</text>
+    <text x="32" y="177" class="bullet-txt">Archivo huérfano tras mover Tareas</text>
+    <text x="32" y="190" class="bullet-txt">al subpanel 6 de ContentTab.tsx.</text>
+
+    <circle cx="22" cy="212" r="3" fill="#2563EB"/>
+    <text x="32" y="215" class="bullet-ttl">4.0.2 Sincronizar cabecera FEATURE_TREE</text>
+    <text x="32" y="229" class="bullet-txt">Actualizar línea 3 (v3.2 → v3.5) y</text>
+    <text x="32" y="242" class="bullet-txt">auditar paridad con src/.</text>
+
+    <circle cx="22" cy="264" r="3" fill="#2563EB"/>
+    <text x="32" y="267" class="bullet-ttl">4.0.3 Extraer TopBarMainMenu.tsx</text>
+    <text x="32" y="281" class="bullet-txt">Sacar el Mega-Menú de UnifiedTopBar</text>
+    <text x="32" y="294" class="bullet-txt">(~1,100 → ~780 líneas) sin cambiar UI.</text>
+
+    <circle cx="22" cy="316" r="3" fill="#2563EB"/>
+    <text x="32" y="319" class="bullet-ttl">4.0.4 Auditar pnpm build y chunks</text>
+    <text x="32" y="333" class="bullet-txt">Verificar peso de jsPDF, pptxgenjs,</text>
+    <text x="32" y="346" class="bullet-txt">KaTeX (lazy) y 18 fuentes .woff2.</text>
+
+    <circle cx="22" cy="368" r="3" fill="#2563EB"/>
+    <text x="32" y="371" class="bullet-ttl">4.0.5 Gate de cierre v3.5.0</text>
+    <text x="32" y="385" class="bullet-txt">tsc --noEmit + regresión completa</text>
+    <text x="32" y="398" class="bullet-txt">83/83 suites + preview de dist/.</text>
+
+    <!-- Criterios -->
+    <rect x="14" y="418" width="286" height="62" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="24" y="435" class="kpi-lbl">CRITERIOS DE ACEPTACIÓN</text>
+    <text x="24" y="451" class="kpi-val">• 0 errores TS · 0 archivos huérfanos</text>
+    <text x="24" y="467" class="kpi-val">• pnpm build limpio + chunks medidos</text>
+  </g>
+
+  <!-- ==================== COLUMN 2: v3.7 ==================== -->
+  <g transform="translate(358, 196)">
+    <rect width="314" height="494" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" filter="url(#shadow)"/>
+    <rect width="314" height="58" rx="12" fill="#7C3AED"/>
+    <rect y="44" width="314" height="14" fill="#7C3AED"/>
+    <text x="16" y="25" class="card-ver">v3.7 · PWA INSTALABLE OFFLINE</text>
+    <text x="16" y="44" font-size="11" fill="#EDE9FE">App de escritorio sin servidor local</text>
+    <rect x="234" y="14" width="66" height="22" rx="11" fill="#6D28D9"/>
+    <text x="267" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">RIESGO BAJO</text>
+
+    <!-- Objetivo -->
+    <rect x="14" y="72" width="286" height="48" rx="8" fill="#F5F3FF" stroke="#DDD6FE"/>
+    <text x="24" y="90" font-size="9.5" font-weight="700" fill="#6D28D9">OBJETIVO</text>
+    <text x="24" y="106" font-size="10.5" fill="#4C1D95">Instalarla en Windows/macOS/Linux y</text>
+
+    <!-- Entregables -->
+    <text x="16" y="142" class="sec-lbl">ENTREGABLES EXACTOS</text>
+
+    <circle cx="22" cy="160" r="3" fill="#7C3AED"/>
+    <text x="32" y="163" class="bullet-ttl">4.1.1 Web App Manifest e Iconos</text>
+    <text x="32" y="177" class="bullet-txt">public/manifest.webmanifest + iconos</text>
+    <text x="32" y="190" class="bullet-txt">192×192, 512×512 y maskable SVG/PNG.</text>
+
+    <circle cx="22" cy="212" r="3" fill="#7C3AED"/>
+    <text x="32" y="215" class="bullet-ttl">4.1.2 Service Worker Offline Real</text>
+    <text x="32" y="229" class="bullet-txt">Cache-First para assets/js, css, 18</text>
+    <text x="32" y="242" class="bullet-txt">fuentes .woff2 y 297 SVGs vectoriales.</text>
+
+    <circle cx="22" cy="264" r="3" fill="#7C3AED"/>
+    <text x="32" y="267" class="bullet-ttl">4.1.3 Botón Instalar App (opcional)</text>
+    <text x="32" y="281" class="bullet-txt">Capturar beforeinstallprompt en</text>
+    <text x="32" y="294" class="bullet-txt">TopBarMainMenu solo si es instalable.</text>
+
+    <circle cx="22" cy="316" r="3" fill="#7C3AED"/>
+    <text x="32" y="319" class="bullet-ttl">4.1.4 Ciclo de actualización limpio</text>
+    <text x="32" y="333" class="bullet-txt">Toast «Nueva versión disponible» con</text>
+    <text x="32" y="346" class="bullet-txt">botón Recargar (skipWaiting seguro).</text>
+
+    <circle cx="22" cy="368" r="3" fill="#7C3AED"/>
+    <text x="32" y="371" class="bullet-ttl">4.1.5 Pruebas de registro SW</text>
+    <text x="32" y="385" class="bullet-txt">Tests unitarios del helper pwa.ts</text>
+    <text x="32" y="398" class="bullet-txt">(dev desactivado, prod activo).</text>
+
+    <!-- Criterios -->
+    <rect x="14" y="418" width="286" height="62" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="24" y="435" class="kpi-lbl">CRITERIOS DE ACEPTACIÓN</text>
+    <text x="24" y="451" class="kpi-val">• Arranque 100% sin red en modo avión</text>
+    <text x="24" y="467" class="kpi-val">• Instalable en Chrome / Edge / Brave</text>
+  </g>
+
+  <!-- ==================== COLUMN 3: v3.8 ==================== -->
+  <g transform="translate(688, 196)">
+    <rect width="314" height="494" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" filter="url(#shadow)"/>
+    <rect width="314" height="58" rx="12" fill="#D97706"/>
+    <rect y="44" width="314" height="14" fill="#D97706"/>
+    <text x="16" y="25" class="card-ver">v3.8 · ARCHIVOS LOCALES</text>
+    <text x="16" y="44" font-size="11" fill="#FEF3C7">Abrir y guardar .mm / .json en disco</text>
+    <rect x="228" y="14" width="72" height="22" rx="11" fill="#B45309"/>
+    <text x="264" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">RIESGO MEDIO</text>
+
+    <!-- Objetivo -->
+    <rect x="14" y="72" width="286" height="48" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="24" y="90" font-size="9.5" font-weight="700" fill="#B45309">OBJETIVO</text>
+    <text x="24" y="106" font-size="10.5" fill="#78350F">Editar archivos reales del usuario con</text>
+
+    <!-- Entregables -->
+    <text x="16" y="142" class="sec-lbl">ENTREGABLES EXACTOS</text>
+
+    <circle cx="22" cy="160" r="3" fill="#D97706"/>
+    <text x="32" y="163" class="bullet-ttl">4.2.1 Módulo localFileBridge.ts</text>
+    <text x="32" y="177" class="bullet-txt">Wrapper puro de showOpenFilePicker y</text>
+    <text x="32" y="190" class="bullet-txt">showSaveFilePicker + detección soporte.</text>
+
+    <circle cx="22" cy="212" r="3" fill="#D97706"/>
+    <text x="32" y="215" class="bullet-ttl">4.2.2 Vínculo por pestaña (OpenTab)</text>
+    <text x="32" y="229" class="bullet-txt">Asociar FileSystemFileHandle, nombre</text>
+    <text x="32" y="242" class="bullet-txt">de archivo y bandera isDirty (●).</text>
+
+    <circle cx="22" cy="264" r="3" fill="#D97706"/>
+    <text x="32" y="267" class="bullet-ttl">4.2.3 Ctrl+S directo a disco</text>
+    <text x="32" y="281" class="bullet-txt">Sobrescribe el .mm/.json vinculado sin</text>
+    <text x="32" y="294" class="bullet-txt">descargar copias; mantiene localStorage.</text>
+
+    <circle cx="22" cy="316" r="3" fill="#D97706"/>
+    <text x="32" y="319" class="bullet-ttl">4.2.4 Fallback Firefox / Safari</text>
+    <text x="32" y="333" class="bullet-txt">Cuando no existe File System API, usa</text>
+    <text x="32" y="346" class="bullet-txt">input file + descarga Blob clásica.</text>
+
+    <circle cx="22" cy="368" r="3" fill="#D97706"/>
+    <text x="32" y="371" class="bullet-ttl">4.2.5 Permisos y cierre seguro</text>
+    <text x="32" y="385" class="bullet-txt">Advertencia si se cierra pestaña con</text>
+    <text x="32" y="398" class="bullet-txt">cambios sin guardar en archivo real.</text>
+
+    <!-- Criterios -->
+    <rect x="14" y="418" width="286" height="62" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="24" y="435" class="kpi-lbl">CRITERIOS DE ACEPTACIÓN</text>
+    <text x="24" y="451" class="kpi-val">• Round-trip .mm / .json sin pérdida</text>
+    <text x="24" y="467" class="kpi-val">• localStorage sigue como respaldo</text>
+  </g>
+
+  <!-- ==================== COLUMN 4: v4.0 ==================== -->
+  <g transform="translate(1018, 196)">
+    <rect width="314" height="494" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6" filter="url(#shadow)"/>
+    <rect width="314" height="58" rx="12" fill="#0F766E"/>
+    <rect y="44" width="314" height="14" fill="#0F766E"/>
+    <text x="16" y="25" class="card-ver">v4.0 · MOTOR 60 FPS</text>
+    <text x="16" y="44" font-size="11" fill="#CCFBF1">Fluidez real con 500–1,000+ nodos</text>
+    <rect x="228" y="14" width="72" height="22" rx="11" fill="#115E59"/>
+    <text x="264" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">RIESGO MEDIO</text>
+
+    <!-- Objetivo -->
+    <rect x="14" y="72" width="286" height="48" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="24" y="90" font-size="9.5" font-weight="700" fill="#0F766E">OBJETIVO</text>
+    <text x="24" y="106" font-size="10.5" fill="#134E4A">Mantener pan/zoom/edición instantáneos</text>
+
+    <!-- Entregables -->
+    <text x="16" y="142" class="sec-lbl">ENTREGABLES EXACTOS</text>
+
+    <circle cx="22" cy="160" r="3" fill="#0F766E"/>
+    <text x="32" y="163" class="bullet-ttl">4.3.1 Benchmark 500 / 1,000 nodos</text>
+    <text x="32" y="177" class="bullet-txt">Test generador y métricas de ms en</text>
+    <text x="32" y="190" class="bullet-txt">layoutEngine + render inicial.</text>
+
+    <circle cx="22" cy="212" r="3" fill="#0F766E"/>
+    <text x="32" y="215" class="bullet-ttl">4.3.2 Caché de layout estructural</text>
+    <text x="32" y="229" class="bullet-txt">No recalcular posiciones al hacer pan,</text>
+    <text x="32" y="242" class="bullet-txt">zoom, hover o cambiar selección.</text>
+
+    <circle cx="22" cy="264" r="3" fill="#0F766E"/>
+    <text x="32" y="267" class="bullet-ttl">4.3.3 Spatial Viewport Culling</text>
+    <text x="32" y="281" class="bullet-txt">Solo montar nodos/aristas dentro del</text>
+    <text x="32" y="294" class="bullet-txt">viewport visible + margen 240 px.</text>
+
+    <circle cx="22" cy="316" r="3" fill="#0F766E"/>
+    <text x="32" y="319" class="bullet-ttl">4.3.4 LOD automático (zoom &lt; 0.45x)</text>
+    <text x="32" y="333" class="bullet-txt">Simplificar sombras, KaTeX, imágenes y</text>
+    <text x="32" y="346" class="bullet-txt">badges lejanos en vista panorámica.</text>
+
+    <circle cx="22" cy="368" r="3" fill="#0F766E"/>
+    <text x="32" y="371" class="bullet-ttl">4.3.5 React.memo granular</text>
+    <text x="32" y="385" class="bullet-txt">Evitar re-render global del árbol al</text>
+    <text x="32" y="398" class="bullet-txt">mover, editar o seleccionar 1 nodo.</text>
+
+    <!-- Criterios -->
+    <rect x="14" y="418" width="286" height="62" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="24" y="435" class="kpi-lbl">CRITERIOS DE ACEPTACIÓN</text>
+    <text x="24" y="451" class="kpi-val">• Layout 1,000 nodos ≤ 80 ms</text>
+    <text x="24" y="467" class="kpi-val">• Exportación PDF/PNG sigue completa</text>
+  </g>
+
+  <!-- Fix second lines inside Objetivo boxes -->
+  <text x="52" y="312" font-size="10.5" fill="#1E3A8A">el bundle real antes de lanzar v3.5.0.</text>
+  <text x="382" y="312" font-size="10.5" fill="#4C1D95">arrancarla offline con icono propio.</text>
+  <text x="712" y="312" font-size="10.5" fill="#78350F">Ctrl+S real y respaldo localStorage.</text>
+  <text x="1042" y="312" font-size="10.5" fill="#134E4A">incluso en mapas muy densos.</text>
+
+  <!-- ==================== COMPARISON TABLE ==================== -->
+  <g transform="translate(28, 708)">
+    <rect width="1304" height="148" rx="12" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#shadow)"/>
+    <rect width="1304" height="30" rx="12" fill="#F1F5F9"/>
+    <rect y="18" width="1304" height="12" fill="#F1F5F9"/>
+    <line x1="0" y1="30" x2="1304" y2="30" stroke="#E2E8F0"/>
+
+    <text x="20" y="19" class="tbl-hdr">RELEASE</text>
+    <text x="230" y="19" class="tbl-hdr">PRIORIDAD</text>
+    <text x="370" y="19" class="tbl-hdr">IMPACTO UX</text>
+    <text x="520" y="19" class="tbl-hdr">ESFUERZO</text>
+    <text x="660" y="19" class="tbl-hdr">DEPENDENCIAS NUEVAS</text>
+    <text x="900" y="19" class="tbl-hdr">RIESGO PRINCIPAL</text>
+    <text x="1150" y="19" class="tbl-hdr">RESULTADO CLAVE</text>
+
+    <!-- Row 1 -->
+    <line x1="16" y1="59" x2="1288" y2="59" stroke="#F1F5F9"/>
+    <text x="20" y="49" class="tbl-cel" font-weight="700" fill="#2563EB">v3.6 Pulido</text>
+    <text x="230" y="49" class="tbl-cel">P0 · Inmediata</text>
+    <text x="370" y="49" class="tbl-cel">Bajo (mantenimiento)</text>
+    <text x="520" y="49" class="tbl-cel">S (1 sesión)</text>
+    <text x="660" y="49" class="tbl-cel">Ninguna (0 paquetes)</text>
+    <text x="900" y="49" class="tbl-cel">Regresión menor en menú</text>
+    <text x="1150" y="49" class="tbl-cel">Código limpio y auditado</text>
+
+    <!-- Row 2 -->
+    <line x1="16" y1="88" x2="1288" y2="88" stroke="#F1F5F9"/>
+    <text x="20" y="78" class="tbl-cel" font-weight="700" fill="#7C3AED">v3.7 PWA Offline</text>
+    <text x="230" y="78" class="tbl-cel">P1 · Alta</text>
+    <text x="370" y="78" class="tbl-cel">Alto (app instalable)</text>
+    <text x="520" y="78" class="tbl-cel">S–M (1–2 sesiones)</text>
+    <text x="660" y="78" class="tbl-cel">0 (SW propio) o vite-plugin-pwa</text>
+    <text x="900" y="78" class="tbl-cel">Caché obsoleta al actualizar</text>
+    <text x="1150" y="78" class="tbl-cel">App de escritorio offline</text>
+
+    <!-- Row 3 -->
+    <line x1="16" y1="117" x2="1288" y2="117" stroke="#F1F5F9"/>
+    <text x="20" y="107" class="tbl-cel" font-weight="700" fill="#D97706">v3.8 Archivos Locales</text>
+    <text x="230" y="107" class="tbl-cel">P1 · Alta</text>
+    <text x="370" y="107" class="tbl-cel">Muy alto (flujo pro)</text>
+    <text x="520" y="107" class="tbl-cel">M (2 sesiones)</text>
+    <text x="660" y="107" class="tbl-cel">Ninguna (API nativa del navegador)</text>
+    <text x="900" y="107" class="tbl-cel">Diferencias Chromium vs Firefox</text>
+    <text x="1150" y="107" class="tbl-cel">Ctrl+S directo a disco</text>
+
+    <!-- Row 4 -->
+    <text x="20" y="136" class="tbl-cel" font-weight="700" fill="#0F766E">v4.0 Motor 60 FPS</text>
+    <text x="230" y="136" class="tbl-cel">P2 · Estratégica</text>
+    <text x="370" y="136" class="tbl-cel">Alto (escala real)</text>
+    <text x="520" y="136" class="tbl-cel">M–L (2–3 sesiones)</text>
+    <text x="660" y="136" class="tbl-cel">Ninguna (puro React + TS)</text>
+    <text x="900" y="136" class="tbl-cel">Que culling oculte nodos al exportar</text>
+    <text x="1150" y="136" class="tbl-cel">1,000+ nodos fluidos</text>
+  </g>
+</svg>
