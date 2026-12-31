@@ -538,16 +538,16 @@ Interfaz actual de FreeMind Map Studio
 │   │   ├── Pestaña Exportar: Freeplane/FreeMind XML (.mm) · HTML Interactivo Portable (_portable.html) ·
 │   │   │   Markdown enriquecido (.md) · OPML 2.0 (.opml) · Respaldo JSON (.json) + accesos directos a PDF, Imagen/Esquema y Presentaciones
 │   │   └── Pestaña Importar: carga local de .mm (Freeplane/FreeMind) y .json con validación de estructura y reporte de errores
-│   ├── 10. ConnectorModal (Crear / Editar Conector de Relación):
+│   ├── 10. ConnectorModal (Crear / Editar Conector — panel lateral derecho en slot rightPanelOverlay de MainEditorLayout, w-84, z-20, entre UnifiedTopBar/FilterBar y StatusBar, cabecera compacta alineada con ToolPanel, sin backdrop para mantener el mapa visible e interactivo, cierre con Esc):
 │   │   ├── Selectores Nodo Origen y Nodo Destino + input Etiqueta del Conector (Opcional)
 │   │   ├── 3 formas de curvatura (Curva Bézier Natural · Línea Recta · En Ángulo / Escalonada) +
 │   │   │   slider Curvatura Inicial (-150 a +150, en modo curva)
 │   │   ├── 4 direcciones de flecha (Hacia el Destino ➔ · Bidireccional ◄➔ · Hacia el Origen ◄ · Sin Flechas)
-│   │   ├── 3 estilos de trazo (Sólido · Discontinuo · Puntos) + 2 capas de profundidad (Frente · Detrás)
-│   │   ├── Slider Grosor de Línea (1–8px) + ColorPicker del conector
+│   │   ├── 3 estilos de trazo en fila completa (Sólido · Guiones · Puntos) + 2 capas de profundidad en fila completa (Frente · Detrás)
+│   │   ├── Slider Grosor de Línea (1–8px) + ColorPicker del conector (apilados verticalmente)
 │   │   ├── Sombra Flotante del Conector (Sombra #6): Switch ON/OFF, 3 presets (Suave · Profunda · Glow),
 │   │   │   Slider Desenfoque (1–20px), Slider Desplazamiento Y (0–16px) y ColorPicker
-│   │   └── Acciones: [Eliminar Conector] (en edición) · [Cancelar] · [Crear / Guardar Cambios]
+│   │   └── Pie fijo inferior: [🗑 Eliminar conector] (solo icono sutil en edición) · [Cancelar] · [Crear Conector / Guardar Cambios]
 │   ├── 11. TemplatesModal (Galería de Plantillas — siempre tema claro forceLight):
 │   │   ├── Buscador + 7 categorías (Todas · Destacada · Estrategia · Tecnología · Gestión · Creatividad · Educación) + Mapa en Blanco
 │   │   └── 22 plantillas (vista previa SVG vectorial en vivo):

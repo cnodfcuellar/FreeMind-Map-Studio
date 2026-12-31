@@ -6,6 +6,7 @@ export interface MainEditorLayoutProps {
   filterBar?: React.ReactNode;
   canvas: React.ReactNode;
   toolPanel?: React.ReactNode;
+  rightPanelOverlay?: React.ReactNode;
   outlineView?: React.ReactNode;
   statusBar?: React.ReactNode;
   modals?: React.ReactNode;
@@ -23,6 +24,7 @@ export const MainEditorLayout: React.FC<MainEditorLayoutProps> = ({
   filterBar,
   canvas,
   toolPanel,
+  rightPanelOverlay,
   outlineView,
   statusBar,
   modals,
@@ -56,6 +58,9 @@ export const MainEditorLayout: React.FC<MainEditorLayoutProps> = ({
 
         {/* Right Properties Panel */}
         {isToolPanelOpen && !isOutlineFullscreen && !isPresentationMode && toolPanel}
+
+        {/* Right Contextual Overlay Panel (e.g. ConnectorModal) aligned to work area */}
+        {!isPresentationMode && rightPanelOverlay}
       </div>
 
       {/* 5. Status Bar */}

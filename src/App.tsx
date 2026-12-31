@@ -621,6 +621,40 @@ export default function App() {
           onOpenFontGalleryModal={(target) => handleOpenFontGallery(target || 'title')}
         />
       }
+      rightPanelOverlay={
+        <ConnectorModal
+          mindMap={mindMap}
+          fromNodeId={connectorSourceId}
+          connectorToEdit={editingConnector}
+          isOpen={Boolean(connectorSourceId || editingConnector)}
+          onClose={() => {
+            setConnectorSourceId(null);
+            setEditingConnector(null);
+          }}
+          onSaveConnector={(conn: Connector) => {
+            pushHistory(mindMap);
+            setMindMap((m) => {
+              const existing = m.connectors || [];
+              const isExisting = existing.some((c) => c.id === conn.id);
+              return {
+                ...m,
+                connectors: isExisting
+                  ? existing.map((c) => (c.id === conn.id ? conn : c))
+                  : [...existing, conn],
+                updatedAt: Date.now(),
+              };
+            });
+          }}
+          onDeleteConnector={(connectorId: string) => {
+            pushHistory(mindMap);
+            setMindMap((m) => ({
+              ...m,
+              connectors: (m.connectors || []).filter((c) => c.id !== connectorId),
+              updatedAt: Date.now(),
+            }));
+          }}
+        />
+      }
       statusBar={
         <StatusBar
           zoom={Math.round(viewport.zoom * 100)}
@@ -766,39 +800,6 @@ export default function App() {
                 updatedAt: Date.now(),
               });
               setSelectedNodeId('root');
-            }}
-          />
-
-          <ConnectorModal
-            mindMap={mindMap}
-            fromNodeId={connectorSourceId}
-            connectorToEdit={editingConnector}
-            isOpen={Boolean(connectorSourceId || editingConnector)}
-            onClose={() => {
-              setConnectorSourceId(null);
-              setEditingConnector(null);
-            }}
-            onSaveConnector={(conn: Connector) => {
-              pushHistory(mindMap);
-              setMindMap((m) => {
-                const existing = m.connectors || [];
-                const isExisting = existing.some((c) => c.id === conn.id);
-                return {
-                  ...m,
-                  connectors: isExisting
-                    ? existing.map((c) => (c.id === conn.id ? conn : c))
-                    : [...existing, conn],
-                  updatedAt: Date.now(),
-                };
-              });
-            }}
-            onDeleteConnector={(connectorId: string) => {
-              pushHistory(mindMap);
-              setMindMap((m) => ({
-                ...m,
-                connectors: (m.connectors || []).filter((c) => c.id !== connectorId),
-                updatedAt: Date.now(),
-              }));
             }}
           />
 

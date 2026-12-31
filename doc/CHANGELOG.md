@@ -6,6 +6,22 @@ Este documento registra cada modificación en orden **más reciente primero**.
 
 ---
 
+## 📌 [Fase 5.3.2] — 2026-12-30: `ConnectorModal` acoplado como panel lateral derecho
+
+### 🎯 Objetivo y Motivación
+Evitar que el modal centrado de creación/edición de conectores cubriera el mapa con fondo oscuro y corregir el desborde de la etiqueta `"Discontinuo"` en su botón de estilo de trazo.
+
+### 🚀 Cambios Realizados
+- **`src/components/templates/MainEditorLayout.tsx` + `src/App.tsx`:** nuevo slot `rightPanelOverlay` dentro del área central de trabajo (entre `UnifiedTopBar`/`FilterBar` y `StatusBar`) donde se renderiza `ConnectorModal` respetando los límites y el orden `z-index` de la interfaz general.
+- **`src/components/Modals/ConnectorModal.tsx`:**
+  - Eliminado `<ModalBackdrop>` y convertido en `<aside role="dialog">` acoplado exactamente sobre `ToolPanel` (`absolute inset-y-0 right-0 z-20 w-84 max-w-full h-full`), dejando el mapa visible e interactivo sin tapar `UnifiedTopBar`, `FilterBar` ni `StatusBar`.
+  - Cabecera compacta idéntica a `ToolPanel.tsx` (`px-3.5 py-2.5`, icono `Link` `w-4 h-4`, título `Crear Conector` / `Editar Conector` y botón `×`), más subfranja compacta `«Origen» ➔ «Destino»` en modo edición.
+  - Cierre con tecla `Escape`.
+  - Redistribuido el formulario al ancho lateral: `Estilo de Trazo` (`Sólido`, **`Guiones`**, `Puntos`) y `Capa de Profundidad` (`Frente`, `Detrás`) en filas completas sin desborde, `Grosor de Línea` y `Color del Conector` apilados verticalmente, y pie fijo inferior con botón icono compacto 🗑 (`title="Eliminar conector"`, alineado en una sola línea sin competir con `Guardar Cambios`), `Cancelar` y `Guardar Cambios` / `Crear Conector` (`whitespace-nowrap`).
+- **`doc/FEATURE_TREE.md`:** actualizado `ConnectorModal` reflejando el slot `rightPanelOverlay` (`w-84`, `z-20`, entre TopBar/FilterBar y StatusBar), cabecera compacta, cierre con `Esc` y la etiqueta `Guiones`.
+
+---
+
 ## 📌 [Fase 5.3.1] — 2026-12-30: Rediseño del Menú Contextual (B + C + Buscador)
 
 ### 🎯 Objetivo y Motivación
